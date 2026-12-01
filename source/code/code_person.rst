@@ -751,3 +751,23 @@ The code in ``person/tests/test_person.py`` after :ref:`test person with lists`
   :language: python
   :lineno-start: 166
   :lines: 166-193
+
+----
+
+*********************************************************************************
+test person with generators: test
+*********************************************************************************
+
+The code in :ref:`test_person_object<extract test_person_object>` at the end of the chapter
+
+.. literalinclude:: person/tests/test_person_w_generators.py
+  :caption: person/tests/test_person.py
+  :language: python
+  :linenos:
+  :lines: 1-4
+
+.. literalinclude:: person/tests/test_person_w_generators.py
+  :caption: person/tests/test_person.py
+  :language: python
+  :lineno-start: 26
+  :lines: 26-96

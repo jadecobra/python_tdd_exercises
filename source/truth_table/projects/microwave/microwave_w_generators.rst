@@ -278,7 +278,7 @@ what is next?
 * :ref:`I know how to use lists<what is a list?>`.
 * :ref:`I know how to use list comprehensions<what is a list comprehension?>`.
 
-:ref:`Would you like to test the traffic_light project with generators?<test traffic_light with generators>`
+:ref:`Would you like to use generators with test_person_object in the person project?<test person with generators>`
 
 ----
 

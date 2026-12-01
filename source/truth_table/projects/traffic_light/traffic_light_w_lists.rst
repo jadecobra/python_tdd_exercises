@@ -1,5 +1,5 @@
 .. meta::
-  :description: 
+  :description:
   :keywords:
 
 .. include:: ../../../links.rst

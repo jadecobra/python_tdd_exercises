@@ -134,7 +134,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
             self.maxDiff = None
             dir_unittest_testcase = dir(unittest)
 
-* I use :ref:`extend<test_extend_adds_items_from_an_iterable_to_end_of_a_list>` to :ref:`append<test_append_adds_item_to_end_of_a_list>` the additional elements
+* I use :ref:`extend<test_extend_adds_items_from_an_iterable_to_end_of_a_list>` to add the additional elements
 
   .. code-block:: python
     :caption: unittest/tests/test_unittest.py
@@ -301,7 +301,7 @@ with a note about the difference
 
   the terminal_ is my friend, and shows the difference.
 
-* I use :ref:`extend<test_extend_adds_items_from_an_iterable_to_end_of_a_list>` to :ref:`append<test_append_adds_item_to_end_of_a_list>` the seven additional elements
+* I use :ref:`extend<test_extend_adds_items_from_an_iterable_to_end_of_a_list>` to add the seven additional elements
 
   .. code-block:: python
     :caption: unittest/tests/test_unittest.py

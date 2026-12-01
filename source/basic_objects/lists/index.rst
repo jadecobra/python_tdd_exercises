@@ -3808,7 +3808,7 @@ I am close, but not quite.
 
 ----
 
-* I use :ref:`extend<test_extend_adds_items_from_an_iterable_to_end_of_a_list>` to :ref:`append<test_append_adds_item_to_end_of_a_list>` the thirteen additional elements
+* I use :ref:`extend<test_extend_adds_items_from_an_iterable_to_end_of_a_list>` to add the thirteen additional elements
 
   .. code-block:: python
     :caption: lists/tests/test_lists.py

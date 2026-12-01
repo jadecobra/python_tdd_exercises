@@ -1,6 +1,6 @@
 .. meta::
-  :description:
-  :keywords:
+  :description: Beginner Python TDD tutorial (Jacob Itegboje, Pumping Python): test person with lists — refactor test_person_object, test_dir_person_object, and test_dir_person_instance in person/tests/test_person.py using lists, append, extend, sort, and nested for loops. Open the person project and run tests with uv run pytest-watcher . --now. RED/GREEN/REFACTOR: build people with nested for loops over self.years_of_birth and booleans (False, True) and is_not_younger_than_18; hit AssertionError: Lists differ, ValueError: not enough values to unpack (expected 5, got 2), and SUBFAILED AssertionError: False != True; extract years_of_birth on TestPerson; simplify test_dir_person_object with dir(object), extend, and sort (AssertionError: Lists differ, First list contains 5 additional elements); simplify test_dir_person_instance with dir(src.person.Person), self.maxDiff = None (Diff is 718 characters long), extend, and sort. Key takeaway: all objects inherit attributes and methods from 'object'. Next: list comprehensions.
+  :keywords: Jacob Itegboje, Pumping Python, test person with lists, python lists TDD, person/tests/test_person.py, uv run pytest-watcher, test_person_object, test_dir_person_object, test_dir_person_instance, years_of_birth, list append extend sort, dir(object), self.maxDiff = None, AssertionError Lists differ, First list contains 5 additional elements, ValueError not enough values to unpack, Diff is 718 characters long, nested for loops python, python object inheritance, beginner python unittest
 
 .. include:: ../../links.rst
 
@@ -513,7 +513,7 @@ the test passes.
 
   .. code-block:: python
     :caption: person/tests/test_person.py
-    :lineno-start: 100
+    :lineno-start: 124
     :emphasize-lines: 1-21
 
                         except TypeError as error:
@@ -550,7 +550,7 @@ the test passes.
 
     ``(not_younger_than_18, False, False, True, True)`` should be ``(not_younger_than_18, False, False, False, False)``
 
-* I change the values given to the :ref:`append method<test_append_adds_item_to_end_of_a_list>` for the results of ``can_vote`` and ``passed_test``
+* I change the values given to the :ref:`append method<test_append_adds_item_to_end_of_a_list>` for the results of ``can_vote`` and ``can_get_license``
 
   .. code-block:: python
     :caption: person/tests/test_person.py
@@ -628,7 +628,7 @@ the test passes.
 
   the test passes.
 
-* I use a :ref:`conditional expression<conditional expression>` with a :ref:`variable<what is a variable?>` to remove duplication of the tuple_
+* I use a :ref:`boolean expression<conditional expression>` with a :ref:`variable<what is a variable?>` to remove duplication of the tuple_
 
   .. code-block:: python
     :caption: person/tests/test_person.py
@@ -665,7 +665,7 @@ the test passes.
                 year_of_birth, inputs_outputs
             ) in people:
 
-  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`. The ``people`` :ref:`list<what is a list?>` has tuples_ which have a value for ``year_of_birth`` and a tuple_ of the combinations for ``is_citizen``, ``passed_test`` and the expected result of a :ref:`call<how to call a function with input>` to the :ref:`can_vote<add can_vote method>` and :ref:`can_get_license methods<add can_get_license method>`.
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`. The ``people`` :ref:`list<what is a list?>` has tuples_ which have a value for ``year_of_birth`` and a :ref:`list<what is a list?>` of the combinations for ``is_citizen``, ``passed_test`` and the expected result of a :ref:`call<how to call a function with input>` to the :ref:`can_vote<add can_vote method>` and :ref:`can_get_license methods<add can_get_license method>`.
 
   .. code-block:: python
 
@@ -674,18 +674,18 @@ the test passes.
             not_younger_than_18,
             [
                 (False, False, False, False),
-               (False, True, False, True),
-               (True, False, True, False),
-               (True, True, True, True)
+                (False, True, False, True),
+                (True, False, True, False),
+                (True, True, True, True)
             ]
         ),
         (
             younger_than_18,
             [
                 (False, False, False, False),
-                 (False, True, False, False),
-                 (True, False, False, False),
-                 (True, True, False, False)
+                (False, True, False, False),
+                (True, False, False, False),
+                (True, True, False, False)
             ]
         ),
         (
@@ -1177,7 +1177,7 @@ with a note about the difference
 
   the terminal_ is my friend, and shows the difference.
 
-* I use :ref:`extend<test_extend_adds_items_from_an_iterable_to_end_of_a_list>` to :ref:`append<test_append_adds_item_to_end_of_a_list>` the seven additional elements
+* I use :ref:`extend<test_extend_adds_items_from_an_iterable_to_end_of_a_list>` to add the seven additional elements
 
   .. code-block:: python
     :caption: person/tests/test_person.py
@@ -1251,7 +1251,7 @@ with a note about the difference
 
   .. code-block:: python
     :caption: person/tests/test_person.py
-    :lineno-start: 189
+    :lineno-start: 175
 
             self.assertEqual(
                 dir(
@@ -1307,7 +1307,8 @@ close the project
 review
 *************************************************************************************
 
-:ref:`All objects inherit attributes and methods from 'object'<test_making_an_object_w_object>`.
+* I can use :ref:`lists<what is a list?>` with :ref:`append<test_append_adds_item_to_end_of_a_list>` :ref:`extend<test_extend_adds_items_from_an_iterable_to_end_of_a_list>` and :ref:`sort<test_sort_a_list>` to remove repetition.
+* :ref:`All objects inherit attributes and methods from 'object'<test_making_an_object_w_object>`.
 
 ----
 
