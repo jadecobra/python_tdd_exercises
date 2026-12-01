@@ -11,24 +11,7 @@ test person with dictionaries
 
 ----
 
-I used nested :ref:`for loops<what is a for loop?>` in :ref:`test_person_object<extract test_person_object>` to make a :ref:`list<what is a list?>` with :ref:`conditions<if statements>`, which means I can use a :ref:`list comprehension<what is a list comprehension?>` because
-
-.. code-block:: python
-
-  a_list = []
-  for item in collection:
-      if condition/not condition:
-          a_list.append(process(item))
-
-can be done with
-
-.. code-block:: python
-
-  [
-      process(item)
-      for item in iterable
-      if condition/not condition
-  ]
+I want to use a :ref:`dictionary<what is a dictionary?>` in the :ref:`person<how to make a person with strings>` project.
 
 ----
 
@@ -77,7 +60,7 @@ open the project
 ----
 
 *********************************************************************************
-test_person_factory with generators
+test_person_object with dictionaries
 *********************************************************************************
 
 ----
@@ -88,83 +71,18 @@ test_person_factory with generators
 
 ----
 
-I add a :ref:`list comprehension<what is a list comprehension?>` to compare with the ``people`` :ref:`list<what is a list?>` in :ref:`test_person_object<extract test_person_object>`
+I add a :ref:`dictionary comprehension<dict comprehensions>` with an :ref:`assertion<what is an assertion?>` to compare with the ``people`` :ref:`generator expression<generator expressions>` in :ref:`test_person_object<extract test_person_object>`
 
 .. code-block:: python
   :caption: person/tests/test_person.py
-  :lineno-start: 25
-  :emphasize-lines: 20-27
+  :lineno-start: 26
+  :emphasize-lines: 27-31
 
       def test_person_object(self):
           self.maxDiff = None
 
           booleans = (False, True)
-          people = []
-          for year_of_birth in self.years_of_birth:
-              row = []
-              for is_citizen in booleans:
-                  for passed_test in booleans:
-                      is_not_younger_than_18 = (
-                          year_of_birth == self.not_younger_than_18
-                      )
-                      row.append((
-                          is_citizen, passed_test,
-                          is_citizen and is_not_younger_than_18,
-                          passed_test and is_not_younger_than_18,
-                      ))
-              people.append((year_of_birth, row))
-
-          people_a = [
-              (
-                  year_of_birth, [
-                      ()
-                  ]
-              )
-              for year_of_birth in self.years_of_birth
-          ]
-          self.assertEqual(people, people_a)
-
-          for (
-              year_of_birth, inputs_outputs
-          ) in people:
-
-the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
-
-.. code-block:: python
-  :caption: terminal
-
-  AssertionError: Lists differ:
-  [
-      (
-          XXXX,
-          [
-              (False, False, False, False),
-              (False, True[703 chars]e)
-          ]
-      )
-  ] != [
-      (2008, [()]),
-      (2009, [()]),
-      (None, [()]),
-      (2027.0,[35 chars]()])
-  ]
-
-----
-
-=================================================================================
-:green:`GREEN`: make it pass
-=================================================================================
-
-----
-
-I add a :ref:`generator expression<generator expressions>` to the contents of the :ref:`list<what is a list?>` of each ``year_of_birth``
-
-.. code-block:: python
-  :caption: person/tests/test_person.py
-  :lineno-start: 44
-  :emphasize-lines: 4-14
-
-          people_a = [
+          people = (
               (
                   year_of_birth, [
                       (
@@ -176,19 +94,97 @@ I add a :ref:`generator expression<generator expressions>` to the contents of th
                               year_of_birth == self.not_younger_than_18
                           ),
                       )
-                      for is_citizen in booleans
-                      for passed_test in booleans
+                      for (
+                          is_citizen, passed_test
+                      ) in itertools.product(
+                          booleans, repeat=2
+                      )
                   ]
               )
               for year_of_birth in self.years_of_birth
-          ]
-          self.assertEqual(people, people_a)
+          )
+
+          people_dict = {
+              year_of_birth: []
+              for year_of_birth in self.years_of_birth
+          }
+          self.assertEqual(people, people_dict)
 
           for (
               year_of_birth, inputs_outputs
           ) in people:
 
-the test passes.
+the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+
+.. code-block:: python
+  :caption: terminal
+
+  AssertionError:
+      <generator object TestPerson.test_person_[39 chars]ab01>
+      != {XXXX: [], YYYY: [],
+          None: [], 2027.0: [][21 chars]: []}
+
+----
+
+=================================================================================
+:green:`GREEN`: make it pass
+=================================================================================
+
+----
+
+* I change the new :ref:`assertion<what is an assertion?>` with the empty :ref:`dictionary<what is a dictionary?>`
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 52
+    :emphasize-lines: 5
+
+            people_dict = {
+                year_of_birth: []
+                for year_of_birth in self.years_of_birth
+            }
+            self.assertEqual(people_dict, {})
+
+            for (
+                year_of_birth, inputs_outputs
+            ) in people:
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+
+  .. code-block:: python
+    :caption: terminal
+
+    AssertionError: {
+        XXXX: [], YYYY: [],
+        None: [], 2027.0: [],
+        '2027': [], (2027,): []
+    } != {}
+
+* I copy the :ref:`dictionary<what is a dictionary?>` from the terminal_ and paste it as the expectation in the :ref:`assertion<what is an assertion?>`
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 52
+    :emphasize-lines: 6-11
+
+            people_dict = {
+                year_of_birth: []
+                for year_of_birth in self.years_of_birth
+            }
+            self.assertEqual(
+                people_dict,
+                {
+                    XXXX: [], YYYY: [],
+                    None: [], 2027.0: [],
+                    '2027': [], (2027,): []
+                }
+            )
+
+            for (
+                year_of_birth, inputs_outputs
+            ) in people:
+
+  the test passes.
 
 ----
 
@@ -198,68 +194,120 @@ the test passes.
 
 ----
 
-* I remove the new :ref:`assertion<what is an assertion?>`
+* I change the :ref:`values<test_values_of_a_dictionary>` for the ``year_of_birth`` :ref:`key<test_keys_of_a_dictionary>` to the :ref:`list comprehension<what is a list comprehension>` from the ``people`` :ref:`generator<generator expressions>`
 
   .. code-block:: python
     :caption: person/tests/test_person.py
-    :lineno-start: 58
+    :lineno-start: 52
+    :emphasize-lines: 2-17
 
-                    ]
-                )
+            people_dict = {
+                year_of_birth: [
+                    (
+                        is_citizen, passed_test,
+                        is_citizen and (
+                            year_of_birth == self.not_younger_than_18
+                        ),
+                        passed_test and (
+                            year_of_birth == self.not_younger_than_18
+                        ),
+                    )
+                    for (
+                        is_citizen, passed_test
+                    ) in itertools.product(
+                        booleans, repeat=2
+                    )
+                ]
                 for year_of_birth in self.years_of_birth
-            ]
+            }
+            self.assertEqual(
+                people_dict,
+                {
+                    XXXX: [], YYYY: [],
+                    None: [], 2027.0: [],
+                    '2027': [], (2027,): []
+                }
+            )
+
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>`
+
+  .. code-block:: python
+    :caption: terminal
+
+    AssertionError: {
+        XXXX: [
+            (False, False, False, False),
+            (False, Tru[693 chars]se)]
+    } != {
+        XXXX: [], YYYY: [],
+        None: [], 2027.0: [],
+        '2027'[13 chars]: []
+    }
+
+  good.
+
+* I remove the :ref:`assertion<what is an assertion?>`
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 63
+
+                    for (
+                        is_citizen, passed_test
+                    ) in itertools.product(
+                        booleans, repeat=2
+                    )
+                ]
+                for year_of_birth in self.years_of_birth
+            }
 
             for (
                 year_of_birth, inputs_outputs
             ) in people:
 
-  the test is still green.
-
-* I change the name of the new :ref:`list<what is a list?>` from ``people_a`` to ``people``
+* I change the name of the new :ref:`dictinary<what is a dictionary?>` from ``people_dict`` to ``people``
 
   .. code-block:: python
     :caption: person/tests/test_person.py
     :lineno-start: 42
-    :emphasize-lines: 3
+    :emphasize-lines: 11
 
-                people.append((year_of_birth, row))
-
-            people = [
-                (
-                    year_of_birth, [
-
-  still green.
-
-* I remove the first ``people`` :ref:`list<what is a list?>`
-
-  .. code-block:: python
-    :caption: person/tests/test_person.py
-    :lineno-start: 25
-
-        def test_person_object(self):
-            self.maxDiff = None
-
-            booleans = (False, True)
-            people = [
-                (
-                    year_of_birth, [
-                        (
-                            is_citizen, passed_test,
-                            is_citizen and (
-                                year_of_birth == self.not_younger_than_18
-                            ),
-                            passed_test and (
-                                year_of_birth == self.not_younger_than_18
-                            ),
+                        for (
+                            is_citizen, passed_test
+                        ) in itertools.product(
+                            booleans, repeat=2
                         )
-                        for is_citizen in booleans
-                        for passed_test in booleans
                     ]
                 )
                 for year_of_birth in self.years_of_birth
-            ]
+            )
 
-  green.
+            people = {
+                year_of_birth: [
+
+  the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
+
+  .. code-block:: python
+    :caption: terminal
+
+    TypeError: cannot unpack non-iterable int object
+
+* I change the :ref:`for loop<what is a for loop?>` for the test to use the :ref:`items of the dictionary<test_items_returns_iterable_of_key_value_pairs_of_a_dictionary>`
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 72
+    :emphasize-lines: 3
+
+            for (
+                year_of_birth, inputs_outputs
+            ) in people.items():
+                for (
+                    is_citizen, passed_test,
+                    can_vote, can_get_license,
+                ) in inputs_outputs:
+
+  green again.
 
 * I change the ``people`` :ref:`list comprehension<what is a list comprehension?>` to a :ref:`generator expression<generator expressions>`
 

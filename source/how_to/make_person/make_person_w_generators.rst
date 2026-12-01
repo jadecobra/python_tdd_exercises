@@ -1,5 +1,5 @@
 .. meta::
-  :description: Beginner Python TDD tutorial (Jacob Itegboje, Pumping Python): test person with generators — refactor nested for loops in test_person_object in person/tests/test_person.py into list comprehensions, a generator expression, and itertools.product. Open the person project and run tests with uv run pytest-watcher . --now. RED: add people_a list comprehension with placeholder () and self.assertEqual(people, people_a), hitting AssertionError: Lists differ. GREEN: fill inner comprehension over booleans (False, True) and year_of_birth == self.not_younger_than_18. REFACTOR: remove self.assertEqual(people, people_a), rename people_a to people, remove the original people loop, convert outer list comprehension to a generator expression (...), and replace nested loops with itertools.product(booleans, repeat=2), hitting NameError: name 'itertools' is not defined. Did you forget to import 'itertools'? before adding import itertools. Key takeaways: list comprehensions, generator expressions, and itertools.product. Next: test traffic_light with generators.
+  :description: Beginner Python TDD tutorial (Jacob Itegboje, Pumping Python): test person with generators — refactor nested for loops in test_person_object in person/tests/test_person.py into list comprehensions, a generator expression, and itertools.product. Open the person project and run tests with uv run pytest-watcher . --now. RED: add people_list list comprehension with placeholder () and self.assertEqual(people, people_list), hitting AssertionError: Lists differ. GREEN: fill inner comprehension over booleans (False, True) and year_of_birth == self.not_younger_than_18. REFACTOR: remove self.assertEqual(people, people_list), rename people_list to people, remove the original people loop, convert outer list comprehension to a generator expression (...), and replace nested loops with itertools.product(booleans, repeat=2), hitting NameError: name 'itertools' is not defined. Did you forget to import 'itertools'? before adding import itertools. Key takeaways: list comprehensions, generator expressions, and itertools.product. Next: test traffic_light with generators.
   :keywords: Jacob Itegboje, Pumping Python, test person with generators, python generators TDD, person/tests/test_person.py, uv run pytest-watcher, test_person_object, list comprehension, generator expression, itertools.product, repeat=2, import itertools, NameError name itertools is not defined, AssertionError Lists differ, self.years_of_birth, self.not_younger_than_18, booleans, nested for loops python, beginner python unittest
 .. include:: ../../links.rst
 
@@ -114,7 +114,7 @@ I add a :ref:`list comprehension<what is a list comprehension?>` to compare with
                       ))
               people.append((year_of_birth, row))
 
-          people_a = [
+          people_list = [
               (
                   year_of_birth, [
                       ()
@@ -122,7 +122,7 @@ I add a :ref:`list comprehension<what is a list comprehension?>` to compare with
               )
               for year_of_birth in self.years_of_birth
           ]
-          self.assertEqual(people, people_a)
+          self.assertEqual(people, people_list)
 
           for (
               year_of_birth, inputs_outputs
@@ -164,7 +164,7 @@ I add a :ref:`list comprehension<what is a list comprehension?>` to the contents
   :lineno-start: 44
   :emphasize-lines: 4-14
 
-          people_a = [
+          people_list = [
               (
                   year_of_birth, [
                       (
@@ -182,7 +182,7 @@ I add a :ref:`list comprehension<what is a list comprehension?>` to the contents
               )
               for year_of_birth in self.years_of_birth
           ]
-          self.assertEqual(people, people_a)
+          self.assertEqual(people, people_list)
 
           for (
               year_of_birth, inputs_outputs
@@ -215,7 +215,7 @@ the test passes.
 
   the test is still green.
 
-* I change the name of the new :ref:`list<what is a list?>` from ``people_a`` to ``people``
+* I change the name of the new :ref:`list<what is a list?>` from ``people_list`` to ``people``
 
   .. code-block:: python
     :caption: person/tests/test_person.py
