@@ -309,89 +309,18 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
   green again.
 
-* I change the ``people`` :ref:`list comprehension<what is a list comprehension?>` to a :ref:`generator expression<generator expressions>`
+* I remove the ``people`` :ref:`generator<generator expressions>` since it is no longer used
 
   .. code-block:: python
     :caption: person/tests/test_person.py
-    :lineno-start: 28
-    :emphasize-lines: 2, 19
+    :lineno-start: 72
+
+        def test_person_object(self):
+            self.maxDiff = None
 
             booleans = (False, True)
-            people = (
-                (
-                    year_of_birth, [
-                        (
-                            is_citizen, passed_test,
-                            is_citizen and (
-                                year_of_birth == self.not_younger_than_18
-                            ),
-                            passed_test and (
-                                year_of_birth == self.not_younger_than_18
-                            ),
-                        )
-                        for is_citizen in booleans
-                        for passed_test in booleans
-                    ]
-                )
-                for year_of_birth in self.years_of_birth
-            )
-
-            for (
-                year_of_birth, inputs_outputs
-            ) in people:
-
-  still green.
-
-* I use :ref:`itertools.product<another way to make a generator for nested loops>` for ``is_citizen`` and ``passed_test``
-
-  .. code-block:: python
-    :caption: person/tests/test_person.py
-    :lineno-start: 29
-    :emphasize-lines: 13-16
-
-          people = (
-              (
-                  year_of_birth, [
-                      (
-                          is_citizen, passed_test,
-                          is_citizen and (
-                              year_of_birth == self.not_younger_than_18
-                          ),
-                          passed_test and (
-                              year_of_birth == self.not_younger_than_18
-                          ),
-                      )
-                      for (
-                          is_citizen, passed_test
-                      ) in itertools.product(
-                          booleans, repeat=2
-                      )
-                  ]
-              )
-              for year_of_birth in self.years_of_birth
-          )
-
-  the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
-
-  .. code-block:: shell
-    :caption: terminal
-
-    NameError: name 'itertools' is not defined.
-               Did you forget to import 'itertools'?
-
-* I add an `import statement`_ for itertools_
-
-  .. code-block:: python
-    :caption: person/tests/test_person.py
-    :linenos:
-    :emphasize-lines: 2
-
-    import datetime
-    import itertools
-    import src.person
-    import unittest
-
-  the test is green again, and complex.
+            people = {
+                year_of_birth: [
 
 * I add a git_ commit message
 
@@ -399,7 +328,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
     :caption: terminal
     :emphasize-lines: 1
 
-    git commit -am 'test_person_object with generators'
+    git commit -am 'test_person_object with dictionaries'
 
 ----
 
