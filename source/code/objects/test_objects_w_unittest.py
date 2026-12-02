@@ -26,7 +26,7 @@ class TestObjects(unittest.TestCase):
         assert issubclass(WParentheses, object)
         self.assertIsSubclass(WParentheses, object)
 
-    def test_making_an_object_w_object(self):
+    def test_making_an_object_w_class(self):
         assert isinstance(WObject(), object)
         self.assertIsInstance(WObject(), object)
 

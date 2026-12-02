@@ -67,7 +67,7 @@ questions about objects
 
 * :ref:`how can I make an object with pass?<test_making_an_object_w_pass>`
 * :ref:`how can I make an object with parentheses?<test_making_an_object_w_parentheses>`
-* :ref:`how can I make an object with object?<test_making_an_object_w_object>`
+* :ref:`how can I make an object with object?<test_making_an_object_w_class>`
 * :ref:`is None an object?<test_is_none_an_object>`
 * :ref:`is a boolean an object?<test_is_a_boolean_an_object>`
 * :ref:`is an integer an object?<test_is_an_integer_an_object>`
@@ -517,7 +517,7 @@ I change the :ref:`assertion<what is an assertion?>` to make the statement :ref:
 
   # Exceptions seen
 
-* The test passes because :ref:`all objects inherit from 'object'<test_making_an_object_w_object>`.
+* The test passes because :ref:`all objects inherit from 'object'<test_making_an_object_w_class>`.
 * The :ref:`assertion<what is an assertion?>` - ``assert isinstance(WPass(), object)`` checks if the result of ``WPass()`` is an :ref:`instance<how to test if something is an instance>` of the :ref:`object class (the mother of all objects)<what is an object?>`.
 * The :ref:`object definition<how to make an object>` simply says pass_ and the test passes.
 * pass_ is a special keyword that allows the :ref:`object definition<how to make an object>` to follow Python_ language rules (the :ref:`object<what is an object?>` must have a body).
@@ -672,7 +672,7 @@ I can also make an :ref:`object<what is an object?>` with parentheses/brackets `
 
     def test_making_an_object_w_pass():
 
-  * The test is still green because :ref:`all objects inherit from 'object'<test_making_an_object_w_object>`.
+  * The test is still green because :ref:`all objects inherit from 'object'<test_making_an_object_w_class>`.
   * The :ref:`assertion<what is an assertion?>` - ``assert isinstance(WParentheses(), object)`` checks if the result of ``WParentheses()`` is an :ref:`instance<how to test if something is an instance>` of the :ref:`object class (the mother of all objects)<what is an object?>`.
   * This :ref:`object definition<how to make an object>` has parentheses after the name.
   * The :ref:`object definition<how to make an object>` simply says pass_ and the test passes.
@@ -720,12 +720,12 @@ I have two :ref:`objects<what is an object?>` with different statements, and the
 
   class WParentheses(): pass
 
-because :ref:`all objects inherit from 'object'<test_making_an_object_w_object>`, which leads me to the next test.
+because :ref:`all objects inherit from 'object'<test_making_an_object_w_class>`, which leads me to the next test.
 
 ----
 
 *********************************************************************************
-test_making_an_object_w_object
+test_making_an_object_w_class
 *********************************************************************************
 
 I can make an :ref:`object<what is an object?>` with :ref:`object (the mother of all objects)<what is an object?>`.
@@ -750,7 +750,7 @@ I can make an :ref:`object<what is an object?>` with :ref:`object (the mother of
         assert isinstance(WParentheses(), object)
 
 
-    def test_making_an_object_w_object():
+    def test_making_an_object_w_class():
         assert not isinstance(WObject(), object)
 
 
@@ -795,14 +795,14 @@ I can make an :ref:`object<what is an object?>` with :ref:`object (the mother of
 
   because ``not isinstance(WObject(), object)`` is not :ref:`True<test_what_is_true>`.
 
-* I change the :ref:`assertion<what is an assertion?>` in :ref:`test_making_an_object_w_object` to make it :ref:`True<test_what_is_true>`
+* I change the :ref:`assertion<what is an assertion?>` in :ref:`test_making_an_object_w_class` to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
     :caption:
     :lineno-start: 18
     :emphasize-lines: 2-3
 
-    def test_making_an_object_w_object():
+    def test_making_an_object_w_class():
         # assert not isinstance(WObject(), object)
         assert isinstance(WObject(), object)
 
@@ -860,7 +860,7 @@ I can make an :ref:`object<what is an object?>` with :ref:`object (the mother of
         assert isinstance(WParentheses(), object)
 
 
-    def test_making_an_object_w_object():
+    def test_making_an_object_w_class():
         assert isinstance(WObject(), object)
 
 
@@ -873,7 +873,7 @@ I can make an :ref:`object<what is an object?>` with :ref:`object (the mother of
     :emphasize-lines: 1-2
 
     git commit -am \
-    'add test_making_an_object_w_object'
+    'add test_making_an_object_w_class'
 
 I have three different :ref:`objects<what is an object?>`, and the tests show that they are all :ref:`instances<how to test if something is an instance>` of the :ref:`object class<what is an object?>`
 
@@ -889,11 +889,11 @@ I have three different :ref:`objects<what is an object?>`, and the tests show th
 
   class WObject(object): pass
 
-their results are the same because :ref:`all objects inherit from 'object'<test_making_an_object_w_object>`.
+their results are the same because :ref:`all objects inherit from 'object'<test_making_an_object_w_class>`.
 
 I like to write my :ref:`objects<what is an object?>` with ``(object)``, so that anyone can see what the parent :ref:`object<what is an object?>` is without thinking about it.
 
-:ref:`I can make a class with object<test_making_an_object_w_object>`.
+:ref:`I can make a class with object<test_making_an_object_w_class>`.
 
 ----
 
@@ -920,7 +920,7 @@ I want to test if :ref:`None<what is None?>` is an :ref:`instance of object<how 
     :lineno-start: 18
     :emphasize-lines: 5-6
 
-    def test_making_an_object_w_object():
+    def test_making_an_object_w_class():
         assert isinstance(WObject(), object)
 
 
@@ -1890,7 +1890,7 @@ the test passes.
         assert issubclass(WParentheses(), object)
 
 
-    def test_making_an_object_w_object():
+    def test_making_an_object_w_class():
 
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
@@ -1914,7 +1914,7 @@ the test passes.
         assert issubclass(WParentheses, object)
 
 
-    def test_making_an_object_w_object():
+    def test_making_an_object_w_class():
 
   the test passes.
 
@@ -1929,16 +1929,16 @@ the test passes.
         assert issubclass(WParentheses, object)
 
 
-    def test_making_an_object_w_object():
+    def test_making_an_object_w_class():
 
-* I add an :ref:`assertion<what is an assertion?>` to :ref:`test_making_an_object_w_object`
+* I add an :ref:`assertion<what is an assertion?>` to :ref:`test_making_an_object_w_class`
 
   .. code-block:: python
     :caption:
     :lineno-start: 20
     :emphasize-lines: 3
 
-    def test_making_an_object_w_object():
+    def test_making_an_object_w_class():
         assert isinstance(WObject(), object)
         assert issubclass(WObject(), object)
 
@@ -1961,7 +1961,7 @@ the test passes.
     :lineno-start: 20
     :emphasize-lines: 3-4
 
-    def test_making_an_object_w_object():
+    def test_making_an_object_w_class():
         assert isinstance(WObject(), object)
         # assert issubclass(WObject(), object)
         assert issubclass(WObject, object)
@@ -1971,13 +1971,13 @@ the test passes.
 
   the test passes.
 
-* I remove the commented line from :ref:`test_making_an_object_w_object`
+* I remove the commented line from :ref:`test_making_an_object_w_class`
 
   .. code-block:: python
     :caption:
     :lineno-start: 20
 
-    def test_making_an_object_w_object():
+    def test_making_an_object_w_class():
         assert isinstance(WObject(), object)
         assert issubclass(WObject, object)
 
@@ -2638,7 +2638,7 @@ I want to test the :ref:`attributes<what is an object attribute?>` and :ref:`met
 
   - The test passes.
   - The :ref:`__init__ method<the constructor method>` is in the :ref:`list of attributes and methods<test_dir_person_object>`
-  - All :ref:`objects<what is an object?>` automatically get these :ref:`attributes<what is an object attribute?>`, they inherit them because :ref:`all objects inherit from 'object'<test_making_an_object_w_object>`.
+  - All :ref:`objects<what is an object?>` automatically get these :ref:`attributes<what is an object attribute?>`, they inherit them because :ref:`all objects inherit from 'object'<test_making_an_object_w_class>`.
   - The :ref:`__init__ method<the constructor method>` is also inherited which means when I defined the :ref:`__init__ method for the Person object<the constructor method>` I overwrote the one inherited from :ref:`object<what is an object?>`.
 
 * I add a git_ commit message in the other terminal_
@@ -2650,7 +2650,7 @@ I want to test the :ref:`attributes<what is an object attribute?>` and :ref:`met
     git commit -am \
     'add test_dir_object'
 
-:ref:`Everything in Python is an object<what is an object?>` because :ref:`all objects inherit from 'object'<test_making_an_object_w_object>`.
+:ref:`Everything in Python is an object<what is an object?>` because :ref:`all objects inherit from 'object'<test_making_an_object_w_class>`.
 
 ----
 
@@ -2662,7 +2662,7 @@ I can make an :ref:`object<what is an object?>` with
 
 * :ref:`pass<test_making_an_object_w_pass>`
 * :ref:`parentheses<test_making_an_object_w_parentheses>`
-* :ref:`object<test_making_an_object_w_object>`
+* :ref:`object<test_making_an_object_w_class>`
 
 Everything in Python_ is an :ref:`object<what is an object?>`
 

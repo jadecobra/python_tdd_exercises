@@ -722,7 +722,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
     # Exceptions seen
 
   - The test passes.
-  - The :ref:`__init__ method<the constructor method>` is in the :ref:`list of attributes and methods<test_dir_unittest_testcase>` because :ref:`all objects inherit from 'object'<test_making_an_object_w_object>`.
+  - The :ref:`__init__ method<the constructor method>` is in the :ref:`list of attributes and methods<test_dir_unittest_testcase>` because :ref:`all objects inherit from 'object'<test_making_an_object_w_class>`.
 
 ----
 
@@ -2213,7 +2213,7 @@ test_assertNotIsSubclass
         <class 'unittest.case.TestCase'>
         is a subclass of <class 'object'>
 
-  because :ref:`all objects inherit from 'object'<test_making_an_object_w_object>`.
+  because :ref:`all objects inherit from 'object'<test_making_an_object_w_class>`.
 
 * I change the :ref:`assertion<what is an assertion?>` to make it :ref:`True<test_what_is_true>`
 
@@ -2549,7 +2549,7 @@ test_assertIs_subclass
 
     # Exceptions seen
 
-  the test passes because :ref:`all objects inherit from 'object'<test_making_an_object_w_object>`.
+  the test passes because :ref:`all objects inherit from 'object'<test_making_an_object_w_class>`.
 
 ----
 

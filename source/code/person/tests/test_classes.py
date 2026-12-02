@@ -22,7 +22,7 @@ class TestObjects(unittest.TestCase):
         assert issubclass(an_object, object)
         self.assertIsSubclass(an_object, object)
 
-    def test_making_an_object_w_object(self):
+    def test_making_an_object_w_class(self):
         an_instance = src.objects.WObject()
         assert isinstance(an_instance, object)
         self.assertIsInstance(an_instance, object)

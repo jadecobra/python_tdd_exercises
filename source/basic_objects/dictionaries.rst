@@ -1326,7 +1326,7 @@ with a note about the difference
             self.assertEqual(
                 dir(dict),
 
-  the test passes because :ref:`all objects inherit from 'object'<test_making_an_object_w_object>`.
+  the test passes because :ref:`all objects inherit from 'object'<test_making_an_object_w_class>`.
 
 ----
 
@@ -1371,7 +1371,7 @@ with a note about the difference
 
     git commit -am 'add test_dir_dict'
 
-:ref:`All objects inherit attributes and methods from 'object'<test_making_an_object_w_object>`.
+:ref:`All objects inherit attributes and methods from 'object'<test_making_an_object_w_class>`.
 
 ----
 

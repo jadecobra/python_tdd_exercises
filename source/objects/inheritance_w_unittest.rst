@@ -501,7 +501,7 @@ test_making_an_object_w_parentheses with unittest
             assert issubclass(WParentheses, object)
 
 
-    def test_making_an_object_w_object():
+    def test_making_an_object_w_class():
 
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
@@ -603,7 +603,7 @@ green again.
             )
 
 
-    def test_making_an_object_w_object():
+    def test_making_an_object_w_class():
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
@@ -628,7 +628,7 @@ green again.
             )
 
 
-    def test_making_an_object_w_object():
+    def test_making_an_object_w_class():
 
   the test passes.
 
@@ -650,7 +650,7 @@ green again.
             self.assertIsSubclass(WParentheses, object)
 
 
-    def test_making_an_object_w_object():
+    def test_making_an_object_w_class():
 
 * I add a git_ commit message in the other terminal_
 
@@ -664,7 +664,7 @@ green again.
 ----
 
 *********************************************************************************
-test_making_an_object_w_object with unittest
+test_making_an_object_w_class with unittest
 *********************************************************************************
 
 =================================================================================
@@ -675,7 +675,7 @@ test_making_an_object_w_object with unittest
 
 * I go back to the terminal_ where the tests are running
 
-* I move :ref:`test_making_an_object_w_object` to make it a :ref:`method<what is a method?>` of the :ref:`TestObjects class<add TestObjects class>`
+* I move :ref:`test_making_an_object_w_class` to make it a :ref:`method<what is a method?>` of the :ref:`TestObjects class<add TestObjects class>`
 
   .. code-block:: python
     :caption:
@@ -685,7 +685,7 @@ test_making_an_object_w_object with unittest
             assert issubclass(WParentheses, object)
             self.assertIsSubclass(WParentheses, object)
 
-        def test_making_an_object_w_object():
+        def test_making_an_object_w_class():
             assert isinstance(WObject(), object)
             assert issubclass(WObject, object)
 
@@ -698,7 +698,7 @@ test_making_an_object_w_object with unittest
     :caption: terminal
 
     TypeError:
-        TestObjects.test_making_an_object_w_object()
+        TestObjects.test_making_an_object_w_class()
         takes 0 positional arguments but 1 was given
 
   because a :ref:`method<what is a method?>` of an :ref:`instance<how to test if something is an instance>` takes the :ref:`instance of the object<how to test if something is an instance>` (``self``) it belongs to as the first argument.
@@ -711,7 +711,7 @@ test_making_an_object_w_object with unittest
 
 ----
 
-I add ``self`` to the parentheses of :ref:`test_making_an_object_w_object`
+I add ``self`` to the parentheses of :ref:`test_making_an_object_w_class`
 
 .. code-block:: python
   :lineno-start: 26
@@ -720,8 +720,8 @@ I add ``self`` to the parentheses of :ref:`test_making_an_object_w_object`
           assert issubclass(WParentheses, object)
           self.assertIsSubclass(WParentheses, object)
 
-      # def test_making_an_object_w_object():
-      def test_making_an_object_w_object(self):
+      # def test_making_an_object_w_class():
+      def test_making_an_object_w_class(self):
           assert isinstance(WObject(), object)
           assert issubclass(WObject, object)
 
@@ -742,8 +742,8 @@ green.
     :lineno-start: 29
     :emphasize-lines: 4
 
-        # def test_making_an_object_w_object():
-        def test_making_an_object_w_object(self):
+        # def test_making_an_object_w_class():
+        def test_making_an_object_w_class(self):
             assert isinstance(WObject(), object)
             self.assertNotIsInstance(WObject(), object)
 
@@ -765,8 +765,8 @@ green.
     :lineno-start: 29
     :emphasize-lines: 4-5
 
-        # def test_making_an_object_w_object():
-        def test_making_an_object_w_object(self):
+        # def test_making_an_object_w_class():
+        def test_making_an_object_w_class(self):
             assert isinstance(WObject(), object)
             # self.assertNotIsInstance(WObject(), object)
             self.assertIsInstance(WObject(), object)
@@ -813,7 +813,7 @@ green.
 
   the test passes.
 
-* I remove the commented lines from :ref:`test_making_an_object_w_object`
+* I remove the commented lines from :ref:`test_making_an_object_w_class`
 
   .. code-block:: python
     :caption:
@@ -822,7 +822,7 @@ green.
             assert issubclass(WParentheses, object)
             self.assertIsSubclass(WParentheses, object)
 
-        def test_making_an_object_w_object(self):
+        def test_making_an_object_w_class(self):
             assert isinstance(WObject(), object)
             self.assertIsInstance(WObject(), object)
 
@@ -839,7 +839,7 @@ green.
     :emphasize-lines: 1-2
 
     git commit -am \
-    'move test_making_an_object_w_object to TestObjects'
+    'move test_making_an_object_w_class to TestObjects'
 
 ----
 

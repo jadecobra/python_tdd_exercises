@@ -183,7 +183,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
                     '__class__', '__delattr__', '__dict__',
                     '__dir__', '__doc__', '__eq__',
 
-  the test passes because :ref:`all objects inherit from 'object'<test_making_an_object_w_object>`.
+  the test passes because :ref:`all objects inherit from 'object'<test_making_an_object_w_class>`.
 
 ----
 
@@ -216,7 +216,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
     git commit -am \
     'test_dir_unittest with extend and sort'
 
-:ref:`All objects inherit attributes and methods from 'object'<test_making_an_object_w_object>`.
+:ref:`All objects inherit attributes and methods from 'object'<test_making_an_object_w_class>`.
 
 ----
 
@@ -360,7 +360,7 @@ with a note about the difference
                     src.unittest.Person(
                         first_name='first_name',
 
-  the test passes because :ref:`all objects inherit from 'object'<test_making_an_object_w_object>`.
+  the test passes because :ref:`all objects inherit from 'object'<test_making_an_object_w_class>`.
 
 ----
 
@@ -400,7 +400,7 @@ with a note about the difference
     git commit -am \
     'test_dir_unittest_instance with extend and sort'
 
-:ref:`All objects inherit attributes and methods from 'object'<test_making_an_object_w_object>`.
+:ref:`All objects inherit attributes and methods from 'object'<test_making_an_object_w_class>`.
 
 ----
 
@@ -425,7 +425,7 @@ close the project
 review
 *************************************************************************************
 
-:ref:`All objects inherit attributes and methods from 'object'<test_making_an_object_w_object>`.
+:ref:`All objects inherit attributes and methods from 'object'<test_making_an_object_w_class>`.
 
 ----
 

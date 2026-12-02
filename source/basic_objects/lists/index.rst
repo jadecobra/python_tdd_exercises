@@ -3858,7 +3858,7 @@ I am close, but not quite.
                     '__add__',
                     '__class__',
 
-  the test passes, a reminder that :ref:`all objects inherit from 'object'<test_making_an_object_w_object>`.
+  the test passes, a reminder that :ref:`all objects inherit from 'object'<test_making_an_object_w_class>`.
 
 ----
 
@@ -3888,7 +3888,7 @@ I am close, but not quite.
     git commit -am \
     'test_dir_list with extend and sort'
 
-:ref:`All objects inherit attributes and methods from 'object'<test_making_an_object_w_object>`.
+:ref:`All objects inherit attributes and methods from 'object'<test_making_an_object_w_class>`.
 
 ----
 

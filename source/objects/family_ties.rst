@@ -91,7 +91,21 @@ start the project
 *********************************************************************************
 
 * I open a terminal_
-* I give ``family_ties`` as the first argument to the :ref:`makePythonTdd program<makePythonTdd with variables>`
+* I open the ``person`` folder_
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    cd person
+
+* I add ``family_ties.py`` to the ``src`` folder_
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    mkdir src/family_ties
 
   .. tab-set::
     :sync-group: os
@@ -103,7 +117,7 @@ start the project
         :caption: terminal
         :emphasize-lines: 1
 
-        ./makePythonTdd.sh family_ties
+        touch src/family_ties.py
 
     .. tab-item:: no WSL
       :sync: no_wsl
@@ -112,28 +126,30 @@ start the project
         :caption: terminal
         :emphasize-lines: 1
 
-        .\makePythonTdd.ps1 family_ties
+        New-Item src/family_ties.py
 
-  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+* I add ``test_family_ties.py`` to the ``tests`` folder_
 
-  .. code-block:: python
-    :caption: terminal
-    :emphasize-lines: 10
-    :emphasize-text: tests/test_family_ties.py:7
+  .. tab-set::
+    :sync-group: os
 
-    ======================== FAILURES ==========================
-    ______________ Testfamily_ties.test_failure _________________
+    .. tab-item:: WSL/Linux/Mac
+      :sync: unix
 
-    self = <tests.test_family_ties.Testfamily_ties testMethod=test_failure>
+      .. code-block:: python
+        :caption: terminal
+        :emphasize-lines: 1
 
-        def test_failure(self):
-    >       self.assertFalse(True)
-    E       AssertionError: True is not false
+        touch tests/test_family_ties.py
 
-    tests/test_family_ties.py:7: AssertionError
-    ================== short test summary info ==================
-    FAILED tests/test_family_ties.py::Testfamily_ties::test_failure - AssertionError: True is not false
-    ===================== 1 failed in X.YZs =====================
+    .. tab-item:: no WSL
+      :sync: no_wsl
+
+      .. code-block:: python
+        :caption: terminal
+        :emphasize-lines: 1
+
+        New-Item tests/test_family_ties.py
 
 * I open ``test_family_ties.py`` from the tests_ folder_
 
@@ -172,24 +188,6 @@ start the project
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
-  .. code-block:: python
-    :caption: terminal
-    :emphasize-lines: 8, 10
-
-    ============================ FAILURES ==========================
-    _________________ TestFamilyTies.test_failure __________________
-
-    self = <tests.test_family_ties.TestFamilyTies testMethod=test_failure>
-
-        def test_failure(self):
-    >       self.assertFalse(True)
-    E       AssertionError: True is not false
-
-    tests/test_family_ties.py:7: AssertionError
-    =================== short test summary info ====================
-    FAILED tests/test_family_ties.py::TestFamilyTies::test_failure - AssertionError: True is not false
-    ================= 1 failed, 6 passed in X.YZs ==================
-
 * I add :ref:`AssertionError<what causes AssertionError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``test_family_ties.py``
 
   .. code-block:: python
@@ -224,7 +222,7 @@ start the project
 test_making_an_object_w_inheritance
 *********************************************************************************
 
-I know from :ref:`test_making_an_object_w_object` that I can make :ref:`objects<what is an object?>` with :ref:`inheritance<test_dir_object>` by stating the parent :ref:`object<what is an object?>` and that :ref:`an instance (a copy)<how to test if something is an instance>` and a :ref:`subclass (child)<how to test if something is a subclass>` are different.
+I know from :ref:`test_making_an_object_w_class` that I can make :ref:`objects<what is an object?>` with :ref:`inheritance<test_dir_object>` by stating the parent :ref:`object<what is an object?>` and that :ref:`an instance (a copy)<how to test if something is an instance>` and a :ref:`subclass (child)<how to test if something is a subclass>` are different.
 
 ----
 
@@ -4267,10 +4265,10 @@ I can make an :ref:`object<what is an object?>` with
 
 * :ref:`pass<test_making_an_object_w_pass>`
 * :ref:`parentheses<test_making_an_object_w_parentheses>`
-* :ref:`object<test_making_an_object_w_object>`
+* :ref:`object<test_making_an_object_w_class>`
 * :ref:`its parent<test_making_an_object_w_inheritance>`
 * :ref:`multiple parents<test_objects_w_multiple_parents>`
-* :ref:`all objects inherit from 'object'<test_making_an_object_w_object>`
+* :ref:`all objects inherit from 'object'<test_making_an_object_w_class>`
 
 ----
 

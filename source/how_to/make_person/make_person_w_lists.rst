@@ -1059,7 +1059,7 @@ with a note about the difference
                     '__class__', '__delattr__', '__dict__',
                     '__dir__', '__doc__', '__eq__',
 
-  the test passes because :ref:`all objects inherit from 'object'<test_making_an_object_w_object>`.
+  the test passes because :ref:`all objects inherit from 'object'<test_making_an_object_w_class>`.
 
 ----
 
@@ -1092,7 +1092,7 @@ with a note about the difference
     git commit -am \
     'test_dir_person_object with extend and sort'
 
-:ref:`All objects inherit attributes and methods from 'object'<test_making_an_object_w_object>`.
+:ref:`All objects inherit attributes and methods from 'object'<test_making_an_object_w_class>`.
 
 ----
 
@@ -1237,7 +1237,7 @@ with a note about the difference
                     src.person.Person(
                         first_name='first_name',
 
-  the test passes because :ref:`all objects inherit from 'object'<test_making_an_object_w_object>`.
+  the test passes because :ref:`all objects inherit from 'object'<test_making_an_object_w_class>`.
 
 ----
 
@@ -1282,7 +1282,7 @@ with a note about the difference
     git commit -am \
     'test_dir_person_instance with extend and sort'
 
-:ref:`All objects inherit attributes and methods from 'object'<test_making_an_object_w_object>`.
+:ref:`All objects inherit attributes and methods from 'object'<test_making_an_object_w_class>`.
 
 ----
 
@@ -1308,7 +1308,7 @@ review
 *************************************************************************************
 
 * I can use :ref:`lists<what is a list?>` with :ref:`append<test_append_adds_item_to_end_of_a_list>` :ref:`extend<test_extend_adds_items_from_an_iterable_to_end_of_a_list>` and :ref:`sort<test_sort_a_list>` to remove repetition.
-* :ref:`All objects inherit attributes and methods from 'object'<test_making_an_object_w_object>`.
+* :ref:`All objects inherit attributes and methods from 'object'<test_making_an_object_w_class>`.
 
 ----
 

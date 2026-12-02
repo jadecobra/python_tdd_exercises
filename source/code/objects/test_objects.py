@@ -17,7 +17,7 @@ def test_making_an_object_w_parentheses():
     assert issubclass(WParentheses, object)
 
 
-def test_making_an_object_w_object():
+def test_making_an_object_w_class():
     assert isinstance(WObject(), object)
     assert issubclass(WObject, object)
 

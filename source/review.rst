@@ -142,7 +142,7 @@ everything is an object review
 
 * :ref:`how can I make an object with pass?<test_making_an_object_w_pass>`
 * :ref:`how can I make an object with parentheses?<test_making_an_object_w_parentheses>`
-* :ref:`how can I make an object with object?<test_making_an_object_w_object>`
+* :ref:`how can I make an object with object?<test_making_an_object_w_class>`
 * :ref:`is None an object?<test_is_none_an_object>`
 * :ref:`is a boolean an object?<test_is_a_boolean_an_object>`
 * :ref:`is an integer an object?<test_is_an_integer_an_object>`
