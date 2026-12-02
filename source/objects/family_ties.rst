@@ -87,38 +87,53 @@ requirements
 ----
 
 *********************************************************************************
-open the project
+start the project
 *********************************************************************************
 
-* I `change directory`_ to the ``person`` folder_
+* I open a terminal_
+* I give ``family_ties`` as the first argument to the :ref:`makePythonTdd program<makePythonTdd with variables>`
+
+  .. tab-set::
+    :sync-group: os
+
+    .. tab-item:: WSL/Linux/Mac
+      :sync: unix
+
+      .. code-block:: python
+        :caption: terminal
+        :emphasize-lines: 1
+
+        ./makePythonTdd.sh family_ties
+
+    .. tab-item:: no WSL
+      :sync: no_wsl
+
+      .. code-block:: python
+        :caption: terminal
+        :emphasize-lines: 1
+
+        .\makePythonTdd.ps1 family_ties
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1
+    :emphasize-lines: 10
+    :emphasize-text: tests/test_family_ties.py:7
 
-    cd person
+    ======================== FAILURES ==========================
+    ______________ Testfamily_ties.test_failure _________________
 
-  the terminal_ shows I am in the ``person`` folder_
+    self = <tests.test_family_ties.Testfamily_ties testMethod=test_failure>
 
-  .. code-block:: python
+        def test_failure(self):
+    >       self.assertFalse(True)
+    E       AssertionError: True is not false
 
-    .../pumping_python/person
-
-* I make a new file_ in the ``tests`` folder_ named ``test_family_ties.py``
-
-  .. code-block:: python
-    :caption: terminal
-    :emphasize-lines: 1
-
-    touch tests/test_family_ties.py
-
-* I make a new file_ in the ``src`` folder_ named ``family_ties.py``
-
-  .. code-block:: python
-    :caption: terminal
-    :emphasize-lines: 1
-
-    touch src/family_ties.py
+    tests/test_family_ties.py:7: AssertionError
+    ================== short test summary info ==================
+    FAILED tests/test_family_ties.py::Testfamily_ties::test_failure - AssertionError: True is not false
+    ===================== 1 failed in X.YZs =====================
 
 * I open ``test_family_ties.py`` from the tests_ folder_
 
