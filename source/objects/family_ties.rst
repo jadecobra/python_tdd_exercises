@@ -302,7 +302,7 @@ I know from :ref:`test_making_an_object_w_class` that I can make :ref:`objects<w
       AttributeError: module 'src.family_ties'
                       has no attribute 'Doe'
 
-    because there is no definition for ``Doe`` in ``family_ties.py``
+    because there is no definition for ``Doe`` in ``family_ties.py``.
 
 * I add :ref:`AttributeError<what causes AttributeError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
@@ -321,7 +321,7 @@ I know from :ref:`test_making_an_object_w_class` that I can make :ref:`objects<w
 * I add an :ref:`object definition<how to make an object>` definition to ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :linenos:
     :emphasize-lines: 1
 
@@ -401,7 +401,7 @@ I know from :ref:`test_making_an_object_w_class` that I can make :ref:`objects<w
 * I change the parent of ``Doe`` from ``object`` to ``Person`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -420,7 +420,7 @@ I know from :ref:`test_making_an_object_w_class` that I can make :ref:`objects<w
 * I add an `import statement`_ at the top of ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :linenos:
     :emphasize-lines: 1
 
@@ -456,7 +456,7 @@ I know from :ref:`test_making_an_object_w_class` that I can make :ref:`objects<w
 * I add the path of ``src/person/__init__.py`` from the main project folder_ (the parent of ``src`` and ``tests``) to the `import statement`_, in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -694,7 +694,7 @@ how to call the parent from the child
 * I add the `super built-in function`_ to ``Doe`` to call the parent :ref:`__init__ method<the constructor method>` (``Parent.__init__``) directly from ``Doe``, in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 5
     :emphasize-lines: 3-4, 6-7
 
@@ -767,7 +767,7 @@ how to call the parent from the child
 * I add a parameter for ``first_name`` to the :ref:`__init__ method<the constructor method>` of ``Doe`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 5
     :emphasize-lines: 6-7
 
@@ -1017,7 +1017,7 @@ how to call the parent from the child
 * I remove the commented lines from ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :linenos:
 
     import src.person
@@ -1155,7 +1155,7 @@ the value for ``doe.last_name`` is ``doe`` because :ref:`a method uses the defau
 * I add a new :ref:`object definition<how to make an object>` to ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 4
     :emphasize-lines: 7
 
@@ -1188,7 +1188,7 @@ the value for ``doe.last_name`` is ``doe`` because :ref:`a method uses the defau
 * I add an :ref:`object attribute<what is an object attribute?>` for ``last_name`` in the ``Blow`` :ref:`object<what is an object?>` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 10
     :emphasize-lines: 1-2, 4
 
@@ -1406,7 +1406,7 @@ the value for ``doe.last_name`` is ``doe`` because :ref:`a method uses the defau
 * I add an :ref:`object definition<how to make an object>` for ``Smith`` to ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 10
     :emphasize-lines: 7
 
@@ -1674,7 +1674,7 @@ Can an :ref:`object<what is an object?>` have more than one parent? How are the 
 * I add an :ref:`object definition<how to make an object>` for ``Jane`` to ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 16
     :emphasize-lines: 7
 
@@ -1776,7 +1776,7 @@ the test passes.
 * I add a value for ``last_name`` to ``Jane`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 22
     :emphasize-lines: 6
 
@@ -1823,7 +1823,7 @@ the test passes.
 * I change the parent of ``Jane`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 22
     :emphasize-lines: 2-3
 
@@ -1951,7 +1951,7 @@ the test passes.
 * I add ``first_name`` to the parentheses for the :ref:`__init__ method<the constructor method>` of ``Jane`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 22
     :emphasize-lines: 6
 
@@ -2147,7 +2147,7 @@ the test passes.
 * I add an :ref:`object definition<how to make an object>` for the ``Joe`` :ref:`object<what is an object?>` to ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 22
     :emphasize-lines: 7
 
@@ -2237,7 +2237,7 @@ the test passes.
 * I add ``last_name`` to the :ref:`__init__ method<the constructor method>` of ``Joe`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 28
     :emphasize-lines: 6
 
@@ -2278,7 +2278,7 @@ the test passes.
 * I change the parent of ``Joe`` to ``Blow`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 28
     :emphasize-lines: 2-3
 
@@ -2401,7 +2401,7 @@ the test passes.
 * I add an :ref:`object definition<how to make an object>` for ``Mary`` to ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 29
     :emphasize-lines: 7, 9-10
 
@@ -2615,7 +2615,7 @@ what happens when a child has more than one parent?
 * I add ``Joe`` as a parent of ``Mary`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 44
     :emphasize-lines: 2-3
 
@@ -2767,7 +2767,7 @@ what happens when a child has more than one parent?
 * I change the order of the parents of ``Mary`` to see what it does to the value of ``last_name``, in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 47
     :emphasize-lines: 3-4
 
@@ -2823,7 +2823,7 @@ what happens when a child has more than one parent?
 * I add an :ref:`object attribute<what is an object attribute?>` to ``Jane`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 23
     :emphasize-lines: 5
 
@@ -2873,7 +2873,7 @@ what happens when a child has more than one parent?
 * I change the order of the parents of ``Mary`` from ``(Joe, Jane)`` back to ``(Jane, Joe)`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 39
     :emphasize-lines: 3-4
 
@@ -3009,7 +3009,7 @@ what happens when a child has more than one parent?
 * I remove the commented lines from ``Joe`` and ``Mary`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 23
 
     class Jane(Doe):
@@ -3073,7 +3073,7 @@ what happens when a child has more than one parent?
 * I add an :ref:`object definition<how to make an object>` for ``John`` to ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 37
     :emphasize-lines: 7
 
@@ -3105,7 +3105,7 @@ what happens when a child has more than one parent?
 * I add the :ref:`__init__ method<the constructor method>` to ``John`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 43
     :emphasize-lines: 1-2, 4-5
 
@@ -3147,7 +3147,7 @@ what happens when a child has more than one parent?
 * I change the parent of ``John`` to ``Smith`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 43
     :emphasize-lines: 2-3
 
@@ -3189,7 +3189,7 @@ what happens when a child has more than one parent?
 * I add an :ref:`object attribute<what is an object attribute?>` for ``last_name`` to ``John`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 43
     :emphasize-lines: 7
 
@@ -3306,7 +3306,7 @@ what happens when a child has more than one parent?
 * I add an :ref:`object definition<how to make an object>` for ``Lil`` to ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 44
     :emphasize-lines: 7
 
@@ -3349,7 +3349,7 @@ what happens when a child has more than one parent?
 * I add ``Mary`` as a parent to ``Lil`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 50
     :emphasize-lines: 1-2
 
@@ -3400,7 +3400,7 @@ what happens when a child has more than one parent?
 * I add the :ref:`__init__ method<the constructor method>` with a value for the ``first_name`` :ref:`attribute<what is an object attribute?>` into ``Lil`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 50
     :emphasize-lines: 2-3, 5-6
 
@@ -3445,7 +3445,7 @@ what happens when a child has more than one parent?
 * I add a value for ``last_name`` to ``Lil`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 50
     :emphasize-lines: 7
 
@@ -3918,7 +3918,7 @@ what happens when a child has more than one parent?
 * I remove the commented lines from ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 10
 
     class Blow(src.person.Person):
@@ -4102,7 +4102,7 @@ what happens when a child has more than one parent?
 * I add the ``eye_color`` :ref:`attribute<what is an object attribute?>` to ``Smith`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
-    :caption: family_ties/src/family_ties/__init__.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 19
     :emphasize-lines: 3
 
