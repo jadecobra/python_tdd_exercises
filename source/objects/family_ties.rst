@@ -285,7 +285,7 @@ I know from :ref:`test_making_an_object_w_object` that I can make :ref:`objects<
 * I add an `import statement`_ for the ``family_ties`` :ref:`module<what is a module?>` at the top of the file_
 
   .. code-block:: python
-    :caption: pers
+    :caption: family_ties/tests/test_family_ties.py
     :linenos:
     :emphasize-lines: 1
 
@@ -299,7 +299,7 @@ I know from :ref:`test_making_an_object_w_object` that I can make :ref:`objects<
   - the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
     .. code-block:: python
-    :caption: terminal
+      :caption: terminal
 
       AttributeError: module 'src.family_ties'
                       has no attribute 'Doe'
