@@ -194,7 +194,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
 ----
 
-* I change the :ref:`values<test_values_of_a_dictionary>` for the ``year_of_birth`` :ref:`key<test_keys_of_a_dictionary>` to the :ref:`list comprehension<what is a list comprehension>` from the ``people`` :ref:`generator<generator expressions>`
+* I change the :ref:`values<test_values_of_a_dictionary>` for the ``year_of_birth`` :ref:`key<test_keys_of_a_dictionary>` to the :ref:`list comprehension<what is a list comprehension?>` from the ``people`` :ref:`generator<generator expressions>`
 
   .. code-block:: python
     :caption: person/tests/test_person.py
@@ -245,6 +245,379 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
     }
 
   good.
+
+* I remove the :ref:`assertion<what is an assertion?>`
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 63
+
+                    for (
+                        is_citizen, passed_test
+                    ) in itertools.product(
+                        booleans, repeat=2
+                    )
+                ]
+                for year_of_birth in self.years_of_birth
+            }
+
+            for (
+                year_of_birth, inputs_outputs
+            ) in people:
+
+* I change the name of the new :ref:`dictionary<what is a dictionary?>` from ``people_dict`` to ``people``
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 42
+    :emphasize-lines: 11
+
+                        for (
+                            is_citizen, passed_test
+                        ) in itertools.product(
+                            booleans, repeat=2
+                        )
+                    ]
+                )
+                for year_of_birth in self.years_of_birth
+            )
+
+            people = {
+                year_of_birth: [
+
+  the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
+
+  .. code-block:: python
+    :caption: terminal
+
+    TypeError: cannot unpack non-iterable int object
+
+* I change the :ref:`for loop<what is a for loop?>` for the test to use the :ref:`items of the dictionary<test_items_returns_iterable_of_key_value_pairs_of_a_dictionary>`
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 72
+    :emphasize-lines: 3
+
+            for (
+                year_of_birth, inputs_outputs
+            ) in people.items():
+                for (
+                    is_citizen, passed_test,
+                    can_vote, can_get_license,
+                ) in inputs_outputs:
+
+  green again.
+
+* I remove the ``people`` :ref:`generator<generator expressions>` since it is no longer used
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 72
+
+        def test_person_object(self):
+            self.maxDiff = None
+
+            booleans = (False, True)
+            people = {
+                year_of_birth: [
+
+* I add a git_ commit message
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git commit -am 'test_person_object with dictionaries'
+
+----
+
+*********************************************************************************
+test_person_object_when_year_of_birth_is_not_an_integer again
+*********************************************************************************
+
+The problem with :ref:`test_person_object<extract test_person_object>` is that it tests two things
+
+* when ``year_of_birth`` is an integer_
+* when ``year_of_birth`` is NOT an integer_
+
+It would be better if I separate the tests into two so I am only testing one thing at a time.
+
+----
+
+=================================================================================
+:red:`RED`: make it fail
+=================================================================================
+
+----
+
+* I make an :ref:`object attribute<what is an object attribute?>` for :ref:`booleans<what are booleans?>`
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 7
+    :emphasize-lines: 3
+
+    class TestPerson(unittest.TestCase):
+
+        booleans = (False, True)
+        this_year = datetime.date.today().year
+        not_younger_than_18 = this_year - 18
+        younger_than_18 = this_year - 17
+
+* I add back a test for when ``year_of_birth`` is NOT an integer_
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 139
+
+        def test_when_person_is_not_alive(self):
+            for number in (1, -121):
+                year_of_birth = self.this_year + number
+                age = self.calculate_age(year_of_birth)
+
+                with (
+                    self.subTest(year_of_birth),
+                    self.assertRaisesRegex(
+                        ValueError,
+                        f'a {age} year old person is not alive.'
+                    )
+                ):
+                    src.person.Person(
+                        first_name=self.first_name,
+                        last_name=self.last_name,
+                        sex=self.sex,
+                        year_of_birth=year_of_birth,
+                    )
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 158
+    :emphasize-lines: 1-15
+
+        def test_person_object_when_year_of_birth_is_not_an_integer(self):
+            not_integers = (None, 2027.0, '2027', (2027,),)
+            people = {
+                year_of_birth: [
+                    (
+                        is_citizen, passed_test,
+                    )
+                    for (
+                        is_citizen, passed_test
+                    ) in itertools.product(
+                        self.booleans, repeat=2
+                    )
+                ]
+                for year_of_birth in not_integers
+            }
+
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 174
+    :emphasize-lines: 1-18
+
+            for (
+                year_of_birth, inputs_outputs
+            ) in people.items():
+                for (
+                    is_citizen, passed_test
+                ) in inputs_outputs:
+                    with self.subTest((
+                        year_of_birth,
+                        is_citizen, passed_test,
+                    )):
+                        src.person.Person(
+                            first_name=self.first_name,
+                            last_name=self.last_name,
+                            sex=self.sex,
+                            year_of_birth=year_of_birth,
+                            is_citizen=is_citizen,
+                            passed_test=passed_test,
+                        )
+
+        def test_dir_person_object(self):
+
+  the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>` for sixteen sub tests.
+
+  .. code-block:: python
+
+    TypeError: 'ABCD' is not an integer
+
+----
+
+=================================================================================
+:green:`GREEN`: make it pass
+=================================================================================
+
+----
+
+I add :ref:`assertRaises<another way to test if an Exception is raised>`
+
+.. code-block:: python
+  :caption: person/tests/test_person.py
+  :lineno-start: 174
+  :emphasize-lines: 7-13
+
+          for (
+              year_of_birth, inputs_outputs
+          ) in people.items():
+              for (
+                  is_citizen, passed_test
+              ) in inputs_outputs:
+                  with (
+                      self.subTest((
+                          year_of_birth,
+                          is_citizen, passed_test,
+                      )),
+                      self.assertRaises(TypeError),
+                  ):
+                      src.person.Person(
+                          first_name=self.first_name,
+                          last_name=self.last_name,
+                          sex=self.sex,
+                          year_of_birth=year_of_birth,
+                          is_citizen=is_citizen,
+                          passed_test=passed_test,
+                      )
+
+      def test_dir_person_object(self):
+
+the test passes.
+
+----
+
+=================================================================================
+:yellow:`REFACTOR`: make it better
+=================================================================================
+
+----
+
+* I change :ref:`assertRaises<another way to test if an Exception is raised>` to :ref:`assertRaisesRegex<how to test the message of an Exception>` to test the message of the :ref:`Exception<how to test that an Exception is raised>`
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 174
+    :emphasize-lines: 12-15
+
+            for (
+                year_of_birth, inputs_outputs
+            ) in people.items():
+                for (
+                    is_citizen, passed_test
+                ) in inputs_outputs:
+                    with (
+                        self.subTest((
+                            year_of_birth,
+                            is_citizen, passed_test,
+                        )),
+                        self.assertRaisesRegex(
+                            TypeError,
+                            'BOOM!!!'
+                        ),
+                    ):
+                        src.person.Person(
+                            first_name=self.first_name,
+                            last_name=self.last_name,
+                            sex=self.sex,
+                            year_of_birth=year_of_birth,
+                            is_citizen=is_citizen,
+                            passed_test=passed_test,
+                        )
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for sixteen sub tests
+
+  .. code-block:: python
+    :caption: terminal
+
+    AssertionError: "BOOM!!" does not match
+                    "'ABCD' is not an integer"
+
+* I change the message
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 180
+    :emphasize-lines: 8
+
+                    with (
+                        self.subTest((
+                            year_of_birth,
+                            is_citizen, passed_test,
+                        )),
+                        self.assertRaisesRegex(
+                            TypeError,
+                            "is not an integer"
+                        ),
+                    ):
+
+  the test passes.
+
+* I add a git_ commit message
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git commit -am \
+    add test_person_object_when_year_of_birth_is_not_an_integer
+
+----
+
+*********************************************************************************
+test_person_object_when_year_of_birth_is_an_integer
+*********************************************************************************
+
+----
+
+=================================================================================
+:red:`RED`: make it fail
+=================================================================================
+
+----
+
+* I use years of birth that are integers for the :ref:`loop<what is a for loop?>` in the ``people`` :ref:`dictionary<what is a dictionary?>` in :ref:`test_person_object`
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 52
+    :emphasize-lines: 22-25
+
+        def test_person_object(self):
+            self.maxDiff = None
+
+            booleans = (False, True)
+            people = {
+                year_of_birth: [
+                    (
+                        is_citizen, passed_test,
+                        is_citizen and (
+                            year_of_birth == self.not_younger_than_18
+                        ),
+                        passed_test and (
+                            year_of_birth == self.not_younger_than_18
+                        ),
+                    )
+                    for (
+                        is_citizen, passed_test
+                    ) in itertools.product(
+                        booleans, repeat=2
+                    )
+                ]
+                for year_of_birth in (
+                    self.this_year-18,
+                    self.this_year-17
+                )
+            }
+
+  the test is still green.
+
+* I remove the :ref:`try...except...else<how to handle Exceptions in programs>` because I no longer need it since this only tests when ``year_of_birth`` is an integer_
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 52
+    :emphasize-lines: 2-17
 
 * I remove the :ref:`assertion<what is an assertion?>`
 
