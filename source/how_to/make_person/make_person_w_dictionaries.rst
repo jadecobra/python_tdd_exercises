@@ -369,52 +369,48 @@ It would be better if I separate the tests into two so I am only testing one thi
 
   .. code-block:: python
     :caption: person/tests/test_person.py
-    :lineno-start: 139
+    :lineno-start: 80
 
-        def test_when_person_is_not_alive(self):
-            for number in (1, -121):
-                year_of_birth = self.this_year + number
-                age = self.calculate_age(year_of_birth)
+                        else:
+                            self.assertEqual(
+                                an_instance.say_hello(),
+                                (
+                                    f'Hello, my name is {self.first_name}'
+                                    f' {self.last_name} and I am'
+                                    f' {self.calculate_age(year_of_birth)}.'
+                                )
+                            )
+                            self.assertEqual(
+                                an_instance.can_vote(), can_vote
+                            )
+                            self.assertEqual(
+                                an_instance.can_get_license(),
+                                can_get_license
+                            )
 
-                with (
-                    self.subTest(year_of_birth),
-                    self.assertRaisesRegex(
-                        ValueError,
-                        f'a {age} year old person is not alive.'
-                    )
-                ):
-                    src.person.Person(
-                        first_name=self.first_name,
-                        last_name=self.last_name,
-                        sex=self.sex,
-                        year_of_birth=year_of_birth,
-                    )
 
   .. code-block:: python
     :caption: person/tests/test_person.py
-    :lineno-start: 158
-    :emphasize-lines: 1-15
+    :lineno-start: 97
+    :emphasize-lines: 1-13
 
         def test_person_object_when_year_of_birth_is_not_an_integer(self):
-            not_integers = (None, 2027.0, '2027', (2027,),)
             people = {
                 year_of_birth: [
-                    (
-                        is_citizen, passed_test,
-                    )
-                    for (
-                        is_citizen, passed_test
-                    ) in itertools.product(
+                    (is_citizen, passed_test)
+                    for (is_citizen, passed_test)
+                    in itertools.product(
                         self.booleans, repeat=2
                     )
                 ]
-                for year_of_birth in not_integers
+                for year_of_birth in (
+                    None, 2027.0, '2027', (2027,),
+                )
             }
-
 
   .. code-block:: python
     :caption: person/tests/test_person.py
-    :lineno-start: 174
+    :lineno-start: 111
     :emphasize-lines: 1-18
 
             for (
@@ -433,10 +429,10 @@ It would be better if I separate the tests into two so I am only testing one thi
                             sex=self.sex,
                             year_of_birth=year_of_birth,
                             is_citizen=is_citizen,
-                            passed_test=passed_test,
+                            passed_test=passed_test
                         )
 
-        def test_dir_person_object(self):
+        def test_say_hello_function(self):
 
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>` for sixteen sub tests.
 
@@ -456,7 +452,7 @@ I add :ref:`assertRaises<another way to test if an Exception is raised>`
 
 .. code-block:: python
   :caption: person/tests/test_person.py
-  :lineno-start: 174
+  :lineno-start: 111
   :emphasize-lines: 7-13
 
           for (
@@ -481,7 +477,7 @@ I add :ref:`assertRaises<another way to test if an Exception is raised>`
                           passed_test=passed_test,
                       )
 
-      def test_dir_person_object(self):
+      def test_say_hello_function(self):
 
 the test passes.
 
@@ -497,7 +493,7 @@ the test passes.
 
   .. code-block:: python
     :caption: person/tests/test_person.py
-    :lineno-start: 174
+    :lineno-start: 111
     :emphasize-lines: 12-15
 
             for (
@@ -525,6 +521,8 @@ the test passes.
                             passed_test=passed_test,
                         )
 
+        def test_say_hello_function(self):
+
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for sixteen sub tests
 
   .. code-block:: python
@@ -537,7 +535,7 @@ the test passes.
 
   .. code-block:: python
     :caption: person/tests/test_person.py
-    :lineno-start: 180
+    :lineno-start: 117
     :emphasize-lines: 8
 
                     with (
@@ -547,7 +545,7 @@ the test passes.
                         )),
                         self.assertRaisesRegex(
                             TypeError,
-                            "is not an integer"
+                            'is not an integer'
                         ),
                     ):
 
@@ -576,7 +574,7 @@ test_person_object_when_year_of_birth_is_an_integer
 
 ----
 
-* I use years of birth that are integers for the :ref:`loop<what is a for loop?>` in the ``people`` :ref:`dictionary<what is a dictionary?>` in :ref:`test_person_object`
+* I use years of birth that are integers_ for the :ref:`loop<what is a for loop?>` in the ``people`` :ref:`dictionary<what is a dictionary?>` in :ref:`test_person_object`
 
   .. code-block:: python
     :caption: person/tests/test_person.py
@@ -601,7 +599,7 @@ test_person_object_when_year_of_birth_is_an_integer
                     for (
                         is_citizen, passed_test
                     ) in itertools.product(
-                        booleans, repeat=2
+                        self.booleans, repeat=2
                     )
                 ]
                 for year_of_birth in (
@@ -612,65 +610,12 @@ test_person_object_when_year_of_birth_is_an_integer
 
   the test is still green.
 
-* I remove the :ref:`try...except...else<how to handle Exceptions in programs>` because I no longer need it since this only tests when ``year_of_birth`` is an integer_
+* I remove the :ref:`try...except...else<how to handle Exceptions in programs>` because I no longer need it since this test only uses years of birth that are integers_
 
   .. code-block:: python
     :caption: person/tests/test_person.py
-    :lineno-start: 52
-    :emphasize-lines: 2-17
-
-* I remove the :ref:`assertion<what is an assertion?>`
-
-  .. code-block:: python
-    :caption: person/tests/test_person.py
-    :lineno-start: 63
-
-                    for (
-                        is_citizen, passed_test
-                    ) in itertools.product(
-                        booleans, repeat=2
-                    )
-                ]
-                for year_of_birth in self.years_of_birth
-            }
-
-            for (
-                year_of_birth, inputs_outputs
-            ) in people:
-
-* I change the name of the new :ref:`dictinary<what is a dictionary?>` from ``people_dict`` to ``people``
-
-  .. code-block:: python
-    :caption: person/tests/test_person.py
-    :lineno-start: 42
-    :emphasize-lines: 11
-
-                        for (
-                            is_citizen, passed_test
-                        ) in itertools.product(
-                            booleans, repeat=2
-                        )
-                    ]
-                )
-                for year_of_birth in self.years_of_birth
-            )
-
-            people = {
-                year_of_birth: [
-
-  the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
-
-  .. code-block:: python
-    :caption: terminal
-
-    TypeError: cannot unpack non-iterable int object
-
-* I change the :ref:`for loop<what is a for loop?>` for the test to use the :ref:`items of the dictionary<test_items_returns_iterable_of_key_value_pairs_of_a_dictionary>`
-
-  .. code-block:: python
-    :caption: person/tests/test_person.py
-    :lineno-start: 72
-    :emphasize-lines: 3
+    :lineno-start: 54
+    :emphasize-lines: 10-12, 15-25
 
             for (
                 year_of_birth, inputs_outputs
@@ -679,21 +624,116 @@ test_person_object_when_year_of_birth_is_an_integer
                     is_citizen, passed_test,
                     can_vote, can_get_license,
                 ) in inputs_outputs:
-
-  green again.
-
-* I remove the ``people`` :ref:`generator<generator expressions>` since it is no longer used
+                    with self.subTest(
+                        a_person=(
+                            year_of_birth,
+                            is_citizen, passed_test,
+                            can_vote, can_get_license,
+                        )
+                    ):
+                        raise Exception
+                        an_instance = src.person.Person(
+                            first_name=self.first_name,
+                            last_name=self.last_name,
+                            sex=self.sex,
+                            year_of_birth=year_of_birth,
+                            is_citizen=is_citizen,
+                            passed_test=passed_test,
+                        )
 
   .. code-block:: python
     :caption: person/tests/test_person.py
-    :lineno-start: 72
+    :lineno-start: 76
+    :emphasize-lines: 1-18
 
-        def test_person_object(self):
+                        self.assertEqual(
+                            an_instance.say_hello(),
+                            (
+                                f'Hello, my name is {self.first_name}'
+                                f' {self.last_name} and I am'
+                                f' {self.calculate_age(year_of_birth)}.'
+                            )
+                        )
+                        self.assertEqual(
+                            an_instance.can_vote(), can_vote
+                        )
+                        self.assertEqual(
+                            an_instance.can_get_license(),
+                            can_get_license
+                        )
+
+        def test_say_hello_function(self):
+
+  the terminal_ is my friend, and shows :ref:`Exception<how to raise an Exception>`
+
+  .. code-block:: python
+    :caption: terminal
+
+    SUBFAILED(a_person=(2008, False, False, False, False)) - Exception
+    SUBFAILED(a_person=(2008, False, True, False, True)) - Exception
+    SUBFAILED(a_person=(2008, True, False, True, False)) - Exception
+    SUBFAILED(a_person=(2008, True, True, True, True)) - Exception
+    SUBFAILED(a_person=(2009, False, False, False, False)) - Exception
+    SUBFAILED(a_person=(2009, False, True, False, False)) - Exception
+    SUBFAILED(a_person=(2009, True, False, False, False)) - Exception
+    SUBFAILED(a_person=(2009, True, True, False, False)) - Exception
+
+----
+
+=================================================================================
+:green:`GREEN`: make it pass
+=================================================================================
+
+----
+
+I remove the :ref:`raise statement<how to raise an Exception>`
+
+.. code-block:: python
+  :caption: person/tests/test_person.py
+  :lineno-start: 61
+
+                  with self.subTest(
+                      a_person=(
+                          year_of_birth,
+                          is_citizen, passed_test,
+                          can_vote, can_get_license,
+                      )
+                  ):
+                      an_instance = src.person.Person(
+                          first_name=self.first_name,
+                          last_name=self.last_name,
+                          sex=self.sex,
+                          year_of_birth=year_of_birth,
+                          is_citizen=is_citizen,
+                          passed_test=passed_test,
+                      )
+
+the test is green again.
+
+----
+
+=================================================================================
+:yellow:`REFACTOR`: make it better
+=================================================================================
+
+----
+
+* I change the name of the test to :ref:`test_person_object_when_year_of_birth_is_an_integer`
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 24
+    :emphasize-lines: 4
+
+        def calculate_age(self, year_of_birth):
+            return self.this_year - year_of_birth
+
+        def test_person_object_when_year_of_birth_is_an_integer(self):
             self.maxDiff = None
 
-            booleans = (False, True)
-            people = {
-                year_of_birth: [
+  green again.
+
+* I use the
 
 * I add a git_ commit message
 

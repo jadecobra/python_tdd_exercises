@@ -1767,7 +1767,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError:
         'Jane' object has no attribute 'last_name'.
@@ -2138,7 +2138,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError:
         module 'src.family_ties' has no attribute 'Joe'.
@@ -2228,7 +2228,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError:
         'Joe' object has no attribute 'last_name'.
@@ -2313,7 +2313,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError:
         'Joe' object has no attribute 'first_name'.
@@ -2454,7 +2454,7 @@ the test passes.
   the terminal_ shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError:
         'Mary' object has no attribute 'last_name'.
@@ -3180,7 +3180,7 @@ what happens when a child has more than one parent?
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError:
         'John' object has no attribute 'last_name'.
@@ -3225,7 +3225,7 @@ what happens when a child has more than one parent?
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError:
         'John' object has no attribute 'first_name'.
@@ -3436,7 +3436,7 @@ what happens when a child has more than one parent?
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError:
         'Lil' object has no attribute 'last_name'.
@@ -3551,7 +3551,7 @@ what happens when a child has more than one parent?
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: Mary.__init__() got
                an unexpected keyword argument 'first_name'
@@ -3596,7 +3596,7 @@ what happens when a child has more than one parent?
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: Mary.__init__() got
                an unexpected keyword argument 'last_name'.
@@ -3730,7 +3730,7 @@ what happens when a child has more than one parent?
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError:
         Jane.__init__() got
