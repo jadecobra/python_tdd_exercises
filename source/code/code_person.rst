@@ -758,7 +758,7 @@ The code in ``person/tests/test_person.py`` after :ref:`test person with lists`
 test person with generators: test
 *********************************************************************************
 
-The code in :ref:`test_person_object<extract test_person_object>` at the end of the chapter
+The code in :ref:`test_person_object<extract test_person_object>` at the end of :ref:`test person with generators`
 
 .. literalinclude:: person/tests/test_person_w_generators.py
   :caption: person/tests/test_person.py
@@ -771,3 +771,41 @@ The code in :ref:`test_person_object<extract test_person_object>` at the end of 
   :language: python
   :lineno-start: 26
   :lines: 26-96
+
+----
+
+*********************************************************************************
+test person with generators: test
+*********************************************************************************
+
+These are the changes I have by the end of :ref:`test person with dictionaries`
+
+.. literalinclude:: person/tests/test_person_w_loops.py
+  :caption: person/tests/test_person.py
+  :language: python
+  :lineno-start: 7
+  :lines: 7-32
+
+.. literalinclude:: person/tests/test_person_w_loops.py
+  :caption: person/tests/test_person.py
+  :language: python
+  :lineno-start: 34
+  :lines: 34-96
+
+.. literalinclude:: person/tests/test_person_w_loops.py
+  :caption: person/tests/test_person.py
+  :language: python
+  :lineno-start: 98
+  :lines: 98-133
+
+.. literalinclude:: person/tests/test_person_w_loops.py
+  :caption: person/tests/test_person.py
+  :language: python
+  :lineno-start: 135
+  :lines: 135-149
+
+.. literalinclude:: person/tests/test_person_w_loops.py
+  :caption: person/tests/test_person.py
+  :language: python
+  :lineno-start: 151
+  :lines: 151-164

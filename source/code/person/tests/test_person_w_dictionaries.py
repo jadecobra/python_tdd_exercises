@@ -6,60 +6,79 @@ import unittest
 
 class TestPerson(unittest.TestCase):
 
+    booleans = (False, True)
     this_year = datetime.date.today().year
+    not_younger_than_18 = this_year - 18
+    younger_than_18 = this_year - 17
+
+    not_integers = (
+        None, 2027.0, '2027', (2027,),
+    )
+    integer_years_of_birth = (
+        not_younger_than_18,
+        younger_than_18,
+    )
+    years_of_birth = (
+        not_younger_than_18,
+        younger_than_18,
+        None, 2027.0, '2027', (2027,),
+    )
 
     first_name = 'first_name'
     last_name = 'last_name'
     sex = 'M'
 
-    booleans = (False, True)
-    people = (
-        (year_of_birth, is_citizen, passed_test)
-        for year_of_birth in (
-            this_year-17, this_year-18,
-            None, 2026.0, '2026', (2026,),
-            {2026}, {'year_of_birth': 2026},
-        )
-        for is_citizen in (False, True)
-        for passed_test in (False, True)
-    )
-    people = itertools.product(
-        (
-            this_year-17, this_year-18,
-            None, 2026.0, '2026', (2026,),
-            {2026}, {'year_of_birth': 2026},
-        ),
-        (False, True),
-        (False, True)
-    )
-
-    people = {
-        this_year-17: itertools.product()
-    }
-
     def calculate_age(self, year_of_birth):
         return self.this_year - year_of_birth
 
-    def test_person_class(self):
-        for a_person in self.people:
-            year_of_birth = a_person[0]
+    def test_person_object_when_year_of_birth_is_an_integer(self):
+        self.maxDiff = None
 
-            with self.subTest(a_person):
-                try:
+        people = {
+            year_of_birth: [
+                (
+                    is_citizen, passed_test,
+                    is_citizen and (
+                        year_of_birth == self.not_younger_than_18
+                    ),
+                    passed_test and (
+                        year_of_birth == self.not_younger_than_18
+                    ),
+                )
+                for (
+                    is_citizen, passed_test
+                ) in itertools.product(
+                    self.booleans, repeat=2
+                )
+            ]
+            for year_of_birth in (
+                self.not_younger_than_18,
+                self.younger_than_18,
+            )
+        }
+
+        for (
+            year_of_birth, inputs_outputs
+        ) in people.items():
+            for (
+                is_citizen, passed_test,
+                can_vote, can_get_license,
+            ) in inputs_outputs:
+                with self.subTest(
+                    a_person=(
+                        year_of_birth,
+                        is_citizen, passed_test,
+                        can_vote, can_get_license,
+                    )
+                ):
                     an_instance = src.person.Person(
                         first_name=self.first_name,
                         last_name=self.last_name,
                         sex=self.sex,
                         year_of_birth=year_of_birth,
-                        is_citizen=a_person[1],
-                        passed_test=a_person[2],
+                        is_citizen=is_citizen,
+                        passed_test=passed_test,
                     )
-                except TypeError as error:
-                    self.assertEqual(
-                        error.args[0],
-                        f"'{year_of_birth}' is not an integer"
-                    )
-                else:
                     self.assertEqual(
                         an_instance.say_hello(),
                         (
@@ -68,66 +87,100 @@ class TestPerson(unittest.TestCase):
                             f' {self.calculate_age(year_of_birth)}.'
                         )
                     )
-                    if self.calculate_age(year_of_birth) < 18:
-                        self.assertEqual(an_instance.can_vote(), False)
-                        self.assertEqual(
-                            an_instance.can_get_license(), False
-                        )
-                    else:
-                        self.assertEqual(an_instance.can_vote(), a_person[1])
-                        self.assertEqual(
-                            an_instance.can_get_license(), a_person[2]
-                        )
-
-    def test_say_hello_function(self):
-        for a_person in self.people:
-            year_of_birth = a_person[0]
-
-            with self.subTest(a_person):
-                try:
-                    reality = src.person.say_hello(
-                        first_name=self.first_name,
-                        last_name=self.last_name,
-                        year_of_birth=year_of_birth,
-                    )
-                except TypeError as error:
                     self.assertEqual(
-                        error.args[0],
-                        f"'{year_of_birth}' is not an integer"
+                        an_instance.can_vote(), can_vote
                     )
-                else:
                     self.assertEqual(
-                        reality,
-                        (
-                            f'Hello, my name is {self.first_name}'
-                            f' {self.last_name} and I am'
-                            f' {self.calculate_age(year_of_birth)}.'
-                        )
+                        an_instance.can_get_license(),
+                        can_get_license
                     )
 
-    def test_person_factory(self):
-        for a_person in self.people:
-            year_of_birth = a_person[0]
+    def test_person_object_when_year_of_birth_is_not_an_integer(self):
+        people = {
+            year_of_birth: [
+                (is_citizen, passed_test)
+                for (is_citizen, passed_test)
+                in itertools.product(
+                    self.booleans, repeat=2
+                )
+            ]
+            for year_of_birth in self.not_integers
+        }
 
-            with self.subTest(a_person):
-                self.assertEqual(
-                    src.person.person(
+        for (
+            year_of_birth, inputs_outputs
+        ) in people.items():
+            for (
+                is_citizen, passed_test
+            ) in inputs_outputs:
+                with (
+                    self.subTest((
+                        year_of_birth,
+                        is_citizen, passed_test,
+                    )),
+                    self.assertRaisesRegex(
+                        TypeError,
+                        'is not an integer'
+                    ),
+                ):
+                    src.person.Person(
                         first_name=self.first_name,
                         last_name=self.last_name,
                         sex=self.sex,
                         year_of_birth=year_of_birth,
+                        is_citizen=is_citizen,
+                        passed_test=passed_test,
+                    )
+
+    def test_say_hello_function_when_year_of_birth_is_an_integer(self):
+        for year_of_birth in self.integer_years_of_birth:
+            with self.subTest(year_of_birth):
+                self.assertEqual(
+                    src.person.say_hello(
+                        first_name=self.first_name,
+                        last_name=self.last_name,
+                        year_of_birth=year_of_birth,
                     ),
                     (
-                        f'{self.first_name}, {self.last_name},'
-                        f' {self.sex}, {year_of_birth}'
+                        f'Hello, my name is {self.first_name}'
+                        f' {self.last_name} and I am'
+                        f' {self.calculate_age(year_of_birth)}.'
                     )
                 )
 
+    def test_say_hello_function_when_year_of_birth_is_not_an_integer(self):
+        for year_of_birth in self.not_integers:
+            with (
+                self.subTest(year_of_birth=year_of_birth),
+                self.assertRaisesRegex(
+                    TypeError,
+                    'is not an integer'
+                ),
+            ):
+                src.person.say_hello(
+                    first_name=self.first_name,
+                    last_name=self.last_name,
+                    year_of_birth=year_of_birth,
+                )
+
+    def test_person_factory(self):
+        for year_of_birth in self.years_of_birth:
+            self.assertEqual(
+                src.person.person(
+                  first_name=self.first_name,
+                  last_name=self.last_name,
+                  sex=self.sex,
+                  year_of_birth=year_of_birth,
+                ),
+                (
+                    f'{self.first_name}, {self.last_name},'
+                    f' {self.sex}, {year_of_birth}'
+                )
+            )
+
     def test_when_person_is_not_alive(self):
-        for year_of_birth in (
-            self.this_year+1,
-            self.this_year-121,
-        ):
+        for number in (1, -121):
+            year_of_birth = self.this_year + number
             age = self.calculate_age(year_of_birth)
 
             with (
@@ -135,7 +188,7 @@ class TestPerson(unittest.TestCase):
                 self.assertRaisesRegex(
                     ValueError,
                     f'a {age} year old person is not alive.'
-                ),
+                )
             ):
                 src.person.Person(
                     first_name=self.first_name,
@@ -174,7 +227,7 @@ class TestPerson(unittest.TestCase):
                     first_name='first_name',
                     last_name='last_name',
                     sex='M',
-                    year_of_birth=2026,
+                    year_of_birth=self.this_year,
                 )
             ),
             dir_person_instance

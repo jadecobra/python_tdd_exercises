@@ -19,19 +19,37 @@ I want to use a :ref:`dictionary<what is a dictionary?>` in the :ref:`person<how
 preview
 *********************************************************************************
 
-This is the code in :ref:`test_person_object<extract test_person_object>` at the end of the chapter
+These are the changes I have by the end of the chapter
 
 .. literalinclude:: ../../code/person/tests/test_person_w_loops.py
   :caption: person/tests/test_person.py
   :language: python
-  :linenos:
-  :lines: 1-4
+  :lineno-start: 7
+  :lines: 7-32
 
 .. literalinclude:: ../../code/person/tests/test_person_w_loops.py
   :caption: person/tests/test_person.py
   :language: python
-  :lineno-start: 26
-  :lines: 26-96
+  :lineno-start: 34
+  :lines: 34-96
+
+.. literalinclude:: ../../code/person/tests/test_person_w_loops.py
+  :caption: person/tests/test_person.py
+  :language: python
+  :lineno-start: 98
+  :lines: 98-133
+
+.. literalinclude:: ../../code/person/tests/test_person_w_loops.py
+  :caption: person/tests/test_person.py
+  :language: python
+  :lineno-start: 135
+  :lines: 135-149
+
+.. literalinclude:: ../../code/person/tests/test_person_w_loops.py
+  :caption: person/tests/test_person.py
+  :language: python
+  :lineno-start: 151
+  :lines: 151-164
 
 -----
 
@@ -62,8 +80,6 @@ open the project
 *********************************************************************************
 test_person_object with dictionaries
 *********************************************************************************
-
-----
 
 =================================================================================
 :red:`RED`: make it fail
@@ -326,14 +342,15 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1
+    :emphasize-lines: 1-2
 
-    git commit -am 'test_person_object with dictionaries'
+    git commit -am \
+    'test_person_object with dictionaries'
 
 ----
 
 *********************************************************************************
-test_person_object_when_year_of_birth_is_not_an_integer again
+test_person_object_when_year_of_birth_is_not_an_integer
 *********************************************************************************
 
 The problem with :ref:`test_person_object<extract test_person_object>` is that it tests two things
@@ -558,7 +575,7 @@ the test passes.
     :emphasize-lines: 1-2
 
     git commit -am \
-    add test_person_object_when_year_of_birth_is_not_an_integer
+    'add test_person_object_when_year_of_birth_is_not_an_integer'
 
 ----
 
@@ -566,20 +583,18 @@ the test passes.
 test_person_object_when_year_of_birth_is_an_integer
 *********************************************************************************
 
-----
-
 =================================================================================
 :red:`RED`: make it fail
 =================================================================================
 
 ----
 
-* I use years of birth that are integers_ for the :ref:`loop<what is a for loop?>` in the ``people`` :ref:`dictionary<what is a dictionary?>` in :ref:`test_person_object`
+* I use years of birth that are integers_ for the :ref:`loop<what is a for loop?>` in the ``people`` :ref:`dictionary<what is a dictionary?>` in :ref:`test_person_object<extract test_person_object>`
 
   .. code-block:: python
     :caption: person/tests/test_person.py
-    :lineno-start: 52
-    :emphasize-lines: 22-25
+    :lineno-start: 27
+    :emphasize-lines: 19, 22-25
 
         def test_person_object(self):
             self.maxDiff = None
@@ -590,10 +605,10 @@ test_person_object_when_year_of_birth_is_an_integer
                     (
                         is_citizen, passed_test,
                         is_citizen and (
-                            year_of_birth == self.not_younger_than_18
+                            year_of_birth == not_younger_than_18
                         ),
                         passed_test and (
-                            year_of_birth == self.not_younger_than_18
+                            year_of_birth == not_younger_than_18
                         ),
                     )
                     for (
@@ -603,19 +618,38 @@ test_person_object_when_year_of_birth_is_an_integer
                     )
                 ]
                 for year_of_birth in (
-                    self.this_year-18,
-                    self.this_year-17
+                    self.not_younger_than_18,
+                    self.younger_than_18
                 )
             }
 
+            for (
+                year_of_birth, inputs_outputs
+            ) in people.items():
+
   the test is still green.
 
-* I remove the :ref:`try...except...else<how to handle Exceptions in programs>` because I no longer need it since this test only uses years of birth that are integers_
+* I remove the ``booleans`` :ref:`variable<what is a variable?>` from :ref:`test_person_object<extract test_person_object>`
 
   .. code-block:: python
     :caption: person/tests/test_person.py
-    :lineno-start: 54
-    :emphasize-lines: 10-12, 15-25
+    :lineno-start: 27
+    :emphasize-lines: 22-25
+
+        def test_person_object(self):
+            self.maxDiff = None
+
+            people = {
+
+  still green.
+
+* I remove the :ref:`try...except...else<how to handle Exceptions in programs>` because I no longer need it since this test now only uses years of birth that are integers_, then I add an :ref:`Exception<how to raise an Exception>` to make sure the test works
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 53
+    :emphasize-lines: 10-12, 15-23
+    :emphasize-text: raise Exception
 
             for (
                 year_of_birth, inputs_outputs
@@ -644,7 +678,7 @@ test_person_object_when_year_of_birth_is_an_integer
   .. code-block:: python
     :caption: person/tests/test_person.py
     :lineno-start: 76
-    :emphasize-lines: 1-18
+    :emphasize-lines: 1-15
 
                         self.assertEqual(
                             an_instance.say_hello(),
@@ -662,21 +696,21 @@ test_person_object_when_year_of_birth_is_an_integer
                             can_get_license
                         )
 
-        def test_say_hello_function(self):
+        def test_person_object_when_year_of_birth_is_not_an_integer(self):
 
   the terminal_ is my friend, and shows :ref:`Exception<how to raise an Exception>`
 
   .. code-block:: python
     :caption: terminal
 
-    SUBFAILED(a_person=(2008, False, False, False, False)) - Exception
-    SUBFAILED(a_person=(2008, False, True, False, True)) - Exception
-    SUBFAILED(a_person=(2008, True, False, True, False)) - Exception
-    SUBFAILED(a_person=(2008, True, True, True, True)) - Exception
-    SUBFAILED(a_person=(2009, False, False, False, False)) - Exception
-    SUBFAILED(a_person=(2009, False, True, False, False)) - Exception
-    SUBFAILED(a_person=(2009, True, False, False, False)) - Exception
-    SUBFAILED(a_person=(2009, True, True, False, False)) - Exception
+    SUBFAILED(a_person=(XXXX, False, False, False, False)) - Exception
+    SUBFAILED(a_person=(XXXX, False, True, False, True)) - Exception
+    SUBFAILED(a_person=(XXXX, True, False, True, False)) - Exception
+    SUBFAILED(a_person=(XXXX, True, True, True, True)) - Exception
+    SUBFAILED(a_person=(YYYY, False, False, False, False)) - Exception
+    SUBFAILED(a_person=(YYYY, False, True, False, False)) - Exception
+    SUBFAILED(a_person=(YYYY, True, False, False, False)) - Exception
+    SUBFAILED(a_person=(YYYY, True, True, False, False)) - Exception
 
 ----
 
@@ -731,17 +765,315 @@ the test is green again.
         def test_person_object_when_year_of_birth_is_an_integer(self):
             self.maxDiff = None
 
-  green again.
+* I add a git_ commit message
 
-* I use the
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git commit -am \
+    'add test_person_object_when_year_of_birth_is_an_integer'
+
+----
+
+*********************************************************************************
+test_say_hello_function_when_year_of_birth_is_not_an_integer
+*********************************************************************************
+
+=================================================================================
+:red:`RED`: make it fail
+=================================================================================
+
+----
+
+* I make an :ref:`object attribute<what is an object attribute?>` for years of birth that are not integers_
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 7
+    :emphasize-lines: 8-10
+
+    class TestPerson(unittest.TestCase):
+
+        booleans = (False, True)
+        this_year = datetime.date.today().year
+        not_younger_than_18 = this_year - 18
+        younger_than_18 = this_year - 17
+
+        not_integers = (
+            None, 2027.0, '2027', (2027,),
+        )
+        years_of_birth = (
+            not_younger_than_18,
+            younger_than_18,
+            None, 2027.0, '2027', (2027,),
+        )
+
+* I add a test for the :ref:`say_hello function<test say_hello function>` when ``year_of_birth`` is not an integer_
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 150
+
+                    else:
+                        self.assertEqual(
+                            reality,
+                            (
+                                f'Hello, my name is {self.first_name}'
+                                f' {self.last_name} and I am'
+                                f' {self.calculate_age(year_of_birth)}.'
+                            )
+                        )
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 160
+    :emphasize-lines: 1-8
+
+        def test_say_hello_function_when_year_of_birth_is_not_an_integer(self):
+            for year_of_birth in self.not_integers:
+                with self.subTest(year_of_birth):
+                    src.person.say_hello(
+                        first_name=self.first_name,
+                        last_name=self.last_name,
+                        year_of_birth=year_of_birth,
+                    )
+
+        def test_person_factory(self):
+
+  the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
+
+  .. code-block:: python
+    :caption: terminal
+
+    SUBFAILED[None] ...TypeError: 'None' is not an integer
+    SUBFAILED[2027.0] ...TypeError: '2027.0' is not an integer
+    SUBFAILED[2027] ...TypeError: '2027' is not an integer
+    SUBFAILED[(2027,)] ...TypeError: '(2027,)' is not an integer
+
+----
+
+=================================================================================
+:green:`GREEN`: make it pass
+=================================================================================
+
+----
+
+I use :ref:`assertRaisesRegex<how to test the message of an Exception>` to :ref:`handle the Exception<how to handle Exceptions in tests>` and its message
+
+.. code-block:: python
+  :caption: person/tests/test_person.py
+  :lineno-start: 160
+  :emphasize-lines: 3-9
+
+      def test_say_hello_function_when_year_of_birth_is_not_an_integer(self):
+          for year_of_birth in self.not_integers:
+              with (
+                  self.subTest(year_of_birth=year_of_birth),
+                  self.assertRaisesRegex(
+                      TypeError,
+                      'is not an integer'
+                  ),
+              ):
+                  src.person.say_hello(
+                      first_name=self.first_name,
+                      last_name=self.last_name,
+                      year_of_birth=year_of_birth,
+                  )
+
+      def test_person_factory(self):
+
+the test passes.
+
+----
+
+=================================================================================
+:yellow:`REFACTOR`: make it better
+=================================================================================
+
+----
+
+* I change the :ref:`for loop<what is a for loop?>` in the ``people`` :ref:`dictionary<what is a dictionary?>` in :ref:`test_person_object_when_year_of_birth_is_not_an_integer` to use the ``not_integers`` :ref:`object attribute<what is an object attribute?>`
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 94
+    :emphasize-lines: 10
+
+      def test_person_object_when_year_of_birth_is_not_an_integer(self):
+          people = {
+              year_of_birth: [
+                  (is_citizen, passed_test)
+                  for (is_citizen, passed_test)
+                  in itertools.product(
+                      self.booleans, repeat=2
+                  )
+              ]
+              for year_of_birth in self.not_integers
+          }
+
+  the test is still green.
 
 * I add a git_ commit message
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1
+    :emphasize-lines: 1-2
 
-    git commit -am 'test_person_object with dictionaries'
+    git commit -am \
+    'add test_say_hello_function_when_year_of_birth_is_not_an_integer'
+
+----
+
+*********************************************************************************
+test_say_hello_function_when_year_of_birth_is_an_integer
+*********************************************************************************
+
+=================================================================================
+:red:`RED`: make it fail
+=================================================================================
+
+----
+
+* I add an :ref:`object attribute<what is an object attribute?>` for years of birth that are integers_
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 14
+    :emphasize-lines: 4-7
+
+        not_integers = (
+            None, 2027.0, '2027', (2027,),
+        )
+        integer_years_of_birth = (
+            not_younger_than_18,
+            younger_than_18,
+        )
+        years_of_birth = (
+            not_younger_than_18,
+            younger_than_18,
+            None, 2027.0, '2027', (2027,),
+        )
+
+* I use the new :ref:`object attribute<what is an object attribute?>` in :ref:`test_say_hello_function<extract test_say_hello_function>`
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 135
+    :emphasize-lines: 2-3
+
+        def test_say_hello_function(self):
+            for year_of_birth in self.integer_years_of_birth:
+                with self.subTest(year_of_birth):
+                    try:
+
+  the test is still green.
+
+* I remove the :ref:`try...except...else<how to handle Exceptions in programs>` because I no longer need it since this test now only uses years of birth that are integers_, then I add an :ref:`Exception<how to raise an Exception>` to make sure the test works
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 135
+    :emphasize-text: raise Exception
+    :emphasize-lines: 4-16
+
+        def test_say_hello_function(self):
+            for year_of_birth in self.integer_years_of_birth:
+                with self.subTest(year_of_birth):
+                    raise Exception
+                    self.assertEqual(
+                        src.person.say_hello(
+                            first_name=self.first_name,
+                            last_name=self.last_name,
+                            year_of_birth=year_of_birth,
+                        ),
+                        (
+                            f'Hello, my name is {self.first_name}'
+                            f' {self.last_name} and I am'
+                            f' {self.calculate_age(year_of_birth)}.'
+                        )
+                    )
+
+        def test_say_hello_function_when_year_of_birth_is_not_an_integer(self):
+
+  the terminal_ is my friend, and shows :ref:`Exception<how to raise an Exception>`
+
+  .. code-block:: python
+    :caption: terminal
+
+    SUBFAILED[XXXX] ... - Exception
+    SUBFAILED[YYYY] ... - Exception
+
+----
+
+=================================================================================
+:green:`GREEN`: make it pass
+=================================================================================
+
+----
+
+I remove the :ref:`raise statement<how to raise an Exception>`
+
+.. code-block:: python
+  :caption: person/tests/test_person.py
+  :lineno-start: 135
+
+      def test_say_hello_function(self):
+          for year_of_birth in self.integer_years_of_birth:
+              with self.subTest(year_of_birth):
+                  self.assertEqual(
+                      src.person.say_hello(
+                          first_name=self.first_name,
+                          last_name=self.last_name,
+                          year_of_birth=year_of_birth,
+                      ),
+                      (
+                          f'Hello, my name is {self.first_name}'
+                          f' {self.last_name} and I am'
+                          f' {self.calculate_age(year_of_birth)}.'
+                      )
+                  )
+
+      def test_say_hello_function_when_year_of_birth_is_not_an_integer(self):
+
+the test is green again.
+
+----
+
+=================================================================================
+:yellow:`REFACTOR`: make it better
+=================================================================================
+
+----
+
+* I change the name of the test to :ref:`test_say_hello_function_when_year_of_birth_is_an_integer`
+
+  .. code-block:: python
+    :caption: person/tests/test_person.py
+    :lineno-start: 126
+    :emphasize-lines: 10
+
+                        src.person.Person(
+                            first_name=self.first_name,
+                            last_name=self.last_name,
+                            sex=self.sex,
+                            year_of_birth=year_of_birth,
+                            is_citizen=is_citizen,
+                            passed_test=passed_test,
+                        )
+
+        def test_say_hello_function_when_year_of_birth_is_an_integer(self):
+            for year_of_birth in self.integer_years_of_birth:
+                with self.subTest(year_of_birth):
+
+* I add a git_ commit message
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git commit -am \
+    'add test_say_hello_function_when_year_of_birth_is_an_integer'
 
 ----
 
@@ -765,8 +1097,10 @@ close the project
 review
 *************************************************************************************
 
-* I can use :ref:`list comprehensions<what is a list comprehension?>` to :ref:`make a list with conditions<test_making_a_list_w_conditions>`.
-* I can use a :ref:`generator expression<generator expressions>` or `itertools.product`_ for nested :ref:`for loops<what is a for loop?>`.
+* I can use :ref:`dictionaries<what is a dictionary?>` to represent complex information with :ref:`key-value pairs<test_item_returns_iterable_of_key_value_pairs_of_a_dictionary>`.
+* I separated the tests into what happens when ``year_of_birth`` is an integer_ or NOT.
+* I did not separate :ref:`test_person_factory<extract test_person_factory>` the same way. I know you can do it.
+* I still do not have tests for when ``first_name``, ``last_name`` and ``sex`` are not strings. I know you can do it.
 
 ----
 
@@ -774,7 +1108,7 @@ review
 code from the chapter
 *************************************************************************************
 
-:ref:`Do you want to see all the CODE I typed in this chapter?<test person with generators: test>`
+:ref:`Do you want to see all the CODE I typed in this chapter?<test person with dictionaries: test>`
 
 ----
 
