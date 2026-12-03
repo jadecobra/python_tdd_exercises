@@ -1,6 +1,6 @@
 .. meta::
-  :description:
-  :keywords:
+  :description: Beginner Python TDD tutorial (Jacob Itegboje, Pumping Python): test person with dictionaries — refactor test_person_object and test_say_hello_function in person/tests/test_person.py using a dict comprehension, .items(), and separate tests for integer vs non-integer year_of_birth. Open the person project and run tests with uv run pytest-watcher . --now. RED: compare people generator to people_dict dict comprehension (AssertionError) and iterate a dict without .items() (TypeError: cannot unpack non-iterable int object). Split test_person_object into test_person_object_when_year_of_birth_is_an_integer (raising Exception temporarily to verify subtests) and test_person_object_when_year_of_birth_is_not_an_integer (with self.assertRaisesRegex(TypeError, 'is not an integer')). Split test_say_hello_function into test_say_hello_function_when_year_of_birth_is_an_integer and test_say_hello_function_when_year_of_birth_is_not_an_integer using TestPerson attributes booleans, not_integers, and integer_years_of_birth. Next: test traffic_light with dictionaries.
+  :keywords: Jacob Itegboje, Pumping Python, Python TDD tutorial, test person with dictionaries, dict comprehension Python, dictionary items() for loop, TypeError cannot unpack non-iterable int object, assertRaisesRegex unittest, split tests integer vs non-integer, pytest-watcher, subTest Python unittest, key-value pairs Python
 .. include:: ../../links.rst
 
 .. _test person with dictionaries:
@@ -21,31 +21,31 @@ preview
 
 These are the changes I have by the end of the chapter
 
-.. literalinclude:: ../../code/person/tests/test_person_w_loops.py
+.. literalinclude:: ../../code/person/tests/test_person_w_dictionaries.py
   :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 7
   :lines: 7-32
 
-.. literalinclude:: ../../code/person/tests/test_person_w_loops.py
+.. literalinclude:: ../../code/person/tests/test_person_w_dictionaries.py
   :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 34
   :lines: 34-96
 
-.. literalinclude:: ../../code/person/tests/test_person_w_loops.py
+.. literalinclude:: ../../code/person/tests/test_person_w_dictionaries.py
   :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 98
   :lines: 98-133
 
-.. literalinclude:: ../../code/person/tests/test_person_w_loops.py
+.. literalinclude:: ../../code/person/tests/test_person_w_dictionaries.py
   :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 135
   :lines: 135-149
 
-.. literalinclude:: ../../code/person/tests/test_person_w_loops.py
+.. literalinclude:: ../../code/person/tests/test_person_w_dictionaries.py
   :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 151
@@ -329,7 +329,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
   .. code-block:: python
     :caption: person/tests/test_person.py
-    :lineno-start: 72
+    :lineno-start: 26
 
         def test_person_object(self):
             self.maxDiff = None
@@ -454,6 +454,7 @@ It would be better if I separate the tests into two so I am only testing one thi
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>` for sixteen sub tests.
 
   .. code-block:: python
+    :caption: terminal
 
     TypeError: 'ABCD' is not an integer
 
@@ -545,7 +546,7 @@ the test passes.
   .. code-block:: python
     :caption: terminal
 
-    AssertionError: "BOOM!!" does not match
+    AssertionError: "BOOM!!!" does not match
                     "'ABCD' is not an integer"
 
 * I change the message
@@ -605,10 +606,10 @@ test_person_object_when_year_of_birth_is_an_integer
                     (
                         is_citizen, passed_test,
                         is_citizen and (
-                            year_of_birth == not_younger_than_18
+                            year_of_birth == self.not_younger_than_18
                         ),
                         passed_test and (
-                            year_of_birth == not_younger_than_18
+                            year_of_birth == self.not_younger_than_18
                         ),
                     )
                     for (
@@ -634,7 +635,6 @@ test_person_object_when_year_of_birth_is_an_integer
   .. code-block:: python
     :caption: person/tests/test_person.py
     :lineno-start: 27
-    :emphasize-lines: 22-25
 
         def test_person_object(self):
             self.maxDiff = None
@@ -1097,7 +1097,7 @@ close the project
 review
 *************************************************************************************
 
-* I can use :ref:`dictionaries<what is a dictionary?>` to represent complex information with :ref:`key-value pairs<test_item_returns_iterable_of_key_value_pairs_of_a_dictionary>`.
+* I can use :ref:`dictionaries<what is a dictionary?>` to represent complex information with :ref:`key-value pairs<test_items_returns_iterable_of_key_value_pairs_of_a_dictionary>`.
 * I separated the tests into what happens when ``year_of_birth`` is an integer_ or NOT.
 * I did not separate :ref:`test_person_factory<extract test_person_factory>` the same way. I know you can do it.
 * I still do not have tests for when ``first_name``, ``last_name`` and ``sex`` are not strings. I know you can do it.

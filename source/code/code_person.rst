@@ -775,36 +775,36 @@ The code in :ref:`test_person_object<extract test_person_object>` at the end of 
 ----
 
 *********************************************************************************
-test person with generators: test
+test person with dictionaries: test
 *********************************************************************************
 
 These are the changes I have by the end of :ref:`test person with dictionaries`
 
-.. literalinclude:: person/tests/test_person_w_loops.py
+.. literalinclude:: person/tests/test_person_w_dictionaries.py
   :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 7
   :lines: 7-32
 
-.. literalinclude:: person/tests/test_person_w_loops.py
+.. literalinclude:: person/tests/test_person_w_dictionaries.py
   :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 34
   :lines: 34-96
 
-.. literalinclude:: person/tests/test_person_w_loops.py
+.. literalinclude:: person/tests/test_person_w_dictionaries.py
   :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 98
   :lines: 98-133
 
-.. literalinclude:: person/tests/test_person_w_loops.py
+.. literalinclude:: person/tests/test_person_w_dictionaries.py
   :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 135
   :lines: 135-149
 
-.. literalinclude:: person/tests/test_person_w_loops.py
+.. literalinclude:: person/tests/test_person_w_dictionaries.py
   :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 151
