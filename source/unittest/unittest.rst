@@ -16,10 +16,10 @@
 .. _unittest.TestCase.assertIsInstance: assertIsInstance_
 .. _assertIsInstance method: assertIsInstance_
 .. _assertNotIsSubclass: https://docs.python.org/3/library/unittest.html#unittest.TestCase.assertNotIsSubclass
-.. _assertNotIsSubobject method: assertNotIsSubclass_
+.. _assertNotIsSubclass method: assertNotIsSubclass_
 .. _unittest.TestCase.assertNotIsSubclass: assertNotIsSubclass_
 .. _assertIsSubclass: https://docs.python.org/3/library/unittest.html#unittest.TestCase.assertIsSubclass
-.. _assertIsSubobject method: assertIsSubclass_
+.. _assertIsSubclass method: assertIsSubclass_
 .. _unittest.TestCase.assertIsSubclass: assertIsSubclass_
 .. _assert method: https://docs.python.org/3/library/unittest.html#assert-methods
 .. _assert methods: `assert method`_
@@ -2243,7 +2243,7 @@ test_assertNotIsSubclass
 
 ----
 
-* I add an :ref:`assertion<what is an assertion?>` to compare it with the `assertNotIsSubobject method`_
+* I add an :ref:`assertion<what is an assertion?>` to compare it with the `assertNotIsSubclass method`_
 
   .. code-block:: python
     :caption:
@@ -2364,7 +2364,7 @@ test_assertIs_subclass
 ----
 
 * I go back to the terminal_ where the tests are running
-* I add a test for the `assertIsSubobject method`_
+* I add a test for the `assertIsSubclass method`_
 
   .. code-block:: python
     :caption:
@@ -4287,7 +4287,7 @@ the test passes because
     # TypeError
     # AttributeError
 
-* I change the :ref:`call<how to call a function with input>` to the `assertNotIsSubobject method`_ in :ref:`test_assertNotIsSubclass`
+* I change the :ref:`call<how to call a function with input>` to the `assertNotIsSubclass method`_ in :ref:`test_assertNotIsSubclass`
 
   .. code-block:: python
     :caption:

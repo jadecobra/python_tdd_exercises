@@ -407,7 +407,7 @@ the test is green again.
 
   the test passes.
 
-* I add a :ref:`call<how to call a function with input>` to the :ref:`assertNotIsSubobject method<test_assertNotIsSubclass>`
+* I add a :ref:`call<how to call a function with input>` to the :ref:`assertNotIsSubclass method<test_assertNotIsSubclass>`
 
   .. code-block:: python
     :caption:
@@ -590,7 +590,7 @@ green again.
 
   the test passes.
 
-* I add a :ref:`call<how to call a function with input>` to the :ref:`assertNotIsSubobject method<test_assertNotIsSubclass>`
+* I add a :ref:`call<how to call a function with input>` to the :ref:`assertNotIsSubclass method<test_assertNotIsSubclass>`
 
   .. code-block:: python
     :caption:
@@ -775,7 +775,7 @@ green.
 
   the test passes.
 
-* I add a :ref:`call<how to call a function with input>` to the :ref:`assertNotIsSubobject method<test_assertNotIsSubclass>`
+* I add a :ref:`call<how to call a function with input>` to the :ref:`assertNotIsSubclass method<test_assertNotIsSubclass>`
 
   .. code-block:: python
     :caption:
@@ -958,7 +958,7 @@ green again.
 
   the test passes.
 
-* I add a :ref:`call<how to call a function with input>` to the :ref:`assertIsSubobject method<test_assertIs_subclass>`
+* I add a :ref:`call<how to call a function with input>` to the :ref:`assertIsSubclass method<test_assertIs_subclass>`
 
   .. code-block:: python
     :caption:
@@ -1107,7 +1107,7 @@ the test is green again.
 
 ----
 
-* I add :ref:`calls<how to call a function with input>` to the :ref:`assertNotIsInstance<test_assertNotIsInstance>` and :ref:`assertNotIsSubobject methods<test_assertNotIsSubclass>`
+* I add :ref:`calls<how to call a function with input>` to the :ref:`assertNotIsInstance<test_assertNotIsInstance>` and :ref:`assertNotIsSubclass methods<test_assertNotIsSubclass>`
 
   .. code-block:: python
     :caption:
@@ -1275,7 +1275,7 @@ green again.
 
 ----
 
-* I add :ref:`calls<how to call a function with input>` to the :ref:`assertNotIsInstance<test_assertNotIsInstance>` and :ref:`assertNotIsSubobject methods<test_assertNotIsSubclass>`
+* I add :ref:`calls<how to call a function with input>` to the :ref:`assertNotIsInstance<test_assertNotIsInstance>` and :ref:`assertNotIsSubclass methods<test_assertNotIsSubclass>`
 
   .. code-block:: python
     :caption:
@@ -1446,7 +1446,7 @@ green.
 
 ----
 
-* I add :ref:`calls<how to call a function with input>` to the :ref:`assertNotIsInstance<test_assertNotIsInstance>` and :ref:`assertNotIsSubobject methods<test_assertNotIsSubclass>`
+* I add :ref:`calls<how to call a function with input>` to the :ref:`assertNotIsInstance<test_assertNotIsInstance>` and :ref:`assertNotIsSubclass methods<test_assertNotIsSubclass>`
 
   .. code-block:: python
     :caption:
@@ -1614,7 +1614,7 @@ green again.
 
 ----
 
-* I add :ref:`calls<how to call a function with input>` to the :ref:`assertNotIsInstance<test_assertNotIsInstance>` and :ref:`assertNotIsSubobject methods<test_assertNotIsSubclass>`
+* I add :ref:`calls<how to call a function with input>` to the :ref:`assertNotIsInstance<test_assertNotIsInstance>` and :ref:`assertNotIsSubclass methods<test_assertNotIsSubclass>`
 
   .. code-block:: python
     :caption:
@@ -1784,7 +1784,7 @@ the test is green again.
 
 ----
 
-* I add :ref:`calls<how to call a function with input>` to the :ref:`assertNotIsInstance<test_assertNotIsInstance>` and :ref:`assertNotIsSubobject methods<test_assertNotIsSubclass>`
+* I add :ref:`calls<how to call a function with input>` to the :ref:`assertNotIsInstance<test_assertNotIsInstance>` and :ref:`assertNotIsSubclass methods<test_assertNotIsSubclass>`
 
   .. code-block:: python
     :caption:
@@ -1954,7 +1954,7 @@ green again.
 
 ----
 
-* I add :ref:`calls<how to call a function with input>` to the :ref:`assertNotIsInstance<test_assertNotIsInstance>` and :ref:`assertNotIsSubobject methods<test_assertNotIsSubclass>`
+* I add :ref:`calls<how to call a function with input>` to the :ref:`assertNotIsInstance<test_assertNotIsInstance>` and :ref:`assertNotIsSubclass methods<test_assertNotIsSubclass>`
 
   .. code-block:: python
     :caption:
@@ -2124,7 +2124,7 @@ green.
 
 ----
 
-* I add :ref:`calls<how to call a function with input>` to the :ref:`assertNotIsInstance<test_assertNotIsInstance>` and :ref:`assertNotIsSubobject methods<test_assertNotIsSubclass>`
+* I add :ref:`calls<how to call a function with input>` to the :ref:`assertNotIsInstance<test_assertNotIsInstance>` and :ref:`assertNotIsSubclass methods<test_assertNotIsSubclass>`
 
   .. code-block:: python
     :caption:
@@ -2294,7 +2294,7 @@ green again.
 
 ----
 
-* I add a :ref:`call<how to call a function with input>` to the :ref:`assertNotIsInstance<test_assertNotIsInstance>` and :ref:`assertNotIsSubobject methods<test_assertNotIsSubclass>`
+* I add a :ref:`call<how to call a function with input>` to the :ref:`assertNotIsInstance<test_assertNotIsInstance>` and :ref:`assertNotIsSubclass methods<test_assertNotIsSubclass>`
 
   .. code-block:: python
     :caption:

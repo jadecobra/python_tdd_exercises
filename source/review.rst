@@ -163,7 +163,7 @@ family ties review
 
 * :ref:`what is Python's Method Resolution Order?`
 * :ref:`how can I make an object with inheritance?<test_making_an_object_w_inheritance>`
-* :ref:`what is the difference between an instance and a subclass?<more about instances vs subobjects>`
+* :ref:`what is the difference between an instance and a subclass?<more about instances vs subclasses>`
 * :ref:`how can I make an object with one parent?<test_objects_w_one_parent>`
 * :ref:`what happens when a child calls the parent?`
 * :ref:`how can I make an object with more than one parent?<test_objects_w_multiple_parents>`
