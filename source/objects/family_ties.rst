@@ -2377,7 +2377,7 @@ the test passes.
 * I add the :ref:`__init__ method<the constructor method>` to ``Mary``
 
   .. code-block:: python
-    :caption: family_ties/tests/test_family_ties.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 46
     :emphasize-lines: 1, 3-4
 
@@ -2406,7 +2406,7 @@ the test passes.
 * I add a value for ``last_name``
 
   .. code-block:: python
-    :caption: family_ties/tests/test_family_ties.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 46
     :emphasize-lines: 5
 
@@ -2425,7 +2425,7 @@ the test passes.
 * I add a :ref:`call<how to call a function with input>` to the `super built-in function`_ to remove the repetition
 
   .. code-block:: python
-    :caption: family_ties/tests/test_family_ties.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 46
     :emphasize-lines: 4
 
@@ -2433,6 +2433,93 @@ the test passes.
 
         def __init__(self):
             super().__init__('mary')
+
+  the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
+
+  .. code-block:: python
+
+    TypeError: Doe.__init__() missing
+               1 required positional argument:
+               'last_name'
+
+* I make ``last_name`` an :ref:`optional arguments<test_optional_arguments>` in ``Doe``
+
+  .. code-block:: python
+    :caption: person/src/family_ties/__init__.py
+    :lineno-start: 4
+    :emphasize-lines: 5
+
+    class Doe(src.person.Person):
+
+        def __init__(
+                self, first_name,
+                last_name=None, sex,
+                year_of_birth,
+            ):
+            super().__init__(
+                first_name, last_name, sex,
+                year_of_birth,
+            )
+
+  the terminal_ is my friend, and shows SyntaxError_
+
+  .. code-block:: python
+    :caption: terminal
+
+    SyntaxError: parameter without a default
+                 follows parameter with a default
+
+* I add SyntaxError_ to the list of :ref:`Exceptions<how to raise an Exception>` seen, in ``tests/test_family_ties.py``
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 77
+    :emphasize-lines: 7
+
+    # Exceptions seen
+    # AssertionError
+    # NameError
+    # AttributeError
+    # ModuleNotFoundError
+    # TypeError
+    # SyntaxError
+
+* I add :ref:`default values<test_optional_arguments>` for the other parameters in ``Doe``, in ``src/family_ties/__init__.py``
+
+  .. code-block:: python
+    :caption: person/src/family_ties/__init__.py
+    :lineno-start: 4
+    :emphasize-lines: 5-6
+
+    class Doe(src.person.Person):
+
+        def __init__(
+                self, first_name,
+                last_name=None, sex=None,
+                year_of_birth=None,
+            ):
+            super().__init__(
+                first_name, last_name, sex,
+                year_of_birth,
+            )
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+
+  .. code-block:: python
+    :caption: terminal
+
+    AssertionError: None != 'doe'
+
+  for ``jane`` that was passing before, because this now happens when ``jane = src.family_ties.Jane()`` runs
+
+  .. code-block:: python
+
+    jane = src.family_ties.Jane()
+             Jane.__init__()
+                 # use the default value
+                 Jane.__init__(first_name='jane')
+
+* I
 
   the test is still green because this happens when ``mary = src.family_ties.Mary()`` runs
 
@@ -2464,13 +2551,11 @@ the test passes.
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 66
-    :emphasize-lines: 6-8
+    :lineno-start: 79
+    :emphasize-lines: 4-6
 
-            # mary = src.family_ties.Jane('mary')
             mary = src.family_ties.Mary()
             self.assertEqual(mary.first_name, 'mary')
-            # self.assertEqual(mary.last_name, mary.first_name)
             self.assertEqual(mary.last_name, jane.last_name)
             self.assertNotIsSubclass(
                 src.family_ties.Mary, src.family_ties.Jane
@@ -2492,15 +2577,12 @@ the test passes.
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 66
-    :emphasize-lines: 6-7
+    :lineno-start: 79
+    :emphasize-lines: 4
 
-            # mary = src.family_ties.Jane('mary')
             mary = src.family_ties.Mary()
             self.assertEqual(mary.first_name, 'mary')
-            # self.assertEqual(mary.last_name, mary.first_name)
             self.assertEqual(mary.last_name, jane.last_name)
-            # self.assertNotIsSubclass(
             self.assertIsSubclass(
                 src.family_ties.Mary, src.family_ties.Jane
             )
@@ -2522,15 +2604,12 @@ what happens when a child has more than one parent?
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 66
+    :lineno-start: 79
     :emphasize-lines: 10-12
 
-            # mary = src.family_ties.Jane('mary')
             mary = src.family_ties.Mary()
             self.assertEqual(mary.first_name, 'mary')
-            # self.assertEqual(mary.last_name, mary.first_name)
             self.assertEqual(mary.last_name, jane.last_name)
-            # self.assertNotIsSubclass(
             self.assertIsSubclass(
                 src.family_ties.Mary, src.family_ties.Jane
             )
