@@ -48,7 +48,7 @@ class TestFamilyTies(unittest.TestCase):
         smith = src.person.Person('john', 'smith')
         self.assertEqual(smith.last_name, john.last_name)
 
-    def test_objects_w_multiple_parents(self):
+    def test_objects_w_more_than_one_parent(self):
         joe = src.family_ties.Joe()
         self.assertEqual(joe.first_name, 'joe')
         self.assertEqual(joe.last_name, 'blow')

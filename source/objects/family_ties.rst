@@ -29,7 +29,7 @@ It can also be more complicated because I can make new :ref:`instances<how to te
 what is Python's Method Resolution Order?
 *********************************************************************************
 
-When :ref:`an instance<how to test if something is an instance>` is made, Python_ calls every :ref:`__init__ method<the constructor method>` of the parent and its parent going through every ancestor until it gets to the last one that is needed to make the :ref:`instance<how to test if something is an instance>`.
+When :ref:`an instance<how to test if something is an instance>` is made, Python_ :ref:`calls<how to call a function with input>` every :ref:`__init__ method<the constructor method>` of the parent and its parent going through every ancestor until it gets to the last one that is needed to make the :ref:`instance<how to test if something is an instance>`.
 
 ----
 
@@ -60,7 +60,7 @@ questions about family ties
 * :ref:`what is the difference between an instance and a subclass?<more about instances vs subclasses>`
 * :ref:`how can I make an object with one parent?<test_objects_w_one_parent>`
 * :ref:`what happens when a child calls the parent?`
-* :ref:`how can I make an object with more than one parent?<test_objects_w_multiple_parents>`
+* :ref:`how can I make an object with more than one parent?<test_objects_w_more_than_one_parent>`
 * :ref:`how can I call a parent class from a child class?<how to call the parent from the child>`
 * :ref:`what happens when a class has more than one parent?<what happens when a child has more than one parent?>`
 
@@ -910,7 +910,7 @@ how to call the parent from the child
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 37
+    :lineno-start: 31
     :emphasize-lines: 3
 
             self.assertEqual(
@@ -921,7 +921,7 @@ how to call the parent from the child
 
     # Exceptions seen
 
-  the test passes because ``Doe`` has the same :ref:`attributes<what is an object attribute?>` and :ref:`methods<what is a method?>` as :ref:`Person<add Person object>` because ``Doe`` is a :ref:`child<how to test if something is a subclass>` of ``Parent``.
+  the test passes because ``Doe`` has the same :ref:`attributes<what is an object attribute?>` and :ref:`methods<what is a method?>` as :ref:`Person<add Person object>`, it is a :ref:`child<how to test if something is a subclass>` of ``Parent``.
 
 * I add a :ref:`variable<what is a variable?>`
 
@@ -934,20 +934,19 @@ how to call the parent from the child
             person_object = src.person.Person
             doe_object = src.family_ties.Doe
 
-* I remove the commented lines, then use the :ref:`variable<what is a variable?>` to remove repetition of ``src.person.Person`` from the test
+* I  use the :ref:`variable<what is a variable?>` to remove repetition of ``src.person.Person`` from the test
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
     :lineno-start: 7
-    :emphasize-lines: 7
+    :emphasize-lines: 6
 
         def test_making_an_object_w_inheritance(self):
             person_object = src.person.Person
             doe_object = src.family_ties.Doe
 
             self.assertNotIsInstance(
-                doe_object,
-                person_object
+                doe_object, person_object
             )
 
             self.assertNotIsInstance(
@@ -958,18 +957,17 @@ how to call the parent from the child
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
     :lineno-start: 20
-    :emphasize-lines: 3, 10, 15
-
-            self.assertIsSubclass(
-                doe_object,
-                person_object
-            )
+    :emphasize-lines: 5, 9, 14
 
             self.assertIsInstance(
-                src.family_ties.Doe(
+                doe_object(
                     'the_first', 'doe', 'M', 1910,
                 ),
                 person_object
+            )
+
+            self.assertIsSubclass(
+                doe_object, person_object
             )
 
             self.assertEqual(
@@ -981,26 +979,6 @@ how to call the parent from the child
     # Exceptions seen
 
   still green.
-
-* I remove the commented lines from ``src/family_ties/__init__.py``
-
-  .. code-block:: python
-    :caption: person/src/family_ties/__init__.py
-    :linenos:
-
-    import src.person
-
-
-    class Doe(src.person.Person):
-
-        def __init__(
-                self, first_name,
-                last_name, sex, year_of_birth,
-            ):
-            super().__init__(
-                first_name, last_name, sex,
-                year_of_birth,
-            )
 
 * I add a git_ commit message in the other terminal_
 
@@ -1033,18 +1011,19 @@ I add a new test for :ref:`Inheritance<test_dir_object>` with an :ref:`assertion
 
 .. code-block:: python
   :caption: family_ties/tests/test_family_ties.py
-  :lineno-start: 28
-  :emphasize-lines: 5-9
+  :lineno-start: 30
+  :emphasize-lines: 6-10
 
           self.assertEqual(
-              dir(doe_object), dir(person_object)
+              dir(doe_object),
+              dir(person_object)
           )
 
       def test_objects_w_one_parent(self):
           doe = src.family_ties.Doe(
               'the_first', 'doe', 'M', 1910,
           )
-          self.assertEqual(doe.last_name, '')
+          self.assertEqual(doe.last_name, 'BOOM!!!')
 
 
   # Exceptions seen
@@ -1054,7 +1033,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 .. code-block:: python
   :caption: terminal
 
-  AssertionError: 'doe' != ''
+  AssertionError: 'doe' != 'BOOM!!!'
 
 ----
 
@@ -1067,7 +1046,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 I change the expectation
 
 .. code-block:: python
-  :lineno-start: 32
+  :lineno-start: 35
   :emphasize-lines: 5
 
       def test_objects_w_one_parent(self):
@@ -1093,7 +1072,7 @@ the test passes.
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 37
+    :lineno-start: 35
     :emphasize-lines: 6-7
     :emphasize-text: joe
 
@@ -1114,7 +1093,8 @@ the test passes.
   .. code-block:: python
     :caption: terminal
 
-    AttributeError: module 'src.family_ties' has no attribute 'Blow'
+    AttributeError: module 'src.family_ties'
+                    has no attribute 'Blow'
 
   because there is no :ref:`definition<how to make an object>` for ``Blow`` in ``src/family_ties/__init__.py``
 
@@ -1153,9 +1133,8 @@ the test passes.
   .. code-block:: python
     :caption: person/src/family_ties/__init__.py
     :lineno-start: 16
-    :emphasize-lines: 1-2, 4
+    :emphasize-lines: 1, 3
 
-    # class Blow(src.person.Person): pass
     class Blow(src.person.Person):
 
         last_name = 'blow'
@@ -1166,22 +1145,19 @@ the test passes.
 
     joe = src.family_ties.Blow('joe')
           Blow # has no __init__
-          # call the parent of Blow (Person)
-              self.last_name = 'blow'
+              Blow.last_name = 'blow'
+              # call the parent of Blow (Person)
           Person.__init__('joe')
               Person.__init__('joe')
 
-* I add the :ref:`__init__ method<the constructor method>` to customize the last name
+* I add the :ref:`__init__ method<the constructor method>` to make ``last_name`` an :ref:`instance attribute<what is an object attribute?>`
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
     :lineno-start: 16
-    :emphasize-lines: 4, 6-7
+    :emphasize-lines: 3-4
 
-    # class Blow(src.person.Person): pass
     class Blow(src.person.Person):
-
-        # last_name = 'blow'
 
         def __init__(self):
             self.last_name = 'blow'
@@ -1205,20 +1181,15 @@ the test passes.
 
   - ``self`` is the :ref:`instance of the object<how to test if something is an instance>`.
 
-
 * I add ``first_name`` to the parentheses of the ``__init__`` :ref:`method definition<how to make a function>`
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 10
+    :lineno-start: 16
     :emphasize-lines: 6-7
 
-    # class Blow(src.person.Person): pass
     class Blow(src.person.Person):
 
-        # last_name = 'blow'
-
-        # def __init__(self):
         def __init__(self, first_name):
             self.last_name = 'blow'
 
@@ -1230,53 +1201,70 @@ the test passes.
           Blow.__init__('joe')
               self.last_name = 'joe'
 
-  I can :ref:`make objects<how to make an object>` that are related and have their own defaults. In this test
+  I can :ref:`make objects<how to make an object>` that are related and have their own values for :ref:`attributes<what is an object attribute>`. In this test
 
-  - the ``Blow`` :ref:`object<what is an object?>` has a :ref:`default value<test_optional_arguments>` for the value of the  ``last_name`` :ref:`attribute<what is an object attribute?>`
+  - the ``Blow`` :ref:`object<what is an object?>` has a fixed  value of the  ``last_name`` :ref:`attribute<what is an object attribute?>`
   - ``Doe`` and ``Blow`` are :ref:`children (subclasses)<how to test if something is a subclass>` of :ref:`Person<add Person object>`.
-
-* I remove the commented lines
-
-  .. code-block:: python
-    :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 4
-
-    class Doe(src.person.Person):
-
-        def __init__(
-                self, first_name,
-                last_name, sex, year_of_birth,
-            ):
-            super().__init__(
-                first_name, last_name, sex,
-                year_of_birth,
-            )
-
-
-    class Blow(src.person.Person):
-
-        def __init__(self, first_name):
-            self.last_name = 'blow'
 
 * In this case there is a simpler way to make ``joe`` and ``doe``. I could pass the values to the :ref:`Person object<add Person object>` directly, since all the ``Blow`` :ref:`object<what is an object?>` does is customize the ``last_name`` :ref:`attribute<what is an object attribute?>`, there is nothing special about it or the ``Doe`` :ref:`object<what is an object?>`. I add an :ref:`assertion<what is an assertion?>` to :ref:`test_objects_w_one_parent` in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 37
-    :emphasize-lines: 10-13
+    :lineno-start: 41
+    :emphasize-lines: 4-7
     :emphasize-text: person
-
-        def test_objects_w_one_parent(self):
-            doe = src.family_ties.Doe(
-                'the_first', 'doe', 'M', 1910,
-            )
-            self.assertEqual(doe.last_name, 'doe')
 
             joe = src.family_ties.Blow('joe')
             self.assertEqual(joe.last_name, 'blow')
 
+            doe = src.person.Person(
+                'the_first', 'doe', 'M', 1910
+            )
+            self.assertEqual(doe.last_name, 'BOOM!!!')
+
+
+    # Exceptions seen
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+
+  .. code-block:: python
+    :caption: terminal
+
+    AssertionError: 'doe' != 'BOOM!!!'
+
+* I change the expectation to match
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 44
+    :emphasize-lines: 7
+    :emphasize-text: person
+
+            doe = src.person.Person(
+                'the_first', 'doe', 'M', 1910
+            )
+            self.assertEqual(doe.last_name, 'doe')
+
+
+    # Exceptions seen
+
+  the test passes.
+
+* I add another :ref:`assertion<what is an assertion?>`
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 44
+    :emphasize-lines: 6-9
+    :emphasize-text: person
+
+            doe = src.person.Person(
+                'the_first', 'doe', 'M', 1910
+            )
+            self.assertEqual(doe.last_name, 'doe')
+
             blow = src.person.Person(
-                'joe', 'blow', 'M', 1915,
+                'blow', 'blow', 'M', 1915
             )
             self.assertEqual(blow.last_name, 'BOOM!!!')
 
@@ -1294,11 +1282,11 @@ the test passes.
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 46
+    :lineno-start: 49
     :emphasize-lines: 4
 
             blow = src.person.Person(
-                'joe', 'blow', 'M', 1915,
+                'blow', 'blow', 'M', 1915
             )
             self.assertEqual(blow.last_name, joe.last_name)
 
@@ -1311,16 +1299,16 @@ the test passes.
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 46
+    :lineno-start: 49
     :emphasize-lines: 6-9
 
             blow = src.person.Person(
-                'joe', 'blow', 'M', 1915,
+                'blow', 'blow', 'M', 1915
             )
             self.assertEqual(blow.last_name, joe.last_name)
 
             jane = src.person.Person(
-                'jane', 'doe', 'F', 1940,
+                'jane', 'doe', 'F', 1940
             )
             self.assertEqual(jane.last_name, 'BOOM!!!')
 
@@ -1338,11 +1326,11 @@ the test passes.
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 51
+    :lineno-start: 54
     :emphasize-lines: 4
 
             jane = src.person.Person(
-                'jane', 'doe', 'F', 1940,
+                'jane', 'doe', 'F', 1940
             )
             self.assertEqual(jane.last_name, doe.last_name)
 
@@ -1355,11 +1343,11 @@ the test passes.
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 51
+    :lineno-start: 54
     :emphasize-lines: 6-7
 
             jane = src.person.Person(
-                'jane', 'doe', 'F', 1940,
+                'jane', 'doe', 'F', 1940
             )
             self.assertEqual(jane.last_name, doe.last_name)
 
@@ -1399,7 +1387,7 @@ the test passes.
 
     TypeError: Person.__init__() missing
                2 required positional arguments:
-               'last_name' and 'M'
+               'last_name' and 'sex'
 
   because this happens when ``john = src.family_ties.Smith('john')`` runs
 
@@ -1409,19 +1397,13 @@ the test passes.
            Smith # has no __init__
            # call the parent of Smith (Person)
            Person.__init__('john')
-               Person.__init__('john')
 
 * I add the :ref:`__init__ method<the constructor method>` to ``Smith``
 
   .. code-block:: Python
-    :lineno-start: 16
-    :emphasize-lines: 7, 9-10
-
-    class Blow(src.person.Person):
-
-        def __init__(self, first_name):
-            self.last_name = 'blow'
-
+    :caption: person/src/family_ties/__init__.py
+    :lineno-start: 22
+    :emphasize-lines: 1, 3-4
 
     class Smith(src.person.Person):
 
@@ -1449,7 +1431,7 @@ the test passes.
 * I add ``first_name`` to the parentheses of the :ref:`__init__ method<the constructor method>`
 
   .. code-block:: python
-    :caption: family_ties/tests/test_family_ties.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 22
     :emphasize-lines: 3
 
@@ -1470,7 +1452,7 @@ the test passes.
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 56
+    :lineno-start: 59
     :emphasize-lines: 4-7
     :emphasize-text: person
 
@@ -1496,7 +1478,7 @@ the test passes.
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 58
+    :lineno-start: 62
     :emphasize-lines: 4
 
             smith = src.person.Person(
@@ -1509,30 +1491,280 @@ the test passes.
 
   the test passes.
 
-  * From the :ref:`object definition<how to make an object>` of ``Doe``, this happens when :ref:`an instance (a copy)<how to test if something is an instance>` of ``Doe`` is made
+----
 
-    .. code-block:: python
+*********************************************************************************
+how to see the Method Resolution Order
+*********************************************************************************
 
-      src.family_ties.Doe('first_name', 'last_name', 'M', YYYY)
-      Doe.__init__('first_name', 'last_name', 'M', YYYY)
-          super().__init__(
-              first_name, last_name, sex,
-              year_of_birth,
-          )
-      Person.__init__('first_name', 'last_name', 'M', 1910)
-          self.first_name = 'first_name'
-          self.last_name = 'last_name'
-          self.sex = 'M'
+* From the :ref:`object definition<how to make an object>` of ``Doe``, this happens when :ref:`an instance (a copy)<how to test if something is an instance>` of ``Doe`` is made
 
-  * From the :ref:`object definitions<how to make an object>` of ``Smith`` and ``Blow`` this happens when :ref:`an instance (a copy)<how to test if something is an instance>` of ``Smith`` or ``Blow`` is made
+  .. code-block:: python
 
-    .. code-block:: python
+    src.family_ties.Doe('first_name', 'last_name', 'M', YYYY)
+        Doe.__init__('first_name', 'last_name', 'M', YYYY)
+            super().__init__(
+                first_name, last_name, sex,
+                year_of_birth,
+            )
+        Person.__init__('first_name', 'last_name', 'M', 1910)
+            self.first_name = 'first_name'
+            self.last_name = 'last_name'
+            self.sex = 'M'
 
-      src.family_ties.ClassName('first_name', 'last_name', 'M', YYYY)
-      ClassName.__init__('first_name', 'last_name', 'M', YYYY)
-          self.last_name = 'last_name'
+* From the :ref:`object definitions<how to make an object>` of ``Smith`` and ``Blow`` this happens when :ref:`an instance (a copy)<how to test if something is an instance>` of ``Smith`` or ``Blow`` is made
 
-    where ``ClassName`` is ``Smith`` or ``Blow``. Note that the :ref:`__init__ method<the constructor method>` of the parent those not get :ref:`called<how to call a function with input>`.
+  .. code-block:: python
+
+    src.family_ties.ClassName('first_name', 'last_name', 'M', YYYY)
+        ClassName.__init__('first_name', 'last_name', 'M', YYYY)
+            self.last_name = 'last_name'
+
+  where ``ClassName`` is ``Smith`` or ``Blow``. Note that the :ref:`__init__ method<the constructor method>` of the parent those not get :ref:`called<how to call a function with input>`.
+
+I can show `Python's Method Resolution Order`_ for each one of the :ref:`objects<what is an object?>` to see all the :ref:`calls<how to call a function with input>` that get made when making an instance of the :ref:`object<what is an object?>`
+
+* I add an :ref:`assertion<what is an assertion?>` for the `Method Resolution Order`_ of ``src.family_ties.Doe``
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 35
+    :emphasize-lines: 6-9
+
+        def test_objects_w_one_parent(self):
+            doe = src.family_ties.Doe(
+                'the_first', 'doe', 'M', 1910,
+            )
+            self.assertEqual(doe.last_name, 'doe')
+            self.assertEqual(
+                src.family_ties.Doe.__mro__,
+                ()
+            )
+
+            joe = src.family_ties.Blow('joe')
+            self.assertEqual(joe.last_name, 'blow')
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+
+  .. code-block:: shell
+    :caption: terminal
+
+    AssertionError: Tuples differ: (
+        <class 'src.family_ties.Doe'>,
+        <class 'src.person.Person'>,
+        <class 'object'>
+    ) != ()
+
+* I change the expectation to the :ref:`objects<what is an object?>`
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 35
+    :emphasize-lines: 8-12
+
+        def test_objects_w_one_parent(self):
+            doe = src.family_ties.Doe(
+                'the_first', 'doe', 'M', 1910,
+            )
+            self.assertEqual(doe.last_name, 'doe')
+            self.assertEqual(
+                src.family_ties.Doe.__mro__,
+                (
+                    src.family_ties.Doe,
+                    src.person.Person,
+                    object
+                )
+            )
+
+            joe = src.family_ties.Blow('joe')
+
+  the test passes.
+
+* I add an :ref:`assertion<what is an assertion?>` for the MRO_ of ``src.family_ties.Blow``
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 49
+    :emphasize-lines: 3-6
+
+            joe = src.family_ties.Blow('joe')
+            self.assertEqual(joe.last_name, 'blow')
+            self.assertEqual(
+                src.family_ties.Blow.__mro__,
+                ()
+            )
+
+            doe = src.person.Person(
+                'the_first', 'doe', 'M', 1910
+            )
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+
+  .. code-block:: shell
+    :caption: terminal
+
+    AssertionError: Tuples differ: (
+        <class 'src.family_ties.Blow'>,
+        <class 'src.person.Person'>,
+        <class 'object'>
+    ) != ()
+
+* I change the expectation to match
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 49
+    :emphasize-lines: 5-9
+
+            joe = src.family_ties.Blow('joe')
+            self.assertEqual(joe.last_name, 'blow')
+            self.assertEqual(
+                src.family_ties.Blow.__mro__,
+                (
+                    src.family_ties.Blow,
+                    src.person.Person,
+                    object
+                )
+            )
+
+            doe = src.person.Person(
+                'the_first', 'doe', 'M', 1910
+            )
+
+* I add an :ref:`assertion<what is an assertion?>` for the `Method Resolution Order`_ of ``blow``
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 60
+    :emphasize-lines: 10-13
+
+            doe = src.person.Person(
+                'the_first', 'doe', 'M', 1910
+            )
+            self.assertEqual(doe.last_name, 'doe')
+
+            blow = src.person.Person(
+                'blow', 'blow', 'M', 1915
+            )
+            self.assertEqual(blow.last_name, joe.last_name)
+            self.assertEqual(
+                blow.__mro__,
+                ()
+            )
+
+            jane = src.person.Person(
+                'jane', 'doe', 'F', 1940
+            )
+
+  the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
+
+  .. code-block:: python
+    :caption: terminal
+
+    AttributeError: 'Person' object
+                    has no attribute '__mro__'
+
+  because an :ref:`instance<how to test if something is an instance>` does not have the ``__mro__`` :ref:`attribute<what is an object attribute?>`
+
+* I change the :ref:`assertion<what is an assertion?>` with ``src.person.Person``
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 65
+    :emphasize-lines: 6
+
+            blow = src.person.Person(
+                'blow', 'blow', 'M', 1915
+            )
+            self.assertEqual(blow.last_name, joe.last_name)
+            self.assertEqual(
+                src.person.Person.__mro__,
+                ()
+            )
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+
+  .. code-block:: shell
+    :caption: terminal
+
+    AssertionError: Tuples differ: (
+        <class 'src.person.Person'>,
+        <class 'object'>
+    ) != ()
+
+* I change the expectation
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 65
+    :emphasize-lines: 7-10
+
+            blow = src.person.Person(
+                'blow', 'blow', 'M', 1915
+            )
+            self.assertEqual(blow.last_name, joe.last_name)
+            self.assertEqual(
+                src.person.Person.__mro__,
+                (
+                    src.person.Person,
+                    object
+                )
+            )
+
+* I add an :ref:`assertion<what is an assertion?>` for the MRO_ of ``src.family_ties.Smith``
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 82
+    :emphasize-lines: 3-6
+
+            john = src.family_ties.Smith('john')
+            self.assertEqual(john.last_name, 'smith')
+            self.assertEqual(
+                src.family_ties.Smith.__mro__,
+                ()
+            )
+
+            smith = src.person.Person(
+                'john', 'smith', 'M', 1912,
+            )
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+
+  .. code-block:: shell
+    :caption: terminal
+
+    AssertionError: Tuples differ: (
+        <class 'src.family_ties.Smith'>,
+        <class 'src.person.Person'>,
+        <class 'object'>
+    ) != ()
+
+* I change the expectation
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 82
+    :emphasize-lines: 5-9
+
+            john = src.family_ties.Smith('john')
+            self.assertEqual(john.last_name, 'smith')
+            self.assertEqual(
+                src.family_ties.Smith.__mro__,
+                (
+                    src.family_ties.Smith,
+                    src.person.Person,
+                    object
+                )
+            )
+
+            smith = src.person.Person(
+                'john', 'smith', 'M', 1912,
+            )
+            self.assertEqual(smith.last_name, john.last_name)
+
+
+    # Exceptions seen
 
 * I add a git_ commit message in the other terminal_
 
@@ -1547,7 +1779,7 @@ the test passes.
 ----
 
 *********************************************************************************
-test_objects_w_multiple_parents
+test_objects_w_more_than_one_parent
 *********************************************************************************
 
 Can an :ref:`object<what is an object?>` have more than one parent? How are the :ref:`attributes<what is an object attribute?>` set if they have more than one parent (super :ref:`object<what is an object?>`)?
@@ -1564,7 +1796,7 @@ I add a test with an :ref:`assertion<what is an assertion?>` for ``jane``
 
 .. code-block:: python
   :caption: family_ties/tests/test_family_ties.py
-  :lineno-start: 59
+  :lineno-start: 93
   :emphasize-lines: 6-8
   :emphasize-text: Jane
 
@@ -1573,7 +1805,7 @@ I add a test with an :ref:`assertion<what is an assertion?>` for ``jane``
           )
           self.assertEqual(smith.last_name, john.last_name)
 
-      def test_objects_w_multiple_parents(self):
+      def test_objects_w_more_than_one_parent(self):
           jane = src.family_ties.Jane()
           self.assertEqual(jane.first_name, 'jane')
 
@@ -1633,14 +1865,8 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 
   .. code-block:: python
     :caption: person/src/family_ties/__init__.py
-    :lineno-start: 22
+    :lineno-start: 28
     :emphasize-lines: 7, 9-10
-
-    class Smith(src.person.Person):
-
-        def __init__(self, first_name):
-            self.last_name = 'smith'
-
 
     class Jane(src.person.Person):
 
@@ -1652,7 +1878,8 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
   .. code-block:: python
     :caption: terminal
 
-    AttributeError: 'Jane' object has no attribute 'first_name'
+    AttributeError: 'Jane' object
+                    has no attribute 'first_name'
 
 * I add a value for ``first_name`` to the :ref:`definition<how to make an object>`
 
@@ -1677,14 +1904,14 @@ the test passes.
 
 ----
 
-* I add an :ref:`assertion<what is an assertion?>` for the value of the  ``last_name`` :ref:`attribute<what is an object attribute?>` of ``jane`` to :ref:`test_objects_w_multiple_parents` in ``tests/test_family_ties.py``
+* I add an :ref:`assertion<what is an assertion?>` for the value of the  ``last_name`` :ref:`attribute<what is an object attribute?>` of ``jane`` to :ref:`test_objects_w_more_than_one_parent` in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 51
+    :lineno-start: 98
     :emphasize-lines: 4
 
-        def test_objects_w_multiple_parents(self):
+        def test_objects_w_more_than_one_parent(self):
             jane = src.family_ties.Jane()
             self.assertEqual(jane.first_name, 'jane')
             self.assertEqual(jane.last_name, 'doe')
@@ -1717,14 +1944,14 @@ the test passes.
 
   the test passes.
 
-* I add an :ref:`assertion<what is an assertion?>` to :ref:`test_objects_w_multiple_parents` to make sure ``Jane`` is a ``Doe``, in ``tests/test_family_ties.py``
+* I add an :ref:`assertion<what is an assertion?>` to :ref:`test_objects_w_more_than_one_parent` to make sure ``Jane`` is a ``Doe``, in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 64
+    :lineno-start: 98
     :emphasize-lines: 5-7
 
-        def test_objects_w_multiple_parents(self):
+        def test_objects_w_more_than_one_parent(self):
             jane = src.family_ties.Jane()
             self.assertEqual(jane.first_name, 'jane')
             self.assertEqual(jane.last_name, 'doe')
@@ -1748,14 +1975,8 @@ the test passes.
 
   .. code-block:: python
     :caption: person/src/family_ties/__init__.py
-    :lineno-start: 22
-    :emphasize-lines: 7
-
-    class Smith(src.person.Person):
-
-        def __init__(self, first_name):
-            self.last_name = 'smith'
-
+    :lineno-start: 28
+    :emphasize-lines: 1
 
     class Jane(Doe):
 
@@ -1828,7 +2049,7 @@ the test passes.
                 'jane',
                 last_name='doe',
                 sex='F',
-                year_of_birth=1940,
+                year_of_birth=1940
             )
             # self.first_name = 'jane'
 
@@ -1855,14 +2076,14 @@ the test passes.
 
 ----
 
-* I add an :ref:`assertion<what is an assertion?>` for ``mary``, another instance of ``Jane`` to :ref:`test_objects_w_multiple_parents` in ``tests/test_family_ties.py``
+* I add an :ref:`assertion<what is an assertion?>` for ``mary``, another instance of ``Jane`` to :ref:`test_objects_w_more_than_one_parent` in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 64
+    :lineno-start: 98
     :emphasize-lines: 9-10
 
-        def test_objects_w_multiple_parents(self):
+        def test_objects_w_more_than_one_parent(self):
             jane = src.family_ties.Jane()
             self.assertEqual(jane.first_name, 'jane')
             self.assertEqual(jane.last_name, 'doe')
@@ -2002,11 +2223,11 @@ the test passes.
 
 * I remove the commented lines
 
-* I add an :ref:`assertion<what is an assertion?>` that will fail, for the last name of ``mary`` in :ref:`test_objects_w_multiple_parents` in ``tests/test_family_ties.py``
+* I add an :ref:`assertion<what is an assertion?>` that will fail, for the last name of ``mary`` in :ref:`test_objects_w_more_than_one_parent` in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 72
+    :lineno-start: 106
     :emphasize-lines: 3
 
             mary = src.family_ties.Jane('mary')
@@ -2027,7 +2248,7 @@ the test passes.
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 72
+    :lineno-start: 106
     :emphasize-lines: 3
 
             mary = src.family_ties.Jane('mary')
@@ -2045,11 +2266,11 @@ the test passes.
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 64
+    :lineno-start: 98
     :emphasize-lines: 2-3
     :emphasize-text: Joe
 
-        def test_objects_w_multiple_parents(self):
+        def test_objects_w_more_than_one_parent(self):
             joe = src.family_ties.Joe()
             self.assertEqual(joe.first_name, 'joe')
 
@@ -2060,9 +2281,9 @@ the test passes.
   .. code-block:: shell
     :caption: terminal
 
-    AttributeError:
-        module 'src.family_ties' has no attribute 'Joe'.
-        Did you mean: 'Doe'?
+    AttributeError: module 'src.family_ties'
+                    has no attribute 'Joe'.
+                    Did you mean: 'Doe'?
 
 * I add an :ref:`object definition<how to make an object>` for ``Joe`` to ``src/family_ties/__init__.py``
 
@@ -2117,7 +2338,8 @@ the test passes.
   .. code-block:: python
     :caption: terminal
 
-    AttributeError: 'Joe' object has no attribute 'first_name'
+    AttributeError: 'Joe' object
+                    has no attribute 'first_name'
 
 * I add ``self.first_name`` to ``Joe`` with a value
 
@@ -2134,14 +2356,14 @@ the test passes.
 
   the test passes.
 
-* I add an :ref:`assertion<what is an assertion?>` to :ref:`test_objects_w_multiple_parents` to make sure that ``joe`` is a ``Blow``, in ``tests/test_family_ties.py``
+* I add an :ref:`assertion<what is an assertion?>` to :ref:`test_objects_w_more_than_one_parent` to make sure that ``joe`` is a ``Blow``, in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 64
+    :lineno-start: 98
     :emphasize-lines: 4
 
-        def test_objects_w_multiple_parents(self):
+        def test_objects_w_more_than_one_parent(self):
             joe = src.family_ties.Joe()
             self.assertEqual(joe.first_name, 'joe')
             self.assertEqual(joe.last_name, 'blow')
@@ -2173,14 +2395,14 @@ the test passes.
 
   the test passes. I cheated because I wrote the value I know for the ``last_name`` of ``Blow``, which means I need a better test.
 
-* I add :ref:`assertIsSubclass<test_assertIs_subclass>` to :ref:`test_objects_w_multiple_parents` to make sure ``Joe`` is a :ref:`child (subclass)<how to test if something is a subclass>` of ``Blow``, in ``tests/test_family_ties.py``
+* I add :ref:`assertIsSubclass<test_assertIs_subclass>` to :ref:`test_objects_w_more_than_one_parent` to make sure ``Joe`` is a :ref:`child (subclass)<how to test if something is a subclass>` of ``Blow``, in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 64
+    :lineno-start: 98
     :emphasize-lines: 5-7
 
-        def test_objects_w_multiple_parents(self):
+        def test_objects_w_more_than_one_parent(self):
             joe = src.family_ties.Joe()
             self.assertEqual(joe.first_name, 'joe')
             self.assertEqual(joe.last_name, 'blow')
@@ -2220,7 +2442,7 @@ the test passes.
   .. code-block:: python
     :caption: person/src/family_ties/__init__.py
     :lineno-start: 39
-    :emphasize-lines: 6-8
+    :emphasize-lines: 3
 
     class Joe(Blow):
 
@@ -2281,7 +2503,7 @@ the test passes.
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 72
+    :lineno-start: 106
     :emphasize-lines: 8
 
             jane = src.family_ties.Jane()
@@ -2294,9 +2516,6 @@ the test passes.
             mary = src.family_ties.Mary()
             self.assertEqual(mary.first_name, 'mary')
             self.assertEqual(mary.last_name, jane.last_name)
-
-
-    # Exceptions seen
 
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
@@ -2577,7 +2796,7 @@ the test passes.
 
   ``mary`` has the values that ``Jane`` sets for ``sex`` and ``year_of_birth``.
 
-* I add a :ref:`call<how to call a function with input>` to the :ref:`assertNotIsSubclass method<test_assertNotIsSubclass>` to :ref:`test_objects_w_multiple_parents` in ``tests/test_family_ties.py``
+* I add a :ref:`call<how to call a function with input>` to the :ref:`assertNotIsSubclass method<test_assertNotIsSubclass>` to :ref:`test_objects_w_more_than_one_parent` in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
@@ -2797,7 +3016,7 @@ what happens when a child has more than one parent?
                self.first_name = 'mary'
                self.last_name = 'blow'
 
-* I change the expectation of the test in :ref:`test_objects_w_multiple_parents` for ``mary``, in ``tests/test_family_ties.py``
+* I change the expectation of the test in :ref:`test_objects_w_more_than_one_parent` for ``mary``, in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: person/src/family_ties/__init__.py
@@ -2939,7 +3158,7 @@ what happens when a child has more than one parent?
 
     AssertionError: 'blow' != 'doe'
 
-* I change the expectation of the :ref:`assertion<what is an assertion?>` in :ref:`test_objects_w_multiple_parents` for the last name of ``mary`` in ``tests/test_family_ties.py``
+* I change the expectation of the :ref:`assertion<what is an assertion?>` in :ref:`test_objects_w_more_than_one_parent` for the last name of ``mary`` in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
@@ -2999,7 +3218,7 @@ what happens when a child has more than one parent?
 
   the :ref:`__init__ method<the constructor method>` of ``Jane`` did not get called even though it is a parent of ``Mary``
 
-* I add an :ref:`assertion<what is an assertion?>` to show this in :ref:`test_objects_w_multiple_parents` in ``tests/test_family_ties.py``
+* I add an :ref:`assertion<what is an assertion?>` to show this in :ref:`test_objects_w_more_than_one_parent` in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
@@ -3039,7 +3258,7 @@ what happens when a child has more than one parent?
 
   the test passes.
 
-* I add an :ref:`assertion<what is an assertion?>` for the ``eye_color`` :ref:`attribute<what is an object attribute?>` of ``Mary`` in :ref:`test_objects_w_multiple_parents` in ``tests/test_family_ties.py``
+* I add an :ref:`assertion<what is an assertion?>` for the ``eye_color`` :ref:`attribute<what is an object attribute?>` of ``Mary`` in :ref:`test_objects_w_more_than_one_parent` in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
@@ -3160,7 +3379,7 @@ what happens when a child has more than one parent?
 
     AssertionError: 'blue' != 'green'
 
-* I change the expectation of the :ref:`assertion<what is an assertion?>` for ``mary.eye_color`` in :ref:`test_objects_w_multiple_parents` in ``tests/test_family_ties.py``
+* I change the expectation of the :ref:`assertion<what is an assertion?>` for ``mary.eye_color`` in :ref:`test_objects_w_more_than_one_parent` in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
@@ -3236,7 +3455,7 @@ what happens when a child has more than one parent?
 
 ----
 
-* I add ``john`` to :ref:`test_objects_w_multiple_parents` in ``tests/test_family_ties.py``
+* I add ``john`` to :ref:`test_objects_w_more_than_one_parent` in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
@@ -3477,7 +3696,7 @@ what happens when a child has more than one parent?
 
 ----
 
-* I add ``lil``, an :ref:`instance<how to test if something is an instance>` of a :ref:`child (subclass)<how to test if something is a subclass>` of ``John`` to :ref:`test_objects_w_multiple_parents` in ``tests/test_family_ties.py``
+* I add ``lil``, an :ref:`instance<how to test if something is an instance>` of a :ref:`child (subclass)<how to test if something is a subclass>` of ``John`` to :ref:`test_objects_w_more_than_one_parent` in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
@@ -3616,7 +3835,7 @@ what happens when a child has more than one parent?
 
   the test passes.
 
-* I add an :ref:`assertion<what is an assertion?>` for the ``last_name`` :ref:`attribute<what is an attribute?>` of ``lil``, in :ref:`test_objects_w_multiple_parents` in ``tests/test_family_ties.py``
+* I add an :ref:`assertion<what is an assertion?>` for the ``last_name`` :ref:`attribute<what is an attribute?>` of ``lil``, in :ref:`test_objects_w_more_than_one_parent` in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
@@ -4048,7 +4267,7 @@ what happens when a child has more than one parent?
                self.first_name = 'mary'
                self.last_name = 'doe' # use the default value
 
-* I change the expectation of the :ref:`assertion<what is an assertion?>` for ``mary.last_name`` in :ref:`test_objects_w_multiple_parents`
+* I change the expectation of the :ref:`assertion<what is an assertion?>` for ``mary.last_name`` in :ref:`test_objects_w_more_than_one_parent`
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
@@ -4181,7 +4400,7 @@ what happens when a child has more than one parent?
 
 ----
 
-* I add an :ref:`assertion<what is an assertion?>` for ``lil.eye_color`` to test if :ref:`instances<how to test if something is an instance>` of ``Lil`` inherit ``eye_color`` from ``Jane`` or ``Joe``, in :ref:`test_objects_w_multiple_parents` in ``tests/test_family_ties.py``
+* I add an :ref:`assertion<what is an assertion?>` for ``lil.eye_color`` to test if :ref:`instances<how to test if something is an instance>` of ``Lil`` inherit ``eye_color`` from ``Jane`` or ``Joe``, in :ref:`test_objects_w_more_than_one_parent` in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
@@ -4245,7 +4464,7 @@ what happens when a child has more than one parent?
     :lineno-start: 51
     :emphasize-lines: 5
 
-        def test_objects_w_multiple_parents(self):
+        def test_objects_w_more_than_one_parent(self):
             joe = src.family_ties.Joe()
             self.assertEqual(joe.first_name, 'joe')
             self.assertEqual(joe.last_name, 'blow')
@@ -4268,7 +4487,7 @@ what happens when a child has more than one parent?
     :lineno-start: 51
     :emphasize-lines: 5-6
 
-        def test_objects_w_multiple_parents(self):
+        def test_objects_w_more_than_one_parent(self):
             joe = src.family_ties.Joe()
             self.assertEqual(joe.first_name, 'joe')
             self.assertEqual(joe.last_name, 'blow')
@@ -4326,7 +4545,7 @@ what happens when a child has more than one parent?
 
     AssertionError: 'brown' != ''
 
-* I change the expectation of the :ref:`assertion<what is an assertion?>` for ``john.eye_color`` in :ref:`test_objects_w_multiple_parents` in ``tests/test_family_ties.py``
+* I change the expectation of the :ref:`assertion<what is an assertion?>` for ``john.eye_color`` in :ref:`test_objects_w_more_than_one_parent` in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
@@ -4350,7 +4569,7 @@ what happens when a child has more than one parent?
     :caption: family_ties/tests/test_family_ties.py
     :lineno-start: 51
 
-        def test_objects_w_multiple_parents(self):
+        def test_objects_w_more_than_one_parent(self):
             joe = src.family_ties.Joe()
             self.assertEqual(joe.first_name, 'joe')
             self.assertEqual(joe.last_name, 'blow')
@@ -4412,7 +4631,7 @@ what happens when a child has more than one parent?
     :emphasize-lines: 1-2
 
     git commit -am \
-    'add test_objects_w_multiple_parents'
+    'add test_objects_w_more_than_one_parent'
 
 .. NOTE:: All the instances could have been made with only the :ref:`Person object<add Person object>` because there was nothing unique about the :ref:`objects<what is an object?>` I made in ``src/family_ties/__init__.py`` and it would not have given me the chance to practice making objects with multiple parents and seeing how Python_ resolves them.
 
@@ -4456,7 +4675,7 @@ what happens when a child has more than one parent?
              self.last_name = last_name
     a_name.eye_color = color
 
-:ref:`I can make objects with multiple parents<test_objects_w_multiple_parents>`
+:ref:`I can make objects with multiple parents<test_objects_w_more_than_one_parent>`
 
 ----
 
@@ -4470,7 +4689,7 @@ I can make an :ref:`object<what is an object?>` with
 * :ref:`parentheses<test_making_an_object_w_parentheses>`
 * :ref:`object<test_making_an_object_w_class>`
 * :ref:`its parent<test_making_an_object_w_inheritance>`
-* :ref:`multiple parents<test_objects_w_multiple_parents>`
+* :ref:`multiple parents<test_objects_w_more_than_one_parent>`
 * :ref:`all objects inherit from 'object'<test_making_an_object_w_class>`
 
 ----

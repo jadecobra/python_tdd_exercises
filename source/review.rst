@@ -166,7 +166,7 @@ family ties review
 * :ref:`what is the difference between an instance and a subclass?<more about instances vs subclasses>`
 * :ref:`how can I make an object with one parent?<test_objects_w_one_parent>`
 * :ref:`what happens when a child calls the parent?`
-* :ref:`how can I make an object with more than one parent?<test_objects_w_multiple_parents>`
+* :ref:`how can I make an object with more than one parent?<test_objects_w_more_than_one_parent>`
 * :ref:`how can I call a parent class from a child class?<how to call the parent from the child>`
 * :ref:`what happens when a class has more than one parent?<what happens when a child has more than one parent?>`
 

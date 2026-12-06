@@ -1541,7 +1541,7 @@ the test passes.
 
 ----
 
-* I change the list_ to find to make sure the :ref:`method<what is a method?>` did not return the same value I gave
+* I change the list_ to make sure the `index method`_ did not return the same value I gave
 
   .. code-block:: python
     :caption: lists/tests/test_lists.py
