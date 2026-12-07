@@ -3612,7 +3612,7 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 
     AssertionError: 'green' != 'brown
 
-  because ``Mary`` does not inherit the ``eye_color`` :ref:`attribute<what is an object attribute?>` from ``Jane``.
+  because ``Mary`` :ref:`inherits<what is an object?>` the ``eye_color`` :ref:`attribute<what is an object attribute?>` from ``Jane``.
 
 * I change the expectation
 
@@ -3635,7 +3635,7 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 114
+    :lineno-start: 137
     :emphasize-lines: 4
 
             martha = src.family_ties.Martha()
@@ -3654,45 +3654,29 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
     AttributeError: 'Martha' object
                     has no attribute 'eye_color'
 
-* I change the order of the parents to ``(Joe, Jane)`` again
+  - ``Mary`` and ``Martha`` both have ``Jane`` and ``Joe`` as parents
+  - why do :ref:`instances<how to test if something is an instance>` of ``Mary`` whose parents are ``Jane, Joe`` :ref:`inherit<what is an object?>` the ``eye_color`` :ref:`attribute<what is a class attribute?>` of ``Jane``?
+  - why do :ref:`instances<how to test if something is an instance>` of ``Martha`` whose parents are ``Joe, Jane`` not :ref:`inherit<what is an object?>` the ``eye_color`` :ref:`attribute<what is a class attribute?>` of ``Jane``?
+
+* I add the ``eye_color`` :ref:`object attribute<what is an object attribute?>` to ``Joe``, in ``src/family_ties/__init__.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 39
-    :emphasize-lines: 3-4
-
-    # class Mary(Jane): pass
-    # class Mary(Jane):
-    # class Mary(Jane, Joe):
-    class Mary(Joe, Jane):
-
-        def __init__(self):
-            super().__init__('mary')
-            # self.first_name = 'mary'
-            # self.last_name = 'doe'
-
-  the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
-
-  .. code-block:: python
-    :caption: terminal
-
-    AttributeError: 'Mary' object has no attribute 'eye_color'
-
-* I add the ``eye_color`` :ref:`object attribute<what is an object attribute?>` to ``Joe``
-
-  .. code-block:: python
-    :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 30
-    :emphasize-lines: 8
+    :lineno-start: 41
+    :emphasize-lines: 9
 
     class Joe(Blow):
 
-        # def __init__(self):
-        # def __init__(self, first_name):
-        def __init__(self, first_name='joe'):
-            # super().__init__('joe')
+        def __init__(
+                self, first_name='joe',
+                last_name=None, sex=None,
+                year_of_birth=None,
+            ):
             super().__init__(first_name)
             self.eye_color = 'blue'
+
+
+    class Mary(Jane, Joe):
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
