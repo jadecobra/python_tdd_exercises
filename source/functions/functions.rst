@@ -452,6 +452,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None is 0
 
@@ -683,6 +684,7 @@ I can also make a function with a `return statement`_.
   the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 
   .. code-block:: python
+    :caption: terminal
 
     >       w_return
     E       NameError: name 'w_return' is not defined
@@ -700,6 +702,7 @@ I can also make a function with a `return statement`_.
 I change ``w_return`` to a :ref:`variable<what is a variable?>` by pointing it to :ref:`None (the simplest object)<what is None?>`
 
 .. code-block:: python
+  :caption: functions/tests/test_functions.py
   :lineno-start: 8
   :emphasize-lines: 2-3
 
@@ -738,6 +741,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None is 1
 
@@ -993,6 +997,7 @@ I can make a :ref:`function<what is a function?>` with a `return statement`_ tha
 I change ``w_return_none`` to a :ref:`variable<what is a variable?>` by pointing it to :ref:`None (the simplest object)<what is None?>`
 
 .. code-block:: python
+  :caption: functions/tests/test_functions.py
   :lineno-start: 15
   :emphasize-lines: 2-3
 
@@ -1031,6 +1036,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None is 2
 
@@ -1335,6 +1341,7 @@ The `return statement`_ is the last thing to run in a :ref:`function<what is a f
 I change ``return_leaves_the_function`` to a :ref:`variable<what is a variable?>` by pointing it to :ref:`None (the simplest object)<what is None?>`
 
 .. code-block:: python
+  :caption: functions/tests/test_functions.py
   :lineno-start: 22
   :emphasize-lines: 2-3
 
@@ -1650,6 +1657,7 @@ There are :ref:`functions<what is a function?>` that always return the same thin
 I change ``constant`` to a :ref:`variable<what is a variable?>` by pointing it to :ref:`None<what is None?>`
 
 .. code-block:: python
+  :caption: functions/tests/test_functions.py
   :lineno-start: 30
   :emphasize-lines: 2-3
 
