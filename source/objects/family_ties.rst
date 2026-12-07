@@ -505,11 +505,9 @@ I know from :ref:`test_making_an_object_w_class` that I can make :ref:`objects<w
 
 ----
 
-=================================================================================
+*********************************************************************************
 more about instances vs subclasses
-=================================================================================
-
-----
+*********************************************************************************
 
 * I add :ref:`assertIsInstance<test_assertIs_instance>` to show that ``src.family_ties.Doe`` is not an :ref:`instance<how to test if something is an instance>`
 
@@ -606,11 +604,9 @@ more about instances vs subclasses
 
 ----
 
-=================================================================================
+*********************************************************************************
 what happens when a child calls the parent?
-=================================================================================
-
-----
+*********************************************************************************
 
 * I add a :ref:`call<how to call a function with input>` to the :ref:`assertIsInstance method<test_assertIs_instance>`, this time with an :ref:`instance<how to test if something is an instance>` of ``Doe``
 
@@ -672,11 +668,9 @@ what happens when a child calls the parent?
 
 ----
 
-=================================================================================
+*********************************************************************************
 how to call the parent from the child
-=================================================================================
-
-----
+*********************************************************************************
 
 * I add the `super built-in function`_ to ``Doe`` to call the parent :ref:`__init__ method<the constructor method>` (``Parent.__init__``) directly from ``Doe``, in ``src/family_ties/__init__.py``
 
@@ -2632,13 +2626,30 @@ the test passes.
         def __init__(self):
             super().__init__('mary')
 
+  the test is still green.
+
+* ``Jane`` sends a value for ``last_name`` which is not necessary since ``Doe`` is the parent. I remove the value for ``last_name`` from ``Jane``
+
+  .. code-block:: python
+    :caption: person/src/family_ties/__init__.py
+    :lineno-start: 29
+
+    class Jane(Doe):
+
+        def __init__(self, first_name='jane'):
+            super().__init__(
+                first_name,
+                sex='F',
+                year_of_birth=1940,
+            )
+
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     TypeError: Doe.__init__() missing
-               1 required positional argument:
-               'last_name'
+               1 required positional argument: 'last_name'
 
 * I make ``last_name`` an :ref:`optional arguments<test_optional_arguments>` in ``Doe``
 
@@ -2671,7 +2682,7 @@ the test passes.
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 77
+    :lineno-start: 118
     :emphasize-lines: 7
 
     # Exceptions seen
@@ -2746,7 +2757,7 @@ the test passes.
   .. code-block:: python
     :caption: person/src/family_ties/__init__.py
     :lineno-start: 4
-    :emphasize-lines: 5-6
+    :emphasize-lines: 9
 
     class Doe(src.person.Person):
 
@@ -2794,13 +2805,16 @@ the test passes.
                self.sex = 'F'
                self.year_of_birth = 1940
 
-  ``mary`` has the values that ``Jane`` sets for ``sex`` and ``year_of_birth``.
+  When ``Mary`` has ``Jane`` as a parent, an :ref:`instance<how to test if something is an instance>` of ``Mary`` has the values that
+
+  - ``Jane`` sets for ``sex`` and ``year_of_birth``.
+  - ``Doe`` sets for ``last_name``.
 
 * I add a :ref:`call<how to call a function with input>` to the :ref:`assertNotIsSubclass method<test_assertNotIsSubclass>` to :ref:`test_objects_w_more_than_one_parent` in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 72
+    :lineno-start: 113
     :emphasize-lines: 4-6
 
             mary = src.family_ties.Mary()
@@ -2826,7 +2840,7 @@ the test passes.
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 72
+    :lineno-start: 113
     :emphasize-lines: 4
 
             mary = src.family_ties.Mary()
@@ -2843,18 +2857,16 @@ the test passes.
 
 ----
 
-=================================================================================
+*********************************************************************************
 what happens when a child has more than one parent?
-=================================================================================
+*********************************************************************************
 
-----
-
-* What happens if I make ``Joe`` and ``Jane`` both parents of ``Mary``?
+* I add an :ref:`assertion<what is an assertion>` to find out what happens if I make ``Joe`` and ``Jane`` both parents of ``Mary``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 72
-    :emphasize-lines: 10-12
+    :lineno-start: 113
+    :emphasize-lines: 7-9
 
             mary = src.family_ties.Mary()
             self.assertEqual(mary.first_name, 'mary')
@@ -2884,14 +2896,8 @@ what happens when a child has more than one parent?
 
   .. code-block:: python
     :caption: person/src/family_ties/__init__.py
-    :lineno-start: 40
-    :emphasize-lines: 7
-
-    class Joe(Blow):
-
-        def __init__(self):
-            super().__init__('joe')
-
+    :lineno-start: 46
+    :emphasize-lines: 1
 
     class Mary(Jane, Joe):
 
@@ -2936,6 +2942,8 @@ what happens when a child has more than one parent?
 
   which raises :ref:`TypeError<what causes TypeError?>` since the :ref:`__init__ method<the constructor method>` of ``Joe`` only takes one :ref:`positional argument<test_positional_arguments>` (``self``) and it got called with five.
 
+  Why did Python_ call ``Joe.__init__('mary', 'doe', 'F', 1940)`` for ``super().__init__('mary', 'doe, 'F', 1940)`` in ``Doe`` when its parent is ``src.person.Person`` not ``Joe``?
+
 * I change the :ref:`__init__ method<the constructor method>` of ``Joe`` to take the same parameters as ``Doe``
 
   .. code-block:: python
@@ -2952,12 +2960,13 @@ what happens when a child has more than one parent?
             ):
             super().__init__('joe')
 
-  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+  the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: python
     :caption: terminal
 
-    AssertionError: 'joe' != 'mary'
+    TypeError: Joe.__init__() missing
+               1 required positional argument: 'first_name'
 
 * I add a :ref:`default value<test_optional_arguments>` for ``first_name``
 
@@ -3016,16 +3025,18 @@ what happens when a child has more than one parent?
                self.first_name = 'mary'
                self.last_name = 'blow'
 
+  Why did Python_ call ``Joe.__init__('mary', 'doe', 'F', 1940)`` for ``super().__init__('mary', 'doe, 'F', 1940)`` in ``Doe`` when its parent is ``src.person.Person`` not ``Joe``?
+
 * I change the expectation of the test in :ref:`test_objects_w_more_than_one_parent` for ``mary``, in ``tests/test_family_ties.py``
 
   .. code-block:: python
-    :caption: person/src/family_ties/__init__.py
-    :lineno-start: 72
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 113
     :emphasize-lines: 3
 
             mary = src.family_ties.Mary()
             self.assertEqual(mary.first_name, 'mary')
-            self.assertEqual(mary.last_name, 'blow')
+            self.assertEqual(mary.last_name, joe.last_name)
             self.assertIsSubclass(
                 src.family_ties.Mary, src.family_ties.Jane
             )
@@ -3033,19 +3044,147 @@ what happens when a child has more than one parent?
                 src.family_ties.Mary, src.family_ties.Joe
             )
 
+  the test passes.
+
+  When ``Mary`` has ``Jane`` and ``Joe`` as parents, an :ref:`instance<how to test if something is an instance>` of ``Mary`` has the values that
+
+  - ``Jane`` sets for ``sex`` and ``year_of_birth``.
+  - ``Blow`` sets for ``last_name``.
+
+* I add an :ref:`assertion<what is an assertion?>` to show the `Method Resolution Order`_ for ``src.family_ties.Mary``
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 119
+    :emphasize-lines: 4-7
+
+            self.assertIsSubclass(
+                src.family_ties.Mary, src.family_ties.Joe
+            )
+            self.assertEqual(
+                src.family_ties.Mary.__mro__,
+                ()
+            )
+
+
+    # Exceptions seen
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+
+  .. code-block:: shell
+    :caption: terminal
+
+    AssertionError: Tuples differ: (
+        <class 'src.family_ties.Mary'>,
+        <class 's[158 chars]ct'>
+    ) != ()
+
+* I change the expectation to match
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 122
+    :emphasize-lines: 3-11
+
+            self.assertEqual(
+                src.family_ties.Mary.__mro__,
+                (
+                    src.family_ties.Mary,
+                    src.family_ties.Jane,
+                    src.family_ties.Doe,
+                    src.family_ties.Joe,
+                    src.family_ties.Blow,
+                    src.person.Person,
+                    object,
+                )
+            )
+
 
     # Exceptions seen
 
   the test passes.
 
-* I add an :ref:`assertion<what is an assertion?>` for ``Joe``
+Python_ :ref:`calls<how to call a function with input?>` ``Joe`` after ``Doe`` instead of :ref:`Person<add Person object>` because ``Doe`` and ``Blow`` are both :ref:`children (subclasses)<how to test if something is a subclass>` of :ref:`Person<add Person object>`, this avoids :ref:`calling<how to call a function with input?>` :ref:`Person<add Person object>` and :ref:`object<what is an object?>` twice
 
-  .. code-block:: python
-    :caption: person/tests/person/test_person.py
-    :lineno-start: 72
-    :emphasize-lines: 8-12
+.. code-block:: python
+
+    src.family_ties.Mary,
+    src.family_ties.Jane,
+    src.family_ties.Doe,
+    src.person.Person
+    object
+    src.family_ties.Joe,
+    src.family_ties.Blow,
+    src.person.Person,
+    object,
+
+Which leads us to the :ref:`diamond problem<diamonds are forever>`.
+
+----
+
+*********************************************************************************
+diamonds are forever
+*********************************************************************************
+
+How does the order of the parents affect the child?
+
+=================================================================================
+:red:`RED`: make it fail
+=================================================================================
+
+----
+
+I add an :ref:`assertion<what is an assertion?>`
+
+.. code-block:: python
+  :caption: family_ties/tests/test_family_ties.py
+  :lineno-start: 122
+  :emphasize-lines: 14-15
+
+          self.assertEqual(
+              src.family_ties.Mary.__mro__,
+              (
+                  src.family_ties.Mary,
+                  src.family_ties.Jane,
+                  src.family_ties.Doe,
+                  src.family_ties.Joe,
+                  src.family_ties.Blow,
+                  src.person.Person,
+                  object,
+              )
+          )
+
+          martha = src.family_ties.Martha()
+          self.assertEqual(martha.first_name, 'martha')
 
 
+  # Exceptions seen
+
+the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
+
+.. code-block:: python
+  :caption: terminal
+
+  AttributeError: module 'src.family_ties'
+                  has no attribute 'Martha'
+
+----
+
+=================================================================================
+:green:`GREEN`: make it pass
+=================================================================================
+
+----
+
+
+
+----
+
+=================================================================================
+:yellow:`REFACTOR`: make it better
+=================================================================================
+
+----
 
 * I add the parameters to the :ref:`call<how to call a function with input>` to the `super built-in function`_
 
