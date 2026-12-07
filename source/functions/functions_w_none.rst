@@ -90,6 +90,7 @@ test w_pass with assertIsNone
 I add a :ref:`call<how to call a function with input>` to :ref:`assertIsNotNone<another way to test if something is NOT None>` in :ref:`test_making_a_function_w_pass`
 
 .. code-block:: python
+  :caption: functions/tests/test_functions.py
   :lineno-start: 18
   :emphasize-lines: 4
 
@@ -118,6 +119,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 I change :ref:`assertIsNotNone<another way to test if something is NOT None>` to :ref:`assertIsNone<another way to test if something is None>`
 
 .. code-block:: python
+  :caption: functions/tests/test_functions.py
   :lineno-start: 18
   :emphasize-lines: 4-5
 
@@ -142,6 +144,7 @@ the test passes.
 I remove the commented line, the :ref:`call<how to call a function with input>` to my :ref:`assert_is_none function<extract assert_is_none function>` and ``self.assertIs(src.functions.w_pass(), None)`` from :ref:`test_making_a_function_w_pass` since they are repetitions
 
 .. code-block:: python
+  :caption: functions/tests/test_functions.py
   :lineno-start: 18
 
       def test_making_a_function_w_pass(self):
@@ -164,6 +167,7 @@ test w_return with assertIsNone
 I add a :ref:`call<how to call a function with input>` to :ref:`assertIsNotNone<another way to test if something is NOT None>` in :ref:`test_making_a_function_w_return`
 
 .. code-block:: python
+  :caption: functions/tests/test_functions.py
   :lineno-start: 21
   :emphasize-lines: 6
 
@@ -194,6 +198,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 I change :ref:`assertIsNotNone<another way to test if something is NOT None>` to :ref:`assertIsNone<another way to test if something is None>`
 
 .. code-block:: python
+  :caption: functions/tests/test_functions.py
   :lineno-start: 21
   :emphasize-lines: 6-7
 
@@ -220,6 +225,7 @@ the test passes.
 I remove the commented line, the :ref:`call<how to call a function with input>` to my :ref:`assert_is_none function<extract assert_is_none function>` and ``self.assertIs(src.functions.w_return(), None)`` from :ref:`test_making_a_function_w_return`
 
 .. code-block:: python
+  :caption: functions/tests/test_functions.py
   :lineno-start: 21
 
       def test_making_a_function_w_return(self):
@@ -242,6 +248,7 @@ test w_return_none with assertIsNone
 I add a :ref:`call<how to call a function with input>` to :ref:`assertIsNotNone<another way to test if something is NOT None>` in :ref:`test_making_a_function_w_return_none`
 
 .. code-block:: python
+  :caption: functions/tests/test_functions.py
   :lineno-start: 24
   :emphasize-lines: 6
 
@@ -272,6 +279,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 I change :ref:`assertIsNotNone<another way to test if something is NOT None>` to :ref:`assertIsNone<another way to test if something is None>`
 
 .. code-block:: python
+  :caption: functions/tests/test_functions.py
   :lineno-start: 24
   :emphasize-lines: 6-7
 
@@ -298,6 +306,7 @@ the test passes.
 I remove the commented line, the :ref:`call<how to call a function with input>` to my :ref:`assert_is_none function<extract assert_is_none function>` and ``self.assertIs(src.functions.w_return_none(), None)`` from :ref:`test_making_a_function_w_return_none`
 
 .. code-block:: python
+  :caption: functions/tests/test_functions.py
   :lineno-start: 24
 
       def test_making_a_function_w_return_none(self):
@@ -320,6 +329,7 @@ test return_leaves_the_function with assertIsNone
 I add a :ref:`call<how to call a function with input>` to :ref:`assertIsNotNone<another way to test if something is NOT None>` in :ref:`test_what_happens_after_functions_return`
 
 .. code-block:: python
+  :caption: functions/tests/test_functions.py
   :lineno-start: 27
   :emphasize-lines: 9-11
 
@@ -355,6 +365,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 I change :ref:`assertIsNotNone<another way to test if something is NOT None>` to :ref:`assertIsNone<another way to test if something is None>`
 
 .. code-block:: python
+  :caption: functions/tests/test_functions.py
   :lineno-start: 27
   :emphasize-lines: 9-10
 
@@ -386,6 +397,7 @@ the test passes.
 I remove the commented line, the :ref:`call<how to call a function with input>` to my :ref:`assert_is_none function<extract assert_is_none function>` and ``self.assertIs(src.functions.return_leaves_the_function(), None)`` from :ref:`test_what_happens_after_functions_return`
 
 .. code-block:: python
+  :caption: functions/tests/test_functions.py
   :lineno-start: 27
 
       def test_what_happens_after_functions_return(self):
@@ -410,6 +422,7 @@ test identity with assertIsNone
 I add a :ref:`call<how to call a function with input>` to :ref:`assertIsNotNone<another way to test if something is NOT None>` in :ref:`test_identity_function`
 
 .. code-block:: python
+  :caption: functions/tests/test_functions.py
   :lineno-start: 32
   :emphasize-lines: 11
 
@@ -448,6 +461,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 I change :ref:`assertIsNotNone<another way to test if something is NOT None>` to :ref:`assertIsNone<another way to test if something is None>`
 
 .. code-block:: python
+  :caption: functions/tests/test_functions.py
   :lineno-start: 37
   :emphasize-lines: 6-7
 
@@ -475,7 +489,7 @@ the test passes.
 * I remove the commented line, the :ref:`call<how to call a function with input>` to my :ref:`assert_is_none function<extract assert_is_none function>` and ``self.assertIs(src.functions.identity(None), None)`` from :ref:`test_identity_function`
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 37
 
         def test_identity_function(self):
