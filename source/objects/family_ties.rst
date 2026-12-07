@@ -509,57 +509,79 @@ I know from :ref:`test_making_an_object_w_class` that I can make :ref:`objects<w
 more about instances vs subclasses
 *********************************************************************************
 
-* I add :ref:`assertIsInstance<test_assertIs_instance>` to show that ``src.family_ties.Doe`` is not an :ref:`instance<how to test if something is an instance>`
+=================================================================================
+:red:`RED`: make it fail
+=================================================================================
 
-  .. code-block:: python
-    :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 7
-    :emphasize-lines: 7-10
+----
 
-        def test_making_an_object_w_inheritance(self):
-            self.assertNotIsInstance(
-                src.family_ties.Doe,
-                src.person.Person
-            )
+I add :ref:`assertIsInstance<test_assertIs_instance>` to show that ``src.family_ties.Doe`` is not an :ref:`instance<how to test if something is an instance>`
 
-            self.assertIsInstance(
-                src.family_ties.Doe,
-                src.family_ties.Doe
-            )
+.. code-block:: python
+  :caption: family_ties/tests/test_family_ties.py
+  :lineno-start: 7
+  :emphasize-lines: 7-10
 
-            self.assertIsSubclass(
-                src.family_ties.Doe,
-                src.person.Person
-            )
+      def test_making_an_object_w_inheritance(self):
+          self.assertNotIsInstance(
+              src.family_ties.Doe,
+              src.person.Person
+          )
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>`
+          self.assertIsInstance(
+              src.family_ties.Doe,
+              src.family_ties.Doe
+          )
 
-  .. code-block:: shell
-    :caption: terminal
+          self.assertIsSubclass(
+              src.family_ties.Doe,
+              src.person.Person
+          )
 
-    AssertionError:
-        <class 'src.family_ties.Doe'> is not
-        an instance of <class 'src.family_ties.Doe'>
+the terminal_ shows :ref:`AssertionError<what causes AssertionError?>`
 
-* I change :ref:`assertIsInstance<test_assertIs_instance>` to :ref:`assertNotIsInstance<test_assertNotIsInstance>`
+.. code-block:: shell
+  :caption: terminal
 
-  .. code-block:: python
-    :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 7
-    :emphasize-lines: 7
+  AssertionError:
+      <class 'src.family_ties.Doe'> is not
+      an instance of <class 'src.family_ties.Doe'>
 
-        def test_making_an_object_w_inheritance(self):
-            self.assertNotIsInstance(
-                src.family_ties.Doe,
-                src.person.Person
-            )
+----
 
-            self.assertNotIsInstance(
-                src.family_ties.Doe,
-                src.family_ties.Doe
-            )
+=================================================================================
+:green:`GREEN`: make it pass
+=================================================================================
 
-  the test passes.
+----
+
+I change :ref:`assertIsInstance<test_assertIs_instance>` to :ref:`assertNotIsInstance<test_assertNotIsInstance>`
+
+.. code-block:: python
+  :caption: family_ties/tests/test_family_ties.py
+  :lineno-start: 7
+  :emphasize-lines: 7
+
+      def test_making_an_object_w_inheritance(self):
+          self.assertNotIsInstance(
+              src.family_ties.Doe,
+              src.person.Person
+          )
+
+          self.assertNotIsInstance(
+              src.family_ties.Doe,
+              src.family_ties.Doe
+          )
+
+the test passes.
+
+----
+
+=================================================================================
+:yellow:`REFACTOR`: make it better
+=================================================================================
+
+----
 
 * I add a :ref:`variable<what is a variable?>`
 
@@ -672,33 +694,47 @@ what happens when a child calls the parent?
 how to call the parent from the child
 *********************************************************************************
 
-* I add the `super built-in function`_ to ``Doe`` to call the parent :ref:`__init__ method<the constructor method>` (``Parent.__init__``) directly from ``Doe``, in ``src/family_ties/__init__.py``
+=================================================================================
+:red:`RED`: make it fail
+=================================================================================
+
+----
+
+I add the `super built-in function`_ to ``Doe`` to call the parent :ref:`__init__ method<the constructor method>` (``Parent.__init__``) directly from ``Doe``, in ``src/family_ties/__init__.py``
+
+.. code-block:: python
+  :caption: person/src/family_ties/__init__.py
+  :lineno-start: 4
+  :emphasize-lines: 3-4, 6-7
+
+  class Doe(src.person.Person):
+
+      def __init__(self):
+          super().__init__()
+
+- the `super built-in function`_ calls the :ref:`__init__ method<the constructor method>` of the parent :ref:`object<what is an object?>`
+- ``super()`` is the parent - ":ref:`super class<how to call the parent from the child>`" for parent, ":ref:`subclass<how to test if something is a subclass>`" for child
+- ``super`` is :ref:`Person<add Person object>` in this case
+- ``super().__init__()`` is ``Person.__init__()`` in this case
+- the terminal_ still shows :ref:`TypeError<what causes TypeError?>` because this now happens when ``src.family_ties.Doe()`` runs
 
   .. code-block:: python
-    :caption: person/src/family_ties/__init__.py
-    :lineno-start: 4
-    :emphasize-lines: 3-4, 6-7
 
-    class Doe(src.person.Person):
+    src.family_ties.Doe()
+    Doe.__init__()
+        super().__init__()
+    # super is the parent (Person)
+    Person.__init__()
 
-        def __init__(self):
-            super().__init__()
+  which raises :ref:`TypeError<what causes TypeError?>` since the :ref:`__init__ method<the constructor method>` of the :ref:`Person object<add Person object>` has three required arguments.
 
-  - the `super built-in function`_ calls the :ref:`__init__ method<the constructor method>` of the parent :ref:`object<what is an object?>`
-  - ``super()`` is the parent - ":ref:`super class<how to call the parent from the child>`" for parent, ":ref:`subclass<how to test if something is a subclass>`" for child
-  - ``super`` is :ref:`Person<add Person object>` in this case
-  - ``super().__init__()`` is ``Person.__init__()`` in this case
-  - the terminal_ still shows :ref:`TypeError<what causes TypeError?>` because this now happens when ``src.family_ties.Doe()`` runs
+----
 
-    .. code-block:: python
+=================================================================================
+:green:`GREEN`: make it pass
+=================================================================================
 
-      src.family_ties.Doe()
-      Doe.__init__()
-          super().__init__()
-      # super is the parent (Person)
-      Person.__init__()
-
-    which raises :ref:`TypeError<what causes TypeError?>` since the :ref:`__init__ method<the constructor method>` of the :ref:`Person object<add Person object>` has three required arguments.
+----
 
 * I add a value for ``first_name``, ``last_name`` and ``sex`` for the :ref:`instance<how to test if something is an instance>` of the ``Doe`` :ref:`object<what is an object?>` in ``tests/test_family_ties.py``
 
@@ -877,6 +913,14 @@ how to call the parent from the child
           Person.__init__(
               'the_first', 'doe', 'M', 1910
           )
+
+----
+
+=================================================================================
+:yellow:`REFACTOR`: make it better
+=================================================================================
+
+----
 
 * I add a test for the :ref:`attributes<what is an object attribute?>` and :ref:`methods<what is a method?>` of the ``Doe`` :ref:`object<what is an object?>`
 
@@ -1518,61 +1562,85 @@ how to see the Method Resolution Order
 
 I can show `Python's Method Resolution Order`_ for each one of the :ref:`objects<what is an object?>` to see all the :ref:`calls<how to call a function with input>` that get made when making an instance of the :ref:`object<what is an object?>`
 
-* I add an :ref:`assertion<what is an assertion?>` for the `Method Resolution Order`_ of ``src.family_ties.Doe``
+----
 
-  .. code-block:: python
-    :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 35
-    :emphasize-lines: 6-9
+=================================================================================
+:red:`RED`: make it fail
+=================================================================================
 
-        def test_objects_w_one_parent(self):
-            doe = src.family_ties.Doe(
-                'the_first', 'doe', 'M', 1910,
-            )
-            self.assertEqual(doe.last_name, 'doe')
-            self.assertEqual(
-                src.family_ties.Doe.__mro__,
-                ()
-            )
+----
 
-            joe = src.family_ties.Blow('joe')
-            self.assertEqual(joe.last_name, 'blow')
+I add an :ref:`assertion<what is an assertion?>` for the `Method Resolution Order`_ of ``src.family_ties.Doe``
 
-  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+.. code-block:: python
+  :caption: family_ties/tests/test_family_ties.py
+  :lineno-start: 35
+  :emphasize-lines: 6-9
 
-  .. code-block:: shell
-    :caption: terminal
+      def test_objects_w_one_parent(self):
+          doe = src.family_ties.Doe(
+              'the_first', 'doe', 'M', 1910,
+          )
+          self.assertEqual(doe.last_name, 'doe')
+          self.assertEqual(
+              src.family_ties.Doe.__mro__,
+              ()
+          )
 
-    AssertionError: Tuples differ: (
-        <class 'src.family_ties.Doe'>,
-        <class 'src.person.Person'>,
-        <class 'object'>
-    ) != ()
+          joe = src.family_ties.Blow('joe')
+          self.assertEqual(joe.last_name, 'blow')
 
-* I change the expectation to the :ref:`objects<what is an object?>`
+the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
-  .. code-block:: python
-    :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 35
-    :emphasize-lines: 8-12
+.. code-block:: shell
+  :caption: terminal
 
-        def test_objects_w_one_parent(self):
-            doe = src.family_ties.Doe(
-                'the_first', 'doe', 'M', 1910,
-            )
-            self.assertEqual(doe.last_name, 'doe')
-            self.assertEqual(
-                src.family_ties.Doe.__mro__,
-                (
-                    src.family_ties.Doe,
-                    src.person.Person,
-                    object
-                )
-            )
+  AssertionError: Tuples differ: (
+      <class 'src.family_ties.Doe'>,
+      <class 'src.person.Person'>,
+      <class 'object'>
+  ) != ()
 
-            joe = src.family_ties.Blow('joe')
+----
 
-  the test passes.
+=================================================================================
+:green:`GREEN`: make it pass
+=================================================================================
+
+----
+
+I change the expectation to the :ref:`objects<what is an object?>`
+
+.. code-block:: python
+  :caption: family_ties/tests/test_family_ties.py
+  :lineno-start: 35
+  :emphasize-lines: 8-12
+
+      def test_objects_w_one_parent(self):
+          doe = src.family_ties.Doe(
+              'the_first', 'doe', 'M', 1910,
+          )
+          self.assertEqual(doe.last_name, 'doe')
+          self.assertEqual(
+              src.family_ties.Doe.__mro__,
+              (
+                  src.family_ties.Doe,
+                  src.person.Person,
+                  object
+              )
+          )
+
+          joe = src.family_ties.Blow('joe')
+
+the test passes.
+
+----
+
+=================================================================================
+:yellow:`REFACTOR`: make it better
+=================================================================================
+
+----
 
 * I add an :ref:`assertion<what is an assertion?>` for the MRO_ of ``src.family_ties.Blow``
 
@@ -2861,36 +2929,50 @@ the test passes.
 what happens when a child has more than one parent?
 *********************************************************************************
 
-* I add an :ref:`assertion<what is an assertion>` to find out what happens if I make ``Joe`` and ``Jane`` both parents of ``Mary``
+=================================================================================
+:red:`RED`: make it fail
+=================================================================================
 
-  .. code-block:: python
-    :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 113
-    :emphasize-lines: 7-9
+----
 
-            mary = src.family_ties.Mary()
-            self.assertEqual(mary.first_name, 'mary')
-            self.assertEqual(mary.last_name, jane.last_name)
-            self.assertIsSubclass(
-                src.family_ties.Mary, src.family_ties.Jane
-            )
-            self.assertIsSubclass(
-                src.family_ties.Mary, src.family_ties.Joe
-            )
+I add an :ref:`assertion<what is an assertion>` to find out what happens if I make ``Joe`` and ``Jane`` both parents of ``Mary``
+
+.. code-block:: python
+  :caption: family_ties/tests/test_family_ties.py
+  :lineno-start: 113
+  :emphasize-lines: 7-9
+
+          mary = src.family_ties.Mary()
+          self.assertEqual(mary.first_name, 'mary')
+          self.assertEqual(mary.last_name, jane.last_name)
+          self.assertIsSubclass(
+              src.family_ties.Mary, src.family_ties.Jane
+          )
+          self.assertIsSubclass(
+              src.family_ties.Mary, src.family_ties.Joe
+          )
 
 
-    # Exceptions seen
+  # Exceptions seen
 
-  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
-  .. code-block:: shell
-    :caption: terminal
+.. code-block:: shell
+  :caption: terminal
 
-    AssertionError:
-        <class 'src.family_ties.Mary'> is not
-        a subclass of <class 'src.family_ties.Joe'>
+  AssertionError:
+      <class 'src.family_ties.Mary'> is not
+      a subclass of <class 'src.family_ties.Joe'>
 
-  because ``Mary`` is not a :ref:`child (subclass)<how to test if something is a subclass>` of ``Joe``.
+because ``Mary`` is not a :ref:`child (subclass)<how to test if something is a subclass>` of ``Joe``.
+
+----
+
+=================================================================================
+:green:`GREEN`: make it pass
+=================================================================================
+
+----
 
 * I add ``Joe`` as a parent of ``Mary`` in ``src/family_ties/__init__.py``
 
@@ -3051,6 +3133,14 @@ what happens when a child has more than one parent?
   - ``Jane`` sets for ``sex`` and ``year_of_birth``.
   - ``Blow`` sets for ``last_name``.
 
+----
+
+=================================================================================
+:yellow:`REFACTOR`: make it better
+=================================================================================
+
+----
+
 * I add an :ref:`assertion<what is an assertion?>` to show the `Method Resolution Order`_ for ``src.family_ties.Mary``
 
   .. code-block:: python
@@ -3176,7 +3266,40 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 
 ----
 
+* I add an :ref:`object<what is an object?>` to ``src/family_ties/__init__.py``
 
+  .. code-block:: python
+    :caption: person/src/family_ties/__init__.py
+    :lineno-start: 50
+    :emphasize-lines: 7
+
+    class Mary(Jane, Joe):
+
+        def __init__(self):
+            super().__init__('mary')
+
+
+    class Martha(object): pass
+
+  the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
+
+  .. code-block:: python
+    :caption: terminal
+
+    AttributeError: 'Martha' object has no attribute 'first_name'
+
+* I add an :ref:`object attribute<what is an object attribute?>` for ``first_name``
+
+  .. code-block:: python
+    :caption: person/src/family_ties/__init__.py
+    :lineno-start: 56
+    :emphasize-lines: 7
+
+    class Martha(object):
+
+        first_name = 'martha'
+
+  the test passes.
 
 ----
 
@@ -3185,6 +3308,228 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 =================================================================================
 
 ----
+
+* I add :ref:`assertIsSubclass<test_assertIs_subclass>` in :ref:`test_objects_w_more_than_one_parent`, in ``tests/test_family_ties.py``
+
+  .. code-block:: python
+    :caption: person/tests/person/test_person.py
+    :lineno-start: 135
+    :emphasize-lines: 3-5
+
+            martha = src.family_ties.Martha()
+            self.assertEqual(martha.first_name, 'martha')
+            self.assertIsSubclass(
+                src.family_ties.Martha, src.family_ties.Joe
+            )
+
+
+    # Exceptions seen
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+
+  .. code-block:: shell
+    :caption: terminal
+
+    AssertionError: <class 'src.family_ties.Martha'>
+                    is not a subclass of
+                    <class 'src.family_ties.Joe'>
+
+* I add ``Joe`` as a parent of ``Mary`` in ``src/family_ties/__init__.py``
+
+  .. code-block:: python
+    :caption: person/src/family_ties/__init__.py
+    :lineno-start: 56
+    :emphasize-lines: 1
+
+    class Martha(Joe):
+
+        first_name = 'martha'
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+
+  .. code-block:: python
+
+    AssertionError: 'joe' != 'martha'
+
+  because this happens when ``martha = src.family_ties.Martha()`` runs
+
+  .. code-block:: python
+
+    martha = src.family_ties.Martha()
+            # use the default value
+             Joe.__init__(
+                 first_name='joe',
+                 last_name=None, sex=None,
+                 year_of_birth=None,
+             )
+                 super().__init__(first_name)
+             Blow.__init__('joe')
+                 self.first_name = 'joe'
+                 self.last_name = 'blow'
+
+* I change ``last_name`` from an :ref:`object attribute<what is an object attribute?>` to an :ref:`instance attribute<what is an object attribute?>` with the :ref:`__init__ method<the constructor method>` in ``Martha``
+
+  .. code-block:: python
+    :caption: person/src/family_ties/__init__.py
+    :lineno-start: 56
+    :emphasize-lines: 1
+
+    class Martha(Joe):
+
+        def __init__(self):
+            self.first_name = 'martha'
+
+  the test passes.
+
+* I add an :ref:`assertion<what is an assertion?>` for the value of an :ref:`instance<how to test if something is an instance>` of ``Martha``, in ``tests/test_family_ties.py``
+
+  .. code-block:: python
+    :caption: person/tests/person/test_person.py
+    :lineno-start: 135
+    :emphasize-lines: 3
+
+            martha = src.family_ties.Martha()
+            self.assertEqual(martha.first_name, 'martha')
+            self.assertEqual(martha.last_name, joe.last_name)
+            self.assertIsSubclass(
+                src.family_ties.Martha, src.family_ties.Joe
+            )
+
+
+    # Exceptions seen
+
+  the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
+
+  .. code-block:: shell
+    :caption: terminal
+
+    AttributeError: 'Martha' object
+                    has no attribute 'last_name'.
+                    Did you mean: 'first_name'?
+
+* I add a :ref:`call<how to call a function with input>` to the `super built-in function`_ in ``Martha`` in ``src/family_ties/__init__.py``
+
+  .. code-block:: python
+    :caption: person/src/family_ties/__init__.py
+    :lineno-start: 56
+    :emphasize-lines: 4
+
+    class Martha(Joe):
+
+        def __init__(self):
+            super().__init__('martha')
+
+  the test passes.
+
+* I add :ref:`assertIsSubclass<test_assertIs_subclass>` to :ref:`test_objects_w_more_than_one_parent` in ``tests/test_family_ties.py``
+
+  .. code-block:: python
+    :caption: person/tests/person/test_person.py
+    :lineno-start: 135
+    :emphasize-lines: 7-9
+
+            martha = src.family_ties.Martha()
+            self.assertEqual(martha.first_name, 'martha')
+            self.assertEqual(martha.last_name, joe.last_name)
+            self.assertIsSubclass(
+                src.family_ties.Martha, src.family_ties.Joe
+            )
+            self.assertIsSubclass(
+                src.family_ties.Martha, src.family_ties.Jane
+            )
+
+
+    # Exceptions seen
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+
+  .. code-block:: shell
+    :caption: terminal
+
+    AssertionError: <class 'src.family_ties.Martha'>
+                    is not a subclass of
+                    <class 'src.family_ties.Jane'>
+
+* I add ``Jane`` as a parent of ``Martha`` in ``src/family_ties/__init__.py``
+
+  .. code-block:: python
+    :caption: person/src/family_ties/__init__.py
+    :lineno-start: 56
+    :emphasize-lines: 1
+
+    class Martha(Joe, Jane):
+
+        def __init__(self):
+            super().__init__('martha')
+
+  the test passes.
+
+  When ``Mary`` has ``Jane`` and ``Joe`` as parents, an :ref:`instance<how to test if something is an instance>` of ``Mary`` has the values that
+
+  - ``Jane`` sets for ``sex`` and ``year_of_birth``.
+  - ``Blow`` sets for ``last_name``.
+
+  When ``Martha`` has ``Joe`` and ``Jane`` as parents, an :ref:`instance<how to test if something is an instance>` of ``Martha`` has the values that
+
+  - ``Jane`` sets for ``sex`` and ``year_of_birth``.
+  - ``Blow`` sets for ``last_name``.
+
+  it looks like the order of the parents does not matter, why?
+
+* I add an :ref:`assertion<what is an assertion?>` for the MRO_ of ``Martha``, in ``tests/family_ties/__init__.py``
+
+  .. code-block:: python
+    :caption: person/tests/person/test_person.py
+    :lineno-start: 141
+    :emphasize-lines: 4-7
+
+            self.assertIsSubclass(
+                src.family_ties.Martha, src.family_ties.Jane
+            )
+            self.assertEqual(
+                src.family_ties.Martha.__mro__,
+                ()
+            )
+
+
+    # Exceptions seen
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+
+  .. code-block:: shell
+    :caption: terminal
+
+    AssertionError: Tuples differ: (
+        <class 'src.family_ties.Martha'>,
+        <class [160 chars]ct'>
+    ) != ()
+
+* I add the expectation
+
+  .. code-block:: python
+    :caption: person/tests/person/test_person.py
+    :lineno-start: 144
+    :emphasize-lines: 4-7
+
+            self.assertEqual(
+                src.family_ties.Martha.__mro__,
+                (
+                    src.family_ties.Martha,
+                    src.family_ties.Joe,
+                    src.family_ties.Blow,
+                    src.family_ties.Jane,
+                    src.family_ties.Doe,
+                    src.family_ties.Person,
+                    object
+                )
+            )
+
+
+    # Exceptions seen
+
+  the test passes.
+
+
 
 * I add the parameters to the :ref:`call<how to call a function with input>` to the `super built-in function`_
 

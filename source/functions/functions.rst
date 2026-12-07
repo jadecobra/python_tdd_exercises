@@ -173,6 +173,7 @@ start the project
 * I add :ref:`the first failing test<test_failure>` to ``test_functions.py``
 
   .. code-block:: python
+    :caption: functions/tests/test_functions.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -310,6 +311,7 @@ start the project
 * I add :ref:`AssertionError<what causes AssertionError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``test_functions.py``
 
   .. code-block:: python
+    :caption: functions/tests/test_functions.py
     :linenos:
     :emphasize-lines: 5-6
     :emphasize-text: AssertionError
@@ -324,6 +326,7 @@ start the project
 * I change :ref:`True<test_what_is_true>` to :ref:`False<test_what_is_false>` in the :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
+    :caption: functions/tests/test_functions.py
     :linenos:
     :emphasize-lines: 2-3
 
@@ -356,6 +359,7 @@ The simplest :ref:`function<what is a function?>` I can make is with the pass_ k
 * I change ``test_failure`` to :ref:`test_making_a_function_w_pass`
 
   .. code-block:: python
+    :caption: functions/tests/test_functions.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -378,7 +382,7 @@ The simplest :ref:`function<what is a function?>` I can make is with the pass_ k
 * I add :ref:`NameError<test_catching_name_error>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 5
     :emphasize-lines: 3
     :emphasize-text: NameError
@@ -433,6 +437,7 @@ the test passes.
 * I add an :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
+    :caption: functions/tests/test_functions.py
     :linenos:
     :emphasize-lines: 4
 
@@ -463,6 +468,7 @@ the test passes.
 * I change the :ref:`assertion<what is an assertion?>` to make the statement :ref:`True<test_what_is_true>`
 
   .. code-block:: python
+    :caption: functions/tests/test_functions.py
     :linenos:
     :emphasize-lines: 4-5
 
@@ -506,6 +512,7 @@ A call to a :ref:`function<what is a function?>` gets the output of the :ref:`fu
 * I add parentheses to the :ref:`assertion<what is an assertion?>` to :ref:`call<how to call a function>` ``w_pass`` inside :ref:`test_making_a_function_w_pass`
 
   .. code-block:: python
+    :caption: functions/tests/test_functions.py
     :linenos:
     :emphasize-lines: 6
 
@@ -539,7 +546,7 @@ A call to a :ref:`function<what is a function?>` gets the output of the :ref:`fu
 * I add :ref:`TypeError<what causes TypeError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 9
     :emphasize-lines: 4
     :emphasize-text: TypeError
@@ -560,6 +567,7 @@ A call to a :ref:`function<what is a function?>` gets the output of the :ref:`fu
 * I use the def_ and pass_ keywords to make ``w_pass`` the simplest :ref:`function<what is a function?>` I can make
 
   .. code-block:: python
+    :caption: functions/tests/test_functions.py
     :linenos:
     :emphasize-lines: 3, 6-7
 
@@ -600,6 +608,7 @@ A call to a :ref:`function<what is a function?>` gets the output of the :ref:`fu
 * I remove the commented lines
 
   .. code-block:: python
+    :caption: functions/tests/test_functions.py
     :linenos:
 
     def test_making_a_function_w_pass():
@@ -654,6 +663,7 @@ I can also make a function with a `return statement`_.
 * I add a new test with ``w_return``
 
   .. code-block:: python
+    :caption: functions/tests/test_functions.py
     :linenos:
     :emphasize-lines: 8-9
 
@@ -713,7 +723,7 @@ the test passes.
 * I add an :ref:`assertion<what is an assertion?>` for ``w_return``
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 8
     :emphasize-lines: 4
 
@@ -744,7 +754,7 @@ the test passes.
 * I change the :ref:`assertion<what is an assertion?>` to make the statement :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 8
     :emphasize-lines: 4-5
 
@@ -762,7 +772,7 @@ the test passes.
 * I add parentheses to :ref:`call<how to call a function>` ``w_return`` inside :ref:`test_making_a_function_w_return`
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 8
     :emphasize-lines: 6
 
@@ -796,7 +806,7 @@ the test passes.
 * I use the def_ and pass_ keywords to change ``w_return`` to the simplest :ref:`function<what is a function?>` I can make
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 8
     :emphasize-lines: 3, 6-7
 
@@ -840,7 +850,7 @@ functions_ are made with
 * I change pass_ to a `return statement`_ with the return_ keyword
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 8
     :emphasize-lines: 7-8
 
@@ -872,6 +882,7 @@ functions_ are made with
 * I remove the commented lines
 
   .. code-block:: python
+    :caption: functions/tests/test_functions.py
     :linenos:
 
     def test_making_a_function_w_pass():
@@ -945,7 +956,7 @@ I can make a :ref:`function<what is a function?>` with a `return statement`_ tha
 * I add a test with ``w_return_none``
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 8
     :emphasize-lines: 8-9
 
@@ -1005,7 +1016,7 @@ the test passes.
 * I add an :ref:`assertion<what is an assertion?>` for ``w_return_none``
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 15
     :emphasize-lines: 4
 
@@ -1036,7 +1047,7 @@ the test passes.
 * I change the :ref:`assertion<what is an assertion?>` to make the statement :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 15
     :emphasize-lines: 4-5
 
@@ -1054,7 +1065,7 @@ the test passes.
 * I add parentheses to :ref:`call<how to call a function>` ``w_return_none`` inside :ref:`test_making_a_function_w_return_none`
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 15
     :emphasize-lines: 6
 
@@ -1088,7 +1099,7 @@ the test passes.
 * I change ``w_return_none`` to a :ref:`function<what is a function?>` with the def_ and return_ keywords
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 15
     :emphasize-lines: 3, 6-7
 
@@ -1110,7 +1121,7 @@ the test passes.
 * I add :ref:`None<what is None?>` to the `return statement`_ of ``w_return_none``
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 15
     :emphasize-lines: 7-8
 
@@ -1133,7 +1144,7 @@ the test passes.
 * I change :ref:`None<what is None?>` to ``'something'``
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 15
     :emphasize-lines: 8-9
     :emphasize-text: something
@@ -1180,7 +1191,7 @@ the test passes.
 * I undo the change
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 15
     :emphasize-lines: 8-9
 
@@ -1212,7 +1223,7 @@ the test passes.
 * I remove the commented lines
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 8
 
     def test_making_a_function_w_return():
@@ -1286,7 +1297,7 @@ The `return statement`_ is the last thing to run in a :ref:`function<what is a f
 * I add a test to ``test_functions.py``
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 15
     :emphasize-lines: 8-9
 
@@ -1347,7 +1358,7 @@ the test passes.
 * I add an :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 22
     :emphasize-lines: 4
 
@@ -1379,7 +1390,7 @@ the test passes.
 * I change the :ref:`assertion<what is an assertion?>` to make the statement :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 22
     :emphasize-lines: 4-5
 
@@ -1397,7 +1408,7 @@ the test passes.
 * I add parentheses to :ref:`call<how to call a function>` ``return_leaves_the_function`` inside :ref:`test_what_happens_after_functions_return`
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 22
     :emphasize-lines: 6
 
@@ -1431,7 +1442,7 @@ the test passes.
 * I change ``return_leaves_the_function`` to a :ref:`function<what is a function?>` with the def_ and return_ keywords
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 22
     :emphasize-lines: 3, 6-7
 
@@ -1453,7 +1464,7 @@ the test passes.
 * I add a `return statement`_
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 22
     :emphasize-lines: 7
 
@@ -1502,7 +1513,7 @@ the test passes.
 * I move ``return None``, to make it the first `return statement`_
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 22
     :emphasize-lines: 7-8
 
@@ -1525,7 +1536,7 @@ the test passes.
 * I change the second `return statement`_ as a reminder
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 22
     :emphasize-lines: 8-9
 
@@ -1549,7 +1560,7 @@ the test passes.
 * I remove the commented lines
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 15
 
     def test_making_a_function_w_return_none():
@@ -1601,7 +1612,7 @@ There are :ref:`functions<what is a function?>` that always return the same thin
 * I add a test
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 22
     :emphasize-lines: 9-10
 
@@ -1662,7 +1673,7 @@ the test passes.
 * I add an :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 30
     :emphasize-lines: 4
 
@@ -1694,7 +1705,7 @@ the test passes.
 * I change the :ref:`assertion<what is an assertion?>` to make the statement :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 30
     :emphasize-lines: 4-5
 
@@ -1712,7 +1723,7 @@ the test passes.
 * I add parentheses to :ref:`call<how to call a function>` ``constant``
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 30
     :emphasize-lines: 6
 
@@ -1746,7 +1757,7 @@ the test passes.
 * I change ``constant`` to a :ref:`function<what is a function?>` with the def_ and return_ keywords
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 30
     :emphasize-lines: 3, 6-7
 
@@ -1774,7 +1785,7 @@ the test passes.
 * I change the `return statement`_
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 30
     :emphasize-lines: 7-8
 
@@ -1802,7 +1813,7 @@ the test passes.
 * I change the :ref:`assertion<what is an assertion?>` to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 30
     :emphasize-lines: 10-11
 
@@ -1832,7 +1843,7 @@ the test passes.
 * I remove the commented lines
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :lineno-start: 22
 
     def test_what_happens_after_functions_return():
