@@ -2226,7 +2226,6 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
     :lineno-start: 17
     :emphasize-lines: 9-10
 
-
     # def optional_arguments():
     # def optional_arguments(argument):
     # def optional_arguments(argument, argument_b):

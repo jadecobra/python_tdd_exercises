@@ -3685,110 +3685,50 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 
     AssertionError: 'blue' != 'green'
 
-* I change the expectation of the :ref:`assertion<what is an assertion?>` for ``mary.eye_color`` in :ref:`test_objects_w_more_than_one_parent` in ``tests/test_family_ties.py``
+* I change the expectation of the :ref:`assertion<what is an assertion?>` for ``martha.eye_color`` in :ref:`test_objects_w_more_than_one_parent` in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 67
-    :emphasize-lines: 7-8
+    :lineno-start: 137
+    :emphasize-lines: 4
 
-            # mary = src.family_ties.Jane('mary')
-            mary = src.family_ties.Mary()
-            self.assertEqual(mary.first_name, 'mary')
-            # self.assertEqual(mary.last_name, mary.first_name)
-            # self.assertEqual(mary.last_name, jane.last_name)
-            self.assertEqual(mary.last_name, joe.last_name)
-            # self.assertEqual(mary.eye_color, jane.eye_color)
-            self.assertEqual(mary.eye_color, joe.eye_color)
-            # self.assertNotIsSubclass(
+            martha = src.family_ties.Martha()
+            self.assertEqual(martha.first_name, 'martha')
+            self.assertEqual(martha.last_name, joe.last_name)
+            self.assertEqual(martha.eye_color, joe.eye_color)
             self.assertIsSubclass(
-                src.family_ties.Mary, src.family_ties.Jane
-            )
-            self.assertIsSubclass(
-                src.family_ties.Mary, src.family_ties.Joe
+                src.family_ties.Martha, src.family_ties.Joe
             )
 
-
-    # Exceptions seen
-
-  the test passes because this happens when ``mary = src.family_ties.Mary()`` runs
-
-  .. code-block:: python
-
-    mary = src.family_ties.Mary()
-           Mary.__init__()
-               super().__init__('mary')
-           Joe.__init__('mary')
-               super().__init__(first_name)
-               self.eye_color = 'blue'
-           Blow.__init__('mary')
-               self.first_name = 'mary'
-               self.last_name = 'blow'
+  the test passes.
 
   The order of the parents matters.
 
   - If the order is ``(Jane, Joe)`` then :ref:`instances<how to test if something is an instance>`  of ``Mary`` get the ``eye_color`` :ref:`attribute<what is an object attribute?>` of ``Jane``.
-  - If the order is ``(Joe, Jane)`` then
-
-    * :ref:`instances<how to test if something is an instance>`  of ``Mary`` get the ``eye_color`` :ref:`attribute<what is an object attribute?>` of ``Joe``
-    * the  :ref:`__init__ method<the constructor method>` of ``Jane`` does not get called
-
-
-* I remove the commented lines from ``Joe`` and ``Mary`` in ``src/family_ties/__init__.py``
-
-  .. code-block:: python
-    :caption: person/src/family_ties/__init__.py
-    :lineno-start: 23
-
-    class Jane(Doe):
-
-        def __init__(self, first_name='jane'):
-            super().__init__(first_name)
-            self.eye_color = 'green'
-
-
-    class Joe(Blow):
-
-        def __init__(self, first_name='joe'):
-            super().__init__(first_name)
-            self.eye_color = 'blue'
-
-
-    class Mary(Joe, Jane):
-
-        def __init__(self):
-            super().__init__('mary')
+  - If the order is ``(Joe, Jane)`` then :ref:`instances<how to test if something is an instance>` of ``Martha`` get the ``eye_color`` :ref:`attribute<what is an object attribute?>` of ``Joe``.
+  - If the order of the parents matters, why do :ref:`instances<how to test if something is an instance>` of ``Martha`` and ``Mary`` both :ref:`inherit<what is an object>` the value of the ``last_name`` of ``Joe`` which comes from ``Blow``?
 
 ----
 
-* I add ``john`` to :ref:`test_objects_w_more_than_one_parent` in ``tests/test_family_ties.py``
+* I add ``john``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 67
-    :emphasize-lines: 17-18
+    :lineno-start: 106
+    :emphasize-lines: 9-10
 
-            # mary = src.family_ties.Jane('mary')
-            mary = src.family_ties.Mary()
-            self.assertEqual(mary.first_name, 'mary')
-            # self.assertEqual(mary.last_name, mary.first_name)
-            # self.assertEqual(mary.last_name, jane.last_name)
-            self.assertEqual(mary.last_name, joe.last_name)
-            # self.assertEqual(mary.eye_color, jane.eye_color)
-            self.assertEqual(mary.eye_color, joe.eye_color)
-            # self.assertNotIsSubclass(
+            jane = src.family_ties.Jane()
+            self.assertEqual(jane.first_name, 'jane')
+            self.assertEqual(jane.last_name, 'doe')
+            self.assertEqual(jane.eye_color, 'green')
             self.assertIsSubclass(
-                src.family_ties.Mary, src.family_ties.Jane
-            )
-            self.assertIsSubclass(
-                src.family_ties.Mary, src.family_ties.Joe
+                src.family_ties.Jane, src.family_ties.Doe
             )
 
             john = src.family_ties.John()
             self.assertEqual(john.first_name, 'john')
 
-
-    # Exceptions seen
+            mary = src.family_ties.Mary()
 
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
@@ -3802,13 +3742,13 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 
   .. code-block:: python
     :caption: person/src/family_ties/__init__.py
-    :lineno-start: 37
+    :lineno-start: 58
     :emphasize-lines: 7
 
-    class Mary(Joe, Jane):
+    class Martha(Joe, Jane):
 
         def __init__(self):
-            super().__init__('mary')
+            super().__init__('martha')
 
 
     class John(src.person.Person): pass
@@ -3818,26 +3758,17 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
   .. code-block:: python
     :caption: terminal
 
-    TypeError: Person.__init__() missing 1
-               required positional argument: 'first_name'
+    TypeError: Person.__init__() missing
+               3 required positional arguments:
+               'first_name', 'last_name', and 'sex'
 
-  because this happens when ``john = src.family_ties.John()`` runs
-
-  .. code-block:: python
-
-    john = src.family_ties.John()
-           Person.__init__()
-
-  which raises :ref:`TypeError<what causes TypeError?>` since the :ref:`__init__ method<the constructor method>` of :ref:`Person<add Person object>` takes two :ref:`positional arguments<test_positional_arguments>` (``self`` and ``first_name``) and it got called with one (``self``)
-
-* I add the :ref:`__init__ method<the constructor method>` to ``John`` in ``src/family_ties/__init__.py``
+* I add the :ref:`__init__ method<the constructor method>` to ``John``
 
   .. code-block:: python
     :caption: person/src/family_ties/__init__.py
-    :lineno-start: 43
-    :emphasize-lines: 1-2, 4-5
+    :lineno-start: 64
+    :emphasize-lines: 1, 3-4
 
-    # class John(src.person.Person): pass
     class John(src.person.Person):
 
         def __init__(self):
@@ -3845,11 +3776,11 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 
   the test passes.
 
-* I add an :ref:`assertion<what is an assertion?>` to make sure that ``John`` is a :ref:`child (subclass)<how to test if something is a subclass>` of ``Smith``
+* I add an :ref:`assertion<what is an assertion?>` to make sure that ``John`` is a :ref:`child (subclass)<how to test if something is a subclass>` of ``Smith``, in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 83
+    :lineno-start: 114
     :emphasize-lines: 3-5
 
             john = src.family_ties.John()
@@ -3858,8 +3789,7 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
                 src.family_ties.John, src.family_ties.Smith
             )
 
-
-    # Exceptions seen
+            mary = src.family_ties.Mary()
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
@@ -3870,17 +3800,15 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
         <class 'src.family_ties.John'> is
         a subclass of <class 'src.family_ties.Smith'>
 
-  no cheating this time.
+  I will not cheat this time by just typing the value for ``last_name``.
 
 * I change the parent of ``John`` to ``Smith`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
     :caption: person/src/family_ties/__init__.py
-    :lineno-start: 43
-    :emphasize-lines: 2-3
+    :lineno-start: 64
+    :emphasize-lines: 1
 
-    # class John(src.person.Person): pass
-    # class John(src.person.Person):
     class John(Smith):
 
         def __init__(self):
@@ -3892,7 +3820,7 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 83
+    :lineno-start: 114
     :emphasize-lines: 3
 
             john = src.family_ties.John()
@@ -3902,27 +3830,22 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
                 src.family_ties.John, src.family_ties.Smith
             )
 
-
-    # Exceptions seen
-
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
     :caption: terminal
 
-    AttributeError:
-        'John' object has no attribute 'last_name'.
-        Did you mean: 'first_name'?
+    AttributeError: 'John' object
+                    has no attribute 'last_name'.
+                    Did you mean: 'first_name'?
 
-* I add an :ref:`object attribute<what is an object attribute?>` for ``last_name`` to ``John`` in ``src/family_ties/__init__.py``
+* I add an :ref:`instance attribute<what is an object attribute?>` for ``last_name`` to ``John`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
     :caption: person/src/family_ties/__init__.py
-    :lineno-start: 43
-    :emphasize-lines: 7
+    :lineno-start: 64
+    :emphasize-lines: 5
 
-    # class John(src.person.Person): pass
-    # class John(src.person.Person):
     class John(Smith):
 
         def __init__(self):
@@ -3938,32 +3861,28 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 43
-    :emphasize-lines: 6-8
+    :lineno-start: 64
+    :emphasize-lines: 4
 
-    # class John(src.person.Person): pass
-    # class John(src.person.Person):
     class John(Smith):
 
         def __init__(self):
             super().__init__('john')
-            # self.first_name = 'john'
-            # self.last_name = 'smith'
 
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
     :caption: terminal
 
-    AttributeError:
-        'John' object has no attribute 'first_name'.
-        Did you mean: 'last_name'?
+    AttributeError: 'John' object
+                    has no attribute 'first_name'.
+                    Did you mean: 'last_name'?
 
 * I add the ``first_name`` :ref:`attribute<what is an object attribute?>` to ``Smith``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 17
+    :lineno-start: 24
     :emphasize-lines: 4
 
     class Smith(src.person.Person):
@@ -3972,48 +3891,26 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
             self.first_name = first_name
             self.last_name = 'smith'
 
-  the test passes because this happens when ``john = src.family_ties.John()`` runs
-
-  .. code-block:: python
-
-    john = src.family_ties.John()
-           John.__init__()
-               super().__init__('john')
-           Smith.__init__('john')
-               self.first_name = 'john'
-               self.last_name = 'smith'
-
-* I remove the commented lines from ``John``
-
-  .. code-block:: python
-    :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 38
-
-    class Mary(Joe, Jane):
-
-        def __init__(self):
-            super().__init__('mary')
-
-
-    class John(Smith):
-
-        def __init__(self):
-            super().__init__('john')
-
 ----
 
 * I add ``lil``, an :ref:`instance<how to test if something is an instance>` of a :ref:`child (subclass)<how to test if something is a subclass>` of ``John`` to :ref:`test_objects_w_more_than_one_parent` in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 83
-    :emphasize-lines: 8-11
+    :lineno-start: 154
+    :emphasize-lines: 14-17
 
-            john = src.family_ties.John()
-            self.assertEqual(john.first_name, 'john')
-            self.assertEqual(john.last_name, 'smith')
-            self.assertIsSubclass(
-                src.family_ties.John, src.family_ties.Smith
+            self.assertEqual(
+                src.family_ties.Martha.__mro__,
+                (
+                    src.family_ties.Martha,
+                    src.family_ties.Joe,
+                    src.family_ties.Blow,
+                    src.family_ties.Jane,
+                    src.family_ties.Doe,
+                    src.person.Person,
+                    object,
+                )
             )
 
             lil = src.family_ties.Lil()
@@ -4029,13 +3926,14 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
   .. code-block:: python
     :caption: terminal
 
-    AttributeError: module 'src.family_ties' has no attribute 'Lil'
+    AttributeError: module 'src.family_ties'
+                    has no attribute 'Lil'
 
 * I add an :ref:`object definition<how to make an object>` for ``Lil`` to ``src/family_ties/__init__.py``
 
   .. code-block:: python
     :caption: person/src/family_ties/__init__.py
-    :lineno-start: 44
+    :lineno-start: 65
     :emphasize-lines: 7
 
     class John(Smith):
@@ -4048,11 +3946,11 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 
   the test passes.
 
-* I add an :ref:`assertion<what is an assertion?>` to test ``John`` and ``Mary`` as parents of ``Lil``?
+* I add an :ref:`assertion<what is an assertion?>` for ``Mary`` as a parent of ``Lil``, in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 90
+    :lineno-start: 167
     :emphasize-lines: 5-7
 
             lil = src.family_ties.Lil()
@@ -4074,33 +3972,90 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
     AssertionError: <class 'src.family_ties.Lil'> is not
                     a subclass of <class 'src.family_ties.Mary'>
 
-* I add ``Mary`` as a parent to ``Lil`` in ``src/family_ties/__init__.py``
+* I add ``Mary`` as a parent of ``Lil`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
     :caption: person/src/family_ties/__init__.py
-    :lineno-start: 50
+    :lineno-start: 71
     :emphasize-lines: 1-2
 
-    # class Lil(John): pass
     class Lil(John, Mary): pass
 
   the test passes.
 
-* I add an :ref:`assertion<what is an assertion?>` for the ``first_name`` :ref:`attribute<what is an object attribute?>` of ``lil`` in ``tests/test_family_ties.py``
+* I add an :ref:`assertion<what is an assertion?>` for the `Method Resolution Order`_ of ``Lil``, in ``tests/test_family_ties.py``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 90
-    :emphasize-lines: 2
+    :lineno-start: 167
+    :emphasize-lines: 8-11
 
             lil = src.family_ties.Lil()
-            self.assertEqual(lil.first_name, 'lil')
             self.assertIsSubclass(
                 src.family_ties.Lil, src.family_ties.John
             )
             self.assertIsSubclass(
                 src.family_ties.Lil, src.family_ties.Mary
             )
+            self.assertEqual(
+                src.family_ties.Lil.__mro__,
+                ()
+            )
+
+
+    # Exceptions seen
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+
+  .. code-block:: shell
+    :caption: terminal
+
+    AssertionError: Tuples differ: (
+        <class 'src.family_ties.Lil'>,
+        <class 'sr[254 chars]ct'>
+    ) != ()
+
+* I change the expectation to match
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 174
+    :emphasize-lines: 3-14
+
+            self.assertEqual(
+                src.family_ties.Lil.__mro__,
+                (
+                    src.family_ties.Lil,
+                    src.family_ties.John,
+                    src.family_ties.Smith,
+                    src.family_ties.Mary,
+                    src.family_ties.Jane,
+                    src.family_ties.Doe,
+                    src.family_ties.Joe,
+                    src.family_ties.Blow,
+                    src.person.Person,
+                    object,
+                )
+            )
+
+
+    # Exceptions seen
+
+  the test passes.
+
+* I add an :ref:`assertion<what is an assertion?>` for the ``first_name`` :ref:`attribute<what is an object attribute?>` of ``lil``
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 184
+    :emphasize-lines: 6
+
+                    src.family_ties.Blow,
+                    src.person.Person,
+                    object,
+                )
+            )
+            self.assertEqual(lil.first_name, 'lil')
 
 
     # Exceptions seen
@@ -4112,28 +4067,13 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 
     AssertionError: 'john' != 'lil'
 
-  because this happens when ``lil = src.family_ties.Lil()`` runs
-
-  .. code-block:: python
-
-    lil = src.family_ties.Lil()
-          Lil # has no __init__
-          # call the parent of Lil (John)
-          John.__init__()
-              super().__init__('john')
-          Smith.__init__('john')
-              self.first_name = 'john'
-              self.last_name = 'smith'
-
-* I add the :ref:`__init__ method<the constructor method>` with a value for the ``first_name`` :ref:`attribute<what is an object attribute?>` into ``Lil`` in ``src/family_ties/__init__.py``
+* I add the :ref:`__init__ method<the constructor method>` with a value for the ``first_name`` :ref:`attribute<what is an object attribute?>` of ``Lil`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
     :caption: person/src/family_ties/__init__.py
-    :lineno-start: 50
-    :emphasize-lines: 2-3, 5-6
+    :lineno-start: 71
+    :emphasize-lines: 4
 
-    # class Lil(John): pass
-    # class Lil(John, Mary): pass
     class Lil(John, Mary):
 
         def __init__(self):
@@ -4145,18 +4085,11 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 90
-    :emphasize-lines: 3
+    :lineno-start: 189
+    :emphasize-lines: 2
 
-            lil = src.family_ties.Lil()
             self.assertEqual(lil.first_name, 'lil')
             self.assertEqual(lil.last_name, john.last_name)
-            self.assertIsSubclass(
-                src.family_ties.Lil, src.family_ties.John
-            )
-            self.assertIsSubclass(
-                src.family_ties.Lil, src.family_ties.Mary
-            )
 
 
     # Exceptions seen
@@ -4166,19 +4099,17 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
   .. code-block:: shell
     :caption: terminal
 
-    AttributeError:
-        'Lil' object has no attribute 'last_name'.
-        Did you mean: 'first_name'?
+    AttributeError: 'Lil' object
+                    has no attribute 'last_name'.
+                    Did you mean: 'first_name'?
 
 * I add a value for ``last_name`` to ``Lil`` in ``src/family_ties/__init__.py``
 
   .. code-block:: python
     :caption: person/src/family_ties/__init__.py
-    :lineno-start: 50
-    :emphasize-lines: 7
+    :lineno-start: 71
+    :emphasize-lines: 5
 
-    # class Lil(John): pass
-    # class Lil(John, Mary): pass
     class Lil(John, Mary):
 
         def __init__(self):
@@ -4190,18 +4121,14 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 * I add a :ref:`call<how to call a function with input>` to the `super built-in function`_ to remove the repetition
 
   .. code-block:: python
-    :caption: family_ties/tests/test_family_ties.py
+    :caption: person/src/family_ties/__init__.py
     :lineno-start: 50
     :emphasize-lines: 6-8
 
-    # class Lil(John): pass
-    # class Lil(John, Mary): pass
     class Lil(John, Mary):
 
         def __init__(self):
             super().__init__('lil')
-            # self.first_name = 'lil'
-            # self.last_name = 'smith'
 
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
@@ -4211,53 +4138,28 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
     TypeError: John.__init__() takes 1
                positional argument but 2 were given
 
-  because this happens when ``lil = src.family_ties.Lil()`` runs
-
-  .. code-block:: python
-
-    lil = src.family_ties.Lil()
-          Lil.__init__()
-              super().__init__('lil')
-          John.__init__('lil')
-
-  which raises :ref:`TypeError<what causes TypeError?>` since the :ref:`__init__ method<the constructor method>` of ``John`` takes one :ref:`positional argument<test_positional_arguments>` (``self``) and it was :ref:`called<how to call a function with input>` with two (``self`` and ``lil``)
+  because the :ref:`__init__ method<the constructor method>` of ``John`` takes one :ref:`positional argument<test_positional_arguments>` (``self``) and it was :ref:`called<how to call a function with input>` with two (``self`` and ``'lil'``)
 
 * I change the :ref:`__init__ method<the constructor method>` in ``John`` to take in a parameter for ``first_name`` with a :ref:`default value<test_optional_arguments>` to make it optional
 
   .. code-block:: python
-    :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 44
-    :emphasize-lines: 3-6
+    :caption: person/src/family_ties/__init__.py
+    :lineno-start: 65
+    :emphasize-lines: 3-4
 
     class John(Smith):
 
-        # def __init__(self):
         def __init__(self, first_name='john'):
-            # super().__init__('john')
             super().__init__(first_name)
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>`
 
-  .. code-block:: python
-    :caption: terminal
+    class Lil(John, Mary):
 
-    AssertionError: 'smith' != 'blow'
+  the test passes.
 
-  because this happens when ``lil = src.family_ties.Lil()`` runs
+* I add an :ref:`assertion<what is an assertion?>` for the value of the ``eye_color`` :ref:`attribute<what is an object attribute?>` of ``lil``
 
-  .. code-block:: python
 
-    lil = src.family_ties.Lil()
-          Lil.__init__()
-              super().__init__('lil')
-          John.__init__('lil')
-              super().__init__(first_name)
-          Smith.__init__('lil')
-              super().__init__(first_name)
-              self.first_name = first_name
-              self.last_name = last_name
-
-  the :ref:`__init__ method<the constructor method>` of ``Mary`` did not get called.
 
 * I add a :ref:`call<how to call a function with input>` to the `super built-in function`_ in ``Smith``
 
