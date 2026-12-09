@@ -222,7 +222,7 @@ start the project
         :caption: terminal
         :emphasize-lines: 1
 
-        echo "watchdog=6.0.0" >> requirements.txt
+        echo "watchdog==6.0.0" >> requirements.txt
 
       the terminal_ goes back to the command line.
 
@@ -251,7 +251,7 @@ start the project
         :caption: terminal
         :emphasize-lines: 1
 
-        "watchdog=6.0.0" >> requirements.txt
+        "watchdog==6.0.0" >> requirements.txt
 
 * I use uv_ to install `pytest-watcher`_ with the requirements file_
 
