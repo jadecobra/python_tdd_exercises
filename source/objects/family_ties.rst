@@ -4735,18 +4735,29 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 
   the test passes.
 
+
   The order of the parent matters
 
   When an :ref:`object<what is an object?>` has ``Jane, Joe`` as parents, its :ref:`instances<how to test if something is an instance>` have the values that
 
   - ``Jane`` sets for ``eye_color``. Why not the value set by ``Joe`` for ``eye_color``?
-  - ``Blow``66 sets for ``last_name`` because of ``Joe``.
+  - ``Blow`` sets for ``last_name`` because of ``Joe``.
 
   When an :ref:`object<what is an object?>` has ``Joe, Jane`` as parents, its :ref:`instance<how to test if something is an instance>` have the values that
 
   - ``Joe`` sets for ``eye_color``. Why not the value set by ``Jane`` for ``eye_color``?
-  - ``Doe`` sets for ``last_name``.
+  - ``Doe`` sets for ``last_name`` because of ``Jane``.
 
+  When an :ref:`object<what is an object?>` has ``John, Mary`` as parents, its :ref:`instance<how to test if something is an instance>` have the values that ``Smith`` sets for ``last_name`` because of ``John``. What value does it get for the ``eye_color`` :ref:`attribute?<what is an object attribute?>`
+
+  When an :ref:`object<what is an object?>` has ``Mary, John`` as parents, its :ref:`instance<how to test if something is an instance>` have the values that ``Smith`` sets for ``last_name`` because of ``John``. Why does it not get the value for the ``last_name`` :ref:`attribute<what is an object attribute?>` of ``Doe`` through ``Jane``? What value does it get for the ``eye_color`` :ref:`attribute?<what is an object attribute?>`
+
+* I remove the comment from the :ref:`assertion<what is an assertion?>` for the value of the ``eye_color`` :ref:`attribute<what is an object attribute?>` of ``lil``, in ``tests/test_family_ties.py``
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 189
+    :emphasize-lines: 3
 
 
 
