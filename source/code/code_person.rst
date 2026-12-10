@@ -809,3 +809,137 @@ These are the changes I have by the end of :ref:`test person with dictionaries`
   :language: python
   :lineno-start: 151
   :lines: 151-164
+
+----
+
+*********************************************************************************
+family ties: tests and solutions
+*********************************************************************************
+
+=================================================================================
+family ties: tests
+=================================================================================
+
+----
+
+The code in ``person/tests/test_family_ties.py`` after :ref:`family ties`
+
+.. literalinclude:: person/tests/test_family_ties.py
+  :caption: person/tests/test_family_ties.py
+  :language: python
+  :linenos:
+  :lines: 1-5
+
+.. literalinclude:: person/tests/test_family_ties.py
+  :caption: person/tests/test_family_ties.py
+  :language: python
+  :lineno-start: 7
+  :lines: 7-33
+
+.. literalinclude:: person/tests/test_family_ties.py
+  :caption: person/tests/test_family_ties.py
+  :language: python
+  :lineno-start: 35
+  :lines: 35-96
+
+.. literalinclude:: person/tests/test_family_ties.py
+  :caption: person/tests/test_family_ties.py
+  :language: python
+  :lineno-start: 98
+  :lines: 98-105
+
+.. literalinclude:: person/tests/test_family_ties.py
+  :caption: person/tests/test_family_ties.py
+  :language: python
+  :lineno-start: 107
+  :lines: 107-113
+
+.. literalinclude:: person/tests/test_family_ties.py
+  :caption: person/tests/test_family_ties.py
+  :language: python
+  :lineno-start: 115
+  :lines: 115-121
+
+.. literalinclude:: person/tests/test_family_ties.py
+  :caption: person/tests/test_family_ties.py
+  :language: python
+  :lineno-start: 123
+  :lines: 123-144
+
+.. literalinclude:: person/tests/test_family_ties.py
+  :caption: person/tests/test_family_ties.py
+  :language: python
+  :lineno-start: 146
+  :lines: 146-167
+
+.. literalinclude:: person/tests/test_family_ties.py
+  :caption: person/tests/test_family_ties.py
+  :language: python
+  :lineno-start: 169
+  :lines: 169-193
+
+.. literalinclude:: person/tests/test_family_ties.py
+  :caption: person/tests/test_family_ties.py
+  :language: python
+  :lineno-start: 195
+  :lines: 195-228
+
+----
+
+=================================================================================
+family ties: solutions
+=================================================================================
+
+----
+
+The code in ``person/src/family_ties/__init__.py`` after :ref:`family ties`
+
+.. literalinclude:: person/src/family_ties/__init__.py
+  :caption: person/src/family_ties/__init__.py
+  :language: python
+  :linenos:
+  :lines: 1-14
+
+.. literalinclude:: person/src/family_ties/__init__.py
+  :caption: person/src/family_ties/__init__.py
+  :language: python
+  :lineno-start: 17
+  :lines: 17-27
+
+.. literalinclude:: person/src/family_ties/__init__.py
+  :caption: person/src/family_ties/__init__.py
+  :language: python
+  :lineno-start: 30
+  :lines: 30-37
+
+.. literalinclude:: person/src/family_ties/__init__.py
+  :caption: person/src/family_ties/__init__.py
+  :language: python
+  :lineno-start: 40
+  :lines: 40-52
+
+.. literalinclude:: person/src/family_ties/__init__.py
+  :caption: person/src/family_ties/__init__.py
+  :language: python
+  :lineno-start: 55
+  :lines: 55-63
+
+.. literalinclude:: person/src/family_ties/__init__.py
+  :caption: person/src/family_ties/__init__.py
+  :language: python
+  :lineno-start: 66
+  :lines: 66-73
+
+.. literalinclude:: person/src/family_ties/__init__.py
+  :caption: person/src/family_ties/__init__.py
+  :language: python
+  :lineno-start: 76
+  :lines: 76-89
+
+.. literalinclude:: person/src/family_ties/__init__.py
+  :caption: person/src/family_ties/__init__.py
+  :language: python
+  :lineno-start: 92
+  :lines: 92-101
+
+----
