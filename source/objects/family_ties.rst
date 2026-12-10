@@ -4735,22 +4735,23 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 
   the test passes.
 
+----
 
-  The order of the parent matters
+The order of the parent matters
 
-  When an :ref:`object<what is an object?>` has ``Jane, Joe`` as parents, its :ref:`instances<how to test if something is an instance>` have the values that
+When an :ref:`object<what is an object?>` has ``Jane, Joe`` as parents, its :ref:`instances<how to test if something is an instance>` have the values that
 
-  - ``Jane`` sets for ``eye_color``. Why not the value set by ``Joe`` for ``eye_color``?
-  - ``Blow`` sets for ``last_name`` because of ``Joe``.
+- ``Blow`` sets for ``last_name`` because of ``Joe``.
+- ``Jane`` sets for ``eye_color``. Why not the value set by ``Joe`` for ``eye_color``?
 
-  When an :ref:`object<what is an object?>` has ``Joe, Jane`` as parents, its :ref:`instance<how to test if something is an instance>` have the values that
+When an :ref:`object<what is an object?>` has ``Joe, Jane`` as parents, its :ref:`instance<how to test if something is an instance>` have the values that
 
-  - ``Joe`` sets for ``eye_color``. Why not the value set by ``Jane`` for ``eye_color``?
-  - ``Doe`` sets for ``last_name`` because of ``Jane``.
+- ``Doe`` sets for ``last_name`` because of ``Jane``.
+- ``Joe`` sets for ``eye_color``. Why not the value set by ``Jane`` for ``eye_color``?
 
-  When an :ref:`object<what is an object?>` has ``John, Mary`` as parents, its :ref:`instance<how to test if something is an instance>` have the values that ``Smith`` sets for ``last_name`` because of ``John``. What value does it get for the ``eye_color`` :ref:`attribute?<what is an object attribute?>`
+When an :ref:`object<what is an object?>` has ``John, Mary`` as parents, its :ref:`instance<how to test if something is an instance>` have the values that ``Smith`` sets for ``last_name`` because of ``John``. What value does it get for the ``eye_color`` :ref:`attribute?<what is an object attribute?>`
 
-  When an :ref:`object<what is an object?>` has ``Mary, John`` as parents, its :ref:`instance<how to test if something is an instance>` have the values that ``Smith`` sets for ``last_name`` because of ``John``. Why does it not get the value for the ``last_name`` :ref:`attribute<what is an object attribute?>` of ``Doe`` through ``Jane``? What value does it get for the ``eye_color`` :ref:`attribute?<what is an object attribute?>`
+When an :ref:`object<what is an object?>` has ``Mary, John`` as parents, its :ref:`instance<how to test if something is an instance>` have the values that ``Smith`` sets for ``last_name`` because of ``John``. Why does it not get the value for the ``last_name`` :ref:`attribute<what is an object attribute?>` of ``Doe`` through ``Jane``? What value does it get for the ``eye_color`` :ref:`attribute?<what is an object attribute?>`
 
 * I remove the comment from the :ref:`assertion<what is an assertion?>` for the value of the ``eye_color`` :ref:`attribute<what is an object attribute?>` of ``lil``, in ``tests/test_family_ties.py``
 
@@ -4759,148 +4760,345 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
     :lineno-start: 189
     :emphasize-lines: 3
 
+            self.assertEqual(lil.first_name, 'lil')
+            self.assertEqual(lil.last_name, john.last_name)
+            self.assertEqual(lil.eye_color, 'brown')
 
-
-* I add an :ref:`assertion<what is an assertion?>` for the value of the ``eye_color`` :ref:`attribute<what is an object attribute?>` of ``big``, in ``tests/test_family_ties.py``
-
-  .. code-block:: python
-    :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 189
-    :emphasize-lines: 3
-
-            self.assertEqual(big.first_name, 'big')
-            self.assertEqual(big.last_name, john.last_name)
-            self.assertEqual(big.eye_color, 'brown')
-
-
-    # Exceptions seen
+            big = src.family_ties.Big()
 
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: python
-    :caption: terminal
 
-    AttributeError: 'Big' object
+    AttributeError: 'Lil' object
                     has no attribute 'eye_color'
 
-  why does ``Big`` not :ref:`inherit<what is an object?>` the ``eye_color`` :ref:`attribute<what is an object attribute?>` from ``Jane`` or ``Joe`` that are parents of ``Mary``, the parent of ``Big``?
+  because this happens when ``src.family_ties.Lil()`` runs
 
-----
+  .. code-block:: python
 
-* I add a :ref:`call<how to call a function with input>` to the `super built-in function`_ in ``Smith``
+    src.family_ties.Lil()
+            super().__init__('lil')
+        John.__init__(
+            'lil', last_name=None,
+            sex=None, year_of_birth=None
+        )
+            super().__init__('lil')
+        Smith.__init__()
+            self.first_name = 'lil'
+            self.last_name = 'smith'
+
+  None of the other parents get :ref:`called<how to call a function with input>`
+
+* I add :ref:`assertRaises<another way to test if an Exception is raised>`
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 17
-    :emphasize-lines: 4-9
+    :lineno-start: 189
+    :emphasize-lines: 4-5
+
+            self.assertEqual(lil.first_name, 'lil')
+            self.assertEqual(lil.last_name, john.last_name)
+
+            with self.assertRaises(AttributeError):
+                lil.eye_color
+
+            big = src.family_ties.Big()
+
+  the test passes. The order of the parents matters.
+
+* I add an :ref:`assertion<what is an assertion?>` for the value of the ``eye_color`` :ref:`attribute<what is an object attribute?>` of ``big``
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 217
+    :emphasize-lines: 3
+
+            self.assertEqual(big.first_name, 'big')
+            self.assertEqual(big.last_name, john.last_name)
+            self.assertEqual(big.eye_color, 'red')
+
+
+    # Exceptions seen
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+
+  .. code-block:: python
+    :caption: terminal
+
+    AssertionError: 'green' != 'red'
+
+  Why does ``Big`` :ref:`inherit<what is an object?>` the ``eye_color`` :ref:`attribute<what is an object attribute?>` from ``Jane``, one parent of ``Mary`` and not ``Joe`` the other parent of ``Mary``, one of the parents of ``Big``? Because this happens when ``src.family_ties.Big()`` runs
+
+  .. code-block:: python
+
+    src.family_ties.Big()
+            super().__init__('big')
+        Mary.__init__('big')
+            super().__init__(first_name)
+        Jane.__init__('big')
+            super().__init__(
+                'big', sex='F',
+                year_of_birth=1940,
+            )
+            self.eye_color = 'green'
+        Doe.__init__(
+            'big', last_name=None,
+            sex='F', year_of_birth=1940,
+        )
+            super().__init__(
+                first_name, 'blow',
+                sex, year_of_birth,
+            )
+        Joe.__init__(
+            'big', 'blow', 'F', 1940
+        )
+            super().__init__('big')
+        Blow.__init__(
+            'big', last_name=None,
+            sex=None, year_of_birth=1911
+        )
+            super().__init__(
+                first_name, 'blow',
+                sex, year_of_birth,
+            )
+        John.__init__(
+            'big', 'blow',
+            sex=None, year_of_birth=1911,
+        )
+            super().__init__(first_name)
+        Smith.__init__('big')
+            self.first_name = first_name
+            self.last_name = 'smith'
+
+* I change the expectation of the :ref:`assertion<what is an assertion?>` for the value of the ``eye_color`` :ref:`attribute<what is an object attribute?>` of ``big``
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 217
+    :emphasize-lines: 3
+
+            self.assertEqual(big.first_name, 'big')
+            self.assertEqual(big.last_name, john.last_name)
+            self.assertEqual(big.eye_color, jane.eye_color)
+
+
+    # Exceptions seen
+
+  the test passes.
+
+* I set the value for the ``eye_color`` :ref:`attribute<what is an object attribute?>` in ``Joe`` before the :ref:`call<how to call a function with input>` to the `super built-in function`_, in ``src/family_ties/__init__.py``
+
+  .. code-block:: python
+    :caption: family_ties/src/family_ties/__init__.py
+    :lineno-start: 52
+    :emphasize-lines: 8
+
+    class Joe(Blow):
+
+        def __init__(
+                self, first_name='joe',
+                last_name=None, sex=None,
+                year_of_birth=None,
+            ):
+            self.eye_color = 'blue'
+            super().__init__(first_name)
+
+
+    class Mary(Jane, Joe):
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+
+  .. code-block:: python
+
+    AssertionError: 'green' != 'blue'
+
+* I change the expectation of the :ref:`assertion<what is an assertion?>` for the value of the ``eye_color`` :ref:`attribute<what is an object attribute?>` of ``martha``, in ``tests/test_family_ties.py``
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 144
+    :emphasize-lines: 4
+
+            martha = src.family_ties.Martha()
+            self.assertEqual(martha.first_name, 'martha')
+            self.assertEqual(martha.last_name, jane.last_name)
+            self.assertEqual(martha.eye_color, jane.eye_color)
+            self.assertIsSubclass(
+                src.family_ties.Martha, src.family_ties.Joe
+            )
+
+  the test passes. Placing :ref:`attributes<what is an object attribute?>` before or after the `super built-in function`_ has an effect on the :ref:`objects<what is an object?>` that :ref:`inherit<test_dir_object>` from it.
+
+* I set the value for the ``eye_color`` :ref:`attribute<what is an object attribute?>` in ``Jane`` before the :ref:`call<how to call a function with input>` to the `super built-in function`_, in ``src/family_ties/__init__.py``
+
+  .. code-block:: python
+    :caption: family_ties/src/family_ties/__init__.py
+    :lineno-start: 52
+    :emphasize-lines: 8
+
+    class Jane(Doe):
+
+        def __init__(
+                self, first_name='jane',
+                last_name=None, sex=None,
+                year_of_birth=None,
+            ):
+            self.eye_color = 'green'
+            super().__init__(
+                first_name,
+                sex='F',
+                year_of_birth=1940,
+            )
+
+
+    class Joe(Blow):
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+
+  .. code-block:: python
+    :caption: terminal
+
+    AssertionError: 'blue' != 'green'
+
+* I change the expectation of the :ref:`assertion<what is an assertion?>` for the value of the ``eye_color`` :ref:`attribute<what is an object attribute?>` of ``mary``, in ``tests/test_family_ties.py``
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 144
+    :emphasize-lines: 4
+
+            mary = src.family_ties.Mary()
+            self.assertEqual(mary.first_name, 'mary')
+            self.assertEqual(mary.last_name, joe.last_name)
+            self.assertEqual(mary.eye_color, joe.eye_color)
+            self.assertIsSubclass(
+                src.family_ties.Mary, src.family_ties.Jane
+            )
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+
+  .. code-block:: python
+    :caption: terminal
+
+    AssertionError: 'blue' != 'green'
+
+* I change the expectation of the :ref:`assertion<what is an assertion?>` for the value fo the ``eye_color`` :ref:`attribute<what is an object attribute?>` of ``big``
+
+  .. code-block:: python
+    :caption: family_ties/tests/test_family_ties.py
+    :lineno-start: 217
+    :emphasize-lines: 3
+
+            self.assertEqual(big.first_name, 'big')
+            self.assertEqual(big.last_name, john.last_name)
+            self.assertEqual(big.eye_color, joe.eye_color)
+
+
+    # Exceptions seen
+
+  the test passes. :ref:`Instances<how to test if something is an instance>` of ``Lil`` still do not :ref:`inherit<test_dir_object>` the ``eye_color`` :ref:`attribute<what is an object attribute?>` even though :ref:`instances<how to test if something is an instance>` two of its ancestors ``Jane`` and ``Joe`` do.
+
+----
+
+* I add a :ref:`call<how to call a function with input>` to the `super built-in function`_ in ``Smith``, in ``src/family_ties/__init__.py``
+
+  .. code-block:: python
+    :caption: family_ties/src/family_ties/__init__.py
+    :lineno-start: 30
+    :emphasize-lines: 4-6
 
     class Smith(src.person.Person):
 
         def __init__(self, first_name):
             super().__init__(
-                first_name=first_name,
-                last_name='smith',
+                first_name, last_name='smith',
             )
-            # self.first_name = first_name
-            # self.last_name = 'smith'
+
+
+    class Jane(Doe):
 
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
     :caption: terminal
 
-    TypeError: Mary.__init__() got
-               an unexpected keyword argument 'first_name'
+    TypeError: Person.__init__() missing
+               1 required positional argument: 'sex'
 
-  because this happens when ``lil = src.family_ties.Lil()`` runs
-
-  .. code-block:: python
-
-    lil = src.family_ties.Lil()
-          Lil.__init__()
-              super().__init__('lil')
-          John.__init__('lil')
-              super().__init__(first_name)
-          Smith.__init__('lil')
-              super().__init__(
-                  first_name=first_name,
-                  last_name='smith',
-              )
-          # call the next parent of Lil
-          Mary.__init__(
-              first_name='lil',
-              last_name='smith'
-          )
-
-  - which raises :ref:`TypeError<what causes TypeError?>` since the :ref:`__init__ method<the constructor method>` of ``Mary`` was called with a :ref:`keyword argument<test_keyword_arguments>` and it only takes ``self``
-  - ``self`` is the :ref:`instance of the object<how to test if something is an instance>`.
-
-* I add ``first_name`` with a :ref:`default value<test_optional_arguments>` to the :ref:`__init__ method<the constructor method>` of ``Mary``
+* I add ``sex`` with a value to the :ref:`call<how to call a function with input>` to the `super built-in function`_
 
   .. code-block:: python
-    :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 42
-    :emphasize-lines: 3-6
+    :caption: family_ties/src/family_ties/__init__.py
+    :lineno-start: 30
+    :emphasize-lines: 6
 
-    class Mary(Joe, Jane):
+    class Smith(src.person.Person):
 
-        # def __init__(self):
-        def __init__(self, first_name='mary'):
-            # super().__init__('mary')
-            super().__init__(first_name)
+        def __init__(self, first_name):
+            super().__init__(
+                first_name, last_name='smith',
+                sex='M',
+            )
 
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
     :caption: terminal
 
-    TypeError: Mary.__init__() got
-               an unexpected keyword argument 'last_name'.
+    TypeError: 'None' is not an integer
+
+* I add ``year_of_birth`` with a value to the :ref:`call<how to call a function with input>` to the `super built-in function`_
+
+  .. code-block:: python
+    :caption: family_ties/src/family_ties/__init__.py
+    :lineno-start: 30
+    :emphasize-lines: 6
+
+    class Smith(src.person.Person):
+
+        def __init__(self, first_name):
+            super().__init__(
+                first_name, last_name='smith',
+                sex='M', year_of_birth=1915,
+            )
+
+  the terminal_ shows :ref:`TypeError<what causes TypeError?>`
+
+  .. code-block:: shell
+    :caption: terminal
+
+    TypeError: Mary.__init__() got an
+               unexpected keyword argument 'last_name'.
                Did you mean 'first_name'?
 
-* I add ``last_name`` to the :ref:`__init__ method<the constructor method>`
-
-  .. code-block:: python
-    :caption: family_ties/tests/test_family_ties.py
-    :lineno-start: 42
-    :emphasize-lines: 4-5
-
-    class Mary(Joe, Jane):
-
-        # def __init__(self):
-        # def __init__(self, first_name='mary'):
-        def __init__(self, first_name='mary', last_name):
-            # super().__init__('mary')
-            super().__init__(first_name)
-
-  the terminal_ shows SyntaxError_
-
-  .. code-block:: python
-    :caption: terminal
-
-    SyntaxError: parameter without a default
-                 follows parameter with a default
-
-  because :ref:`parameters without default values must come before parameters with default values<test_args_and_kwargs>`.
-
-* I add a :ref:`default value<test_optional_arguments>` for ``last_name``
+* I change the :ref:`__init__ method<the constructor method>` of ``Mary`` to match the :ref:`__init__ method<the constructor method>` of ``src.person.Person`` for cases like this where the next parent in the `Method Resolution Order`_ could be ``src.person.Person`` or ``Mary``
 
   .. code-block:: python
     :caption: family_ties/tests/test_family_ties.py
     :lineno-start: 42
     :emphasize-lines: 5-9
 
-    class Mary(Joe, Jane):
+    class Mary(Jane, Joe):
 
-        # def __init__(self):
-        # def __init__(self, first_name='mary'):
-        # def __init__(self, first_name='mary', last_name):
         def __init__(
                 self, first_name='mary',
-                last_name=None,
+                last_name=None, sex=None,
+                year_of_birth=None,
             ):
-            # super().__init__('mary')
             super().__init__(first_name)
+
+
+    class Martha(Joe, Jane):
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+
+  .. code-block:: python
+    :caption:
+
+
+
+* I change the
 
   the test passes because this happens when ``lil = src.family_ties.Lil()`` runs
 
