@@ -894,49 +894,49 @@ family ties: solutions
 
 The code in ``person/src/family_ties/__init__.py`` after :ref:`family ties`
 
-.. literalinclude:: person/src/family_ties/__init__.py
+.. literalinclude:: person/src/family_ties.py
   :caption: person/src/family_ties/__init__.py
   :language: python
   :linenos:
   :lines: 1-14
 
-.. literalinclude:: person/src/family_ties/__init__.py
+.. literalinclude:: person/src/family_ties.py
   :caption: person/src/family_ties/__init__.py
   :language: python
   :lineno-start: 17
   :lines: 17-27
 
-.. literalinclude:: person/src/family_ties/__init__.py
+.. literalinclude:: person/src/family_ties.py
   :caption: person/src/family_ties/__init__.py
   :language: python
   :lineno-start: 30
   :lines: 30-37
 
-.. literalinclude:: person/src/family_ties/__init__.py
+.. literalinclude:: person/src/family_ties.py
   :caption: person/src/family_ties/__init__.py
   :language: python
   :lineno-start: 40
   :lines: 40-52
 
-.. literalinclude:: person/src/family_ties/__init__.py
+.. literalinclude:: person/src/family_ties.py
   :caption: person/src/family_ties/__init__.py
   :language: python
   :lineno-start: 55
   :lines: 55-63
 
-.. literalinclude:: person/src/family_ties/__init__.py
+.. literalinclude:: person/src/family_ties.py
   :caption: person/src/family_ties/__init__.py
   :language: python
   :lineno-start: 66
   :lines: 66-73
 
-.. literalinclude:: person/src/family_ties/__init__.py
+.. literalinclude:: person/src/family_ties.py
   :caption: person/src/family_ties/__init__.py
   :language: python
   :lineno-start: 76
   :lines: 76-89
 
-.. literalinclude:: person/src/family_ties/__init__.py
+.. literalinclude:: person/src/family_ties.py
   :caption: person/src/family_ties/__init__.py
   :language: python
   :lineno-start: 92
