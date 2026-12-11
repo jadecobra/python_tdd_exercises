@@ -19,33 +19,33 @@ preview
 I have these tests by the end of the chapter
 
 .. literalinclude:: ../../code/telephone/tests/test_telephone_w_separation.py
+  :caption: telephone/tests/test_telephone.py
   :language: python
   :linenos:
-  :caption: telephone/tests/test_telephone.py
   :lines: 1-12
 
 .. literalinclude:: ../../code/telephone/tests/test_telephone_w_separation.py
+  :caption: telephone/tests/test_telephone.py
   :language: python
   :lineno-start: 15
-  :caption: telephone/tests/test_telephone.py
   :lines: 15-27
 
 .. literalinclude:: ../../code/telephone/tests/test_telephone_w_separation.py
+  :caption: telephone/tests/test_telephone.py
   :language: python
   :lineno-start: 30
-  :caption: telephone/tests/test_telephone.py
   :lines: 30-42
 
 .. literalinclude:: ../../code/telephone/tests/test_telephone_w_separation.py
+  :caption: telephone/tests/test_telephone.py
   :language: python
   :lineno-start: 45
-  :caption: telephone/tests/test_telephone.py
   :lines: 45-57
 
 .. literalinclude:: ../../code/telephone/tests/test_telephone_w_separation.py
+  :caption: telephone/tests/test_telephone.py
   :language: python
   :lineno-start: 60
-  :caption: telephone/tests/test_telephone.py
   :lines: 60-
 
 ----
@@ -102,6 +102,7 @@ move text
 I comment out the ``text`` :ref:`function<what is a function?>` in ``tests/test_telephone.py``
 
 .. code-block:: python
+  :caption: telephone/tests/test_telephone.py
   :linenos:
   :emphasize-lines: 5-6
 
@@ -133,6 +134,7 @@ the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 * I use a :ref:`variable<what is a variable?>` to reroute the :ref:`calls<how to call a function with input>` to the ``text`` :ref:`function<what is a function?>` to the ``text`` :ref:`function<what is a function?>` of the ``telephone`` :ref:`module<what is a module?>` in the ``src`` folder_
 
   .. code-block:: python
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 1
 
@@ -153,6 +155,7 @@ the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 * I add an `import statement`_ at the top of ``tests/test_telephone.py``
 
   .. code-block:: python
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 1
 
@@ -174,7 +177,7 @@ the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 * I add :ref:`AttributeError<what causes AttributeError?>` to the list of :ref:`Exceptions<errors>` seen
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 78
     :emphasize-lines: 5
     :emphasize-text: AttributeError
@@ -189,6 +192,7 @@ the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 * I delete all the text in the file_ then add a copy of the ``text`` :ref:`function<what is a function?>` to ``src/telephone/__init__.py``
 
   .. code-block:: python
+    :caption: telephone/src/telephone/__init__.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -227,6 +231,7 @@ the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 * I remove the commented lines from ``tests/test_telephone.py``
 
   .. code-block:: python
+    :caption: telephone/tests/test_telephone.py
     :linenos:
 
     import src.telephone
@@ -446,6 +451,7 @@ Since the solution is separate from the tests, I can write the program_ that mak
 * I add the name to ``src/telephone/__init__.py``
 
   .. code-block:: python
+    :caption: telephone/src/telephone/__init__.py
     :linenos:
     :emphasize-lines: 1
 
@@ -461,6 +467,7 @@ Since the solution is separate from the tests, I can write the program_ that mak
 * I point it to :ref:`None (the simplest object)<what is None?>` to define it
 
   .. code-block:: python
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -479,6 +486,7 @@ Since the solution is separate from the tests, I can write the program_ that mak
 * I make ``text`` a :ref:`function<what is a function?>` to make it :ref:`callable<how to make a function>`
 
   .. code-block:: python
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 2-4
 
@@ -500,6 +508,7 @@ Since the solution is separate from the tests, I can write the program_ that mak
 * I :ref:`make the function take input<how to make a function that takes input>`
 
   .. code-block:: python
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 4-5
 
@@ -518,6 +527,7 @@ Since the solution is separate from the tests, I can write the program_ that mak
 * I copy the string_ from the terminal_ and paste it in :ref:`the return statement` to match the expectation of the test
 
   .. code-block:: python
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 5-6
 
@@ -538,6 +548,7 @@ Since the solution is separate from the tests, I can write the program_ that mak
 * I change :ref:`the return statement` to see the difference between the input and the expected output (remember :ref:`the identity function?<test_identity_function>`)
 
   .. code-block:: python
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 6-7
 
@@ -581,6 +592,7 @@ Since the solution is separate from the tests, I can write the program_ that mak
 * I add a :ref:`return statement<the return statement>` with the name of the input
 
   .. code-block:: python
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 7-8
 
@@ -621,6 +633,7 @@ Since the solution is separate from the tests, I can write the program_ that mak
 * I change :ref:`the return statement` to an :ref:`f-string<what is string interpolation?>`
 
   .. code-block:: python
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 8-9
 
@@ -639,6 +652,7 @@ Since the solution is separate from the tests, I can write the program_ that mak
 * I remove the commented lines
 
   .. code-block:: python
+    :caption: telephone/tests/test_telephone.py
     :linenos:
 
     def text(value):
