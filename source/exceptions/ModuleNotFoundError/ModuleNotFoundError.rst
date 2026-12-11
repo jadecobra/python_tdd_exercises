@@ -1,6 +1,6 @@
 .. meta::
-  :description: What is a Python module? Fix ModuleNotFoundError by creating the missing .py files and folders. Jacob Itegboje uses TDD with unittest and import src.module_00 through src.doe.jane plus import magic to show ModuleNotFoundError No module named src.module_00, src.module_01, src.doe, src.doe.john, src.doe.jane, and magic until touch, New-Item, and mkdir make imports pass. Covers .py modules, tests/__init__.py so unittest discovers the file, a src/doe folder that imports without __init__.py, nested import src.doe.john, import magic from the project root, assert False is True setup AssertionError, NO TESTS RAN when imports-only pass, git add commit, and why you still run python3 -m unittest by hand until pytest-watcher. Pumping Python exceptions chapter after manual TDD setup.
-  :keywords: Jacob Itegboje, Pumping Python, what is a python module, ModuleNotFoundError No module named, import src.module_00, python package __init__.py, namespace folder import without __init__.py, nested import src.doe.john, import magic project root, unittest import error, python3 -m unittest NO TESTS RAN, touch module_01.py New-Item mkdir src/doe, module not found error tdd, fix python import missing file, red green refactor imports, uv init module_not_found_error
+  :description: What is a Python module? Fix ModuleNotFoundError by creating the missing .py files and folders. Jacob Itegboje uses TDD with unittest and import src.module_00 through src.module_not_found_error, src.doe.jane, plus import magic to show ModuleNotFoundError No module named src.module_00, src.module_01, src.doe, src.doe.john, src.doe.jane, and magic until touch, New-Item, and mkdir make imports pass. Covers .py modules, tests/__init__.py so unittest discovers the file, a src/doe folder that imports without __init__.py, nested import src.doe.john, import magic from the project root, assert False is True setup AssertionError, NO TESTS RAN when imports-only pass, git add commit, and why you still run python3 -m unittest by hand until pytest-watcher. Pumping Python exceptions chapter after manual TDD setup.
+  :keywords: Jacob Itegboje, Pumping Python, what is a python module, ModuleNotFoundError No module named, import src.module_00, import src.module_not_found_error, python package __init__.py, namespace folder import without __init__.py, nested import src.doe.john, import magic project root, unittest import error, python3 -m unittest NO TESTS RAN, touch module_01.py New-Item mkdir src/doe, module not found error tdd, fix python import missing file, red green refactor imports, uv init module_not_found_error
 
 .. include:: ../../links.rst
 
@@ -49,6 +49,7 @@ start the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     cd: no such file or directory: module_not_found_error
 
@@ -65,7 +66,7 @@ start the project
   the terminal_ shows
 
   .. code-block:: shell
-    :caption:
+    :caption: terminal
 
     Initialized project `module-not-found-error`
     at `.../pumping_python/module_not_found_error`
@@ -81,6 +82,7 @@ start the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/module_not_found_error
 
@@ -126,6 +128,7 @@ start the project
 * I add the :ref:`first failing test<test_failure>` to ``module_not_found_error.py`` in the ``tests`` folder_
 
   .. code-block:: python
+    :caption: module_not_found_error/tests/module_not_found_error.py
     :linenos:
     :emphasize-lines: 1
 
@@ -289,6 +292,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 * I add :ref:`AssertionError<what causes AssertionError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``test_module_not_found_error.py``
 
   .. code-block:: python
+    :caption: module_not_found_error/tests/test_module_not_found_error.py
     :linenos:
     :emphasize-lines: 4-5
 
@@ -301,6 +305,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 * I change :ref:`True<test_what_is_true>` to :ref:`False<test_what_is_false>`
 
   .. code-block:: python
+    :caption: module_not_found_error/tests/test_module_not_found_error.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -372,6 +377,7 @@ test_module_not_found_error
 * I remove the :ref:`assert statements<what is an assertion?>` then add an `import statement`_ for a :ref:`module<what is a module?>` at the top of the file_
 
   .. code-block:: python
+    :caption: module_not_found_error/tests/test_module_not_found_error.py
     :linenos:
     :emphasize-lines: 1
 
@@ -407,6 +413,7 @@ test_module_not_found_error
   the terminal_ is my friend, and shows ModuleNotFoundError_
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 5
 
       File ".../pumping_python/module_not_found_error/
@@ -426,7 +433,7 @@ test_module_not_found_error
 * I add ModuleNotFoundError_ to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``test_module_not_found_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: module_not_found_error/tests/test_module_not_found_error.py
     :lineno-start: 4
     :emphasize-lines: 3
     :emphasize-text: ModuleNotFoundError
@@ -515,6 +522,7 @@ ModuleNotFoundError_ is raised when Python_ cannot find a module_ (a file_ that 
 * I add an `import statement`_ for ``src.module_01`` to ``tests/test_module_not_found_error.py``
 
   .. code-block:: python
+    :caption: module_not_found_error/tests/test_module_not_found_error.py
     :linenos:
     :emphasize-lines: 2
 
@@ -615,6 +623,7 @@ ModuleNotFoundError_ is raised when Python_ cannot find a module_ (a file_ that 
 * I add an `import statement`_ for ``src.module_02`` to ``tests/test_module_not_found_error.py``
 
   .. code-block:: python
+    :caption: module_not_found_error/tests/test_module_not_found_error.py
     :linenos:
     :emphasize-lines: 3
 
@@ -716,6 +725,7 @@ ModuleNotFoundError_ is raised when Python_ cannot find a module_ (a file_ that 
 * I add an `import statement`_ for ``src.module_03`` to ``tests/test_module_not_found_error.py``
 
   .. code-block:: python
+    :caption: module_not_found_error/tests/test_module_not_found_error.py
     :linenos:
     :emphasize-lines: 4
 
@@ -816,6 +826,7 @@ ModuleNotFoundError_ is raised when Python_ cannot find a module_ (a file_ that 
 * I add an `import statement`_ for ``src.module_04`` to ``tests/test_module_not_found_error.py``
 
   .. code-block:: python
+    :caption: module_not_found_error/tests/test_module_not_found_error.py
     :linenos:
     :emphasize-lines: 5
 
@@ -917,6 +928,7 @@ ModuleNotFoundError_ is raised when Python_ cannot find a module_ (a file_ that 
 * I add an `import statement`_ for ``src.module_05`` to ``tests/test_module_not_found_error.py``
 
   .. code-block:: python
+    :caption: module_not_found_error/tests/test_module_not_found_error.py
     :linenos:
     :emphasize-lines: 6
 
@@ -1019,6 +1031,7 @@ ModuleNotFoundError_ is raised when Python_ cannot find a module_ (a file_ that 
 * I add an `import statement`_ for ``src.module_not_found_error`` to ``tests/test_module_not_found_error.py``
 
   .. code-block:: python
+    :caption: module_not_found_error/tests/test_module_not_found_error.py
     :linenos:
     :emphasize-lines: 7
 
@@ -1074,6 +1087,7 @@ ModuleNotFoundError_ is raised when Python_ cannot find a module_ (a file_ that 
 * I add an `import statement`_ for ``src.doe`` to ``tests/test_module_not_found_error.py``
 
   .. code-block:: python
+    :caption: module_not_found_error/tests/test_module_not_found_error.py
     :linenos:
     :emphasize-lines: 8
 
@@ -1165,6 +1179,7 @@ ModuleNotFoundError_ is raised when Python_ cannot find a module_ (a file_ that 
 * I add an `import statement`_ for ``src.doe.john`` to ``tests/test_module_not_found_error.py``
 
   .. code-block:: python
+    :caption: module_not_found_error/tests/test_module_not_found_error.py
     :linenos:
     :emphasize-lines: 9
 
@@ -1271,6 +1286,7 @@ ModuleNotFoundError_ is raised when Python_ cannot find a module_ (a file_ that 
 * I add an `import statement`_ for ``src.doe.jane`` to ``tests/test_module_not_found_error.py``
 
   .. code-block:: python
+    :caption: module_not_found_error/tests/test_module_not_found_error.py
     :linenos:
     :emphasize-lines: 10
 
@@ -1378,6 +1394,7 @@ ModuleNotFoundError_ is raised when Python_ cannot find a module_ (a file_ that 
 * I add an `import statement`_ for ``magic`` to ``tests/test_module_not_found_error.py``
 
   .. code-block:: python
+    :caption: module_not_found_error/tests/test_module_not_found_error.py
     :linenos:
     :emphasize-lines: 11
 
