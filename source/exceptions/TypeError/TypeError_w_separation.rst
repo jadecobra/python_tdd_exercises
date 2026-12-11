@@ -23,21 +23,21 @@ preview
 I have these tests by the end of the chapter
 
 .. literalinclude:: ../../code/type_error/tests/test_type_error_w_separation.py
+  :caption: type_error/tests/test_type_error.py
   :language: python
   :linenos:
-  :caption: type_error/tests/test_type_error.py
   :lines: 1-13
 
 .. literalinclude:: ../../code/type_error/tests/test_type_error_w_separation.py
+  :caption: type_error/tests/test_type_error.py
   :language: python
   :lineno-start: 16
-  :caption: type_error/tests/test_type_error.py
   :lines: 16-52
 
 .. literalinclude:: ../../code/type_error/tests/test_type_error_w_separation.py
+  :caption: type_error/tests/test_type_error.py
   :language: python
   :lineno-start: 55
-  :caption: type_error/tests/test_type_error.py
   :lines: 55-
 
 ----
@@ -58,6 +58,7 @@ open the project
   the terminal_ shows I am in the :ref:`type_error folder<what causes TypeError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/type_error
 
@@ -74,6 +75,7 @@ open the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     test_type_error.py ...                              [100%]
 
@@ -94,6 +96,7 @@ mass migration
 I change the :ref:`call<how to call a function with input>` to ``function_00`` in :ref:`test_type_error_w_positional_arguments` to be a :ref:`call<how to call a function with input>` to ``function_00`` of the ``type_error`` :ref:`module<what is a module?>` in the ``src`` folder_
 
 .. code-block:: python
+  :caption: type_error/tests/test_type_error.py
   :lineno-start: 43
   :emphasize-lines: 2-3
 
@@ -132,6 +135,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add an `import statement`_ at the top of ``tests/test_type_error.py``
 
   .. code-block:: python
+    :caption: type_error/tests/test_type_error.py
     :linenos:
     :emphasize-lines: 1
 
@@ -154,7 +158,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add :ref:`AttributeError<what causes AttributeError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 130
     :emphasize-lines: 5
     :emphasize-text: AttributeError
@@ -170,6 +174,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I delete the text in the file_ then add a :ref:`definition<how to make a function>` for ``function_00`` to ``src/type_error/__init__.py``
 
   .. code-block:: python
+    :caption: type_error/src/type_error/__init__.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -187,6 +192,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add a name to the parentheses
 
   .. code-block:: python
+    :caption: type_error/src/type_error/__init__.py
     :linenos:
     :emphasize-lines: 2-3
 
@@ -226,7 +232,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_01`` in :ref:`test_type_error_w_positional_arguments` to be a :ref:`call<how to call a function with input>` to ``function_01`` of ``src/type_error/__init__.py``, in ``tests/test_type_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 46
     :emphasize-lines: 4-5
 
@@ -240,7 +246,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.type_error'
                     has no attribute 'function_01'.
@@ -249,6 +255,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add a :ref:`function definition<how to make a function>` for ``function_01`` to ``src/type_error/__init__.py``
 
   .. code-block:: python
+    :caption: type_error/src/type_error/__init__.py
     :linenos:
     :emphasize-lines: 6-7
 
@@ -271,6 +278,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add two names in the parentheses
 
   .. code-block:: python
+    :caption: type_error/src/type_error/__init__.py
     :linenos:
     :emphasize-lines: 6-7
 
@@ -297,7 +305,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_02`` in :ref:`test_type_error_w_positional_arguments` to be a :ref:`call<how to call a function with input>` to ``function_02`` of ``src/type_error/__init__.py``, in ``tests/test_type_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 50
     :emphasize-lines: 2-3
 
@@ -309,7 +317,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.type_error'
                     has no attribute 'function_02'.
@@ -318,7 +326,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add a :ref:`function definition<how to make a function>` for ``function_02`` to ``src/type_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 6
     :emphasize-lines: 6-7
 
@@ -341,7 +349,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add three names to the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 6
     :emphasize-lines: 6-7
 
@@ -368,7 +376,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_03`` in :ref:`test_type_error_w_positional_arguments` to be a :ref:`call<how to call a function with input>` to ``function_03`` of ``src/type_error/__init__.py``, in ``tests/test_type_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 52
     :emphasize-lines: 2-3
 
@@ -380,7 +388,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.type_error'
                     has no attribute 'function_03'.
@@ -389,7 +397,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add a :ref:`function definition<how to make a function>` for ``function_03`` to ``src/type_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 11
     :emphasize-lines: 6-7
 
@@ -412,7 +420,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add four names to the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 11
     :emphasize-lines: 6-7
 
@@ -439,7 +447,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_04`` in :ref:`test_type_error_w_positional_arguments` to be a :ref:`call<how to call a function with input>` to ``function_04`` of ``src/type_error/__init__.py``, in ``tests/test_type_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 54
     :emphasize-lines: 2-3
 
@@ -451,7 +459,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.type_error'
                     has no attribute 'function_04'.
@@ -460,7 +468,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add a :ref:`function definition<how to make a function>` for ``function_04`` to ``src/type_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 16
     :emphasize-lines: 6-7
 
@@ -483,7 +491,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add ``one`` to the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 16
     :emphasize-lines: 6-7
 
@@ -510,7 +518,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_05`` in :ref:`test_type_error_w_positional_arguments` to be a :ref:`call<how to call a function with input>` to ``function_05`` of ``src/type_error/__init__.py``, in ``tests/test_type_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 56
     :emphasize-lines: 2-3
 
@@ -522,7 +530,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.type_error'
                     has no attribute 'function_05'.
@@ -531,7 +539,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add a :ref:`function definition<how to make a function>` for ``function_05`` to ``src/type_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 21
     :emphasize-lines: 6-7
 
@@ -554,7 +562,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add two names to the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 21
     :emphasize-lines: 6-7
 
@@ -581,7 +589,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_06`` in :ref:`test_type_error_w_positional_arguments` to be a :ref:`call<how to call a function with input>` to ``function_06`` of ``src/type_error/__init__.py``, in ``tests/test_type_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 58
     :emphasize-lines: 2-3
 
@@ -594,7 +602,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.type_error'
                     has no attribute 'function_06'.
@@ -603,7 +611,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add a :ref:`function definition<how to make a function>` for ``function_06`` to ``src/type_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 26
     :emphasize-lines: 6-7
 
@@ -626,7 +634,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add three names to the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 26
     :emphasize-lines: 6-7
 
@@ -653,7 +661,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_07`` in :ref:`test_type_error_w_positional_arguments` to be a :ref:`call<how to call a function with input>` to ``function_07`` of ``src/type_error/__init__.py``, in ``tests/test_type_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 60
     :emphasize-lines: 2-3
 
@@ -668,7 +676,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.type_error'
                     has no attribute 'function_07'.
@@ -677,7 +685,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add a :ref:`function definition<how to make a function>` for ``function_07`` to ``src/type_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 31
     :emphasize-lines: 6-7
 
@@ -700,7 +708,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add four names to the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 31
     :emphasize-lines: 6-7
 
@@ -727,7 +735,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_08`` in :ref:`test_type_error_w_positional_arguments` to be a :ref:`call<how to call a function with input>` to ``function_08`` of ``src/type_error/__init__.py``, in ``tests/test_type_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 62
     :emphasize-lines: 2-3
 
@@ -741,7 +749,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.type_error'
                     has no attribute 'function_08'.
@@ -750,7 +758,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add a :ref:`function definition<how to make a function>` for ``function_08`` to ``src/type_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 36
     :emphasize-lines: 6-7
 
@@ -773,7 +781,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add two names to the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 36
     :emphasize-lines: 6-7
 
@@ -800,7 +808,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I remove the commented lines from :ref:`test_type_error_w_positional_arguments` in ``tests/test_type_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 46
 
     def test_type_error_w_positional_arguments():
@@ -822,7 +830,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_00`` in :ref:`test_type_error_w_keyword_arguments` to be a :ref:`call<how to call a function with input>` to ``function_00`` of ``src/type_error/__init__.py``, in ``tests/test_type_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 58
     :emphasize-lines: 2-3
 
@@ -847,6 +855,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add ``the_input`` to the parentheses of the :ref:`definition<how to make a function that takes input>` of ``function_00`` in ``src/type_error/__init__.py``
 
   .. code-block:: python
+    :caption: type_error/src/type_error/__init__.py
     :linenos:
     :emphasize-lines: 2-3
 
@@ -871,6 +880,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I remove ``one`` from the parentheses
 
   .. code-block:: python
+    :caption: type_error/src/type_error/__init__.py
     :linenos:
     :emphasize-lines: 3-4
 
@@ -888,7 +898,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_01`` in :ref:`test_type_error_w_keyword_arguments` to be a :ref:`call<how to call a function with input>` to ``function_01`` of ``src/type_error/__init__.py``, in ``tests/test_type_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 58
     :emphasize-lines: 4-5
 
@@ -914,7 +924,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add ``first`` to the parentheses of the :ref:`definition<how to make a function that takes input>` of ``function_01`` in ``src/type_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 8
     :emphasize-lines: 2-3
 
@@ -939,7 +949,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add ``second`` to the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 8
     :emphasize-lines: 3-4
 
@@ -965,7 +975,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I remove ``one`` and ``two`` from the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 8
     :emphasize-lines: 4-5
 
@@ -984,7 +994,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_02`` in :ref:`test_type_error_w_keyword_arguments` to be a :ref:`call<how to call a function with input>` to ``function_02`` of ``src/type_error/__init__.py``, in ``tests/test_type_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 62
     :emphasize-lines: 5-6
 
@@ -1012,7 +1022,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add ``third`` to the parentheses of the :ref:`definition<how to make a function that takes input>` of ``function_02`` in ``src/type_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 16
     :emphasize-lines: 2-3
 
@@ -1037,7 +1047,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add ``second`` to the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 16
     :emphasize-lines: 3-4
 
@@ -1062,7 +1072,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add ``first`` to the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 16
     :emphasize-lines: 4-8
 
@@ -1092,7 +1102,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I remove ``one``, ``two`` and ``three`` from the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 16
     :emphasize-lines: 7
 
@@ -1114,7 +1124,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_03`` in :ref:`test_type_error_w_keyword_arguments` to be a :ref:`call<how to call a function with input>` to ``function_03`` of ``src/type_error/__init__.py``, in ``tests/test_type_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 67
     :emphasize-lines: 6-7
 
@@ -1144,7 +1154,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add ``first`` to the parentheses of the :ref:`definition<how to make a function that takes input>` of ``function_03`` in ``src/type_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 27
     :emphasize-lines: 2-3
 
@@ -1167,7 +1177,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add ``second`` to the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 27
     :emphasize-lines: 3-7
 
@@ -1200,7 +1210,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add ``third`` to the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 27
     :emphasize-lines: 6-7
 
@@ -1235,7 +1245,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I add ``fourth`` to the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 27
     :emphasize-lines: 7-8
 
@@ -1266,7 +1276,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I remove ``one``, ``two``, ``three`` and ``four`` from the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 27
     :emphasize-lines: 8
 
@@ -1289,7 +1299,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_04`` in :ref:`test_type_error_w_keyword_arguments` to be a :ref:`call<how to call a function with input>` to ``function_04`` of ``src/type_error/__init__.py``, in ``tests/test_type_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 73
     :emphasize-lines: 7-8
 
@@ -1317,7 +1327,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change ``one`` to ``argument`` in the parentheses of the :ref:`definition<how to make a function that takes input>` of ``function_04`` in ``src/type_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 39
     :emphasize-lines: 2-3
 
@@ -1334,7 +1344,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_05`` in :ref:`test_type_error_w_keyword_arguments` to be a :ref:`call<how to call a function with input>` to ``function_05`` of ``src/type_error/__init__.py``, in ``tests/test_type_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 80
     :emphasize-lines: 2-3
 
@@ -1356,7 +1366,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change ``one`` to ``argument_0`` in the parentheses of the :ref:`definition<how to make a function that takes input>` of ``function_05`` in ``src/type_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 45
     :emphasize-lines: 2-3
 
@@ -1368,7 +1378,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
      TypeError: function_05() got
                 an unexpected keyword argument 'argument_1'.
@@ -1377,7 +1387,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change ``two`` to ``argument_1`` in the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 45
     :emphasize-lines: 3-4
 
@@ -1395,7 +1405,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_06`` in :ref:`test_type_error_w_keyword_arguments` to be a :ref:`call<how to call a function with input>` to ``function_06`` of ``src/type_error/__init__.py``, in ``tests/test_type_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 82
     :emphasize-lines: 5-6
 
@@ -1421,7 +1431,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change ``one`` to ``argument_0`` in the parentheses of the :ref:`definition<how to make a function that takes input>` of ``function_06`` in ``src/type_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 52
     :emphasize-lines: 2-3
 
@@ -1433,7 +1443,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
      TypeError: function_06() got
                 an unexpected keyword argument 'argument_1'.
@@ -1442,7 +1452,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change ``two`` to ``argument_1`` in the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 52
     :emphasize-lines: 3-4
 
@@ -1455,7 +1465,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
      TypeError: function_06() got
                 an unexpected keyword argument 'argument_2'.
@@ -1464,7 +1474,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change ``three`` to ``argument_2`` in the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 52
     :emphasize-lines: 4-5
 
@@ -1483,7 +1493,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_07`` in :ref:`test_type_error_w_keyword_arguments` to be a :ref:`call<how to call a function with input>` to ``function_07`` of ``src/type_error/__init__.py``, in ``tests/test_type_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 87
     :emphasize-lines: 6-7
 
@@ -1513,7 +1523,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change ``one`` to ``argument_0`` in the parentheses of the :ref:`definition<how to make a function that takes input>` of ``function_07`` in ``src/type_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 60
     :emphasize-lines: 2-3
 
@@ -1525,7 +1535,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
      TypeError: function_07() got
                 an unexpected keyword argument 'argument_1'.
@@ -1536,7 +1546,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change ``two`` to ``argument_1`` in the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 60
     :emphasize-lines: 3-6
 
@@ -1551,7 +1561,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
      TypeError: function_07() got
                 an unexpected keyword argument 'argument_2'.
@@ -1562,7 +1572,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change ``three`` to ``argument_2`` in the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 60
     :emphasize-lines: 5-7
 
@@ -1579,7 +1589,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
      TypeError: function_07() got
                 an unexpected keyword argument 'argument_n'.
@@ -1588,7 +1598,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change ``four`` to ``argument_n`` in the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 60
     :emphasize-lines: 7-8
 
@@ -1611,8 +1621,8 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_08`` in :ref:`test_type_error_w_keyword_arguments` to be a :ref:`call<how to call a function with input>` to ``function_08`` of ``src/type_error/__init__.py``, in ``tests/test_type_error.py``
 
   .. code-block:: python
-    :caption:
-    :lineno-start: 97
+    :caption: type_error/tests/test_type_error.py
+    :lineno-start: 93
     :emphasize-lines: 7-8
 
         src.type_error.function_07(
@@ -1643,7 +1653,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change ``one`` to ``argument`` in the parentheses of the :ref:`definition<how to make a function that takes input>` of ``function_08`` in ``src/type_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 72
     :emphasize-lines: 2-3
 
@@ -1658,12 +1668,12 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
     :caption: terminal
 
      TypeError: function_08() got
-                an unexpected keyword argument 'name'.
+                an unexpected keyword argument 'name'
 
 * I change ``two`` to ``name`` in the parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 72
     :emphasize-lines: 3-4
 
@@ -1678,7 +1688,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I remove the commented lines from :ref:`test_type_error_w_keyword_arguments` in ``tests/test_type_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 58
 
     def test_type_error_w_keyword_arguments():
@@ -1689,7 +1699,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
         )
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 64
 
         src.type_error.function_02(
@@ -1699,7 +1709,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
         )
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 69
 
         src.type_error.function_03(
@@ -1710,8 +1720,8 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
         )
 
   .. code-block:: python
-    :caption:
-    :lineno-start: 76
+    :caption: type_error/tests/test_type_error.py
+    :lineno-start: 75
 
         src.type_error.function_04(argument='value')
         src.type_error.function_05(
@@ -1720,7 +1730,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
         )
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 80
 
         src.type_error.function_06(
@@ -1730,7 +1740,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
         )
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 85
 
         src.type_error.function_07(
@@ -1741,7 +1751,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
         )
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 91
 
         src.type_error.function_08(
@@ -1757,7 +1767,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_00`` in :ref:`test_type_error_w_args_and_kwargs` to be a :ref:`call<how to call a function with input>` to ``function_00`` of ``src/type_error/__init__.py``, in ``tests/test_type_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 97
     :emphasize-lines: 2-3
 
@@ -1770,7 +1780,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_01`` to ``src.type_error.function_01``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 97
     :emphasize-lines: 4-5
 
@@ -1785,7 +1795,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_02`` to ``src.type_error.function_02``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 101
     :emphasize-lines: 2-3
 
@@ -1801,7 +1811,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_03`` to ``src.type_error.function_03``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 103
     :emphasize-lines: 5-6
 
@@ -1822,7 +1832,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_04`` to ``src.type_error.function_04``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 108
     :emphasize-lines: 7-8
 
@@ -1840,7 +1850,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_05`` to ``src.type_error.function_05``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 115
     :emphasize-lines: 2-5
 
@@ -1855,7 +1865,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_06`` to ``src.type_error.function_06``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 117
     :emphasize-lines: 4-5
 
@@ -1874,7 +1884,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_07`` to ``src.type_error.function_07``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 121
     :emphasize-lines: 6-7
 
@@ -1896,7 +1906,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the :ref:`call<how to call a function with input>` to ``function_08`` to ``src.type_error.function_08``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 127
     :emphasize-lines: 7-8
 
@@ -1926,7 +1936,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I change the order of the arguments in the :ref:`definition<how to make a function that takes input>` of ``function_08`` in ``src/type_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 72
 
     # def function_08():
@@ -1941,6 +1951,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I remove the commented lines from ``src/type_error/__init__.py``
 
   .. code-block:: python
+    :caption: type_error/src/type_error/__init__.py
     :linenos:
 
     def function_00(the_input):
@@ -1957,7 +1968,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
         return None
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 15
 
     def function_03(
@@ -1974,7 +1985,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
         return None
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 29
 
     def function_06(argument_0, argument_1, argument_2):
@@ -1994,7 +2005,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I remove the commented lines from :ref:`test_type_error_w_args_and_kwargs` in ``tests/test_type_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 97
 
     def test_type_error_w_args_and_kwargs():
@@ -2006,7 +2017,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
         )
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 104
 
         src.type_error.function_03(
@@ -2017,7 +2028,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
         )
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 110
 
         src.type_error.function_04(argument='value_2')
@@ -2026,7 +2037,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
         )
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 114
 
         src.type_error.function_06(
@@ -2036,7 +2047,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
         )
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 119
 
         src.type_error.function_07(
@@ -2047,7 +2058,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
         )
 
   .. code-block:: python
-    :caption:
+    :caption: type_error/tests/test_type_error.py
     :lineno-start: 125
 
         src.type_error.function_08(
@@ -2065,6 +2076,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
 * I remove ``function_00`` to ``function_08`` from ``tests/test_type_error.py`` because they are no longer :ref:`called<how to call a function with input>`
 
   .. code-block:: python
+    :caption: type_error/tests/test_type_error.py
     :linenos:
 
     import src.type_error
