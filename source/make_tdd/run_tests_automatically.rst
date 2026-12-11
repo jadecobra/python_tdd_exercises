@@ -1,6 +1,6 @@
 .. meta::
-  :description: Run Python tests automatically with pytest-watcher and uv on the person project from manual TDD setup. Jacob Itegboje writes requirements.txt with echo pytest then echo pytest-watcher, uv add --requirement requirements.txt, uv run pytest-watcher . --now, source .venv/bin/activate and deactivate. Module-level assert False is True is ERROR collecting tests/test_person.py (E assert False is True); after assert False is False pytest shows collected 0 items and no tests ran. Press q to stop the watcher (Press w for the menu). Covers virtual environment .venv, pyproject.toml dependencies, uv.lock, and why repeating python3 -m unittest is replaced. Pumping Python make TDD project 1 part 2 after the manual person setup.
-  :keywords: Jacob Itegboje, Pumping Python, pytest-watcher automatic tests, uv add requirement requirements.txt, uv run pytest-watcher --now, python virtual environment activate deactivate, source .venv/bin/activate, echo pytest requirements.txt, no tests ran pytest, collected 0 items, ERROR collecting tests/test_person.py, assert False is True collection error, person project pumping_python, automate python3 -m unittest, pyproject.toml dependencies pytest-watcher, Press q stop pytest-watcher, ctrl click tests/test_person.py terminal
+  :description: Run Python tests automatically with pytest-watcher and uv on the person project from manual TDD setup. Jacob Itegboje writes requirements.txt with pytest, pytest-watcher, and watchdog==6.0.0 (echo on WSL/Linux/Mac; Out-File on Windows PowerShell), runs uv add --requirement requirements.txt, uv run pytest-watcher . --now, source .venv/bin/activate (or .venv/Scripts/activate.ps1 / activate.bat after Set-ExecutionPolicy), and deactivate. Module-level assert False is True shows ERROR collecting tests/test_person.py (E assert False is True); after assert False is False pytest shows collected 0 items and no tests ran. Press q to stop the watcher (Press w to show menu). Covers virtual environment .venv, pyproject.toml dependencies, uv.lock, and why repeating python3 -m unittest is replaced. Pumping Python make TDD project 1 part 2 after the manual person setup.
+  :keywords: Jacob Itegboje, Pumping Python, pytest-watcher automatic tests, watchdog 6.0.0, uv add requirement requirements.txt, uv run pytest-watcher --now, python virtual environment activate deactivate, source .venv/bin/activate, Set-ExecutionPolicy RemoteSigned, .venv/Scripts/activate.ps1, echo pytest requirements.txt, Out-File requirements.txt, no tests ran pytest, collected 0 items, ERROR collecting tests/test_person.py, assert False is True collection error, person project pumping_python, automate python3 -m unittest, pyproject.toml dependencies pytest-watcher, Press q stop pytest-watcher, Press w to show menu, ctrl click tests/test_person.py terminal
 
 .. include:: ../links.rst
 
@@ -53,7 +53,6 @@ This is one way to automatically run tests in a :ref:`Python Test Driven Develop
     :sync: no_wsl
 
     .. code-block:: python
-      :emphasize-lines: 1
 
       cd
       Out-File
@@ -78,7 +77,7 @@ questions about how to run tests automatically
 * :ref:`how can I deactivate a Virtual Environment?<how to deactivate a virtual environment>`
 * :ref:`how can I document the Python programs my project needs?<how to write text to a file>`
 * :ref:`how can I install the Python programs my project needs from a file?<how to install Python packages with uv>`
-* :ref:`how can I view all the commands I type in a terminal?<how to view all the commands typed in a terminal>`
+* :ref:`how can I view all the commands I type in a terminal?<how to view all the commands I typed to automate running tests>`
 
 ----
 
@@ -234,7 +233,7 @@ I want to make a file_ where I list all the `Python packages`_ that my project n
 
         "pytest" | Out-File requirements.txt -Encoding UTF8
 
-      ``>`` is an operator that is used to send output from a program_ to the given file_
+      ``|`` is an operator that sends output from the left side to `Out-File`_ on the right side, which writes it to the given file_
 
 - pytest_ is a `Python package`_ like :ref:`unittest<another way to write tests>`, that is used for testing
 - ``requirements.txt`` is the name of the file_ where I add names of `Python packages`_ for the `uv Python Package Manager`_ to install. The name ``requirements.txt`` is Python_ convention, I can use any name I want for the requirements file_.
@@ -387,7 +386,7 @@ how to install Python packages with uv
     uv add --requirement requirements.txt
 
   - ``--requirement`` is an option that can be given to the ``add`` argument for `Python packages`_ in a given file_
-  - ``requirements.txt`` is the name of the given file_. It helps to manage `Python programs`_ that are needed by the project. In this case I only have two programs_. A project can have a big number of programs it needs and using one file_ with one command is easier than one command for each program_
+  - ``requirements.txt`` is the name of the given file_. It helps to manage `Python programs`_ that are needed by the project. A project can have a big number of programs it needs and using one file_ with one command is easier than one command for each program_
 
   the terminal_ is my friend, and shows setup and installation
 
@@ -405,7 +404,7 @@ how to install Python packages with uv
      + pygments==J.K.L
      + pytest==M.N.O
      + pytest-watcher==P.Q.R
-     + watchdog==S.T.U
+     + watchdog==6.0.0
 
 * I run tree_ to see what changed in the project
 
@@ -459,10 +458,11 @@ When I want to work in a `virtual environment`_, I make sure I am in the parent 
 
     * I activate the `virtual environment`_ in the terminal_ to use it
 
-    .. code-block:: python
-      :emphasize-lines: 1
+      .. code-block:: python
+        :caption: terminal
+        :emphasize-lines: 1
 
-      source .venv/bin/activate
+        source .venv/bin/activate
 
   .. tab-item:: no WSL
     :sync: no_wsl
@@ -530,7 +530,7 @@ how to run tests automatically with uv and pytest-watcher
 * I change ``assert False is False`` to ``assert False is True`` in ``test_person.py``
 
   .. code-block:: python
-    :caption: terminal
+    :caption: person/tests/test_person.py
     :emphasize-lines: 2-3
 
     # False is True
@@ -619,7 +619,7 @@ how to open the test file in the editor from the terminal
     Current runner args: []
     Press w to show menu
 
-  - `pytest-watcher`_ "saw" the change I made to ``test_person.py`` and ran the test .
+  - `pytest-watcher`_ "saw" the change I made to ``test_person.py`` and ran the test.
   - The terminal_ shows ``no tests ran`` which is confusing since the only way I know the test passed, is because I saw it fail.
 
 I can write the rest of the code for the project and get results back quickly because the tests run when I change the code.
@@ -691,7 +691,7 @@ review
 
 * I gave the computer some commands to :ref:`automate running tests for my Python Test Driven Development environment<how to run tests automatically>`
 * I used uv_ to make a :ref:`virtual environment<what is a virtual environment?>`
-* :ref:`I made a requirements file_ for my project dependencies<how to write text to a file>`
+* :ref:`I made a requirements file for my project dependencies<how to write text to a file>`
 * :ref:`I installed pytest-watcher from the requirements file<how to install Python packages with uv>`
 * :ref:`I ran the test automatically with uv and pytest-watcher<how to run tests automatically with uv and pytest-watcher>`
 
@@ -761,9 +761,9 @@ how to view all the commands I typed to automate running tests
         uv init NAME_OF_THE_PROJECT
         cd NAME_OF_THE_PROJECT
         mkdir tests
-        touch tests/__init__.py
-        touch tests/test_NAME_OF_THE_PROJECT.py
-        "pytest" | Out-File requirements.txt
+        New-Item tests/__init__.py
+        New-Item tests/test_NAME_OF_THE_PROJECT.py
+        "pytest" | Out-File requirements.txt -Encoding UTF8
         "pytest-watcher" >> requirements.txt
         "watchdog==6.0.0" >> requirements.txt
         uv add --requirement requirements.txt
