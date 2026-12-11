@@ -1,6 +1,6 @@
 .. meta::
-  :description:
-  :keywords:
+  :description: Hub page for the "separate and equal" chapters in Jacob Itegboje's Pumping Python TDD series. Move functions out of the test file and into another Python module, then use the import statement to keep tests and solutions separate. Links prerequisites (manual TDD setup, Python modules, automatic test runs, assertions, functions, strings, TypeError, telephone) and the separation chapters (separate and equal functions, separate and equal telephone, separate and equal TypeError).
+  :keywords: Jacob Itegboje, Pumping Python, separate and equal, separate tests from solutions, Python module, import statement, ModuleNotFoundError, TDD, unittest, separate and equal functions, separate and equal telephone, separate and equal TypeError
 
 .. include:: ../../links.rst
 
@@ -8,11 +8,11 @@
 separate and equal
 #################################################################################
 
-All the :ref:`functions<what is a function?>` I have written so far have been in the same file_ as the tests, some are in the same :ref:`function<what is a function?>` as the :ref:`assertions<what is an assertion?>`.
+All the :ref:`functions<what is a function?>` I have written so far have been in the same file_ as the tests. Some are in the same :ref:`function<what is a function?>` as the :ref:`assertions<what is an assertion?>`.
 
-In earlier tests I found it better to keep :ref:`functions<what is a function?>` outside of :ref:`functions<what is a function?>` so that they could be :ref:`called<how to call a function with input>` from anywhere in the file_.
+In earlier tests I found it better to keep helper :ref:`functions<what is a function?>` outside test :ref:`functions<what is a function?>` so that they could be :ref:`called<how to call a function with input>` from anywhere in the file_.
 
-I can also place them in another :ref:`module<what is a module?>` then use the `import statement`_ to bring in the :ref:`module<what is a module?>` and use the :ref:`function<what is a function?>`. This helps me keep tests and solutions separate.
+I can also place them in another :ref:`module<what is a module?>`, then use the `import statement`_ to bring in the :ref:`module<what is a module?>` and use the :ref:`function<what is a function?>`. This helps me keep tests and solutions separate.
 
 ----
 
@@ -39,7 +39,6 @@ Would you like to test separating tests from solutions in the other projects?
   ../../functions/functions_w_separation
   ../../how_to/telephone/telephone_w_separation
   ../../exceptions/TypeError/TypeError_w_separation
-  ../../exceptions/AttributeError/index
 
 :ref:`click here to see me separate the tests from the solutions in the functions project<separate and equal functions>`
 
