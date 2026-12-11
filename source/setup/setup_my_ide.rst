@@ -1,6 +1,6 @@
 .. meta::
-  :description: Learn how to set up your VS Code for Python Test-Driven Development (TDD) with this step-by-step guide. Optimize your workflow and start writing cleaner code.
-  :keywords: Jacob Itegboje, how to set up vscode for python tdd, python tdd workflow in vscode, best vscode extensions for python tdd, python test driven development setup, vscode python testing configuration, python tdd tutorial for beginners, visual studio code python tdd guide, automate python tests in vscode
+  :description: See how Jacob Itegboje sets up Visual Studio Code (VS Code) for Python Test-Driven Development (TDD) in Pumping Python. Covers two screen layouts (references on the left with stacked source code, tests, and terminal on the right; or Explorer on the left, source code and tests side by side, and the terminal at the bottom or right) plus six VS Code extensions: Code Spell Checker, indent-rainbow, Python Extension with Pylance and debugger, Dark Rainbow Theme or Semantic Rainbow Theme, VS Browser, and Remote Development for WSL or Linux. Includes links to the directory relationships bonus chapter and manual TDD environment setup.
+  :keywords: Jacob Itegboje, Pumping Python, Visual Studio Code layout Python TDD, VS Code screen layout split editors, Integrated Development Environment IDE setup, VS Code terminal bottom or right, VS Code extensions Python TDD, Code Spell Checker, indent-rainbow, Python Extension Pylance debugger, Dark Rainbow Theme, Semantic Rainbow Theme, VS Browser, Remote Development WSL Linux, learn directory relationships, Python Test Driven Development for beginners
 
 .. include:: ../links.rst
 
@@ -14,7 +14,7 @@ how I set up my Integrated Development Environment (IDE)
 
 ----
 
-As of this writing I use `Visual Studio Code`_, you can download and install it or any `Integrated Development Environment (IDE)`_ you want.
+As of this writing I use `Visual Studio Code`_. You can download and install it or any `Integrated Development Environment (IDE)`_ you want.
 
 ----
 
@@ -50,7 +50,7 @@ for testing
 
 ----
 
-When working with just the `Integrated Development Environment (IDE)`_, I have these Windows open
+When working with just the `Integrated Development Environment (IDE)`_, I have these windows open
 
 ---------------------------------------------------------------------------------
 explorer on left
@@ -85,14 +85,14 @@ the terminal_ to show results of the tests
   .. image:: /_static/setup_my_ide/terminal_on_bottom.png
     :width: 600
     :align: center
-    :alt: terminal_ Window at the bottom
+    :alt: Terminal window at the bottom
 
 * to the right - when the results I am looking at in the terminal_ are too long to see in the bottom, for example when working with documentation, JSON_ or :ref:`dictionaries<what is a dictionary?>`
 
   .. image:: /_static/setup_my_ide/terminal_on_right.png
     :width: 600
     :align: center
-    :alt: terminal_ Window on the right
+    :alt: Terminal window on the right
 
 This setup helps me answer 2 questions
 
@@ -106,7 +106,7 @@ visual studio code extensions
 *********************************************************************************
 
 
-Here are extensions I use in `Visual Studio Code`_, click on anyone you like to install them
+Here are extensions I use in `Visual Studio Code`_, click on any one you like to install them
 
 * `Code Spell Checker`_ - to catch spelling mistakes
 * `indent-rainbow`_ - I like pretty colors and this makes indentation easier to see from a distance

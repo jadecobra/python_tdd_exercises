@@ -1,4 +1,10 @@
+.. meta::
+  :description: Install Linux and Windows Subsystem for Linux (WSL) requirements for Python Test-Driven Development (TDD) in Jacob Itegboje's Pumping Python. Step-by-step Debian terminal commands using apt to update packages, install python3, python3-venv, curl, uv, tree, and git, and configure git user.email and user.name before setting up your IDE.
+  :keywords: Jacob Itegboje, Pumping Python, Linux Python setup, Windows Subsystem for Linux WSL Python setup, Debian apt update, apt full-upgrade, sudo apt install python3 python3-venv, install curl Linux, install uv Python package manager, source $HOME/.local/bin/env, sudo apt install tree, sudo apt install git, git config --global user.email, git config --global user.name, Python TDD setup for beginners
+
 .. include:: ../links.rst
+
+.. _curl: https://curl.se/
 
 #################################################################################
 Linux/Windows Subsystem for Linux requirements
@@ -6,11 +12,12 @@ Linux/Windows Subsystem for Linux requirements
 
 ----
 
-.. attention:: Do this only if you are using Linux_ or `Windows Subsystem for Linux`_. :ref:`MacOS users go here instead<MacOS requirements>`
+.. attention:: Do this only if you are using Linux_ or `Windows Subsystem for Linux`_. :ref:`Users with Windows without Windows Subsystem for Linux go here<Windows without Windows Subsystem for Linux requirements>`, :ref:`Users with MacOS go here<MacOS requirements>`
 
 * Open a terminal_ then type this to update the `Linux package manager`_
 
-  .. code-block:: shell
+  .. code-block:: python
+    :caption: terminal
     :emphasize-lines: 1
 
     sudo apt update
@@ -21,27 +28,32 @@ Linux/Windows Subsystem for Linux requirements
 
 * I always do a full upgrade (you do not have to)
 
-  .. code-block:: shell
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
 
     sudo apt full-upgrade --yes
 
 * type this in the terminal_ to install Python_
 
-  .. code-block:: shell
+  .. code-block:: python
+    :caption: terminal
     :emphasize-lines: 1
 
     sudo apt install python3 python3-venv --yes
 
 * type this in the terminal_ to install curl_
 
-  .. code-block:: shell
+  .. code-block:: python
+    :caption: terminal
     :emphasize-lines: 1
 
     sudo apt install curl --yes
 
 * type this to install the `uv Python package manager`_
 
-  .. code-block:: shell
+  .. code-block:: python
+    :caption: terminal
     :emphasize-lines: 1
 
     curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -49,6 +61,7 @@ Linux/Windows Subsystem for Linux requirements
   after it installs, there is a message about adding it to your path, run this in the terminal_
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 1
 
     source $HOME/.local/bin/env
@@ -57,7 +70,8 @@ Linux/Windows Subsystem for Linux requirements
 
 * use apt_ to install tree_
 
-  .. code-block:: shell
+  .. code-block:: python
+    :caption: terminal
     :emphasize-lines: 1
 
     sudo apt install tree --yes
@@ -72,7 +86,7 @@ Linux/Windows Subsystem for Linux requirements
 
     sudo apt install git --yes
 
-  git_ is a program for keeping track of changes I make in a project, it might already be
+  git_ is a program for keeping track of changes I make in a project, it might already be installed.
 
 * configure git_ so it knows who you are
 
@@ -92,7 +106,8 @@ Linux/Windows Subsystem for Linux requirements
 
     git config --global user.name USERNAME
 
-  where ``USERNAME`` is the name you want git_ to use
+  - where ``USERNAME`` is the name you want git_ to use
+  - put quotes (``''``) around names with spaces
 
 ----
 

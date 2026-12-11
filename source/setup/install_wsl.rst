@@ -1,3 +1,7 @@
+.. meta::
+  :description: Install Windows Subsystem for Linux (WSL) with Debian on Windows 11 for Jacob Itegboje's Pumping Python TDD workflow. Covers enabling Windows features (Hyper-V, Virtual Machine Platform, Windows Hypervisor Platform, Windows Subsystem for Linux), running wsl --update in PowerShell as Administrator, installing Debian from the Microsoft Store, connecting in Visual Studio Code with the WSL extension, updating packages with sudo apt update and sudo apt full-upgrade --yes, enabling BIOS virtualization if needed, and falling back to Windows without WSL requirements.
+  :keywords: Jacob Itegboje, Pumping Python, install WSL Windows 11, Windows Subsystem for Linux Debian, Turn on or off Windows Features, Hyper-V, Virtual Machine Platform, Windows Hypervisor Platform, wsl --update, PowerShell Run as Administrator, Microsoft Store Debian, VS Code WSL extension, WSL Connect to WSL, sudo apt update, sudo apt full-upgrade --yes, enable virtualization BIOS, UEFI Firmware Settings, Windows without WSL requirements, Python Test Driven Development for beginners
+
 .. include:: ../links.rst
 
 #################################################################################
@@ -14,24 +18,24 @@ install Windows Subsystem for Linux
 
 .. note::
 
-  `Microsoft stopped supporting Windows 10, Windows 8.1 and Windows 7 <https://www.microsoft.com/en-us/Windows/end-of-support?r=1>`_ on October 14th, 2025
+  `Microsoft stopped supporting Windows 10, Windows 8.1 and Windows 7 <https://www.microsoft.com/en-us/Windows/end-of-support?r=1>`_ on October 14th, 2025.
 
-Make sure your computer runs `Windows 11`_. If you cannot upgrade to `Windows 11`_, still try the steps below, if they do not work, skip to :ref:`how to make a python test driven development environment on Windows without Windows Subsystem for Linux`
+Make sure your computer runs `Windows 11`_. If you cannot upgrade to `Windows 11`_ try the steps below. If they do not work, skip to :ref:`Windows without Windows Subsystem for Linux requirements`.
 
 * click ``Search`` at the bottom of your screen
 * search for ``Turn on Windows features``
 * click ``Turn on or off Windows Features`` from the results
 * Make sure there are check marks to the left of the features in the dialog box that opens up
 
-  - ``Hyper V`` (this might not be in the list, you can skip it if it is not)
+  - ``Hyper-V`` (this might not be in the list, you can skip it if it is not)
   - ``Virtual Machine Platform``
   - ``Windows Hypervisor Platform``
   - ``Windows Subsystem for Linux``
 
   Click ``OK`` to apply the changes if any
-* Restart the computer when the installation finishes. You can go to the next steps while the above is installing
 
-* click ``Search`` at the bottom of your screen
+* Restart the computer when the installation finishes.
+* After the computer restarts, click ``Search`` at the bottom of your screen
 * type ``PowerShell``
 * select ``Run as Administrator`` and a PowerShell_ terminal_ will open up
 * type ``wsl --update`` to make sure you have the latest version of `Windows Subsystem for Linux`_
@@ -46,27 +50,29 @@ Make sure your computer runs `Windows 11`_. If you cannot upgrade to `Windows 11
   .. tip:: You can use any Linux Distribution you want, `Windows Subsystem for Linux`_ installs Ubuntu_ by default
 
 * Click ``Get`` to install
-
+* Open Debian_ after it installs
 * If the installation is successful the computer asks you for a ``USERNAME``, use something that is easy for you to remember later
 
 * Next it asks for a ``PASSWORD``, use something that is easy for you to remember later
 
   .. attention:: the terminal_ does not show any text while you type your password, use :kbd:`enter/return` on the keyboard when done and it asks you to type the password again to confirm it
 
-* after you install `Windows Subsystem for Linux`_ open `Visual Studio Code`_ and install the `WSL extension <https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl>`_)
+* after you install `Windows Subsystem for Linux`_ open `Visual Studio Code`_ and install the `WSL extension <https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl>`_
 
-* Press ``F1`` on the keyboard in `Visual Studio Code`_ and select ``WSL:Connect to WSL`` to open a terminal_ in `Windows Subsystem for Linux`_
+* Press ``F1`` on the keyboard in `Visual Studio Code`_ and select ``WSL: Connect to WSL`` to open a terminal_ in `Windows Subsystem for Linux`_
 
-* then type this in the terminal_ to update the Linux_ `package manager <https://manpages.debian.org/trixie/apt/apt.8.en.html>`_
+* then type this in the terminal_ to update the `Linux package manager`_
 
-  .. code-block:: shell
+  .. code-block:: python
+    :caption: terminal
     :emphasize-lines: 1
 
     sudo apt update
 
 * type this to upgrade Linux_
 
-  .. code-block:: shell
+  .. code-block:: python
+    :caption: terminal
     :emphasize-lines: 1
 
     sudo apt full-upgrade --yes
@@ -98,7 +104,7 @@ In some cases your `Windows Subsystem for Linux`_ installation might succeed and
 what to do if you cannot install Windows Subsystem for Linux
 *********************************************************************************
 
-If you cannot install `Windows Subsystem for Linux`_, you can use :ref:`how to make a python test driven development environment on Windows without Windows Subsystem for Linux`, and know that all the sections that say something like "how to do something on Windows without Windows Subsystem for Linux" are for you
+If you cannot install `Windows Subsystem for Linux`_, you can use :ref:`Windows without Windows Subsystem for Linux requirements`, and know that all the sections that say something like "how to do something on Windows without Windows Subsystem for Linux" are for you
 
 ----
 

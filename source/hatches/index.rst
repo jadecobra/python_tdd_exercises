@@ -14,7 +14,7 @@ join a HATCH
 
 If you have ever felt the frustration of staring at code and feeling like you will never "get it," this is for you. Most people quit because they get stuck and have no one to ask. In a "Hatch," you are never alone.
 
-By the end of these 10 weeks of "hard labor," you won't just know Python, you will think like a professional with the confidence to look at a  problem and know how to test and build the solution from scratch. No more "tutorial hell." No more guessing.
+By the end of these 10 weeks of "hard labor," you won't just know Python, you will think like a professional with the confidence to look at a problem and know how to test and build the solution from scratch. No more "tutorial hell." No more guessing.
 
 :ref:`Sign up TODAY<sign_up>` for a Hatch that fits your schedule. The maximum number of people in each Hatch is **5** to make sure I give you one-on-one attention in a group learning environment.
 
@@ -25,22 +25,21 @@ what do I get?
 *********************************************************************************
 
 * Master Test-Driven Development (TDD) from day one with Professional Habits
-* Daily 1-on-1s: Get unstuck instantly with daily video calls with me.
 * Math-Free Logic: If you can think, you can code.
 * Go from "I want to learn" to "I can build."
 * 44 chapters
 * 11 hours of video
 * 50 sessions
-* 8 weeks
+* 10 weeks
 * 100 hours
 * over 100 tests
-* writing code from day 1
+* writing code from day one
 * improved typing skills (`click here to take a typing test <https://www.keybr.com/typing-test>`_)
 * better comparison skills (your ability to see the difference between 2 things grow)
 * 24/7 access to someone (Jacob Itegboje) with Python_ experience to help along the way
-* daily 1 on 1 from Monday to Friday in video calls with Jacob Itegboje
+* daily one on one from Monday to Friday in video calls with Jacob Itegboje
 * a group with 4 other Python PUMPERS like you
-* access to a growing WhatsApp community of people like you who have gone through or are going through the `Pumping Python`_
+* access to a growing WhatsApp community of people like you who have gone through or are going through `Pumping Python`_
 
 ----
 
@@ -52,12 +51,16 @@ what is next?
 
 Pick a time that works best for you
 
+.. note::
+
+  Every Hatch covers the same 10-week curriculum: evening and weekend slots cost more for after-hours and weekend convenience around a 9-to-5 workday.
+
 .. raw:: html
 
 
     <div class="pricing-container">
         <div class="price-card">
-            <h1>morning marauders</h1>
+            <h3>morning marauders</h3>
             <h4>daylight</h4>
             <div class="price"><s>$799.92</s></div>
             <div class="price">$399.96</div>
@@ -67,11 +70,11 @@ Pick a time that works best for you
                 <li>monday to friday</li>
                 <li>5 students MAX</li>
             </ul>
-            <a href="#morning-marauders-booking" class="enroll-btn" data-cal-link="jacobitegboje/pumping-python-morning-marauders" data-cal-namespace="pumping-python-morning-marauders" data-cal-config='{"layout":"month_view"}'>join Morning Marauders</a>
+            <a href="#morning-marauders-booking" class="enroll-btn" data-cal-link="jacobitegboje/pumping-python-morning-marauders" data-cal-namespace="pumping-python-morning-marauders" data-cal-config='{"layout":"month_view"}'>join morning marauders</a>
         </div>
 
         <div class="price-card">
-            <h1>sunlight soldiers</h1>
+            <h3>sunlight soldiers</h3>
             <h4>daylight</h4>
             <div class="price"><s>$799.92</s></div>
             <div class="price">$399.96</div>
@@ -86,7 +89,7 @@ Pick a time that works best for you
         </div>
 
         <div class="price-card">
-            <h1>happy hour heroes</h1>
+            <h3>happy hour heroes</h3>
             <h4>daylight</h4>
             <div class="price"><s>$1599.84</s></div>
             <div class="price">$799.92</div>
@@ -100,7 +103,7 @@ Pick a time that works best for you
         </div>
 
         <div class="price-card highlight">
-            <h1>nighttime ninjas</h1>
+            <h3>nighttime ninjas</h3>
             <h4>pro</h4>
             <div class="price"><s>$3199.68</s></div>
             <div class="price">$1599.84</div>
@@ -128,49 +131,19 @@ Pick a time that works best for you
         </div>
     </div>
 
-    <!-- Morning Marauders Calendar PopUp -->
-    <script type="text/javascript">
-    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-    Cal("init", "pumping-python-morning-marauders", {origin:"https://app.cal.com"});
-
-    Cal.ns["pumping-python-morning-marauders"]("ui", {"cssVarsPerTheme":{"light":{"cal-brand":"#292929"},"dark":{"cal-brand":"#ffd21f"}},"hideEventTypeDetails":false,"layout":"month_view"});
-    </script>
-    <!-- Cal element-click embed code ends -->
-
-
-    <!-- Sunlight Soldiers Calendar PopUp -->
-    <script type="text/javascript">
-    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-    Cal("init", "pumping-python-sunlight-soldiers", {origin:"https://app.cal.com"});
-
-    Cal.ns["pumping-python-sunlight-soldiers"]("ui", {"cssVarsPerTheme":{"light":{"cal-brand":"#292929"},"dark":{"cal-brand":"#ffd21f"}},"hideEventTypeDetails":false,"layout":"month_view"});
-    </script>
-    <!-- Cal element-click embed code ends -->
-
     <!-- Cal element-click embed code begins -->
     <script type="text/javascript">
     (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-    Cal("init", "pumping-python-happy-hour-heroes", {origin:"https://app.cal.com"});
 
-    Cal.ns["pumping-python-happy-hour-heroes"]("ui", {"cssVarsPerTheme":{"light":{"cal-brand":"#292929"},"dark":{"cal-brand":"#ffd21f"}},"hideEventTypeDetails":false,"layout":"month_view"});
-    </script>
-    <!-- Cal element-click embed code ends -->
-
-
-    <!-- Nighttime Ninjas Calendar PopUp -->
-    <script type="text/javascript">
-    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-    Cal("init", "pumping-python-nighttime-ninjas", {origin:"https://app.cal.com"});
-
-    Cal.ns["pumping-python-nighttime-ninjas"]("ui", {"cssVarsPerTheme":{"light":{"cal-brand":"#292929"},"dark":{"cal-brand":"#ffd21f"}},"hideEventTypeDetails":false,"layout":"month_view"});
-    </script>
-    <!-- Cal element-click embed code ends -->
-
-    <!-- Weekend Warriors Calendar PopUp -->
-    <script type="text/javascript">
-    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-    Cal("init", "pumping-python-weekend-warriors", {origin:"https://app.cal.com"});
-
-    Cal.ns["pumping-python-weekend-warriors"]("ui", {"cssVarsPerTheme":{"light":{"cal-brand":"#292929"},"dark":{"cal-brand":"#ffd21f"}},"hideEventTypeDetails":false,"layout":"month_view"});
+    [
+        "pumping-python-morning-marauders",
+        "pumping-python-sunlight-soldiers",
+        "pumping-python-happy-hour-heroes",
+        "pumping-python-nighttime-ninjas",
+        "pumping-python-weekend-warriors",
+    ].forEach(function (namespace) {
+        Cal("init", namespace, {origin:"https://app.cal.com"});
+        Cal.ns[namespace]("ui", {"cssVarsPerTheme":{"light":{"cal-brand":"#292929"},"dark":{"cal-brand":"#ffd21f"}},"hideEventTypeDetails":false,"layout":"month_view"});
+    });
     </script>
     <!-- Cal element-click embed code ends -->

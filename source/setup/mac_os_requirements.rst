@@ -1,3 +1,7 @@
+.. meta::
+  :description: Install MacOS requirements for Python Test-Driven Development (TDD) in Jacob Itegboje's Pumping Python. Step-by-step terminal commands to install Homebrew (brew), add brew to your PATH, install the uv Python package manager, and install tree before setting up your Integrated Development Environment (IDE).
+  :keywords: Jacob Itegboje, Pumping Python, MacOS Python setup, install Homebrew MacOS, brew install uv, brew install tree, uv Python package manager, Homebrew PATH setup, MacOS terminal setup, Python TDD setup for beginners
+
 .. include:: ../links.rst
 
 .. _Xcode Command Line Tools: https://developer.apple.com/xcode/resources/
@@ -6,11 +10,12 @@
 MacOS requirements
 #################################################################################
 
-.. attention:: Do this only if you are using a MacOS_ computer. Windows_ users do :ref:`Linux/Windows Subsystem for Linux requirements` or :ref:`Windows without Windows Subsystem Linux requirements`
+.. attention:: Do this only if you are using a MacOS_ computer. Windows_ users do :ref:`Linux/Windows Subsystem for Linux requirements` or :ref:`Windows without Windows Subsystem for Linux requirements`
 
 * copy and paste this in a terminal_ to install brew_ (The Missing Package Manager for MacOS), if you do not have it already
 
-  .. code-block:: shell
+  .. code-block:: python
+    :caption: terminal
     :emphasize-lines: 1
 
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -31,7 +36,8 @@ MacOS requirements
 
 * use brew_ to install tree_
 
-  .. code-block:: shell
+  .. code-block:: python
+    :caption: terminal
     :emphasize-lines: 1
 
     brew install tree
