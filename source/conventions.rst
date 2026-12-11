@@ -1,6 +1,6 @@
 .. meta::
-  :description: Here are the Python coding conventions used in Pumping Python
-  :keywords: Jacob Itegboje, Python conventions, Python naming conventions, Python basic objects, Python style guide, Python best practices, Python code quality, PEP 8 Python
+  :description: Python coding conventions used in Pumping Python by Jacob Itegboje: CapWords class names, snake_case variable and function names, accessing object attributes and methods with self, # comments, paired enclosures (quotes, parentheses, brackets, braces, HTML tags), single/double/triple quotes for str and bytes, tuples (), lists [], sets {}, dictionaries/mappings {key: value}, and PEP 8.
+  :keywords: Jacob Itegboje, Pumping Python, Python conventions, Python naming conventions, CapWords, snake_case, self, object attributes and methods, Python comments, enclosures, single quotes, double quotes, triple single quotes, triple double quotes, str, bytes, tuples, lists, sets, dictionaries, mappings, key-value pairs, mutable, immutable, PEP 8 Python, Python style guide
 
 .. include:: /links.rst
 
@@ -56,7 +56,7 @@ for example
           return self.a_method()
 
 * ``a_method`` can use the ``an_attribute`` :ref:`object attribute<what is an object attribute?>` with ``self.an_attribute`` instead of ``AnObject.an_attribute``
-* ``another_method`` can use the ``a_method`` :ref:`method<what is a method?>` with ``self.method`` instead of ``AnObject.a_method()``
+* ``another_method`` can use the ``a_method`` :ref:`method<what is a method?>` with ``self.a_method()`` instead of ``AnObject.a_method()``
 
 .. note:: ``self`` is Python_ convention, I can use any name I want
 
@@ -106,16 +106,33 @@ enclosures
 *********************************************************************************
 
 
-Enclosures must be closed once open, which means they happen in pairs for example
+Enclosures must be closed once opened, which means they happen in pairs for example
 
 * quotes
 
-  .. code-block:: python
+  - double quotes
 
-    ""      <- double quotes
-    """"""  <- triple double quotes
-    ''      <- single quotes
-    ''''''  <- triple single quotes
+    .. code-block:: python
+
+      ""
+
+  - triple double quotes
+
+    .. code-block:: python
+
+      """"""
+
+  - single quotes
+
+    .. code-block:: python
+
+      ''
+
+  - triple single quotes
+
+    .. code-block:: python
+
+      ''''''
 
 * parentheses
 
@@ -137,12 +154,12 @@ Enclosures must be closed once open, which means they happen in pairs for exampl
 
 * HTML_ tags
 
-  .. code-block:: python
+  .. code-block:: html
 
-    <></>
+    <div></div>
 
   - ``<>`` opens the :ref:`enclosure<enclosures>`
-  - ``</>`` closes the :ref:`enclosure<enclosures>`
+  - ``</div>`` closes the :ref:`enclosure<enclosures>`
 
 The `Integrated Development Environment (IDE)`_ takes care of this, it automatically closes them when you open one
 
@@ -160,6 +177,7 @@ Quotes are for strings_ and bytes_. They can be
   .. code-block:: python
 
      'single quotes string'
+
     b'single quotes bytes'
 
 * double quotes
@@ -167,6 +185,7 @@ Quotes are for strings_ and bytes_. They can be
   .. code-block:: python
 
      "double quotes string"
+
     b"double quotes bytes"
 
 * triple single quotes to write one string_ on many lines
@@ -175,11 +194,12 @@ Quotes are for strings_ and bytes_. They can be
 
     '''string on different lines
     with
-    triple double quotes
+    triple single quotes
     '''
+
     b'''bytes on different lines
     with
-    triple double quotes
+    triple single quotes
     '''
 
 * triple double quotes to write one string_ on many lines
@@ -190,6 +210,7 @@ Quotes are for strings_ and bytes_. They can be
     with
     triple double quotes
     """
+
     b"""bytes on different lines
     with
     triple double quotes
@@ -203,15 +224,17 @@ Quotes are for strings_ and bytes_. They can be
 tuples
 *********************************************************************************
 
-
-
 A tuple_ is a sequence or container of :ref:`objects<what is an object?>` that cannot be changed later, this means it is immutable. They are represented with parentheses/brackets (``()``), and the things in them are separated by commas, for example
 
 .. code-block:: python
 
   ()
   (0,)
-  (1, 2.5, "three", [4, 'five'])
+  (
+      1, 2.5,
+      "three",
+      [4, 'five']
+  )
 
 ----
 
@@ -222,13 +245,16 @@ lists
 *********************************************************************************
 
 
-A :ref:`list/array<what is a list?>` is a sequence or container of :ref:`objects<what is an object?>` that can be changed after it is defined, it is mutable. They are represented with square brackets (``[]``) and the things in them are separated by commas, for example
+A :ref:`list/array<what is a list?>` is a sequence or container of :ref:`objects<what is an object?>` that can be changed after it is defined, it is mutable. They are represented with square brackets/braces (``[]``) and the things in them are separated by commas, for example
 
 .. code-block:: python
 
   []
   [0]
-  [1, 2.5, 'three', (4, "five")]
+  [
+      1, 2.5, 'three',
+      (4, "five")
+  ]
 
 ----
 
@@ -237,11 +263,15 @@ sets
 *********************************************************************************
 
 
-A set_ is a container of :ref:`objects<what is an object?>` that have no duplicates, and are represented with curly braces/brackets (``{}``), for example
+A set_ is a container of :ref:`objects<what is an object?>` that has no duplicates, and are represented with curly braces/brackets (``{}``), for example
 
 .. code-block:: python
 
-  {1, 2.5, 'three', (4, 'five')}
+  {
+      1, 2.5,
+      'three',
+      (4, 'five')
+  }
 
 ----
 
@@ -250,7 +280,7 @@ dictionaries/mappings
 *********************************************************************************
 
 
-:ref:`Dictionaries/Mappings<dictionaries>` are also represented with curly braces/brackets (``{}``) and have :ref:`key-value pairs<test_items_returns_iterable_of_key_value_pairs_of_a_dictionary>`, for example
+:ref:`Dictionaries/Mappings<what is a dictionary?>` are also represented with curly braces/brackets (``{}``) and have :ref:`key-value pairs<test_items_returns_iterable_of_key_value_pairs_of_a_dictionary>`, for example
 
 .. code-block:: python
 
@@ -259,15 +289,15 @@ dictionaries/mappings
       'integer': 1,
       'floating_point': 2.5,
       'string': 'three',
-      'tuple': (1, 2.5, "three", [4, 'five'])
-      'list': [1, 2.5, 'three', (4, "five")]
-      'set': {1, 2.5, 'three', (4, 'five')}
+      'tuple': (1, 2.5, "three", [4, 'five']),
+      'list': [1, 2.5, 'three', (4, "five")],
+      'set': {1, 2.5, 'three', (4, 'five')},
       'dictionary': {
           'integer': 1,
           'floating_point': 2.5,
           'string': 'three',
-          'tuple': (1, 2.5, "three", [4, 'five'])
-          'list': [1, 2.5, 'three', (4, "five")]
+          'tuple': (1, 2.5, "three", [4, 'five']),
+          'list': [1, 2.5, 'three', (4, "five")],
           'set': {1, 2.5, 'three', (4, 'five')},
           'dictionary': ...
       }

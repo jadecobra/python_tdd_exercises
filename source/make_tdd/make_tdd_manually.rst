@@ -100,6 +100,7 @@ how to setup the project
     the `folder (directory)`_ does NOT exist. I need to make it. I use the `mkdir program`_ to make the ``pumping_python`` `folder (directory)`_
 
     .. code-block:: python
+      :caption: terminal
       :emphasize-lines: 1
 
       mkdir pumping_python
@@ -107,6 +108,7 @@ how to setup the project
   - I try `changing directory`_ again
 
     .. code-block:: python
+      :caption: terminal
       :emphasize-lines: 1
 
       cd pumping_python
@@ -114,6 +116,7 @@ how to setup the project
     the terminal_ shows I am in the ``pumping_python`` `folder (directory)`_
 
     .. code-block:: python
+      :caption: terminal
 
       .../pumping_python
 
@@ -134,6 +137,7 @@ how to setup the project
       - If tree_ is not installed on the computer, the terminal_ shows
 
         .. code-block:: python
+          :caption: terminal
 
           tree: command not found
 
@@ -142,6 +146,7 @@ how to setup the project
       - If tree_ is installed on the computer, the terminal_ shows
 
         .. code-block:: python
+          :caption: terminal
 
           .
 
@@ -153,6 +158,7 @@ how to setup the project
       the terminal_ shows
 
       .. code-block:: python
+        :caption: terminal
 
         .
 
@@ -171,6 +177,7 @@ how to setup the project
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     cd: no such file or directory: person
 
@@ -195,7 +202,7 @@ how to setup a project with uv
   the terminal_ shows
 
   .. code-block:: shell
-    :caption:
+    :caption: terminal
 
     Initialized project `person` at `.../pumping_python/person`
 
@@ -220,6 +227,7 @@ how to change directory to the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/person
 
@@ -252,7 +260,7 @@ how to change directory to the project
 
   `uv`_ added a few files_ and folders_:
 
-  - ``.git`` this folder_ makes the project a git_ repository, which makes it easy to keep track of changes I make. If I publish the repository I can work on the project from any computer anywhere (as long as it is has access to the repository).
+  - ``.git`` this folder_ makes the project a git_ repository, which makes it easy to keep track of changes I make. If I publish the repository I can work on the project from any computer anywhere (as long as it has access to the repository).
   - ``.gitignore`` is a file_ that tells git_ what files_ in the project to not keep track of, which helps if there are things I do not want or need to share.
   - ``.python-version`` is a file_ that has the version of Python_ I am using, it helps if I do projects with different Python_ versions.
   - ``README.md`` is a file_ that is used to describe the project.
@@ -548,6 +556,7 @@ because I have not set up the test correctly.
   .. note:: the line numbers are a guide, no need to copy them
 
   .. code-block:: python
+    :caption: person/tests/person.py
     :linenos:
     :emphasize-lines: 1
 
@@ -743,6 +752,7 @@ the terminal_ still shows ``NO TESTS RAN``
 * I add :ref:`assert<what is an assertion?>` before ``False is True`` in ``tests/test_person.py``
 
   .. code-block:: python
+    :caption: person/tests/test_person.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -815,11 +825,11 @@ the terminal_ still shows ``NO TESTS RAN``
   - ``assert False is True``: the line of code that caused :ref:`AssertionError<what causes AssertionError?>`
   - the arrows (``^^^^^^^^^^^^^``): point to the part of the line above, that Python_ thinks caused the :ref:`error<how to test that an Exception is raised>`
   - ``File ".../pumping_python/person/tests/test_person.py", line 2, in <module>``: the line number of the code that caused the :ref:`error<how to test that an Exception is raised>` and the location of the file_ where the :ref:`error<how to test that an Exception is raised>` happened and again the question - :ref:`what is a module?`
-  - ``__import__(name)`` shows another :ref:`error<how to test that an Exception is raised>` that is triggered by the one from ``assert False is True``
-  - ``File "/usr/local/lib/python3.XY/unittest/loader.py", line 367, in _get_module_from_name`` shows the line, :ref:`method<what is a method?>` and file_ where the :ref:`error<how to test that an Exception is raised>` triggered by my ``assert False is True`` happened
-  - ``module = self._get_module_from_name(name)`` a failure triggered by the failure triggered by my ``assert False is True``
-  - ``File "/usr/local/lib/python3.XY/unittest/loader.py", line 426, in _find_test_path`` shows the line, :ref:`method<what is a method?>` and file_ where the :ref:`error<how to test that an Exception is raised>` triggered by the one triggered by my ``assert False is True`` happened
-  - ``Traceback (most recent call last):``: all the information shown after this line that is indented to the right shows the calls that led to the failure. The last line is usually the most important one that points to what caused the failure, this is why I like to read it from the bottom up. In this case it is the only one I care about because it is the one I added to cause the failure.
+  - ``__import__(name)`` passes on the error from ``assert False is True``
+  - ``File "/usr/local/lib/python3.XY/unittest/loader.py", line DEF, in _get_module_from_name`` shows the line, :ref:`method<what is a method?>` and file_ where the :ref:`error<how to test that an Exception is raised>` triggered by my ``assert False is True`` happened
+  - ``module = self._get_module_from_name(name)`` passes on the failure triggered by my ``assert False is True``
+  - ``File "/usr/local/lib/python3.XY/unittest/loader.py", line ABC, in _find_test_path`` shows the line, :ref:`method<what is a method?>` and file_ where the :ref:`error<how to test that an Exception is raised>` triggered by my ``assert False is True`` is passed on
+  - ``Traceback (most recent call last):``: all the information shown after this line that is indented to the right shows the :ref:`calls<how to call a function with input>` involved in the failure. The last line is usually the most important one that points to what caused the failure, this is why I like to read it from the bottom up. In this case it is the only one I care about because it is the one I added to cause the failure.
   - ``ERROR: tests.test_person (unittest.loader._FailedTest.tests.test_person)`` is a header with information in :ref:`dot notation` about the failing test
 
     I think of ``tests.test_person`` as an address
@@ -828,6 +838,7 @@ the terminal_ still shows ``NO TESTS RAN``
     *  ``test_person`` is the ``test_person.py`` file_ in the ``tests`` folder_.
 
     .. code-block:: shell
+      :caption: terminal
 
       tests
       │   __init__.py
@@ -841,9 +852,10 @@ the terminal_ still shows ``NO TESTS RAN``
 
 * I hold :kbd:`ctrl` (Windows_/Linux_) or :kbd:`option/command` (MacOS_) on the keyboard and use the mouse to click on ``File ".../pumping_python/person/tests/test_person.py", line 2`` in the terminal_, and the `Integrated Development Environment (IDE)`_ opens the file_ with the cursor at the line where the failure happened.
 
-* I change :ref:`True<test_what_is_true>` to :ref:`False<test_what_is_false>` in ``test_person.py``
+* I change :ref:`True<test_what_is_true>` to :ref:`False<test_what_is_false>` in ``tests/test_person.py``
 
   .. code-block:: python
+    :caption: person/tests/test_person.py
     :linenos:
     :emphasize-lines: 2-3
 
@@ -894,6 +906,7 @@ the terminal_ still shows ``NO TESTS RAN``
 * I keep a list of :ref:`Errors/Exceptions<how to test that an Exception is raised>` that show up in the terminal_ as I go through this book to help me know them better. I add :ref:`AssertionError<what causes AssertionError?>` to ``tests/test_person.py``
 
   .. code-block:: python
+    :caption: person/tests/test_person.py
     :linenos:
     :emphasize-lines: 6-7
 
@@ -990,25 +1003,41 @@ how to view all the commands typed in a terminal
 
       .. literalinclude:: ../code/make_tdd/makePythonTdd1History.sh
         :language: python
-        :emphasize-lines: 2-3, 12, 14, 21, 23
+        :emphasize-lines: 2-3, 12, 14, 18, 21, 23
 
     .. tab-item:: no WSL
       :sync: no_wsl
 
       .. literalinclude:: ../code/make_tdd/makePythonTdd1History.ps1
         :language: python
-        :emphasize-lines: 2-3, 12, 14, 21, 23
-
+        :emphasize-lines: 2-3, 12, 14, 18, 21, 23
 
 * these are the commands I used to make a :ref:`Python Test Driven Development environment<what is a Test Driven Development Environment?>`
 
-  .. code-block:: python
+  .. tab-set::
+    :sync-group: os
 
-    uv init NAME_OF_THE_PROJECT
-    cd NAME_OF_THE_PROJECT
-    mkdir tests
-    touch tests/__init__.py
-    touch tests/test_NAME_OF_THE_PROJECT.py
+    .. tab-item:: WSL/Linux/Mac
+      :sync: unix
+
+      .. code-block:: python
+
+        uv init NAME_OF_THE_PROJECT
+        cd NAME_OF_THE_PROJECT
+        mkdir tests
+        touch tests/__init__.py
+        touch tests/test_NAME_OF_THE_PROJECT.py
+
+    .. tab-item:: no WSL
+      :sync: no_wsl
+
+      .. code-block:: python
+
+        uv init NAME_OF_THE_PROJECT
+        cd NAME_OF_THE_PROJECT
+        mkdir tests
+        New-Item tests/__init__.py
+        New-Item tests/test_NAME_OF_THE_PROJECT.py
 
   where ``NAME_OF_THE_PROJECT`` is the name I give the project.
 
