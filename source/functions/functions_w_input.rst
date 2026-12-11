@@ -213,7 +213,7 @@ the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 .. code-block:: python
   :caption: terminal
 
-  Name: name 'identity' is not defined
+  NameError: name 'identity' is not defined
 
 is it because ``test_functions.py`` has no ``identity``?
 

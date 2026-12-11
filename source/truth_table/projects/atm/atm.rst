@@ -240,7 +240,7 @@ the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 .. code-block:: python
   :caption: terminal
 
-  Name: name 'src' is not defined
+  NameError: name 'src' is not defined
 
 because I do not have a definition for ``src`` in this file_.
 

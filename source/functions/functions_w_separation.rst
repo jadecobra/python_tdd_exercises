@@ -126,6 +126,7 @@ move w_pass to src
 I change the :ref:`call<how to call a function with input>` in the :ref:`assertion<what is an assertion?>` of :ref:`test_making_a_function_w_pass` to use the result of a :ref:`call<how to call a function with input>` to the :ref:`w_pass function<test_making_a_function_w_pass>` of the ``functions`` :ref:`module<what is a module?>` in the ``src`` folder_ instead of a :ref:`call<how to call a function with input>` to the :ref:`w_pass function<test_making_a_function_w_pass>` in ``tests/test_functions.py``
 
 .. code-block:: python
+  :caption: functions/tests/test_functions.py
   :lineno-start: 9
   :emphasize-lines: 5-6
 
@@ -144,7 +145,7 @@ the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 .. code-block:: python
   :caption: terminal
 
-  Name: name 'src' is not defined
+  NameError: name 'src' is not defined
 
 because ``src`` is not defined in ``tests/test_functions.py``.
 
@@ -298,6 +299,7 @@ move w_return
 I add a copy of the :ref:`w_return function<test_making_a_function_w_return>` to ``src/functions/__init__.py``
 
 .. code-block:: python
+  :caption: functions/src/functions/__init__.py
   :linenos:
   :emphasize-lines: 5-6
 
@@ -402,6 +404,7 @@ move w_return_none
 I add a copy of the :ref:`w_return_none function<test_making_a_function_w_return_none>` to ``src/functions/__init__.py``
 
 .. code-block:: python
+  :caption: functions/src/functions/__init__.py
   :lineno-start: 5
   :emphasize-lines: 5-6
 
@@ -509,6 +512,7 @@ move return_leaves_the_function
 I add a copy of :ref:`return_leaves_the_function<test_what_happens_after_functions_return>` to ``src/functions/__init__.py``
 
 .. code-block:: python
+  :caption: functions/src/functions/__init__.py
   :lineno-start: 9
   :emphasize-lines: 5-7
 
@@ -619,6 +623,7 @@ move constant function
 I add a copy of the :ref:`constant function<test_constant_function>` to ``src/functions/__init__.py``
 
 .. code-block:: python
+  :caption: functions/src/functions/__init__.py
   :lineno-start: 13
   :emphasize-lines: 6-7
 
@@ -731,6 +736,7 @@ move identity function
 I add a copy of the :ref:`identity function<test_identity_function>` to ``src/functions/__init__.py``
 
 .. code-block:: python
+  :caption: functions/src/functions/__init__.py
   :lineno-start: 18
   :emphasize-lines: 5-6
 
@@ -850,7 +856,7 @@ move positional_arguments
 
   .. code-block:: python
     :caption: functions/tests/test_functions.py
-    :lineno-start: 52
+    :lineno-start: 63
     :emphasize-lines: 2-4
 
     def test_positional_arguments():
@@ -902,7 +908,7 @@ move positional_arguments
 * I add a copy of the :ref:`positional_arguments function<test_positional_arguments>` to ``src/functions/__init__.py``
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 22
     :emphasize-lines: 5-6
 
@@ -1044,7 +1050,7 @@ move keyword_arguments
 * I add a copy of the :ref:`keyword_arguments function<test_keyword_arguments>` to ``src/functions/__init__.py``
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 26
     :emphasize-lines: 5-6
 
@@ -1272,6 +1278,7 @@ move args_and_kwargs
 I add a copy of the :ref:`args_and_kwargs function<test_args_and_kwargs>` to ``src/functions/__init__.py``
 
 .. code-block:: python
+  :caption: functions/src/functions/__init__.py
   :lineno-start: 30
   :emphasize-lines: 5-6
 
@@ -1398,7 +1405,7 @@ move optional_arguments
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.functions'
                     has no attribute 'optional_arguments'.
@@ -1409,7 +1416,7 @@ move optional_arguments
 * I add a copy of the :ref:`optional_arguments function<test_optional_arguments>` to ``src/functions/__init__.py``
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 34
     :emphasize-lines: 5-8
 
@@ -1533,7 +1540,7 @@ move unknown_number_of_arguments function
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.functions'
                     has no attribute 'unknown_number_of_arguments'
@@ -1543,7 +1550,7 @@ move unknown_number_of_arguments function
 * I add a copy of the :ref:`unknown_number_of_arguments function<test_unknown_number_of_arguments>` to ``src/functions/__init__.py``
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 38
     :emphasize-lines: 7-10
 
@@ -1696,7 +1703,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add ``a`` to the parentheses
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -1717,7 +1724,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I try another argument in the parentheses before ``a``
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :linenos:
     :emphasize-lines: 2-3
 
@@ -1731,7 +1738,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I use a :ref:`starred expression<single starred expressions>` to make the :ref:`function<what is a function?>` take any number of :ref:`positional_arguments<test_positional_arguments>`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :linenos:
     :emphasize-lines: 3-6
 
@@ -1756,7 +1763,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add ``b`` to the parentheses
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :linenos:
     :emphasize-lines: 5-6
 
@@ -1779,7 +1786,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I copy (:kbd:`ctrl/command+c`) the tuple_ from the right side in the terminal_ then paste it (:kbd:`ctrl/command+v`) to replace :ref:`the return statement`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :linenos:
     :emphasize-lines: 8-9
 
@@ -1806,7 +1813,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add ``c`` to the parentheses
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :linenos:
     :emphasize-lines: 6-7
 
@@ -1834,7 +1841,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I make ``c`` an :ref:`optional argument<test_optional_arguments>`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :linenos:
     :emphasize-lines: 7-8
 
@@ -1861,7 +1868,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I change :ref:`the return statement` to see the difference between the input and the expected output
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :linenos:
     :emphasize-lines: 11-12
 
@@ -1892,7 +1899,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I change :ref:`the return statement` back
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :linenos:
     :emphasize-lines: 11-12
 
@@ -1922,7 +1929,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I use a :ref:`double starred expression<double starred expressions>` in the parentheses to make the :ref:`function<what is a function?>` take any number of :ref:`keyword_arguments<test_keyword_arguments>`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :linenos:
     :emphasize-lines: 8-9
 
@@ -1951,7 +1958,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I return the inputs
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :linenos:
     :emphasize-lines: 12, 14
 
@@ -1981,7 +1988,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add a :ref:`function definition<how to make a function>` for :ref:`optional_arguments<test_optional_arguments>`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 14
     :emphasize-lines: 4-5
 
@@ -2002,7 +2009,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add a name to allow the :ref:`function<what is a function?>` take input
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 17
     :emphasize-lines: 1-2
 
@@ -2020,7 +2027,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I copy (:kbd:`ctrl/command+c`) the value from the terminal_ and paste it (:kbd:`ctrl/command+v`) to replace :ref:`the return statement`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 17
     :emphasize-lines: 3-4
 
@@ -2040,7 +2047,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add another name to the parentheses
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 17
     :emphasize-lines: 2-3
 
@@ -2061,7 +2068,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I make the argument :ref:`optional<test_optional_arguments>`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 17
     :emphasize-lines: 3-4
 
@@ -2083,7 +2090,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I change :ref:`the return statement` of :ref:`optional_arguments<test_optional_arguments>` to see the difference between the input and the expected output
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 17
     :emphasize-lines: 6-7
 
@@ -2108,7 +2115,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I change the :ref:`default value<test_optional_arguments>` to ``'doe'``
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 17
     :emphasize-lines: 4-5
 
@@ -2134,7 +2141,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add the name in parentheses
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 17
     :emphasize-lines: 5-8
 
@@ -2163,7 +2170,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I change the order of the arguments
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 17
     :emphasize-lines: 7-9
 
@@ -2192,7 +2199,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I make ``first_input`` the first argument to see if the problem is the position it is in
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 17
     :emphasize-lines: 8-9
 
@@ -2222,7 +2229,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I make ``argument`` :ref:`optional<test_optional_arguments>`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 17
     :emphasize-lines: 9-10
 
@@ -2255,7 +2262,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add ``first_input`` to :ref:`the return statement`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 17
     :emphasize-lines: 15-16
 
@@ -2289,7 +2296,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I remove ``argument`` from the parentheses and :ref:`return statement<the return statement>`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 17
     :emphasize-lines: 10-11, 17-18
 
@@ -2315,7 +2322,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: optional_arguments() got
                an unexpected keyword argument 'last_input'.
@@ -2326,7 +2333,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add the name in the parentheses
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 17
     :emphasize-lines: 12-13
 
@@ -2363,7 +2370,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I give the argument a :ref:`default value<test_optional_arguments>`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 17
     :emphasize-lines: 13-14
 
@@ -2401,7 +2408,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add ``last_input`` to :ref:`the return statement`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 17
     :emphasize-lines: 20-21
 
@@ -2440,7 +2447,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I remove ``argument_b`` from the parentheses and :ref:`return statement<the return statement>`,  then change the :ref:`default value<test_optional_arguments>` of ``last_input`` to ``'doe'``
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 17
     :emphasize-lines: 14-15, 22-23
 
@@ -2479,7 +2486,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add a :ref:`function definition<how to make a function>` for :ref:`args_and_kwargs<test_args_and_kwargs>`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 39
     :emphasize-lines: 4-5
 
@@ -2500,7 +2507,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add ``last_input`` in parentheses
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 42
     :emphasize-lines: 1-2
 
@@ -2521,7 +2528,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add another name before ``last_input``
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 42
     :emphasize-lines: 2-3
 
@@ -2540,7 +2547,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I :ref:`return<the return statement>` the inputs
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 42
     :emphasize-lines: 4-5
 
@@ -2561,7 +2568,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add a :ref:`function definition<how to make a function>` for :ref:`keyword_arguments<test_keyword_arguments>`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 46
     :emphasize-lines: 4-5
 
@@ -2584,7 +2591,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add ``first_input`` to the parentheses
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 49
     :emphasize-lines: 1-2
 
@@ -2595,7 +2602,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: keyword_arguments() got
                an unexpected keyword argument 'last_input'.
@@ -2604,7 +2611,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add ``last_input`` to the parentheses
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 49
     :emphasize-lines: 2-3
 
@@ -2623,7 +2630,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I copy and paste the tuple_ from the terminal_ as :ref:`the return statement`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 49
     :emphasize-lines: 4-5
 
@@ -2643,7 +2650,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I change :ref:`the return statement` to see the difference between the inputs and the output
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 49
     :emphasize-lines: 5-6
 
@@ -2657,7 +2664,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.functions'
                     has no attribute 'positional_arguments'.
@@ -2666,7 +2673,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add a :ref:`function definition<how to make a function>` for :ref:`positional_arguments<test_positional_arguments>`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 54
     :emphasize-lines: 4-5
 
@@ -2689,7 +2696,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add the name to the parentheses in the :ref:`definition<how to make a function>`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 57
     :emphasize-lines: 1-2
 
@@ -2700,7 +2707,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: positional_arguments() got
                an unexpected keyword argument 'first_input'.
@@ -2711,7 +2718,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add ``first_input`` to the parentheses
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 57
     :emphasize-lines: 2-3
 
@@ -2731,7 +2738,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I copy (:kbd:`ctrl/command+c`) and paste (:kbd:`ctrl/command+v`) the value from the terminal_ to change :ref:`the return statement`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 57
     :emphasize-lines: 4-5
 
@@ -2753,7 +2760,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I change :ref:`the return statement` to see the difference between the inputs and the output
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 57
     :emphasize-lines: 5-6
 
@@ -2779,7 +2786,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I change the order of the inputs in :ref:`the return statement`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 57
     :emphasize-lines: 6-7
 
@@ -2804,7 +2811,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I change the order of inputs in the parentheses
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 57
     :emphasize-lines: 3-4
 
@@ -2828,7 +2835,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add a :ref:`function definition<how to make a function>` for :ref:`identity<test_identity_function>`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 64
     :emphasize-lines: 4-5
 
@@ -2849,7 +2856,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add a name to the :ref:`function definition<how to make a function>` to make it take input
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 67
     :emphasize-lines: 1-2
 
@@ -2867,7 +2874,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I change :ref:`the return statement` to give the test what it wants
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 67
     :emphasize-lines: 3-4
 
@@ -2886,7 +2893,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I :ref:`return<the return statement>` the input
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 67
     :emphasize-lines: 4-5
 
@@ -2907,7 +2914,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add a :ref:`function definition<how to make a function>` for :ref:`constant<test_constant_function>`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 71
     :emphasize-lines: 4-5
 
@@ -2927,7 +2934,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I copy and paste the value from the terminal_ as :ref:`the return statement`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 74
     :emphasize-lines: 2-3
 
@@ -2946,7 +2953,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add a :ref:`function definition<how to make a function>` for :ref:`return_leaves_the_function<test_what_happens_after_functions_return>`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 76
     :emphasize-lines: 4-5
 
@@ -2967,7 +2974,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add a :ref:`function definition<how to make a function>` for :ref:`w_return_none<test_making_a_function_w_return_none>`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 79
     :emphasize-lines: 5-6
 
@@ -2989,7 +2996,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add a :ref:`function definition<how to make a function>` for :ref:`w_return<test_making_a_function_w_return>`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 83
     :emphasize-lines: 5-6
 
@@ -3011,7 +3018,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I add a :ref:`function definition<how to make a function>` for :ref:`w_pass<test_making_a_function_w_pass>`
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 87
     :emphasize-lines: 5-6
 
@@ -3035,7 +3042,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 * I remove the commented lines
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :linenos:
 
     def unknown_number_of_arguments(
@@ -3051,7 +3058,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 13
 
     def args_and_kwargs(argument, last_input):
@@ -3066,7 +3073,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
         return first_input, last_input
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 25
 
     def identity(argument):
@@ -3081,7 +3088,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
         return None
 
   .. code-block:: python
-    :caption: functions/tests/test_functions.py
+    :caption: functions/src/functions/__init__.py
     :lineno-start: 37
 
     def w_return_none():

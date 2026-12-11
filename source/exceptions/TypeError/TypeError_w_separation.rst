@@ -117,7 +117,7 @@ the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 .. code-block:: python
   :caption: terminal
 
-  Name: name 'src' is not defined
+  NameError: name 'src' is not defined
 
 because ``src`` is not defined in ``tests/test_type_error.py``.
 
