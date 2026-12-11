@@ -322,15 +322,14 @@ All the tests are passing because Python_ follows this path when the ``text`` :r
   .. code-block:: shell
 
     text = src.telephone.text
-    a_string = 'hello'
-    text(a_string) -> 'I got: hello'
-    src/
-    └── telephone/
-        └── __init__.py
-            └── def text(the_input):
-                ├── the_input = 'hello'
-                └── return f'I got: {the_input}'
-                    return  'I got:  hello     '
+    text('hello') -> 'I got: hello'
+    └── src/
+        └── telephone/
+            └── __init__.py
+                └── def text(the_input):
+                    ├── the_input = 'hello'
+                    └── return f'I got: {the_input}'
+                        return  'I got:  hello     '
 
 * In :ref:`test_passing_a_tuple`
 
@@ -368,14 +367,14 @@ All the tests are passing because Python_ follows this path when the ``text`` :r
 
     text = src.telephone.text
     a_set = {0, 1, 2, 'n'}
-    text(a_set) -> 'I got: {0, 1, 2, 'n'}'
+    text(a_set) -> "I got: {0, 1, 2, 'n'}"
     └── src/
         └── telephone/
             └── __init__.py
                 └── def text(the_input):
                     ├── the_input = {0, 1, 2, 'n'}
                     └── return f'I got: {  the_input  }'
-                        return  'I got:  {0, 1, 2, 'n'}'
+                        return  "I got:  {0, 1, 2, 'n'}"
 
 * In :ref:`test_passing_a_dictionary`
 
@@ -430,7 +429,7 @@ Since the solution is separate from the tests, I can write the program_ that mak
 
 * I close ``tests/test_telephone.py``
 
-* I delete the text in ``src/telephone/__init__.py`` and the terminal_ :ref:`AttributeError<what causes AttributeError?>`
+* I delete the text in ``src/telephone/__init__.py`` and the terminal_ shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: python
     :caption: terminal
@@ -467,7 +466,7 @@ Since the solution is separate from the tests, I can write the program_ that mak
 * I point it to :ref:`None (the simplest object)<what is None?>` to define it
 
   .. code-block:: python
-    :caption: telephone/tests/test_telephone.py
+    :caption: telephone/src/telephone/__init__.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -486,7 +485,7 @@ Since the solution is separate from the tests, I can write the program_ that mak
 * I make ``text`` a :ref:`function<what is a function?>` to make it :ref:`callable<how to make a function>`
 
   .. code-block:: python
-    :caption: telephone/tests/test_telephone.py
+    :caption: telephone/src/telephone/__init__.py
     :linenos:
     :emphasize-lines: 2-4
 
@@ -508,7 +507,7 @@ Since the solution is separate from the tests, I can write the program_ that mak
 * I :ref:`make the function take input<how to make a function that takes input>`
 
   .. code-block:: python
-    :caption: telephone/tests/test_telephone.py
+    :caption: telephone/src/telephone/__init__.py
     :linenos:
     :emphasize-lines: 4-5
 
@@ -527,7 +526,7 @@ Since the solution is separate from the tests, I can write the program_ that mak
 * I copy the string_ from the terminal_ and paste it in :ref:`the return statement` to match the expectation of the test
 
   .. code-block:: python
-    :caption: telephone/tests/test_telephone.py
+    :caption: telephone/src/telephone/__init__.py
     :linenos:
     :emphasize-lines: 5-6
 
@@ -548,7 +547,7 @@ Since the solution is separate from the tests, I can write the program_ that mak
 * I change :ref:`the return statement` to see the difference between the input and the expected output (remember :ref:`the identity function?<test_identity_function>`)
 
   .. code-block:: python
-    :caption: telephone/tests/test_telephone.py
+    :caption: telephone/src/telephone/__init__.py
     :linenos:
     :emphasize-lines: 6-7
 
@@ -592,7 +591,7 @@ Since the solution is separate from the tests, I can write the program_ that mak
 * I add a :ref:`return statement<the return statement>` with the name of the input
 
   .. code-block:: python
-    :caption: telephone/tests/test_telephone.py
+    :caption: telephone/src/telephone/__init__.py
     :linenos:
     :emphasize-lines: 7-8
 
@@ -633,7 +632,7 @@ Since the solution is separate from the tests, I can write the program_ that mak
 * I change :ref:`the return statement` to an :ref:`f-string<what is string interpolation?>`
 
   .. code-block:: python
-    :caption: telephone/tests/test_telephone.py
+    :caption: telephone/src/telephone/__init__.py
     :linenos:
     :emphasize-lines: 8-9
 
@@ -652,7 +651,7 @@ Since the solution is separate from the tests, I can write the program_ that mak
 * I remove the commented lines
 
   .. code-block:: python
-    :caption: telephone/tests/test_telephone.py
+    :caption: telephone/src/telephone/__init__.py
     :linenos:
 
     def text(value):
