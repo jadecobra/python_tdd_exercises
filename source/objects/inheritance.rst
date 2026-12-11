@@ -173,6 +173,7 @@ start the project
   the terminal_ shows I am in the ``objects`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/objects
 
@@ -239,6 +240,7 @@ start the project
 * I add :ref:`the first failing test<test_failure>` to ``test_objects.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -370,6 +372,7 @@ start the project
 * I add :ref:`AssertionError<what causes AssertionError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5-6
     :emphasize-text: AssertionError
@@ -384,6 +387,7 @@ start the project
 * I change :ref:`False<test_what_is_false>` to :ref:`True<test_what_is_true>` in the :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3
 
@@ -436,6 +440,7 @@ test_making_an_object_w_pass
 * I change :ref:`test_failure` to :ref:`test_making_an_object_w_pass` then add an :ref:`assertion<what is an assertion?>` with isinstance_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -614,6 +619,7 @@ I can also make an :ref:`object<what is an object?>` with parentheses/brackets `
 * I add an :ref:`object definition<how to make an object>` for ``WParentheses`` like I did for ``WPass``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4
 
@@ -681,6 +687,7 @@ I can also make an :ref:`object<what is an object?>` with parentheses/brackets `
 * I remove the commented lines
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     class WPass: pass
@@ -838,6 +845,7 @@ I can make an :ref:`object<what is an object?>` with :ref:`object (the mother of
 * I remove the commented lines
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     class WPass: pass
@@ -2700,6 +2708,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

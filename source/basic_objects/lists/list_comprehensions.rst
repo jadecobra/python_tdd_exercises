@@ -490,6 +490,7 @@ A `for loop`_ is a way to repeat the same command over an :ref:`iterable<what is
 * I add an `import statement`_ at the top of the file
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -552,6 +553,7 @@ A `for loop`_ is a way to repeat the same command over an :ref:`iterable<what is
 * I add a name for the argument in ``src/list_comprehensions/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -568,6 +570,7 @@ A `for loop`_ is a way to repeat the same command over an :ref:`iterable<what is
 * I change :ref:`the return statement` to match
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -684,6 +687,7 @@ I can do that with the `random module`_ from `The Python Standard Library`_ whic
 * I change the :ref:`function<what is a function?>` in ``src/list_comprehensions/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-5
 

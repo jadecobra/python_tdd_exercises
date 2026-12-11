@@ -75,6 +75,7 @@ open the project
   the terminal_ shows I am in the ``person`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/person
 

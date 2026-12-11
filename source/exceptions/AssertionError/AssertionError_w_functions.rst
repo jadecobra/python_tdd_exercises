@@ -104,6 +104,7 @@ open the project
 * I add the :ref:`assert_equal function<extract assert_equal function>` to ``test_assertion_error.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -603,6 +604,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
 * I add a :ref:`function<what is a function?>` named ``assert_not_equal`` that takes two inputs and :ref:`asserts<what is an assertion?>` that they are NOT equal, in ``test_assertion_error.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -842,6 +844,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
 * I add a :ref:`function<what is a function?>` named ``assert_is_not`` that takes two inputs and :ref:`asserts<what is an assertion?>`  that they are not the same :ref:`object<what is an object?>`, in ``test_assertion_error.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -1202,6 +1205,7 @@ I can use a :ref:`function<what is a function?>` to remove repetition of :ref:`N
 * I add a :ref:`function<what is a function?>` named ``assert_is_not_none`` that takes one input and :ref:`calls the assert_is_not function<extract assert_is_not function>` to :ref:`assert<what is an assertion?>` that the input is NOT the same :ref:`object<what is an object?>` as :ref:`None<what is None?>`, in ``test_assertion_error.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5-6
 
@@ -1799,6 +1803,7 @@ close the project
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

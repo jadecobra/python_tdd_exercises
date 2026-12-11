@@ -90,6 +90,7 @@ open the project
   the terminal_ shows I am in the ``functions`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/functions
 
@@ -3131,6 +3132,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

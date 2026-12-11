@@ -39,6 +39,7 @@ open the project
   the terminal_ shows I am in the ``calculator`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/calculator
 
@@ -53,6 +54,7 @@ open the project
   the terminal_ is my friend, and shows
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 5
 
     rootdir: .../pumping_python/calculator
@@ -2564,6 +2566,7 @@ close the project
   the terminal_ goes back to the command line, ``(.venv)`` is no longer on the left side
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/calculator
 
@@ -2578,6 +2581,7 @@ close the project
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

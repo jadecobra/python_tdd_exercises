@@ -197,6 +197,7 @@ I want to see what comes with the `datetime module`_.
 * I add an `import statement`_ for `datetime`_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 

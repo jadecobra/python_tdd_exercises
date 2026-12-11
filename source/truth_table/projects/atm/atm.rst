@@ -267,6 +267,7 @@ because I do not have a definition for ``src`` in this file_.
 * I add an `import statement`_ at the top of the file_ so that I can test ``src/atm/__init__.py`` from the ``src`` folder_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -304,6 +305,7 @@ because I do not have a definition for ``src`` in this file_.
 * I delete all the text in the file_ then add a :ref:`function<what is a function?>` named ``withdraw`` to ``src/atm/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -337,6 +339,7 @@ because I do not have a definition for ``src`` in this file_.
 * I add ``right_pin`` to the :ref:`function definition<how to make a function that takes input>` in ``src/atm/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -356,6 +359,7 @@ because I do not have a definition for ``src`` in this file_.
 * I add ``enough_cash`` to the :ref:`function signature<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -374,6 +378,7 @@ because I do not have a definition for ``src`` in this file_.
 * I change :ref:`the return statement` to give me ``'CASH'``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -478,6 +483,7 @@ the test passes.
 * I use :ref:`the bool built-in function<how to test if something is grouped as True>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3
 
@@ -491,6 +497,7 @@ the test passes.
 * I use :ref:`Logical Negation (NOT)<test_logical_negation>` to write the :ref:`if statement<if statements>` in terms of :ref:`True<test_what_is_true>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3-4
 
@@ -506,6 +513,7 @@ the test passes.
 * I remove ``== True``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4-5
 
@@ -522,6 +530,7 @@ the test passes.
 * I remove :ref:`bool<how to test if something is grouped as True>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5-6
 
@@ -539,6 +548,7 @@ the test passes.
 * I remove the commented lines from the ``withdraw`` :ref:`function<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def withdraw(right_pin, enough_cash):
@@ -649,6 +659,7 @@ the test passes.
 * I add :ref:`the bool built-in function<how to test if something is grouped as True>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3
 
@@ -665,6 +676,7 @@ the test passes.
 * I use :ref:`Logical Negation (NOT)<test_logical_negation>` to write the :ref:`if statement<if statements>` in terms of :ref:`True<test_what_is_true>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3-4
 
@@ -682,6 +694,7 @@ the test passes.
 * I remove ``== True``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4-5
 
@@ -700,6 +713,7 @@ the test passes.
 * I remove :ref:`bool<how to test if something is grouped as True>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5-6
 
@@ -719,6 +733,7 @@ the test passes.
 * I remove the commented lines from the ``withdraw`` :ref:`function<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def withdraw(right_pin, enough_cash):
@@ -912,6 +927,7 @@ extract denied variable
 * I add a :ref:`global variable<what is a variable?>` to remove repetition of :red:`'DENIED'` from the tests because three of them use it, in ``tests/test_atm.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5
 
@@ -1133,6 +1149,7 @@ PIN                 cash                    daily limit             withdrawal
 * I add ``above_daily_limit`` to the :ref:`function<what is a function?>` in ``src/atm/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-4
 
@@ -1177,6 +1194,7 @@ PIN                 cash                    daily limit             withdrawal
 * I add a :ref:`default value<test_optional_arguments>` for the ``above_daily_limit`` parameter to make it a choice
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3
 
@@ -1197,6 +1215,7 @@ PIN                 cash                    daily limit             withdrawal
 * I add an :ref:`if statement<if statements>` for this case
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5-6
 
@@ -1225,6 +1244,7 @@ PIN                 cash                    daily limit             withdrawal
 * I remove ``== True``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5-6
 
@@ -1241,6 +1261,7 @@ PIN                 cash                    daily limit             withdrawal
 * I add a :ref:`variable<what is a variable?>` for ``'DENIED'``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5
 
@@ -1254,6 +1275,7 @@ PIN                 cash                    daily limit             withdrawal
 * I use the :ref:`variable<what is a variable?>` to remove repetition of ``'DENIED'``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 8-9, 11-12, 14-15
 
@@ -1279,6 +1301,7 @@ PIN                 cash                    daily limit             withdrawal
 * I remove the commented lines from the ``withdraw`` :ref:`function<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def withdraw(
@@ -2703,6 +2726,7 @@ PIN                 cash                  daily limit             card expired  
 * I add ``card_expired`` to the :ref:`function signature<what is a function?>` in ``src/atm/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3
 
@@ -2739,6 +2763,7 @@ PIN                 cash                  daily limit             card expired  
 * I add a :ref:`default value<test_optional_arguments>` for ``card_expired`` in ``src/atm/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3
 
@@ -2833,6 +2858,7 @@ PIN                 cash                  daily limit             card expired  
 * I add an :ref:`if statement<if statements>` to the ``withdraw`` :ref:`function<what is a function?>` in ``src/atm/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 6-7
 
@@ -2862,6 +2888,7 @@ PIN                 cash                  daily limit             card expired  
 * I remove ``== True``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 6
 
@@ -4598,6 +4625,7 @@ close the project
 * I use :kbd:`q` on the keyboard to leave the tests. The terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

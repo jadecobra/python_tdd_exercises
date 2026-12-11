@@ -147,6 +147,7 @@ start the project
   the terminal_ shows I am in the ``unittest`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/unittest
 
@@ -211,6 +212,7 @@ start the project
 * I add :ref:`the first failing test<test_failure>` to ``test_unittest.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -342,6 +344,7 @@ start the project
 * I add :ref:`AssertionError<what causes AssertionError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``test_unittest.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5-6
     :emphasize-text: AssertionError
@@ -356,6 +359,7 @@ start the project
 * I change :ref:`True<test_what_is_true>` to :ref:`False<test_what_is_false>` in the :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3
 
@@ -389,6 +393,7 @@ I want to see what comes with the `unittest module`_.
 * I change ``test_failure`` to :ref:`test_dir_unittest` in ``test_unittest.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-4
 
@@ -431,6 +436,7 @@ I want to see what comes with the `unittest module`_.
 * I add an `import statement`_ for `unittest`_ at the top of the file_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -2627,6 +2633,7 @@ I make an :ref:`instance<how to test if something is an instance>` of the `unitt
 * I add a :ref:`variable<what is a variable?>` for ``unittest.TestCase()`` at the top of the file_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4
 
@@ -3997,6 +4004,7 @@ I can put the test :ref:`functions<what is a function?>` together in an :ref:`ob
 * I remove the ``TOOLBOX`` :ref:`variable<what is a variable?>` because it is no longer used
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     import unittest
@@ -4132,6 +4140,7 @@ the test passes because
 * I remove the commented lines from :ref:`test_dir_unittest` and :ref:`TestUnittest<extract TestUnittest object>`
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     import unittest
@@ -4835,6 +4844,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

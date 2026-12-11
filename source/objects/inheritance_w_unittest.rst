@@ -84,6 +84,7 @@ open the project
   the terminal_ shows I am in the ``objects`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/objects
 
@@ -120,6 +121,7 @@ add TestObjects class
 * I add an :ref:`object<what is an object?>` named ``objects`` to ``test_objects.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 10, 12-13
 
@@ -216,6 +218,7 @@ add TestObjects class
 * I add an `import statement`_ at the top of the file_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -2581,6 +2584,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

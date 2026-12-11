@@ -3324,6 +3324,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

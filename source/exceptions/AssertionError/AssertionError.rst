@@ -163,6 +163,7 @@ start the project
   the terminal_ shows I am in the ``assertion_error`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/assertion_error
 
@@ -233,6 +234,7 @@ start the project
 * I add :ref:`the first failing test<test_failure>` to ``tests/test_assertion_error.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -342,6 +344,7 @@ start the project
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 5, 7
 
     ========================== ERRORS ==========================
@@ -366,6 +369,7 @@ start the project
 * I add :ref:`AssertionError<what causes AssertionError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``test_assertion_error.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4-5
     :emphasize-text: AssertionError
@@ -379,6 +383,7 @@ start the project
 * I change :ref:`True<test_what_is_true>` to :ref:`False<test_what_is_false>` in the :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -412,6 +417,7 @@ I can use :ref:`assertions<what is an assertion?>` to make the computer check if
 * I remove :ref:`the first failing assertion<test_failure>` then add the first of the two statements I am testing
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -426,6 +432,7 @@ I can use :ref:`assertions<what is an assertion?>` to make the computer check if
 * I change the result of the equation
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -441,6 +448,7 @@ I can use :ref:`assertions<what is an assertion?>` to make the computer check if
 * I want the test to fail if I write a statement that is NOT :ref:`True<test_what_is_true>`. I change it to an `assert statement`_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3
 
@@ -495,6 +503,7 @@ the test passes.
 * I add the other statement I am testing (``'1' + '1' == '11'``)
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 6
 
@@ -513,6 +522,7 @@ the test passes.
 * I add assert_ before the statement to make it an assertion_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 6-7
 
@@ -636,6 +646,7 @@ With this statement, I tell Python_ - "DO NOT CONTINUE, if :ref:`False<test_what
 * I remove the commented lines
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     assert 1 + 1 == 2
@@ -659,6 +670,7 @@ With this statement, I tell Python_ - "DO NOT CONTINUE, if :ref:`False<test_what
   the terminal_ shows I am in the ``assertion_error`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/assertion_error
 
@@ -1338,6 +1350,7 @@ the test passes.
 * I add comments to group the :ref:`assertions<what is an assertion?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1, 9
 
@@ -4220,6 +4233,7 @@ test_assert_keyword
 * I add a :ref:`function<what is a function?>` for the ``# test assert keyword``  group of :ref:`assertions<what is an assertion?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -4240,6 +4254,7 @@ test_assert_keyword
 * I indent the :ref:`assertions<what is an assertion?>` with four spaces to make them the body of the :ref:`function<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3, 5, 7
 
@@ -4265,6 +4280,7 @@ test_assert_keyword
 * I add ``test_`` to the name of the :ref:`function<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -4291,6 +4307,7 @@ test_assert_keyword
 * I remove the commented lines
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def test_assert_keyword():
@@ -4452,6 +4469,7 @@ close the project
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

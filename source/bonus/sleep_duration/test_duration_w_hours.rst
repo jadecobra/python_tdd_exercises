@@ -24,6 +24,7 @@ requirements
 * I open a terminal_ to run :ref:`makePythonTdd` with ``sleep_duration`` as the name of the project
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 1
 
     ./makePythonTdd.sh sleep_duration
@@ -75,6 +76,7 @@ requirements
 * I change the test to a new failing test
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     import unittest

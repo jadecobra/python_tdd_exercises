@@ -280,6 +280,7 @@ test_green_light_timer_not_done
 * I add an `import statement`_ at the top of the file_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -317,6 +318,7 @@ test_green_light_timer_not_done
 * I delete all the text in the file_ then add a :ref:`function<what is a function?>` to ``src/traffic_light/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -348,6 +350,7 @@ test_green_light_timer_not_done
 * I add ``timer_done`` to the :ref:`function<what is a function?>` in ``src/traffic_light/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -365,6 +368,7 @@ test_green_light_timer_not_done
 * I add ``current_light`` to the :ref:`function signature<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -381,6 +385,7 @@ test_green_light_timer_not_done
 * I change :ref:`the return statement` to give the test what it expects
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -466,6 +471,7 @@ test_green_light_timer_done
 * I add an :ref:`if statement<if statements>` for this case, to ``src/traffic_light/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3
 
@@ -493,6 +499,7 @@ test_green_light_timer_done
 * I add a global :ref:`variable<what is a variable?>` for ``'GREEN'`` to ``tests/test_traffic_light.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5
 
@@ -659,6 +666,7 @@ test_yellow_light_timer_not_done
 * I add an :ref:`if statement<if statements>` for if the current light is :yellow:`YELLOW` to ``src/traffic_light/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5-6
 
@@ -690,6 +698,7 @@ test_yellow_light_timer_not_done
 * I add a :ref:`global variable<what is a variable?>` for ``'YELLOW'`` to ``tests/test_traffic_light.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5
 
@@ -854,6 +863,7 @@ test_yellow_light_timer_done
 * I add an :ref:`if statement<if statements>` for if the timer is :green:`done` AND the light is :yellow:`YELLOW`, in ``src/traffic_light/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3-4
 
@@ -981,6 +991,7 @@ the test passes.
 * I add a :ref:`global variable<what is a variable?>` for ``'RED'`` to ``tests/test_traffic_light.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5
 
@@ -1137,6 +1148,7 @@ test_red_light_timer_done
 * I add an :ref:`if statement<if statements>` for if the timer is :green:`done` AND the current light is :red:`RED` in ``src/traffic_light/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5-6
 
@@ -1197,6 +1209,7 @@ When the ``control`` :ref:`function is called<how to call a function with input>
 * I add an :ref:`if statement<if statements>` for if the timer is :green:`done` AND the light is :green:`GREEN`, to make it clearer
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3-4
 
@@ -1215,6 +1228,7 @@ When the ``control`` :ref:`function is called<how to call a function with input>
 * I add an :ref:`if statement<if statements>` for if the timer is :red:`NOT done` to be clearer
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 10-14
 
@@ -1279,6 +1293,7 @@ When the ``control`` :ref:`function is called<how to call a function with input>
 * I remove the commented lines and the other :ref:`if statements<if statements>` from the ``if not timer_done:`` block because they are no longer used
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def control(timer_done, current_light):
@@ -1297,6 +1312,7 @@ When the ``control`` :ref:`function is called<how to call a function with input>
 * I move the :ref:`if statement<if statements>` for if the timer is :red:`NOT done` to the top to make the :ref:`function<what is a function?>` return a value quicker before it checks the lights
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3
 
@@ -1314,6 +1330,7 @@ When the ``control`` :ref:`function is called<how to call a function with input>
 * I add :ref:`variables<what is a variable?>` for ``'RED'``, ``'YELLOW'`` and ``'GREEN'``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -1324,6 +1341,7 @@ When the ``control`` :ref:`function is called<how to call a function with input>
 * I use the new :ref:`variables<what is a variable?>` for ``'RED'``, ``'YELLOW'`` and ``'GREEN'``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 6-17
 
@@ -1350,6 +1368,7 @@ When the ``control`` :ref:`function is called<how to call a function with input>
 * I remove the commented lines from the ``control`` :ref:`function<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def control(timer_done, current_light):
@@ -1647,6 +1666,7 @@ test_cross_red_parallel_red_timer_done
 * I add ``current_parallel`` to the :ref:`function definition<how to make a function that takes input>` in ``src/traffic_light/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -1681,6 +1701,7 @@ test_cross_red_parallel_red_timer_done
 * I add a :ref:`default value<test_optional_arguments>` for the ``current_parallel`` parameter
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-4
 
@@ -1700,6 +1721,7 @@ test_cross_red_parallel_red_timer_done
 * I add ``current_cross`` to the :ref:`function definition<how to make a function that takes input>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3
 
@@ -1719,6 +1741,7 @@ test_cross_red_parallel_red_timer_done
 * I add a :ref:`default value<test_optional_arguments>` for ``current_light`` to the :ref:`function signature<how to make a function that takes input>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -1756,6 +1779,7 @@ test_cross_red_parallel_red_timer_done
 * I change the :ref:`default value<test_optional_arguments>` for ``current_light`` to :ref:`None<what is None?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -2676,6 +2700,7 @@ test_parallel_red_cross_red_timer_done
 * I add ``red_phase`` with a :ref:`default value<test_optional_arguments>` for the other tests, to the :ref:`function definition<how to make a function that takes input>` in ``src/traffic_light/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4
 
@@ -3636,6 +3661,7 @@ the test passes.
 * I remove the ``current_light`` parameter from the parentheses of the :ref:`function definition<how to make a function that takes input>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -3695,6 +3721,7 @@ the test passes.
 * I remove the :ref:`if statements` from ``if not timer_done:`` and the commented line since they are no longer used
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def control(
@@ -4756,6 +4783,7 @@ extract is_not_safe function
 * I add a :ref:`function<what is a function?>` to check for when both lights allow traffic at the same time
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-8
 
@@ -4827,6 +4855,7 @@ extract is_not_safe function
 * I write a :ref:`conditional expression<conditional expressions>` for the :ref:`if statements` in the :ref:`is_not_safe function<extract is_not_safe function>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3-7
 
@@ -4856,6 +4885,7 @@ extract is_not_safe function
 * I remove the other :ref:`if statements` from the :ref:`is_not_safe function<extract is_not_safe function>` because they are no longer used
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def is_not_safe(parallel, cross):
@@ -4892,6 +4922,7 @@ extract is_not_light function
 * I add a :ref:`function<what is a function?>` to check if the value of a light is :green:`GREEN` or :yellow:`YELLOW` or :red:`RED`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 10-15
 
@@ -5138,6 +5169,7 @@ extract global variables for lights
 * I add :ref:`global variables<what is a variable?>` for :green:`GREEN`, :yellow:`YELLOW` and :red:`RED`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -5895,6 +5927,7 @@ close the project
 * I use :kbd:`q` on the keyboard to leave the tests. The terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

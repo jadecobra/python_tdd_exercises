@@ -72,6 +72,7 @@ open the project
   the terminal_ shows I am in the ``telephone`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/telephone
 
@@ -108,6 +109,7 @@ add TestTelephone class
 * I add an :ref:`object<what is an object?>` named ``Telephone`` to ``test_telephone.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 11, 13-14
 
@@ -187,6 +189,7 @@ add TestTelephone class
 * I add an `import statement`_ at the top of the file_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -234,6 +237,7 @@ add TestTelephone class
 * I remove the commented lines
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def assert_equal(a, b):
@@ -1904,6 +1908,7 @@ green again.
 * I remove my :ref:`assert_equal function<extract assert_equal function>` since it is no longer used
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     import src.telephone
@@ -1947,6 +1952,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

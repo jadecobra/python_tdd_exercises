@@ -39,6 +39,7 @@ open the project
   the terminal_ shows I am in the ``calculator`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/calculator
 
@@ -213,6 +214,7 @@ There is a problem, the test uses random numbers, which means at some point ``ra
 * I remove :ref:`the return statement` from ``a_random_number`` to go back to testing with a range of random numbers
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     import random

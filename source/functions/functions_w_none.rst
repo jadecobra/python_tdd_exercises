@@ -54,6 +54,7 @@ open the project
   the terminal_ shows I am in the ``functions`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/functions
 
@@ -503,6 +504,7 @@ the test passes.
 * I remove my :ref:`assert_is_none function<extract assert_is_none function>` since it is no longer used
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     import src.functions
@@ -548,6 +550,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

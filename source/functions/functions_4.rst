@@ -27,6 +27,7 @@ open the project
   the terminal_ shows I am in the ``functions`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/functions
 
@@ -41,6 +42,7 @@ open the project
   the terminal_ is my friend, and shows
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 5
 
     rootdir: .../pumping_python/functions
@@ -498,6 +500,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

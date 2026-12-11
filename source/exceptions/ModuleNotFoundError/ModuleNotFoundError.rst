@@ -272,6 +272,7 @@ start the project
 the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
 .. code-block:: python
+  :caption: terminal
   :emphasize-lines: 2, 4, 6
 
   ...
@@ -1540,6 +1541,7 @@ close the project
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 
@@ -1565,6 +1567,7 @@ how to view all the commands I typed to test ModuleNotFoundError
 I type history_ in the terminal_ to see all the commands I typed for this project
 
 .. code-block:: python
+  :caption: terminal
   :emphasize-lines: 1
 
   history

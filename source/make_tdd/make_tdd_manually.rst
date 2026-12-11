@@ -960,6 +960,7 @@ close the project
   ``..`` is for the parent of any directory_ I am in. the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

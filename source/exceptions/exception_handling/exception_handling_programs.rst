@@ -71,6 +71,7 @@ open the project
   the terminal_ is my friend, and shows
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 5
 
     rootdir: .../pumping_python/exceptions
@@ -132,6 +133,7 @@ test_catching_exceptions_w_messages
 * I add the name to ``src/exceptions/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5
 

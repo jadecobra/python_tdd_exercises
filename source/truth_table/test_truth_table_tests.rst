@@ -28,6 +28,7 @@ open the project
 * I make sure I am in the ``pumping_python`` folder_ with pwd_ in the terminal_
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 1
 
     pwd
@@ -35,6 +36,7 @@ open the project
   if the terminal_ does not show
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 
@@ -51,6 +53,7 @@ open the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/truth_table
 
@@ -103,6 +106,7 @@ Can you make the tests pass without looking at how I solve it below? You can com
 * I add the name to ``src/truth_table/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -118,6 +122,7 @@ Can you make the tests pass without looking at how I solve it below? You can com
 * I point it to :ref:`None<what is None?>` to define it
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -135,6 +140,7 @@ Can you make the tests pass without looking at how I solve it below? You can com
 * I make :ref:`logical_negation<test_logical_negation>` a :ref:`function<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-3
 
@@ -153,6 +159,7 @@ Can you make the tests pass without looking at how I solve it below? You can com
 * I add a name in parentheses
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3
 
@@ -173,6 +180,7 @@ Can you make the tests pass without looking at how I solve it below? You can com
 * I change :ref:`None<what is None?>` in :ref:`the return statement` to give the test what it wants
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4
 
@@ -194,6 +202,7 @@ Can you make the tests pass without looking at how I solve it below? You can com
 * I change :ref:`the return statement`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4
 
@@ -214,6 +223,7 @@ Can you make the tests pass without looking at how I solve it below? You can com
 * I change :ref:`the return statement` to see the difference between the input and what the :ref:`assertion<what is an assertion?>` expects, remember :ref:`the identity_function?<test_identity_function>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4
 
@@ -242,6 +252,7 @@ Can you make the tests pass without looking at how I solve it below? You can com
 * I use :ref:`not<test_logical_negation>` in :ref:`the return statement`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4
 
@@ -3062,6 +3073,7 @@ Wait, there is more... Since all the tests are passing, I can play with the :ref
 * I remove the commented lines and other statements from :ref:`logical_identity<test_logical_identity>` and :ref:`logical_negation<test_logical_negation>`
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def logical_negation(something):
@@ -3102,6 +3114,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

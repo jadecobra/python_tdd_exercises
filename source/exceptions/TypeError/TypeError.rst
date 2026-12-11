@@ -114,6 +114,7 @@ start the project
   the terminal_ shows I am in the ``type_error`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/type_error
 
@@ -184,6 +185,7 @@ start the project
 * I add :ref:`the first failing test<test_failure>` to ``test_type_error.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -294,6 +296,7 @@ start the project
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 5, 7
 
     ========================== ERRORS ==========================
@@ -318,6 +321,7 @@ start the project
 * I add :ref:`AssertionError<what causes AssertionError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``test_type_error.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5-6
     :emphasize-text: AssertionError
@@ -332,6 +336,7 @@ start the project
 * I change :ref:`False<test_what_is_false>` to :ref:`True<test_what_is_true>` in the :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3
 
@@ -364,6 +369,7 @@ test_type_error_w_positional_arguments
 * I change ``test_failure`` to :ref:`test_type_error_w_positional_arguments`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -406,6 +412,7 @@ test_type_error_w_positional_arguments
 * I add a :ref:`definition for the function<how to make a function that takes input>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3
 
@@ -450,6 +457,7 @@ test_type_error_w_positional_arguments
 * I add a name in parentheses to the :ref:`function definition<how to make a function that takes input>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3
 
@@ -476,6 +484,7 @@ test_type_error_w_positional_arguments
 * I add a :ref:`call<how to call a function with input>` to ``function_01``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 8
 
@@ -708,6 +717,7 @@ test_type_error_w_positional_arguments
 * I remove the commented lines from :ref:`test_type_error_w_positional_arguments`
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def test_type_error_w_positional_arguments():
@@ -1508,6 +1518,7 @@ test_type_error_w_args_and_kwargs
 * I move ``function_01`` out of :ref:`test_type_error_w_positional_arguments` so that it can be called from anywhere in the file_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2, 10
 
@@ -1585,6 +1596,7 @@ test_type_error_w_args_and_kwargs
 * I move ``function_02`` out of :ref:`test_type_error_w_positional_arguments` so that it can be called from anywhere in the file_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5-6
 
@@ -1949,6 +1961,7 @@ test_type_error_w_args_and_kwargs
 * I move ``function_00`` out of :ref:`test_type_error_w_positional_arguments`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -3086,6 +3099,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

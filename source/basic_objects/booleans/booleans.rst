@@ -143,6 +143,7 @@ start the project
 * I `make a directory`_ for the tests
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 1
 
     mkdir tests
@@ -200,6 +201,7 @@ start the project
 * I add :ref:`the first failing test<test_failure>` to ``test_booleans.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1, 4, 6-7
 
@@ -7999,6 +8001,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

@@ -743,6 +743,7 @@ I can use an :ref:`object attribute<what is an object attribute?>` with a :ref:`
 I undo the change
 
 .. code-block:: python
+  :caption: terminal
   :emphasize-lines: 2
 
               with self.subTest(object=an_object):
@@ -957,6 +958,7 @@ add to basic_objects object attribute
 which looks like some of the pairs from :ref:`test_assertion_error_w_equality`
 
 .. code-block:: python
+  :caption: terminal
   :emphasize-lines: 1-2, 4
 
     SUBFAILED(pair=(None, False))

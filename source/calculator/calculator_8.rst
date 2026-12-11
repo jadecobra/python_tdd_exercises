@@ -41,6 +41,7 @@ open the project
   the terminal_ shows I am in the ``calculator`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/calculator
 
@@ -55,6 +56,7 @@ open the project
   the terminal_ is my friend, and shows
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 5
 
     rootdir: .../pumping_python/calculator
@@ -1300,6 +1302,7 @@ I want to write the solution that will make all the tests in ``test_calculator.p
 * I add the name to ``calculator.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -1323,6 +1326,7 @@ I want to write the solution that will make all the tests in ``test_calculator.p
 * I point ``add`` to :ref:`None<what is None?>` to define it
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -1338,6 +1342,7 @@ I want to write the solution that will make all the tests in ``test_calculator.p
 * I change it to a :ref:`function<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -1354,6 +1359,7 @@ I want to write the solution that will make all the tests in ``test_calculator.p
 * I add a name to the parentheses
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -1370,6 +1376,7 @@ I want to write the solution that will make all the tests in ``test_calculator.p
 * I add a second name to the parentheses
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -1386,6 +1393,7 @@ I want to write the solution that will make all the tests in ``test_calculator.p
 * I change :ref:`the return statement`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -1402,6 +1410,7 @@ I want to write the solution that will make all the tests in ``test_calculator.p
 * I add a :ref:`function<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5-6
 
@@ -1604,6 +1613,7 @@ I want to write the solution that will make all the tests in ``test_calculator.p
 * I change the names in the :ref:`add function<test_addition>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -1642,6 +1652,7 @@ I want to write the solution that will make all the tests in ``test_calculator.p
 * I change :ref:`the return statement` of the :ref:`if statement<if statements>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3
     :emphasize-text: dict
@@ -1723,6 +1734,7 @@ I want to write the solution that will make all the tests in ``test_calculator.p
 * I add the same :ref:`if statement<if statements>` to the :ref:`add function<test_addition>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3
     :emphasize-text: dict
@@ -1804,6 +1816,7 @@ I want to write the solution that will make all the tests in ``test_calculator.p
 * I add set_ to the :ref:`if statement<if statements>` in the :ref:`add function<test_addition>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
     :emphasize-text: set
@@ -1847,6 +1860,7 @@ I want to write the solution that will make all the tests in ``test_calculator.p
 * I add :ref:`list<what is a list?>` to the :ref:`if statement<if statements>` in the other :ref:`functions<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2, 14, 20
     :emphasize-text: list
@@ -1950,6 +1964,7 @@ I want to write the solution that will make all the tests in ``test_calculator.p
 * I add str_ to the :ref:`if statements` of the 4 :ref:`functions<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2, 8, 14, 20
     :emphasize-text: str
@@ -1991,6 +2006,7 @@ I want to write the solution that will make all the tests in ``test_calculator.p
 * I use :ref:`the bool built-in function<how to test if something is grouped as True>` to the :ref:`if statements` of the :ref:`functions<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-5, 11-14, 20-23, 29-32
     :emphasize-text: bool
@@ -2091,6 +2107,7 @@ I want to write the solution that will make all the tests in ``test_calculator.p
 * I add the new :ref:`condition<if statements>` to the :ref:`if statement<if statements>` of the other :ref:`functions<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5, 23, 32
 
@@ -2164,6 +2181,7 @@ I want to write the solution that will make all the tests in ``test_calculator.p
 * I add a :ref:`decorator function<what is a decorator function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-9
 
@@ -2249,6 +2267,7 @@ I want to write the solution that will make all the tests in ``test_calculator.p
 * I make the same change to the other 2 :ref:`functions<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 25-27, 30-32
 
@@ -2317,6 +2336,7 @@ close the project
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

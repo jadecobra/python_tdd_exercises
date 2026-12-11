@@ -64,6 +64,7 @@ open the project
   the terminal_ shows I am in the ``person`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/person
 
@@ -1128,6 +1129,7 @@ I want the :ref:`say_hello method<test_classy_person_says_hello>` of the ``Perso
 * ``datetime.datetime.today().year`` gets used to calculate the age in the :ref:`say_hello method<test_classy_person_says_hello>` of the ``Person`` :ref:`object<what is an object?>` and :ref:`the return statement` of the :ref:`person function<test_factory_w_keyword_arguments>`. I make a helper :ref:`function<what is a function?>` to calculate the age, the same way I do in the tests
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4-8
 
@@ -2821,6 +2823,7 @@ The `unittest.TestCase.setUp method`_ runs before every test, in this case it se
 * I remove the :ref:`calculate_age<extract calculate_age function>` and :ref:`get_random_year_of_birth functions<extract get_random_year_of_birth function>`
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     import datetime
@@ -3333,6 +3336,7 @@ the test passes.
 * I remove the commented lines
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     import datetime
@@ -3415,6 +3419,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

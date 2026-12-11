@@ -151,6 +151,7 @@ open the project
   the terminal_ shows I am in the ``functions`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/functions
 
@@ -2100,6 +2101,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
 * I add a :ref:`function<what is a function?>` named ``assert_equal`` that takes two inputs and :ref:`asserts<what is an assertion?>` that they are equal
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -2777,6 +2779,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
 * I add a :ref:`function<what is a function?>` named ``assert_is_none`` that takes one input and :ref:`asserts<what is an assertion?>` if the input is :ref:`None<what is None?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5-6
 
@@ -6735,6 +6738,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

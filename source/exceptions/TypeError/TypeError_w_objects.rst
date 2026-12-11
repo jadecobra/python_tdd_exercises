@@ -1088,6 +1088,7 @@ Is every :ref:`object callable<how to make a function>`?
 * I add ``none`` and point it to :ref:`None<what is None?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -1114,6 +1115,7 @@ Is every :ref:`object callable<how to make a function>`?
 * I make ``none`` a :ref:`function<what is a function?>` in ``src/type_error/__init__.py`` to make it :ref:`callable<how to make a function>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -1163,6 +1165,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
 * I add ``false`` to ``src/type_error/__init__.py`` and point it to :ref:`False<test_what_is_false>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3
 
@@ -1194,6 +1197,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
 * I change ``false`` from a :ref:`variable<what is a variable?>` to a :ref:`function<what is a function?>` to make it :ref:`callable<how to make a function>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3-4
 
@@ -1787,6 +1791,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
 * I remove the commented lines from ``src/type_error/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def none(): return None
@@ -1834,6 +1839,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

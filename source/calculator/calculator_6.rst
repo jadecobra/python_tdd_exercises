@@ -39,6 +39,7 @@ open the project
   the terminal_ shows I am in the ``calculator`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/calculator
 
@@ -53,6 +54,7 @@ open the project
   the terminal_ is my friend, and shows
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 5
 
     rootdir: .../pumping_python/calculator
@@ -740,6 +742,7 @@ The `isinstance function`_ can take a tuple_ as the second input, which means I 
   I add the :ref:`if statement<if statements>` to the ``numbers_only`` :ref:`decorator function<what is a decorator function?>` to remove repetition
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 6-11
 
@@ -835,6 +838,7 @@ The `isinstance function`_ can take a tuple_ as the second input, which means I 
 * I add a :ref:`variable<what is a variable?>` to the ``numbers_only`` :ref:`decorator function<what is a decorator function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3, 6
 
@@ -868,6 +872,7 @@ The `isinstance function`_ can take a tuple_ as the second input, which means I 
 * I remove the commented lines then use a :ref:`for loop<what is a for loop?>` with the :ref:`if statements`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 6-13, 15-19
 
@@ -902,6 +907,7 @@ The `isinstance function`_ can take a tuple_ as the second input, which means I 
 * I remove the commented lines then put the two :ref:`if statements` together with :ref:`logical disjunction<test_logical_disjunction>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 7-10, 12-17
 
@@ -934,6 +940,7 @@ The `isinstance function`_ can take a tuple_ as the second input, which means I 
 * I remove the commented lines
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def numbers_only(function):
@@ -1172,6 +1179,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

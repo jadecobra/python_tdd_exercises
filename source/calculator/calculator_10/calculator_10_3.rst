@@ -35,6 +35,7 @@ open the project
 * I use ``pytest-watcher`` to run the tests
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 1
     :emphasize-text: .
 
@@ -360,6 +361,7 @@ streamlit_ has a `session state object`_ that I can use to keep values in betwee
 * I import the `random module`_ to use random numbers for the test, in ``test_streamlit_calculator.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -1131,6 +1133,7 @@ I want to be able to remove the last digit of a number with the ``<-`` button
 * I add a :ref:`function<what is a function?>` to ``streamlit_calculator.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4-7
 
@@ -1193,6 +1196,7 @@ I want to be able to remove the last digit of a number with the ``<-`` button
 * I add an `import statement`_ for ``tests/test_calculator.py`` in ``test_streamlit_calculator.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3
 
@@ -1469,6 +1473,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 * I add a :ref:`function<what is a function?>` for the ``+/-`` button in ``streamlit_calculator.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4-8
 
@@ -1919,6 +1924,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 * I add a new :ref:`function<what is a function?>` for showing the ``number`` :ref:`key<test_keys_of_a_dictionary>` of the `session state object`_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4-5
 
@@ -2662,6 +2668,7 @@ close the project
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 
@@ -2680,6 +2687,7 @@ close the project
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

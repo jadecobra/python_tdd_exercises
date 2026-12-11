@@ -230,6 +230,7 @@ add TestAssertionError object
 * I add an `import statement`_ at the top of the file_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -4137,6 +4138,7 @@ close the project
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

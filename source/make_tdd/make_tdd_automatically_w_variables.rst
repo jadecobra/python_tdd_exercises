@@ -179,6 +179,7 @@ I can use a :ref:`variable<what is a variable?>` for the name of the project
 * the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 2, 4, 10, 12
     :emphasize-text: pro_magic
 
@@ -369,6 +370,7 @@ Here are a few other examples
 * the terminal_ is my friend, and shows
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 2, 4, 10, 12
     :emphasize-text: pro_magic_plus
 
@@ -455,6 +457,7 @@ Here are a few other examples
   it does all the steps then shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 2, 4, 10, 12
 
     ======================== FAILURES ==========================

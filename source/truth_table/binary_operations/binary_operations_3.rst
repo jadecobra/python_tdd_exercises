@@ -47,6 +47,7 @@ open the project
 * I make sure I am in the ``pumping_python`` folder_ with pwd_ in the terminal_
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 1
 
     pwd
@@ -54,6 +55,7 @@ open the project
   if the terminal_ does not show
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 
@@ -70,6 +72,7 @@ open the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/truth_table
 
@@ -84,6 +87,7 @@ open the project
   the terminal_ is my friend, and shows
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 5
 
     rootdir: .../pumping_python/truth_table
@@ -3196,6 +3200,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

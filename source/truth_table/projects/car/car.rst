@@ -262,6 +262,7 @@ test_start_pressed
 * I add an `import statement`_ at the top of the file_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -298,6 +299,7 @@ test_start_pressed
 * I delete all the text in the file_ then add a :ref:`function<what is a function?>` named ``ignition`` to ``src/car/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -331,6 +333,7 @@ test_start_pressed
 * I add ``start_is_pressed`` to the :ref:`function signature<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -349,6 +352,7 @@ test_start_pressed
 * I change :ref:`the return statement` to give the test what it wants
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -429,6 +433,7 @@ test_start_not_pressed
 * I change :ref:`the return statement`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -524,6 +529,7 @@ test_key_close_start_pressed
 * I add ``key_is_close`` to the :ref:`function definition<how to make a function that takes input>` in ``src/car/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -543,6 +549,7 @@ test_key_close_start_pressed
 * I add a :ref:`default value<test_optional_arguments>` for ``key_is_close`` to make it a :ref:`choice<test_optional_arguments>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -685,6 +692,7 @@ the test passes.
 * I want the ``ignition`` :ref:`function<what is a function?>` to check if the start button is :green:`pressed` before it checks if the key is :green:`close` to the ignition since there is no need to check for the key if the button is :red:`NOT pressed`. I change the :ref:`if statement<if statements>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-6
 
@@ -700,6 +708,7 @@ the test passes.
 * I remove the commented lines from the ``ignition`` :ref:`function<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def ignition(start_is_pressed, key_is_close=False):
@@ -866,6 +875,7 @@ test_key_not_close_start_not_pressed
 * I add a :ref:`return statement<the return statement>` to the ``ignition`` :ref:`function<what is a function?>` to make it clearer, in ``src/car/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4
 
@@ -879,6 +889,7 @@ test_key_not_close_start_not_pressed
 * I change :ref:`None<what is None?>` to :red:`False` in :ref:`the return statement`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4
 
@@ -1231,6 +1242,7 @@ test_brake_pressed_key_close_start_pressed
 * I add ``brake_is_pressed`` to the :ref:`function signature<what is a function?>` in ``src/car/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-4
 
@@ -1270,6 +1282,7 @@ test_brake_pressed_key_close_start_pressed
 * I add a :ref:`default value<test_optional_arguments>` for the ``brake_is_pressed`` parameter, in ``src/car/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3
 
@@ -1391,6 +1404,7 @@ test_brake_not_pressed_key_close_start_pressed
 * I add an :ref:`if statement<if statements>` to the ``ignition`` :ref:`function<what is a function?>` in ``src/car/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5-6
 
@@ -1440,6 +1454,7 @@ test_brake_not_pressed_key_close_start_pressed
 * I remove the commented lines from the ``ignition`` :ref:`function<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def ignition(
@@ -2308,6 +2323,7 @@ test_park_w_brake_not_pressed_key_not_close_start_not_pressed
 * I add ``in_park`` to the :ref:`function signature<what is a function?>` in ``src/car/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3
 
@@ -2333,6 +2349,7 @@ test_park_w_brake_not_pressed_key_not_close_start_not_pressed
 * I add a :ref:`default value<test_optional_arguments>` for the ``in_park`` parameter in the :ref:`function signature<what is a function?>` to make it a choice
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3
 
@@ -3737,6 +3754,7 @@ the test passes.
 * I remove the commented lines from the ``ignition`` :ref:`function<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def ignition(
@@ -4110,6 +4128,7 @@ close the project
 * I use :kbd:`q` on the keyboard to leave the tests. The terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

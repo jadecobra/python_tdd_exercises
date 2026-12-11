@@ -19,6 +19,7 @@ An Infinite Learning Model
 * I open a terminal_ to run :ref:`makePythonTdd` with ``learning`` as the name of the project
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 1
 
     ./makePythonTdd.sh learning

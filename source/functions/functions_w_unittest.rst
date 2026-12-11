@@ -96,6 +96,7 @@ open the project
   the terminal_ shows I am in the ``functions`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/functions
 
@@ -207,6 +208,7 @@ add TestFunctions object
 * I add an `import statement`_ at the top of the file_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -3287,6 +3289,7 @@ green.
 * I remove my :ref:`assert_equal function<extract assert_equal function>` since it is no longer used
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     import src.functions
@@ -3890,6 +3893,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

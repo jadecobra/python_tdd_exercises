@@ -111,6 +111,7 @@ start the project
   the terminal_ shows I am in the ``telephone`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/telephone
 
@@ -181,6 +182,7 @@ start the project
 * I add :ref:`the first failing test<test_failure>` to ``test_telephone.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -318,6 +320,7 @@ start the project
 * I add :ref:`AssertionError<what causes AssertionError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, to ``test_telephone.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5-6
     :emphasize-text: AssertionError
@@ -332,6 +335,7 @@ start the project
 * I change :ref:`True<test_what_is_true>` to :ref:`False<test_what_is_false>` in the :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3
 
@@ -364,6 +368,7 @@ Can I pass :ref:`None (the simplest object)<what is None?>` as input to a :ref:`
 * I change ``test_failure`` to :ref:`test_passing_none` with an :ref:`assertion<what is an assertion?>` for a :ref:`function call<how to call a function>` with :ref:`None<what is None?>` (the simplest :ref:`Python data structure<basic objects>`) as input, to ``test_telephone.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -406,6 +411,7 @@ Can I pass :ref:`None (the simplest object)<what is None?>` as input to a :ref:`
 * I add the :ref:`function<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3
 
@@ -444,6 +450,7 @@ Can I pass :ref:`None (the simplest object)<what is None?>` as input to a :ref:`
 * I add a name to the :ref:`function definition<how to make a function that takes input>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3
 
@@ -469,6 +476,7 @@ Can I pass :ref:`None (the simplest object)<what is None?>` as input to a :ref:`
 * I copy the string_ from the terminal_ and paste it in :ref:`the return statement` to replace :ref:`None<what is None?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4-5
 
@@ -502,6 +510,7 @@ Can I pass :ref:`None (the simplest object)<what is None?>` as input to a :ref:`
 * I remove the commented lines from :ref:`test_passing_none`
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def test_passing_none():
@@ -524,6 +533,7 @@ Can I pass :ref:`None (the simplest object)<what is None?>` as input to a :ref:`
   the terminal_ shows I am in the ``telephone`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/telephone
 
@@ -562,6 +572,7 @@ Can I pass :ref:`booleans<what are booleans?>` from a test to a :ref:`function<w
 * I add a test for :ref:`booleans (there are only two)<what are booleans?>`, first with an :ref:`assertion<what is an assertion?>` for :ref:`False<test_what_is_false>`, to ``test_telephone.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 8-9
 
@@ -598,6 +609,7 @@ Can I pass :ref:`booleans<what are booleans?>` from a test to a :ref:`function<w
 * I move the ``text`` :ref:`function<what is a function?>` out of :ref:`test_passing_none` so that it can be called from anywhere in the file_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -624,6 +636,7 @@ Can I pass :ref:`booleans<what are booleans?>` from a test to a :ref:`function<w
 * I change :ref:`the return statement` to give the test what it wants
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3
 
@@ -679,6 +692,7 @@ how to write an f-string
 * I add ``the_input`` to the string_ in :ref:`the return statement` of the ``text`` :ref:`function<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3-4
 
@@ -698,6 +712,7 @@ how to write an f-string
 * I change :ref:`the return statement` to an :ref:`f-string<what is string interpolation?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4-5
 
@@ -739,6 +754,7 @@ how to write an f-string
 * I remove the commented lines from the ``text`` :ref:`function<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def text(the_input):
@@ -797,6 +813,7 @@ how to write an f-string
 * I add the :ref:`assert_equal function<extract assert_equal function>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -2817,6 +2834,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

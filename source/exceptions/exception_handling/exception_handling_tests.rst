@@ -204,6 +204,7 @@ test_catching_module_not_found_error
 * I change ``Testexceptions`` to ``TestExceptions`` to match the :ref:`CapWords format<CapWords>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4
 
@@ -465,6 +466,7 @@ test_catching_attribute_error
 * I add an `import statement`_ at the top of the file_ for the :ref:`module<what is a module?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -594,6 +596,7 @@ test_catching_type_error
 * I add ``function_name`` to ``src/exceptions/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -611,6 +614,7 @@ test_catching_type_error
 * I point ``function_name`` to :ref:`None<what is None?>` to define it
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -687,6 +691,7 @@ the test passes because ``src.exceptions.function_name('the input')`` :ref:`rais
 * I make ``function_name`` a :ref:`function<what is a function?>` in ``src/exceptions/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -698,6 +703,7 @@ the test passes because ``src.exceptions.function_name('the input')`` :ref:`rais
 * I add a parameter to the :ref:`function definition<how to make a function that takes input>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -772,6 +778,7 @@ The :ref:`try statement<how to handle Exceptions>` has an `else clause`_ that I 
 * I undo the change in ``src/exceptions/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 

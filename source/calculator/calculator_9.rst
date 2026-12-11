@@ -58,12 +58,14 @@ open the project
   the terminal_ shows I am in the ``calculator`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/calculator
 
 * I make a new test file for the website
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 1
 
     touch tests/test_calculator_website.py
@@ -71,6 +73,7 @@ open the project
 * I add Flask_ to the ``requirements.txt`` file_
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 1
 
     echo "flask" >> requirements.txt
@@ -90,6 +93,7 @@ open the project
 * I use ``pytest-watcher`` to run the tests
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 1
     :emphasize-text: .
 
@@ -98,6 +102,7 @@ open the project
   the terminal_ is my friend, and shows
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 5
 
     rootdir: .../pumping_python/calculator
@@ -125,6 +130,7 @@ test_home_page
 * I add a test to ``test_calculator_website.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1, 4, 6-7
 
@@ -171,6 +177,7 @@ test_home_page
 * I add an `import statement`_ for the ``website`` :ref:`module<what is a module?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -219,6 +226,7 @@ test_home_page
 * I make the Flask_ app in ``website.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1, 4
 
@@ -313,6 +321,7 @@ test_home_page
 * I add a :ref:`function<what is a function?>` for the homepage in ``website.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 7-9
 
@@ -580,6 +589,7 @@ this is like :ref:`AttributeError<what causes AttributeError?>`, the address for
 * I add an `import statement`_ for the ``calculator`` :ref:`module<what is a module?>` at the top of the file_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -598,6 +608,7 @@ this is like :ref:`AttributeError<what causes AttributeError?>`, the address for
 * I change the `import statement`_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -621,6 +632,7 @@ this is like :ref:`AttributeError<what causes AttributeError?>`, the address for
 * I change the `import statement`_ back
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -637,6 +649,7 @@ this is like :ref:`AttributeError<what causes AttributeError?>`, the address for
 * I add an `import statement`_ for the `sys module`_, it is part of `The Python Standard Library`_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -650,6 +663,7 @@ this is like :ref:`AttributeError<what causes AttributeError?>`, the address for
 * I add another `import statement`_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -665,6 +679,7 @@ this is like :ref:`AttributeError<what causes AttributeError?>`, the address for
 * I use pathlib_ to add the path for ``calculator.py`` to the `system path`_ which is a :ref:`list<what is a list?>` of strings_ where Python_ looks for :ref:`modules<what is a module?>` when I write an `import statement`_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3-5
 
@@ -795,6 +810,7 @@ this is like :ref:`AttributeError<what causes AttributeError?>`, the address for
 * I want to use random numbers in the test. I add an `import statement`_ for the ``test_calculator`` :ref:`module<what is a module?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -1443,6 +1459,7 @@ the test passes because the `assertIn method`_ of the :ref:`unittest.TestCase cl
 * I add a button to the form so the user can submit the numbers and operation for a calculation
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 11
 
@@ -2061,6 +2078,7 @@ time to fix the problem with the second input in :ref:`test_calculator_sends_mes
 * I add a :ref:`condition<if statements>` to the :ref:`if statement<if statements>` in the ``check_input`` :ref:`decorator function<what is a decorator function?>` in ``calculator.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 6-9
 
@@ -2090,6 +2108,7 @@ time to fix the problem with the second input in :ref:`test_calculator_sends_mes
 * I add a :ref:`condition<if statements>` for when the second input is :ref:`None<what is None?>` to the :ref:`if statement<if statements>` in ``check_input`` in ``calculator.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 9
 
@@ -2156,6 +2175,7 @@ time to fix the problem with the second input in :ref:`test_calculator_sends_mes
 * I make a :ref:`variable<what is a variable?>` for the bad inputs, to remove repetition in ``calculator.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3
 
@@ -2167,6 +2187,7 @@ time to fix the problem with the second input in :ref:`test_calculator_sends_mes
 * I use the new :ref:`variable<what is a variable?>` in the :ref:`if statement<if statements>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5-6, 8-9
 
@@ -2209,6 +2230,7 @@ time to fix the problem with the second input in :ref:`test_calculator_sends_mes
 * I remove the other :ref:`if statements`
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def check_input(function):
@@ -2247,6 +2269,7 @@ close the project
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

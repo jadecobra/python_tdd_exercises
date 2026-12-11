@@ -96,6 +96,7 @@ open the project
   the terminal_ shows I am in the ``person`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/person
 
@@ -494,6 +495,7 @@ When I want to work in a `virtual environment`_, I make sure I am in the parent 
 the terminal_ is my friend, and shows
 
 .. code-block:: python
+  :caption: terminal
 
   (person) .../pumping_python/person
 
@@ -508,6 +510,7 @@ how to deactivate a virtual environment
 I can leave the `virtual environment`_ by typing ``deactivate`` in the terminal_
 
 .. code-block:: python
+  :caption: terminal
   :emphasize-lines: 1
 
   deactivate
@@ -515,6 +518,7 @@ I can leave the `virtual environment`_ by typing ``deactivate`` in the terminal_
 the terminal_ goes back to the command line
 
 .. code-block:: python
+  :caption: terminal
 
   .../pumping_python/person
 
@@ -552,6 +556,7 @@ how to run tests automatically with uv and pytest-watcher
   the terminal_ is my friend, and shows an error without going back to the command line
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 14
 
     pytest-watcher version X.Y.Z
@@ -587,6 +592,7 @@ how to open the test file in the editor from the terminal
 * I hold :kbd:`ctrl` (Windows_/Linux_) or :kbd:`option/command` (MacOS_) on the keyboard, then click on ``tests/test_person.py`` to go back to ``test_person.py``. I change :ref:`True<test_what_is_true>` to :ref:`False<test_what_is_false>`
 
   .. code-block:: python
+    :caption: person/tests/test_person.py
     :linenos:
     :emphasize-lines: 2-3
 
@@ -635,6 +641,7 @@ how to stop the automated tests
 I go to the terminal_ and use :kbd:`q` on the keyboard to stop the tests, the terminal_ goes back to the command line.
 
 .. code-block:: python
+  :caption: terminal
 
   .../pumping_python/person
 
@@ -678,6 +685,7 @@ close the project
   ``..`` is for the parent of any directory_ I am in. the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

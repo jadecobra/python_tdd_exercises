@@ -64,6 +64,7 @@ open the project
 * I make sure I am in the ``pumping_python`` folder_ with pwd_ in the terminal_
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 1
 
     pwd
@@ -71,6 +72,7 @@ open the project
   if the terminal_ does not show
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 
@@ -169,6 +171,7 @@ first input     second input   return
   ==============  ============== ==============
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2, 5, 7-10, 13
 
@@ -2828,6 +2831,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

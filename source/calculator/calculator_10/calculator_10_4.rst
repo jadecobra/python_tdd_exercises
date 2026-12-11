@@ -33,6 +33,7 @@ open the project
 * I use ``pytest-watcher`` to run the tests
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 1
     :emphasize-text: .
 
@@ -1254,6 +1255,7 @@ I forgot that I used ``r'\+'`` as the :ref:`key<test_keys_of_a_dictionary>` for 
 * I add an `import statement`_ for the :ref:`calculator module<how to make a calculator>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -1931,6 +1933,7 @@ I forgot that I used ``r'\+'`` as the :ref:`key<test_keys_of_a_dictionary>` for 
 * I add an `import statement`_ at the top of ``test_streamlit_calculator.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :empasize-lines: 2
 
@@ -2108,6 +2111,7 @@ close the project
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 
@@ -2126,6 +2130,7 @@ close the project
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

@@ -249,6 +249,7 @@ how to install tree on Linux/Windows Subsystem for Linux
   :ref:`Click here if you have MacOS<how to install tree on Mac OS>`
 
 .. code-block:: python
+  :caption: terminal
   :emphasize-lines: 1
 
   sudo apt update
@@ -256,6 +257,7 @@ how to install tree on Linux/Windows Subsystem for Linux
 I always do a full upgrade (you do not have to)
 
 .. code-block:: python
+  :caption: terminal
   :emphasize-lines: 1
 
   sudo apt full-upgrade --yes
@@ -263,6 +265,7 @@ I always do a full upgrade (you do not have to)
 type this in the terminal_ to install tree_
 
 .. code-block:: python
+  :caption: terminal
   :emphasize-lines: 1
 
   sudo apt install tree
@@ -334,6 +337,7 @@ how to install tree on Mac OS
 type this in the terminal_ to install tree_
 
 .. code-block:: python
+  :caption: terminal
   :emphasize-lines: 1
 
   brew install tree
@@ -349,6 +353,7 @@ how to see what directory I am in
 I start with a check of where I am in the terminal_ because It is easier to go where I want, if I know where I am. I can do this with the pwd_ program
 
 .. code-block:: python
+  :caption: terminal
   :emphasize-lines: 1
 
   pwd
@@ -436,6 +441,7 @@ how to change directory
 I use the `cd program`_ to change directories_
 
 .. code-block:: python
+  :caption: terminal
   :emphasize-lines: 1
 
   cd pumping_python
@@ -618,6 +624,7 @@ how to make a directory
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/doe
 
@@ -735,6 +742,7 @@ how to see what is in a directory
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/doe
 
@@ -754,6 +762,7 @@ how to see what is in a directory
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 
@@ -782,6 +791,7 @@ how to look at directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/doe
 
@@ -922,6 +932,7 @@ how to look at directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/doe/jane
 
@@ -955,6 +966,7 @@ how to look at directory relationships
   the terminal shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/doe
 
@@ -1031,6 +1043,7 @@ how to look at directory relationships
   the terminal_ shows
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 1, 3
 
     .
@@ -1053,6 +1066,7 @@ how to look at directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/doe/john
 
@@ -1086,6 +1100,7 @@ how to look at directory relationships
   the terminal shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/doe
 
@@ -1241,6 +1256,7 @@ how to look at directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/doe/.a_hidden_folder_in_doe
 
@@ -1289,6 +1305,7 @@ how to look at directory relationships
   the terminal shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/doe
 
@@ -1310,6 +1327,7 @@ how to look at directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/doe/jane
 
@@ -1586,6 +1604,7 @@ how to look at directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/doe
 
@@ -1604,6 +1623,7 @@ how to look at directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/doe/john
 
@@ -1882,6 +1902,7 @@ how to look at directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/doe
 
@@ -2084,6 +2105,7 @@ I can use the touch_ or `New-Item`_ program to make empty files_ in a folder_
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/doe/jane
 
@@ -2181,6 +2203,7 @@ I can use the touch_ or `New-Item`_ program to make empty files_ in a folder_
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/doe
 
@@ -2199,6 +2222,7 @@ I can use the touch_ or `New-Item`_ program to make empty files_ in a folder_
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/doe/john
 
@@ -2296,6 +2320,7 @@ I can use the touch_ or `New-Item`_ program to make empty files_ in a folder_
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/doe
 
@@ -2542,6 +2567,7 @@ how to use directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/doe
 
@@ -2671,6 +2697,7 @@ how to use directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/doe
 
@@ -4139,6 +4166,7 @@ I can see what is in any folder_ when I know its path or relation to where I am.
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 
@@ -4658,6 +4686,7 @@ how to use tree with directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

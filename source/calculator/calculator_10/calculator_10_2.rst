@@ -33,6 +33,7 @@ open the project
 * I use ``pytest-watcher`` to run the tests
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 1
     :emphasize-text: .
 
@@ -395,6 +396,7 @@ I want to add buttons for the numbers and operations.
 * I make a :ref:`function<what is a function?>` to make the buttons
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4-9, 11-15, 17-21, 23-27
 
@@ -956,6 +958,7 @@ the test passes.
 * I add a :ref:`function<what is a function?>` for the buttons in the first column
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4-9
 
@@ -2212,6 +2215,7 @@ I want the calculator to show the number when I press a button
 * I add a :ref:`function<what is a function?>` to show the text of the button when it is clicked
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4-5
 
@@ -2490,6 +2494,7 @@ close the project
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 
@@ -2508,6 +2513,7 @@ close the project
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

@@ -90,6 +90,7 @@ test_logical_true
 * I add an `import statement`_ at the top of ``tests/test_nullary_unary.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -99,6 +100,7 @@ test_logical_true
 * I change the name of the :ref:`object<what is an object?>` from ``TestTruthTable`` to ``TestNullaryOperations``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5
 
@@ -163,6 +165,7 @@ test_logical_true
 * I add a :ref:`function<what is a function?>` to ``src/truth_table/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -188,6 +191,7 @@ test_logical_true
 * I change :ref:`None<what is None?>` to :ref:`True <test_what_is_true>` in :ref:`the return statement`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3
 
@@ -200,6 +204,7 @@ test_logical_true
 * I remove the commented line from :ref:`logical_true<test_logical_true>`
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def logical_true():
@@ -280,6 +285,7 @@ test_logical_false
 * I add a :ref:`function<what is a function?>` to ``src/truth_table/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5-6
 
@@ -315,6 +321,7 @@ test_logical_false
 * I remove the commented line from :ref:`logical_false<test_logical_false>`
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def logical_true():
@@ -898,6 +905,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

@@ -66,6 +66,7 @@ open the project
   the terminal_ shows I am in the ``telephone`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/telephone
 
@@ -689,6 +690,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

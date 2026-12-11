@@ -262,6 +262,7 @@ test_pressed_start
 * I add an `import statement`_ at the top of the file_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -300,6 +301,7 @@ test_pressed_start
 * I add a :ref:`function<what is a function?>` named ``microwave`` to ``src/microwave/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -333,6 +335,7 @@ test_pressed_start
 * I add ``pressed_start`` to the :ref:`function definition<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -351,6 +354,7 @@ test_pressed_start
 * I change :ref:`the return statement` to give the test what it wants
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -434,6 +438,7 @@ test_not_pressed_start
 * I make the :ref:`function<what is a function?>` return its input
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -540,6 +545,7 @@ test_open_door_not_pressed_start
 * I add ``closed_door`` to the :ref:`function signature<how to make a function that takes input>` in ``src/microwave/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -561,6 +567,7 @@ test_open_door_not_pressed_start
 * I add a :ref:`default value<test_optional_arguments>` for ``closed_door``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -593,6 +600,7 @@ test_open_door_not_pressed_start
 * I add a :ref:`default value<test_optional_arguments>` for ``pressed_start``, in ``src/microwave/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -674,6 +682,7 @@ test_open_door_pressed_start
 * I add an :ref:`if statement<if statements>` for ``closed_door`` to the ``microwave`` :ref:`function<what is a function?>` in ``src/microwave/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3
 
@@ -1159,6 +1168,7 @@ test_not_timer_set_closed_door_pressed_start
 * I add an :ref:`if statement<if statements>` for ``timer_set`` to the :ref:`function<what is a function?>` in ``src/microwave/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 7-8
 
@@ -1938,6 +1948,7 @@ door            timer           start button        too hot             output
 * I add ``too_hot`` to the ``microwave`` :ref:`function definition<how to make a function that takes input>` in ``src/microwave/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3
 
@@ -3307,6 +3318,7 @@ door            timer           start button        too hot             output
 * I add an :ref:`if statement<if statements>` for the ``too_hot`` parameter in ``src/microwave/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 9-10
 
@@ -3715,6 +3727,7 @@ refactor microwave function
 * I add an :ref:`if statement<if statements>` for the ``pressed_start`` parameter to make it clearer, in ``src/microwave/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 11-13
 
@@ -3872,6 +3885,7 @@ refactor microwave function
 * I add a :ref:`conditional expression<conditional expressions>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5-10
 
@@ -3892,6 +3906,7 @@ refactor microwave function
 * I remove the commented lines from the ``microwave`` :ref:`function<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def microwave(
@@ -3924,6 +3939,7 @@ close the project
 * I use :kbd:`q` on the keyboard to leave the tests. The terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

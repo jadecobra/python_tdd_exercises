@@ -33,6 +33,7 @@ open the project
 * I make a new test file_ for the Streamlit_ website
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 1
 
     touch tests/test_streamlit_calculator.py
@@ -40,6 +41,7 @@ open the project
 * I add streamlit_ to the ``requirements.txt`` file_
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 1
 
     echo "streamlit" >> requirements.txt
@@ -76,6 +78,7 @@ open the project
 * I use ``pytest-watcher`` to run the tests
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 1
     :emphasize-text: .
 
@@ -111,6 +114,7 @@ test_streamlit_calculator_title
 * I add a new test in ``test_streamlit_calculator.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1, 4, 6-9
 
@@ -134,6 +138,7 @@ test_streamlit_calculator_title
 * I add :ref:`NameError<test_catching_name_error>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 12-13
     :emphasize-text: NameError
@@ -163,6 +168,7 @@ test_streamlit_calculator_title
 * I add an `import statement`_ at the top of the file_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -194,6 +200,7 @@ test_streamlit_calculator_title
 * I add more to the `import statement`_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
     :emphasize-text: testing
@@ -211,6 +218,7 @@ test_streamlit_calculator_title
 * I add ``v1`` to the `import statement`_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
     :emphasize-text: v1
@@ -289,6 +297,7 @@ test_streamlit_calculator_title
 * I add code to make a streamlit_ application with a title, in ``streamlit_calculator.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1, 4-5
 
@@ -1123,6 +1132,7 @@ close the project
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 
@@ -1141,6 +1151,7 @@ close the project
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

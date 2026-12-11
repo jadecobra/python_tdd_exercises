@@ -405,6 +405,7 @@ how to view the permissions of a file
 I use ls_ to check the permissions of the file_
 
 .. code-block:: python
+  :caption: terminal
   :emphasize-lines: 1
 
   ls -l makePythonTdd.sh
@@ -537,6 +538,7 @@ how to use makePythonTdd to make a different project
 * I click in the terminal_, and use :kbd:`q` on the keyboard to leave the tests, the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 
@@ -623,6 +625,7 @@ how to use makePythonTdd to make a different project
 * I click in the terminal_, then use :kbd:`q` on the keyboard to leave the tests, the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

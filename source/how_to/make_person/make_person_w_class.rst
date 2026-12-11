@@ -123,6 +123,7 @@ open the project
   the terminal_ shows I am in the ``person`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/person
 
@@ -222,6 +223,7 @@ because there is no definition for ``Person`` in ``tests/test_person.py``.
 * I add an :ref:`object definition<how to make an object>` for ``Person``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4, 6
 
@@ -4132,6 +4134,7 @@ I add a test to see the difference between the :ref:`attributes<what is an objec
 the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
 .. code-block:: python
+  :caption: terminal
   :emphasize-lines: 10-11, 21
   :emphasize-text: first_name last_name year_of_birth
 

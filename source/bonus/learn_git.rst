@@ -83,6 +83,7 @@ how to install git on Linux/Windows Subsystem for Linux
   :ref:`Click here if you have MacOS<how to install git on Mac OS>`
 
 .. code-block:: python
+  :caption: terminal
   :emphasize-lines: 1
 
   sudo apt update
@@ -90,6 +91,7 @@ how to install git on Linux/Windows Subsystem for Linux
 I always do a full upgrade (you do not have to)
 
 .. code-block:: python
+  :caption: terminal
   :emphasize-lines: 1
 
   sudo apt full-upgrade --yes
@@ -97,6 +99,7 @@ I always do a full upgrade (you do not have to)
 type this in the terminal_ to install git_
 
 .. code-block:: python
+  :caption: terminal
   :emphasize-lines: 1
 
   sudo apt install git

@@ -102,12 +102,14 @@ start the project
   the terminal_ shows I am in the ``attribute_error`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/attribute_error
 
 * I `make a directory`_ for the tests
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 1
 
     mkdir tests
@@ -171,6 +173,7 @@ start the project
 * I add :ref:`the first failing test<test_failure>` to ``tests/test_attribute_error.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -308,6 +311,7 @@ start the project
 * I add :ref:`AssertionError<what causes AssertionError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``tests/test_attribute_error.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5-6
     :emphasize-text: AssertionError
@@ -322,6 +326,7 @@ start the project
 * I change :ref:`True<test_what_is_true>` to :ref:`False<test_what_is_false>` in the :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3
 
@@ -338,6 +343,7 @@ start the project
 * I add an `import statement`_ at the top of  ``tests/test_attribute_error.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -362,6 +368,7 @@ test_attribute_error_w_variables
 * I change :ref:`test_failure` to ``test_attribute_error_w_variables``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 4-5
 
@@ -419,6 +426,7 @@ test_attribute_error_w_variables
 * I delete the text in the file_ then add ``variable_00`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -449,6 +457,7 @@ test_attribute_error_w_variables
 * I point ``variable_00`` to :ref:`None<what is None?>` to define it, in ``src/attribute_error/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -509,6 +518,7 @@ test_attribute_error_w_variables
 * I add ``variable_01`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3
 
@@ -526,6 +536,7 @@ test_attribute_error_w_variables
 * I point it to :ref:`None<what is None?>` to define it
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3-4
 
@@ -571,6 +582,7 @@ test_attribute_error_w_variables
 * I add ``variable_02`` and point it to :ref:`None<what is None?>` in ``src/attribute_error/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5
 
@@ -618,6 +630,7 @@ test_attribute_error_w_variables
 * I add ``variable_03`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 6
 
@@ -667,6 +680,7 @@ test_attribute_error_w_variables
 * I add ``variable_04`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 7
 
@@ -718,6 +732,7 @@ test_attribute_error_w_variables
 * I add ``variable_05`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 8
 
@@ -771,6 +786,7 @@ test_attribute_error_w_variables
 * I add ``variable_06`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 9
 
@@ -826,6 +842,7 @@ test_attribute_error_w_variables
 * I add ``variable_07`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 10
 
@@ -883,6 +900,7 @@ test_attribute_error_w_variables
 * I add ``variable_08`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 11
 
@@ -942,6 +960,7 @@ test_attribute_error_w_variables
 * I add ``variable_09`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 12
 
@@ -971,6 +990,7 @@ test_attribute_error_w_variables
 * I remove the commented lines
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     variable_00 = None
@@ -1111,6 +1131,7 @@ test_attribute_error_w_functions
 * I remove the commented line
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     variable_09 = variable_08
@@ -1611,6 +1632,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

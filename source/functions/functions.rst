@@ -104,12 +104,14 @@ start the project
   the terminal_ shows I am in the ``functions`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/functions
 
 * I `make a directory`_ for the tests
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 1
 
     mkdir tests
@@ -1909,6 +1911,7 @@ close the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

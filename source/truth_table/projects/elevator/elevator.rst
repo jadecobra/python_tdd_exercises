@@ -273,6 +273,7 @@ test_number_pushed
 * I add an `import statement`_ at the top of the file_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -310,6 +311,7 @@ test_number_pushed
 * I delete all the text in the file_ then add a :ref:`function<what is a function?>` named ``controller`` to ``src/elevator/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -343,6 +345,7 @@ test_number_pushed
 * I add ``number_pushed`` to the :ref:`function signature<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -361,6 +364,7 @@ test_number_pushed
 * I change :ref:`the return statement` to give the test what it wants
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -444,6 +448,7 @@ test_number_not_pushed
 * I make the :ref:`function<what is a function?>` return its input
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -538,6 +543,7 @@ test_doors_closed_number_pushed
 * I add ``doors_closed`` to the :ref:`function<what is a function?>` in ``src/elevator/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -557,6 +563,7 @@ test_doors_closed_number_pushed
 * I add a :ref:`default value<test_optional_arguments>` for ``doors_closed`` to make it a :ref:`choice<test_optional_arguments>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -693,6 +700,7 @@ the test passes.
 * I want the **Elevator** to only check if the doors are :green:`closed` if the button for a floor is :green:`pushed`. I change the :ref:`if statement<if statements>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3, 5-6
 
@@ -708,6 +716,7 @@ the test passes.
 * I remove the commented lines from the ``controller`` :ref:`function<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def controller(number_pushed, doors_closed=False):
@@ -1048,6 +1057,7 @@ test_above_weight_doors_open_number_not_pushed
 * I add ``above_weight`` to the :ref:`function signature<what is a function?>` in ``src/elevator/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-4
 
@@ -1087,6 +1097,7 @@ test_above_weight_doors_open_number_not_pushed
 * I add a :ref:`default value<test_optional_arguments>` to make ``above_weight`` a choice, in ``src/elevator/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3
 
@@ -1697,6 +1708,7 @@ test_above_weight_doors_closed_number_pushed
 * I add an :ref:`if statement<if statements>` for ``above_weight`` in ``src/elevator/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 7-8
 
@@ -2122,6 +2134,7 @@ floor button       doors            weight limit   emergency button   output
 * I add ``emergency`` to the ``controller`` :ref:`function signature<what is a function?>` in ``src/elevator/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3
 
@@ -2143,6 +2156,7 @@ floor button       doors            weight limit   emergency button   output
 * I add a :ref:`default value<test_optional_arguments>` for the ``emergency`` parameter in the :ref:`function signature<what is a function?>` to make it a choice
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 3
 
@@ -2366,6 +2380,7 @@ floor button       doors            weight limit   emergency button   output
 * I add an :ref:`if statement<if statements>` for the ``emergency`` parameter to the :ref:`function definition<how to make a function that takes input>` in ``src/elevator/__init__.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 9-10
 
@@ -2409,6 +2424,7 @@ floor button       doors            weight limit   emergency button   output
 * I want the :ref:`function<what is a function?>` to check if the **Elevator** doors are :green:`closed` before it checks if the emergency button is :green:`pushed`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 9-10, 13-14
 
@@ -2430,6 +2446,7 @@ floor button       doors            weight limit   emergency button   output
 * I remove the commented line from the ``controller`` :ref:`function<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def controller(
@@ -4130,6 +4147,7 @@ refactor controller
 * All the :ref:`if statements` in the ``controller`` :ref:`function<what is a function?>` return :red:`False` which means I can use :ref:`Logical Disjunction (OR)<test_logical_disjunction>` to put them together
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5-11
 
@@ -4169,6 +4187,7 @@ refactor controller
 * I "factor" out the :ref:`nots<test_logical_negation>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-4
 
@@ -4187,6 +4206,7 @@ refactor controller
 * I remove the commented lines
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def controller(
@@ -4220,6 +4240,7 @@ close the project
 * I use :kbd:`q` on the keyboard to leave the tests. The terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

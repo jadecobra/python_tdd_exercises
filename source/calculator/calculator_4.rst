@@ -41,6 +41,7 @@ open the project
   the terminal_ shows I am in the ``calculator`` folder_
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python/calculator
 
@@ -724,6 +725,7 @@ the test passes.
 * I add an :ref:`if statement<if statements>` to the :ref:`subtract function<test_subtraction>` in ``calculator.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2-3
 
@@ -812,6 +814,7 @@ I can use a decorator/wrapper :ref:`function<what is a function?>` to remove the
 * I add a :ref:`decorator function<what is a decorator function?>` to ``calculator.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-6
 
@@ -914,6 +917,7 @@ I can use a decorator/wrapper :ref:`function<what is a function?>` to remove the
 * I remove the :ref:`if statement<if statements>`
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def input_is_not_none(function):
@@ -1127,6 +1131,7 @@ I can use a decorator/wrapper :ref:`function<what is a function?>` to remove the
 * I add a new :ref:`decorator function<what is a decorator function?>` to ``calculator.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-7
 
@@ -1266,6 +1271,7 @@ I can use a decorator/wrapper :ref:`function<what is a function?>` to remove the
   I make a new :ref:`decorator<what is a decorator function?>` to do the work of ``type_error_handler`` and ``input_is_not_none``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-12
 
@@ -1441,6 +1447,7 @@ I can use a decorator/wrapper :ref:`function<what is a function?>` to remove the
 * I remove ``type_error_handler`` and ``input_is_not_none`` because they are no longer used
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def numbers_only(function):
@@ -1730,6 +1737,7 @@ I can use a decorator/wrapper :ref:`function<what is a function?>` to remove the
 * enough experiments for now. I undo the change because I do not need it
 
   .. code-block:: python
+    :caption:
     :linenos:
 
     def numbers_only(function):
@@ -1798,6 +1806,7 @@ close the project
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 

@@ -53,6 +53,7 @@ start the project
 * I use mkdir_ to make a folder_ named ``src``
 
   .. code-block:: shell
+    :caption: terminal
     :emphasize-lines: 1
 
     mkdir src
@@ -151,6 +152,7 @@ start the project
 * I add :ref:`the first failing test<test_failure>` to ``test_calculator.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1, 4, 6-7
 
@@ -305,6 +307,7 @@ start the project
 * I add a TODO list to keep track of the work for the program
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 10-14
 
@@ -340,6 +343,7 @@ test_addition
 * I change :ref:`test_failure` to ``test_addition`` then change `assertFalse`_ to `assertEqual`_
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 6-7
 
@@ -404,6 +408,7 @@ test_addition
 * I add an `import statement`_ at the top of the file_ for the ``calculator`` :ref:`module<what is a module?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -438,6 +443,7 @@ test_addition
 * I open ``calculator.py`` from the ``src`` folder, then add the name
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -455,6 +461,7 @@ test_addition
 * I point it to :ref:`None<what is None?>` to define it
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -486,6 +493,7 @@ test_addition
 * I use the def_ keyword in ``calculator.py`` to make ``add`` a :ref:`function<what is a function?>` so it is :ref:`callable<how to make a function>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -504,6 +512,7 @@ test_addition
 * I add names in the parentheses to make the :ref:`function<what is a function?>` take 2 inputs
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -522,6 +531,7 @@ test_addition
 * I make :ref:`the return statement` give the test what it wants
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -564,6 +574,7 @@ The ``add`` :ref:`function<what is a function?>` passes the test, and does not d
 * I change :ref:`the return statement` in ``calculator.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -590,6 +601,7 @@ The ``add`` :ref:`function<what is a function?>` passes the test, and does not d
 * I make the :ref:`function<what is a function?>` return the result of adding the two inputs
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -1150,6 +1162,7 @@ I can do this with the `random module`_ from `The Python Standard Library`_, it 
 * I add an `import statement`_ for the `random module`_ at the top of ``test_calculator.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -1286,6 +1299,7 @@ I can do this with the `random module`_ from `The Python Standard Library`_, it 
 * I add a :ref:`function<what is a function?>` to remove the repetition
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 6-7
 
@@ -1498,6 +1512,7 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 * I add the name to ``calculator.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5
 
@@ -2184,6 +2199,7 @@ What other :ref:`Exceptions<how to test that an Exception is raised>` do you thi
 * I add the name to ``calculator.py``
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -2199,6 +2215,7 @@ What other :ref:`Exceptions<how to test that an Exception is raised>` do you thi
 * I point it to :ref:`None<what is None?>` to define it
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -2214,6 +2231,7 @@ What other :ref:`Exceptions<how to test that an Exception is raised>` do you thi
 * I change ``subtract`` to a :ref:`function<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1-2
 
@@ -2230,6 +2248,7 @@ What other :ref:`Exceptions<how to test that an Exception is raised>` do you thi
 * I add :ref:`positional arguments<test_positional_arguments>` to the :ref:`function<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 1
 
@@ -2246,6 +2265,7 @@ What other :ref:`Exceptions<how to test that an Exception is raised>` do you thi
 * I change :ref:`the return statement` to see the difference between the inputs and expected output, remember the :ref:`identity function?<test_identity_function>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -2264,6 +2284,7 @@ What other :ref:`Exceptions<how to test that an Exception is raised>` do you thi
 * I make :ref:`the return statement` match the expectation
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 2
 
@@ -2282,6 +2303,7 @@ What other :ref:`Exceptions<how to test that an Exception is raised>` do you thi
 * I add a :ref:`function<what is a function?>`
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 5-6
 
@@ -2395,6 +2417,7 @@ What other :ref:`Exceptions<how to test that an Exception is raised>` do you thi
 * :ref:`the return statement` of the last 3 :ref:`functions<what is a function?>` matched their names, I do the same thing for the new one
 
   .. code-block:: python
+    :caption:
     :linenos:
     :emphasize-lines: 13-14
 
@@ -2436,6 +2459,7 @@ close the project
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     .../pumping_python
 
