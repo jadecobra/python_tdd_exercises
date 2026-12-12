@@ -125,7 +125,7 @@ the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 .. code-block:: python
   :caption: terminal
 
-  NameError name 'person' is not defined
+  NameError: name 'person' is not defined
 
 because I have not defined ``person`` in ``tests/test_person.py``, yet.
 
@@ -2333,7 +2333,7 @@ I want the person I make to say hello. I can make a :ref:`function<what is a fun
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: say_hello()
                got an unexpected keyword argument 'last_name'.
@@ -3577,7 +3577,7 @@ Since the solutions are separate from the tests, I can write the programs_ that 
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: person() got
                an unexpected keyword argument 'last_name'.
@@ -3787,7 +3787,7 @@ Since the solutions are separate from the tests, I can write the programs_ that 
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: say_hello() got
                an unexpected keyword argument 'last_name'.
@@ -4014,7 +4014,7 @@ Since the solutions are separate from the tests, I can write the programs_ that 
     AssertionError: assert 'Hello, my name ...nd I am 2000.'
                         == 'Hello, my name ... and I am 27.'
 
-  It looks like ``26`` is the age.
+  It looks like ``27`` is the age.
 
 * I change the ``year_of_birth`` value to a calculation of the age
 
