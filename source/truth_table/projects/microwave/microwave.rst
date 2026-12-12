@@ -971,6 +971,7 @@ test_timer_set_closed_door_pressed_start
 I add ``timer_set`` to the :ref:`function signature<how to make a function that takes input>` in ``src/microwave/__init__.py``
 
 .. code-block:: python
+  :caption:
   :linenos:
   :emphasize-lines: 1-4
 

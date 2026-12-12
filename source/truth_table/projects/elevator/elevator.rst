@@ -674,6 +674,7 @@ test_doors_open_number_pushed
 I add an :ref:`if statement<if statements>` to the ``controller`` :ref:`function<what is a function?>` in ``src/elevator/__init__.py``
 
 .. code-block:: python
+  :caption:
   :linenos:
   :emphasize-lines: 2-3
 

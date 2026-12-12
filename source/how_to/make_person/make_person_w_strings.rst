@@ -28,15 +28,15 @@ preview
 I have these tests by the end of the chapter
 
 .. literalinclude:: ../../code/person/tests/test_person_w_strings.py
+  :caption: person/tests/test_person.py
   :language: python
   :linenos:
-  :caption: person/tests/test_person.py
   :lines: 1-14
 
 .. literalinclude:: ../../code/person/tests/test_person_w_strings.py
+  :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 17
-  :caption: person/tests/test_person.py
   :lines: 17-
 
 -----

@@ -47,15 +47,15 @@ preview
 I have these tests by the end of the chapter
 
 .. literalinclude:: ../code/functions/tests/test_functions_what_is_a_function.py
+  :caption: functions/tests/test_functions.py
   :language: python
   :linenos:
-  :caption: functions/tests/test_functions.py
   :lines: 1-19
 
 .. literalinclude:: ../code/functions/tests/test_functions_what_is_a_function.py
+  :caption: functions/tests/test_functions.py
   :language: python
   :lineno-start: 22
-  :caption: functions/tests/test_functions.py
   :lines: 22-
 
 *********************************************************************************
@@ -86,7 +86,7 @@ start the project
   the terminal_ shows
 
   .. code-block:: shell
-    :caption:
+    :caption: terminal
 
     Initialized project `functions`
     at `.../pumping_python/functions`
@@ -414,6 +414,7 @@ Every time I use the name, Python_ uses the :ref:`object<what is an object?>` I 
 I change ``w_pass`` to a :ref:`variable<what is a variable?>` by pointing it to :ref:`None (the simplest object)<what is None?>`
 
 .. code-block:: python
+  :caption: functions/tests/test_functions.py
   :linenos:
   :emphasize-lines: 2-3
 
@@ -629,6 +630,8 @@ A call to a :ref:`function<what is a function?>` gets the output of the :ref:`fu
 * I open another terminal_ then `change directory`_ to ``functions``
 
   .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
 
     cd functions
 
@@ -1261,7 +1264,7 @@ the test passes.
 
   the terminal_ shows a summary of the changes then goes back to the command line.
 
-:ref:`I can make a function with return None.<test_making_a_function_w_return_none>`.
+:ref:`I can make a function with return None<test_making_a_function_w_return_none>`.
 
 I have three :ref:`functions<what is a function?>` with different statements, and the tests show that they all return :ref:`None<what is None?>`
 
@@ -1702,7 +1705,7 @@ the test passes.
 
     AssertionError: assert None is 'the same thing'
 
-  because ``constant`` points to :ref:`None<what is None?>`. Using substitution since :ref:`I can treat a call to a function as the object it returns<test_what_happens_after_functions_return>`
+  because ``constant`` points to :ref:`None<what is None?>`. Using substitution since I can treat a :ref:`variable<what is a variable?>` as the object it returns
 
   .. code-block:: python
 
@@ -1886,7 +1889,7 @@ the test passes.
 
   the terminal_ shows a summary of the changes then goes back to the command line.
 
-:ref:`A constant function always returns the same thing<test_constant_function>` when :ref:`called<how to call a function>`, I can use them in place of :ref:`variables<what is a variable?>`. The number of cases where they are faster than :ref:`variables<what is a variable?>` is pretty small. It is something like if the :ref:`function<what is a function?>` is :ref:`called<how to call a function>` less than 10 times (who's counting?)
+:ref:`A constant function always returns the same thing<test_constant_function>` when :ref:`called<how to call a function>`, I can use them in place of :ref:`variables<what is a variable?>` when they are faster.
 
 All the :ref:`functions<what is a function?>` I have written so far return the same value every time they are called.
 

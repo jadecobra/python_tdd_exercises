@@ -97,7 +97,7 @@ start the project
   the terminal_ shows
 
   .. code-block:: shell
-    :caption:
+    :caption: terminal
 
     Initialized project `type-error`
     at `../pumping_python/type_error`

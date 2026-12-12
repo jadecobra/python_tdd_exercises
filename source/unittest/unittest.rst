@@ -132,7 +132,7 @@ start the project
   the terminal_ shows
 
   .. code-block:: shell
-    :caption:
+    :caption: terminal
 
     Initialized project `unittest`
     at `.../pumping_python/unittest`

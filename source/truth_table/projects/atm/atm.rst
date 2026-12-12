@@ -463,6 +463,7 @@ test_right_pin_not_enough_cash
 I add an :ref:`if statement<if statements>` to ``src/atm/__init__.py``
 
 .. code-block:: python
+  :caption:
   :linenos:
   :emphasize-lines: 2-3
 
@@ -637,6 +638,7 @@ test_wrong_pin_enough_cash
 I add an :ref:`if statement<if statements>` for this case to ``src/atm/__init__.py``
 
 .. code-block:: python
+  :caption:
   :linenos:
   :emphasize-lines: 2-3
 

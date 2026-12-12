@@ -4173,6 +4173,8 @@ I can see what is in any folder_ when I know its path or relation to where I am.
 * I go to the parent of ``doe``
 
   .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
 
     cd ../../..
 

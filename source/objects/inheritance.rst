@@ -158,7 +158,7 @@ start the project
   the terminal_ shows
 
   .. code-block:: shell
-    :caption:
+    :caption: terminal
 
     Initialized project `objects`
     at `.../pumping_python/objects`
@@ -483,6 +483,7 @@ test_making_an_object_w_pass
 I add an :ref:`object definition<how to make an object>` for ``WPass``
 
 .. code-block:: python
+  :caption:
   :linenos:
   :emphasize-lines: 1
 

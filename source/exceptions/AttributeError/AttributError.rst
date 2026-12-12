@@ -85,7 +85,7 @@ start the project
   the terminal_ shows
 
   .. code-block:: shell
-    :caption:
+    :caption: terminal
 
     Initialized project `attribute-error`
     at `.../pumping_python/attribute_error`

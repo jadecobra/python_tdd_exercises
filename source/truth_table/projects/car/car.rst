@@ -671,6 +671,7 @@ test_key_not_close_start_pressed
 I add an :ref:`if statement<if statements>` to ``src/car/__init__.py``
 
 .. code-block:: python
+  :caption:
   :linenos:
   :emphasize-lines: 2-3
 
@@ -3665,6 +3666,7 @@ test_park_w_brake_pressed_key_close_start_pressed
 I add an :ref:`if statement<if statements>` to the ``ignition`` :ref:`function<what is a function?>` in ``src/car/__init__.py``
 
 .. code-block:: python
+  :caption:
   :linenos:
   :emphasize-lines: 5-6
 

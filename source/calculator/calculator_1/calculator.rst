@@ -44,7 +44,7 @@ start the project
   the terminal_ shows
 
   .. code-block:: shell
-    :caption:
+    :caption: terminal
 
     Initialized project `calculator` at `.../pumping_python/calculator`
 
