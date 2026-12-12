@@ -1,6 +1,6 @@
 .. meta::
-  :description: Beginner Python TDD tutorial (Jacob Itegboje, Pumping Python): telephone — pass objects into a function and place them in a string with f-strings (string interpolation). Project telephone; uv init, tests package, uv run pytest-watcher . --now. Starts with test_failure → AssertionError: assert False is True. test_passing_none: NameError name 'text' is not defined; nested text() takes 0 positional arguments but 1 was given (TypeError); then assert None == 'I got: None'. Hoist text to module level for booleans; hardcoded returns break earlier tests until return f'I got: {the_input}'. Walks None, True/False, int 1234, float 5.678, string 'hello', tuple/list/set/dict, and objects (object, bool, int, …) showing Python’s string representation (e.g. "I got: <class 'object'>", set order vs same-variable f-string). REFACTOR: variables + f-strings, remove the commented lines, git commit. Ends with module-level text + 10 tests + # Exceptions seen AssertionError, NameError, TypeError. What is next: how to make a person with f-strings.
-  :keywords: Jacob Itegboje, Pumping Python, telephone python tdd, f-string, string interpolation, pass objects to a function, return f'I got: {the_input}', test_passing_none, NameError name 'text' is not defined, TypeError takes 0 positional arguments but 1 was given, AssertionError assert None == 'I got: None', I got: False, I got: True, an_integer 1234, a_float 5.678, hello string, tuple list set dictionary class string representation, <class 'object'>, set order assertion, reality == my_expectation, uv run pytest-watcher . --now, red green refactor, remove the commented lines, git commit -am, how to place values in strings, how to make a person with f-strings
+  :description: Beginner Python TDD tutorial (Jacob Itegboje, Pumping Python): telephone — pass objects into a function and place them in a string with f-strings (string interpolation). Project telephone; uv init, tests package, uv run pytest-watcher . --now. Starts with test_failure → AssertionError: assert False is True. test_passing_none: NameError name 'text' is not defined; nested text() takes 0 positional arguments but 1 was given (TypeError); then assert None == 'I got: None'. Hoist text to module level for booleans; hardcoded returns break earlier tests until return f'I got: {the_input}'. Extracts assert_equal(a, b) and walks None, True/False, int 1234, float 5.678, string 'hello', tuple/list/set/dict, and objects (object, bool, int, …) showing Python’s string representation (e.g. "I got: <class 'object'>", set order vs same-variable f-string). REFACTOR: variables + f-strings, remove the commented lines, git commit. Ends with module-level assert_equal + text + 10 tests + # Exceptions seen AssertionError, NameError, TypeError. What is next: separate and equal (separating the tests from the solutions).
+  :keywords: Jacob Itegboje, Pumping Python, telephone python tdd, f-string, string interpolation, pass objects to a function, return f'I got: {the_input}', assert_equal, test_passing_none, NameError name 'text' is not defined, TypeError takes 0 positional arguments but 1 was given, AssertionError assert None == 'I got: None', I got: False, I got: True, an_integer 1234, a_float 5.678, hello string, tuple list set dictionary class string representation, <class 'object'>, set order assertion, reality == my_expectation, uv run pytest-watcher . --now, red green refactor, remove the commented lines, git commit -am, how to place values in strings, separate and equal
 
 .. include:: ../../links.rst
 
@@ -45,33 +45,33 @@ preview
 I have these tests by the end of the chapter
 
 .. literalinclude:: ../../code/telephone/tests/test_telephone.py
+  :caption: telephone/tests/test_telephone.py
   :language: python
   :linenos:
-  :caption: telephone/tests/test_telephone.py
   :lines: 1-10
 
 .. literalinclude:: ../../code/telephone/tests/test_telephone.py
+  :caption: telephone/tests/test_telephone.py
   :language: python
   :lineno-start: 13
-  :caption: telephone/tests/test_telephone.py
   :lines: 13-25
 
 .. literalinclude:: ../../code/telephone/tests/test_telephone.py
+  :caption: telephone/tests/test_telephone.py
   :language: python
   :lineno-start: 28
-  :caption: telephone/tests/test_telephone.py
   :lines: 28-40
 
 .. literalinclude:: ../../code/telephone/tests/test_telephone.py
+  :caption: telephone/tests/test_telephone.py
   :language: python
   :lineno-start: 43
-  :caption: telephone/tests/test_telephone.py
   :lines: 43-55
 
 .. literalinclude:: ../../code/telephone/tests/test_telephone.py
+  :caption: telephone/tests/test_telephone.py
   :language: python
   :lineno-start: 58
-  :caption: telephone/tests/test_telephone.py
   :lines: 58-
 
 ----
@@ -182,7 +182,7 @@ start the project
 * I add :ref:`the first failing test<test_failure>` to ``test_telephone.py``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -320,7 +320,7 @@ start the project
 * I add :ref:`AssertionError<what causes AssertionError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, to ``test_telephone.py``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 5-6
     :emphasize-text: AssertionError
@@ -335,7 +335,7 @@ start the project
 * I change :ref:`True<test_what_is_true>` to :ref:`False<test_what_is_false>` in the :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 2-3
 
@@ -368,7 +368,7 @@ Can I pass :ref:`None (the simplest object)<what is None?>` as input to a :ref:`
 * I change ``test_failure`` to :ref:`test_passing_none` with an :ref:`assertion<what is an assertion?>` for a :ref:`function call<how to call a function>` with :ref:`None<what is None?>` (the simplest :ref:`Python data structure<basic objects>`) as input, to ``test_telephone.py``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -391,7 +391,7 @@ Can I pass :ref:`None (the simplest object)<what is None?>` as input to a :ref:`
 * I add :ref:`NameError<test_catching_name_error>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 5
     :emphasize-lines: 3
     :emphasize-text: NameError
@@ -411,7 +411,7 @@ Can I pass :ref:`None (the simplest object)<what is None?>` as input to a :ref:`
 * I add the :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 2-3
 
@@ -437,7 +437,7 @@ Can I pass :ref:`None (the simplest object)<what is None?>` as input to a :ref:`
 * I add :ref:`TypeError<what causes TypeError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 8
     :emphasize-lines: 4
     :emphasize-text: TypeError
@@ -450,7 +450,7 @@ Can I pass :ref:`None (the simplest object)<what is None?>` as input to a :ref:`
 * I add a name to the :ref:`function definition<how to make a function that takes input>`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 2-3
 
@@ -468,6 +468,7 @@ Can I pass :ref:`None (the simplest object)<what is None?>` as input to a :ref:`
   - the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
     .. code-block:: python
+      :caption: terminal
 
       E       assert None == 'I got: None'
 
@@ -476,7 +477,7 @@ Can I pass :ref:`None (the simplest object)<what is None?>` as input to a :ref:`
 * I copy the string_ from the terminal_ and paste it in :ref:`the return statement` to replace :ref:`None<what is None?>`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 4-5
 
@@ -510,7 +511,7 @@ Can I pass :ref:`None (the simplest object)<what is None?>` as input to a :ref:`
 * I remove the commented lines from :ref:`test_passing_none`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :linenos:
 
     def test_passing_none():
@@ -572,7 +573,7 @@ Can I pass :ref:`booleans<what are booleans?>` from a test to a :ref:`function<w
 * I add a test for :ref:`booleans (there are only two)<what are booleans?>`, first with an :ref:`assertion<what is an assertion?>` for :ref:`False<test_what_is_false>`, to ``test_telephone.py``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 8-9
 
@@ -609,7 +610,7 @@ Can I pass :ref:`booleans<what are booleans?>` from a test to a :ref:`function<w
 * I move the ``text`` :ref:`function<what is a function?>` out of :ref:`test_passing_none` so that it can be called from anywhere in the file_
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -636,7 +637,7 @@ Can I pass :ref:`booleans<what are booleans?>` from a test to a :ref:`function<w
 * I change :ref:`the return statement` to give the test what it wants
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 2-3
 
@@ -692,7 +693,7 @@ how to write an f-string
 * I add ``the_input`` to the string_ in :ref:`the return statement` of the ``text`` :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 3-4
 
@@ -712,7 +713,7 @@ how to write an f-string
 * I change :ref:`the return statement` to an :ref:`f-string<what is string interpolation?>`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 4-5
 
@@ -754,7 +755,7 @@ how to write an f-string
 * I remove the commented lines from the ``text`` :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :linenos:
 
     def text(the_input):
@@ -766,7 +767,7 @@ how to write an f-string
 * I add an :ref:`assertion<what is an assertion?>` for :ref:`True (the other boolean)<test_what_is_true>` to :ref:`test_passing_booleans`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 9
     :emphasize-lines: 3
     :emphasize-text: "
@@ -784,12 +785,12 @@ how to write an f-string
     :caption: terminal
 
     E       assert 'I got: True'
-                == 'I got: "True"
+                == 'I got: "True"'
 
 * I remove the :ref:`quotes` around :ref:`True<test_what_is_true>` in my expectation
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 9
     :emphasize-lines: 3-4
 
@@ -814,7 +815,7 @@ how to write an f-string
 * I add the :ref:`assert_equal function<extract assert_equal function>`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -827,7 +828,7 @@ how to write an f-string
 * I use the :ref:`assert_equal function<extract assert_equal function>` in :ref:`test_passing_none`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 9
     :emphasize-lines: 2-3
 
@@ -848,7 +849,7 @@ how to write an f-string
 * I change the expectation of the :ref:`assertion<what is an assertion?>` to match reality
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 9
     :emphasize-lines: 3-4
 
@@ -865,7 +866,7 @@ how to write an f-string
 * I remove the commented lines from :ref:`test_passing_none`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 9
 
     def test_passing_none():
@@ -877,7 +878,7 @@ how to write an f-string
 * I use the :ref:`assert_equal function<extract assert_equal function>` in :ref:`test_passing_booleans`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 13
     :emphasize-lines: 2, 4-6
 
@@ -896,7 +897,7 @@ how to write an f-string
 * I remove the commented lines from :ref:`test_passing_booleans`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 13
 
     def test_passing_booleans():
@@ -940,7 +941,7 @@ Can I pass an integer_ (a whole number without decimals) as input to a :ref:`fun
 * I add a test for an integer_ to ``test_telephone.py``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 13
     :emphasize-lines: 6-7
     :emphasize-text: "
@@ -975,7 +976,7 @@ Can I pass an integer_ (a whole number without decimals) as input to a :ref:`fun
 I remove the :ref:`quotes` around the integer_ in my expectation
 
 .. code-block:: python
-  :caption:
+  :caption: telephone/tests/test_telephone.py
   :lineno-start: 18
   :emphasize-lines: 2-3
 
@@ -1007,7 +1008,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I add a :ref:`variable<what is a variable?>` for ``1234``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 18
     :emphasize-lines: 2
 
@@ -1022,7 +1023,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I use the :ref:`variable<what is a variable?>` to remove repetition of ``1234``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 18
     :emphasize-lines: 4-5
 
@@ -1046,7 +1047,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I change my expectation to an :ref:`f-string<what is string interpolation?>`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 18
     :emphasize-lines: 5-6
 
@@ -1065,7 +1066,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I remove the commented lines from :ref:`test_passing_an_integer`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 18
 
     def test_passing_an_integer():
@@ -1107,7 +1108,7 @@ Can I pass a float_ (binary floating point decimal number) as input to a :ref:`f
 * I add a test for a float_ (binary floating point decimal numbers) to ``test_telephone.py``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 18
     :emphasize-lines: 6-7
     :emphasize-text: "
@@ -1142,7 +1143,7 @@ Can I pass a float_ (binary floating point decimal number) as input to a :ref:`f
 I remove the :ref:`quotes` around the float_ in my expectation
 
 .. code-block:: python
-  :caption:
+  :caption: telephone/tests/test_telephone.py
   :lineno-start: 23
   :emphasize-lines: 2-3
 
@@ -1174,7 +1175,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I add a :ref:`variable<what is a variable?>` for ``5.678``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 23
     :emphasize-lines: 2
 
@@ -1189,7 +1190,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I use the :ref:`variable<what is a variable?>` to remove repetition of ``5.678``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 23
     :emphasize-lines: 4-5
 
@@ -1213,7 +1214,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I change my expectation to an :ref:`f-string<what is string interpolation?>`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 23
     :emphasize-lines: 5-6
 
@@ -1232,7 +1233,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I remove the commented lines from :ref:`test_passing_a_float`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 23
 
     def test_passing_a_float():
@@ -1276,7 +1277,7 @@ Can I pass a string_ as input to a :ref:`function<what is a function?>`?
 * I add a test for a string_ (anything in :ref:`quotes`) to ``test_telephone.py``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 23
     :emphasize-lines: 6-7
 
@@ -1310,7 +1311,7 @@ Can I pass a string_ as input to a :ref:`function<what is a function?>`?
 I change my expectation to match reality
 
 .. code-block:: python
-  :caption:
+  :caption: telephone/tests/test_telephone.py
   :lineno-start: 28
   :emphasize-lines: 2-3
 
@@ -1342,7 +1343,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I add a :ref:`variable<what is a variable?>` for ``'hello'``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 28
     :emphasize-lines: 2
 
@@ -1357,7 +1358,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I use the :ref:`variable<what is a variable?>` to remove repetition of ``'hello'``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 28
     :emphasize-lines: 4-5
 
@@ -1381,9 +1382,9 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I change my expectation to an :ref:`f-string<what is string interpolation?>`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 28
-    :emphasize-lines: 4-5
+    :emphasize-lines: 5-6
 
     def test_passing_a_string():
         a_string = 'hello'
@@ -1400,7 +1401,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I remove the commented lines from :ref:`test_passing_a_string`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 28
 
     def test_passing_a_string():
@@ -1443,13 +1444,13 @@ Can I pass a tuple_ (anything in parentheses ``( )`` separated by a comma) as in
 * I add a test for a tuple_ to ``test_telephone.py``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 28
     :emphasize-lines: 6-10
 
     def test_passing_a_string():
         a_string = 'hello'
-        assert_equal(text('hello'), f'I got: {a_string}')
+        assert_equal(text(a_string), f'I got: {a_string}')
 
 
     def test_passing_a_tuple():
@@ -1464,6 +1465,7 @@ Can I pass a tuple_ (anything in parentheses ``( )`` separated by a comma) as in
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
     :emphasize-text: "
 
     E       assert "I got: (0, 1, 2, 'n')"
@@ -1480,10 +1482,10 @@ Can I pass a tuple_ (anything in parentheses ``( )`` separated by a comma) as in
 I change the tuple_ in my expectation to match reality
 
 .. code-block:: python
-  :caption:
+  :caption: telephone/tests/test_telephone.py
   :lineno-start: 33
   :emphasize-lines: 4-5
-  :emphasize-text: "
+  :emphasize-text: '
 
   def test_passing_a_tuple():
       assert_equal(
@@ -1516,7 +1518,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I add a :ref:`variable<what is a variable?>` for ``(0, 1, 2, 'n')``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 33
     :emphasize-lines: 2
 
@@ -1534,7 +1536,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I use the :ref:`variable<what is a variable?>` to remove repetition of ``(0, 1, 2, 'n')``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 33
     :emphasize-lines: 4, 6-7
 
@@ -1553,6 +1555,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     assert "I got: (0, 1, 2, 'n')"
         == 'I got: a_tuple'
@@ -1560,7 +1563,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I change my expectation to an :ref:`f-string<what is string interpolation?>`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 33
     :emphasize-lines: 7-8
 
@@ -1582,9 +1585,8 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I remove the commented lines from :ref:`test_passing_a_tuple`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 33
-    :emphasize-lines: 3
 
     def test_passing_a_tuple():
         a_tuple = (0, 1, 2, 'n')
@@ -1627,7 +1629,7 @@ Can I pass a :ref:`list<what is a list?>` (anything in square brackets ``[ ]``) 
 * I add a test for a :ref:`list<what is a list?>` to ``test_telephone.py``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 33
     :emphasize-lines: 6-10
 
@@ -1664,7 +1666,7 @@ Can I pass a :ref:`list<what is a list?>` (anything in square brackets ``[ ]``) 
 I change the :ref:`list<what is a list?>` in my expectation to match reality
 
 .. code-block:: python
-  :caption:
+  :caption: telephone/tests/test_telephone.py
   :lineno-start: 38
   :emphasize-lines: 4-5
   :emphasize-text: " '
@@ -1689,8 +1691,6 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
       └── return f'I got: {  the_input  }'
           return  "I got:  [0, 1, 2, 'n']"
 
-Python_ changed the :ref:`double quotes<quotes>` (``"``) in the :ref:`list<what is a list?>` to a :ref:`single quote<quotes>` (``'``).
-
 ----
 
 =================================================================================
@@ -1702,7 +1702,7 @@ Python_ changed the :ref:`double quotes<quotes>` (``"``) in the :ref:`list<what 
 * I add a :ref:`variable<what is a variable?>` for ``[0, 1, 2, 'n']``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 38
     :emphasize-lines: 2
 
@@ -1720,7 +1720,7 @@ Python_ changed the :ref:`double quotes<quotes>` (``"``) in the :ref:`list<what 
 * I use the :ref:`variable<what is a variable?>` to remove repetition of ``[0, 1, 2, 'n']``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 38
     :emphasize-lines: 4, 6-7
 
@@ -1747,7 +1747,7 @@ Python_ changed the :ref:`double quotes<quotes>` (``"``) in the :ref:`list<what 
 * I change my expectation to an :ref:`f-string<what is string interpolation?>`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 38
     :emphasize-lines: 7-8
 
@@ -1769,9 +1769,8 @@ Python_ changed the :ref:`double quotes<quotes>` (``"``) in the :ref:`list<what 
 * I remove the commented lines from :ref:`test_passing_a_list`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 38
-    :emphasize-lines: 3
 
     def test_passing_a_list():
         a_list = [0, 1, 2, 'n']
@@ -1813,7 +1812,7 @@ Can I pass a set_ (anything in curly braces ``{ }``, not :ref:`key-value pairs<t
 * I add a test for a set_ to ``test_telephone.py``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 38
     :emphasize-lines: 6-10
     :emphasize-text: '
@@ -1851,7 +1850,7 @@ Can I pass a set_ (anything in curly braces ``{ }``, not :ref:`key-value pairs<t
 * I change the set_ in my expectation to match reality
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 43
     :emphasize-lines: 4-5
     :emphasize-text: " '
@@ -1876,11 +1875,12 @@ Can I pass a set_ (anything in curly braces ``{ }``, not :ref:`key-value pairs<t
       └── def text(the_input):
           ├── the_input = {0, 1, 2, 'n'}
           └── return f'I got: {  the_input  }'
-              return  'I got:  {0, 1, 2, 'n'}'
+              return  "I got:  {0, 1, 2, 'n'}"
 
   - if the result of ``text({0, 1, 2, 'n'})`` is NOT equal to ``"I got: {0, 1, 2, 'n'}"``, the terminal_ shows :ref:`AssertionError<what causes AssertionError?>`, for example
 
     .. code-block:: python
+      :caption: terminal
 
       E       assert "I got: {0, 'n', 2, 1}"
                   == "I got: {0, 1, 2, 'n'}"
@@ -1902,7 +1902,7 @@ Can I pass a set_ (anything in curly braces ``{ }``, not :ref:`key-value pairs<t
 * I add a :ref:`variable<what is a variable?>` for ``{0, 1, 2, 'n'}``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 43
     :emphasize-lines: 2
 
@@ -1920,7 +1920,7 @@ Can I pass a set_ (anything in curly braces ``{ }``, not :ref:`key-value pairs<t
 * I use the :ref:`variable<what is a variable?>` to remove repetition of ``{0, 1, 2, 'n'}``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 43
     :emphasize-lines: 4, 6-7
 
@@ -1947,7 +1947,7 @@ Can I pass a set_ (anything in curly braces ``{ }``, not :ref:`key-value pairs<t
 * I change my expectation to an :ref:`f-string<what is string interpolation?>`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 43
     :emphasize-lines: 7-8
 
@@ -1978,7 +1978,7 @@ Can I pass a set_ (anything in curly braces ``{ }``, not :ref:`key-value pairs<t
 * I remove the commented lines from :ref:`test_passing_a_set`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 43
 
     def test_passing_a_set():
@@ -2022,7 +2022,7 @@ Can I pass a :ref:`dictionary<what is a dictionary?>` (any key-value pairs in cu
 * I add a test for a :ref:`dictionary<what is a dictionary?>` to ``test_telephone.py``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 43
     :emphasize-lines: 6-15
     :emphasize-text: "
@@ -2067,7 +2067,7 @@ Can I pass a :ref:`dictionary<what is a dictionary?>` (any key-value pairs in cu
 I change ``my_expectation`` to match ``reality``
 
 .. code-block:: python
-  :caption:
+  :caption: telephone/tests/test_telephone.py
   :lineno-start: 48
   :emphasize-lines: 8-9
   :emphasize-text: '
@@ -2114,7 +2114,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I add a :ref:`variable<what is a variable?>` for ``{'key0': 'value0', 'keyN': [0, 1, 2, 'n'],}``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 48
     :emphasize-lines: 2-5
 
@@ -2131,7 +2131,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I use the :ref:`variable<what is a variable?>` to remove repetition of ``{'key0': 'value0', 'keyN': [0, 1, 2, 'n'],}``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 48
     :emphasize-lines: 6-16
 
@@ -2167,7 +2167,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I change ``my_expectation`` to an :ref:`f-string<what is string interpolation?>`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 48
     :emphasize-lines: 16-17
 
@@ -2198,7 +2198,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I remove the commented lines from :ref:`test_passing_a_dictionary`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 48
 
     def test_passing_a_dictionary():
@@ -2247,7 +2247,7 @@ Can I pass any :ref:`object<what is an object?>` as input to a :ref:`function<wh
 * I add a failing test to see what happens when I pass a :ref:`class <what is an object?>` from a test to the ``text`` :ref:`function<what is a function?>`, to ``test_telephone.py``
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 48
     :emphasize-lines: 11-12
 
@@ -2288,7 +2288,7 @@ Can I pass any :ref:`object<what is an object?>` as input to a :ref:`function<wh
 I change my expectation to match reality
 
 .. code-block:: python
-  :caption:
+  :caption: telephone/tests/test_telephone.py
   :lineno-start: 58
   :emphasize-lines: 2-5
   :emphasize-text: " '
@@ -2323,9 +2323,9 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I add an :ref:`assertion<what is an assertion?>` for :ref:`bool<what are booleans?>` (the class for booleans)
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 58
-    :emphasize-lines: 4
+    :emphasize-lines: 6
 
     def test_passing_an_object():
         # assert_equal(text(object), 'I got: object')
@@ -2348,7 +2348,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I change my expectation to match reality for :ref:`bool<what are booleans?>`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 58
     :emphasize-lines: 6-7
 
@@ -2368,7 +2368,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I add an :ref:`assertion<what is an assertion?>` for int_ (the :ref:`object<what is an object?>` for whole numbers without decimals)
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 58
     :emphasize-lines: 8
 
@@ -2395,7 +2395,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I change my expectation to match reality for int_
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 58
     :emphasize-lines: 8-9
 
@@ -2417,7 +2417,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I add an :ref:`assertion<what is an assertion?>` for float_ (the :ref:`object<what is an object?>` for binary floating point decimal numbers)
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 58
     :emphasize-lines: 10
 
@@ -2446,7 +2446,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I change my expectation to match reality for float_
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 58
     :emphasize-lines: 10-11
 
@@ -2470,7 +2470,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I add an :ref:`assertion<what is an assertion?>` for str_ (the :ref:`object<what is an object?>` for anything in :ref:`quotes`)
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 58
     :emphasize-lines: 12
 
@@ -2501,7 +2501,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I change my expectation to match reality for str_
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 58
     :emphasize-lines: 12-13
 
@@ -2527,7 +2527,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I add an :ref:`assertion<what is an assertion?>` for tuple_ (the :ref:`object<what is an object?>` for anything in parentheses ``( )`` separated by a comma)
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 58
     :emphasize-lines: 14
 
@@ -2560,7 +2560,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I change my expectation to match reality for tuple_
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 58
     :emphasize-lines: 14-15
 
@@ -2585,10 +2585,10 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 
   the test passes.
 
-* I add an :ref:`assertion<what is an assertion?>` for :ref:`list<what is a list?>`  (the :ref:`object<what is an object?>` for anything in square brackets '[ ]')
+* I add an :ref:`assertion<what is an assertion?>` for :ref:`list<what is a list?>`  (the :ref:`object<what is an object?>` for anything in square brackets ``[ ]``)
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 58
     :emphasize-lines: 16
 
@@ -2623,7 +2623,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I change my expectation to match reality for :ref:`list<what is a list?>`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 58
     :emphasize-lines: 16-17
 
@@ -2653,7 +2653,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I add an :ref:`assertion<what is an assertion?>` for set_ (the :ref:`object<what is an object?>` for anything in curly braces ``{ }``, not :ref:`key-value pairs<test_items_returns_iterable_of_key_value_pairs_of_a_dictionary>`)
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 58
     :emphasize-lines: 18
 
@@ -2690,7 +2690,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I change my expectation to match reality for set_
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 58
     :emphasize-lines: 18-19
 
@@ -2719,10 +2719,10 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 
   the test passes.
 
-* I add an :ref:`assertion<what is an assertion?>` for :ref:`dict<what is a dictionary?>` (the :ref:`object<what is an object?>` for key-value pairs in curly braces '{ }' separated by commas)
+* I add an :ref:`assertion<what is an assertion?>` for :ref:`dict<what is a dictionary?>` (the :ref:`object<what is an object?>` for key-value pairs in curly braces ``{ }`` separated by commas)
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 58
     :emphasize-lines: 20
 
@@ -2761,7 +2761,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I change my expectation to match reality for :ref:`dict<what is a dictionary?>`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 58
     :emphasize-lines: 20-21
 
@@ -2803,7 +2803,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
 * I remove the commented lines from :ref:`test_passing_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: telephone/tests/test_telephone.py
     :lineno-start: 58
 
     def test_passing_an_object():
