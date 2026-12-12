@@ -89,6 +89,7 @@ test_type_error_w_object_methods
 I add a test with a :ref:`call<how to call a function with input>` to ``AnObject.method`` from ``tests/test_type_error.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 83
   :emphasize-lines: 7-8
 

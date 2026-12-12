@@ -111,6 +111,7 @@ I made a person :ref:`say hello with a function<test_factory_person_says_hello>`
 I add a new test to ``test_person.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 69
   :emphasize-lines: 23-28, 30-32
   :emphasize-text: Person
@@ -2936,6 +2937,7 @@ Python has the `dir built-in function`_ which shows the :ref:`attributes<what is
   the terminal_ is my friend, and shows SyntaxError_
 
   .. code-block:: python
+    :caption: terminal
 
     E       [371 chars]llo'
     E                     ^
@@ -3109,6 +3111,7 @@ test_dir_person_object
 I add a test for the :ref:`attributes<what is an object attribute?>` and :ref:`methods<what is a method?>` of an instance/copy of the ``Person`` :ref:`object<what is an object?>` to see the difference between it and the original
 
 .. code-block:: python
+  :caption:
   :lineno-start: 118
   :emphasize-lines: 8-14, 16-49
 
@@ -3188,6 +3191,7 @@ because ``first_name``, ``last_name`` and ``year_of_birth`` are missing. Why is 
 I add the missing :ref:`attributes<what is an attribute?>` to ``my_expectation``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 133
   :emphasize-lines: 32-33, 35
 

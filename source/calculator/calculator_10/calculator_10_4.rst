@@ -423,6 +423,7 @@ test_streamlit_calculator_operations
 I add a test for a calculation in ``test_streamlit_calculator.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 145
   :emphasize-lines: 7-9, 11-14, 16-19
 

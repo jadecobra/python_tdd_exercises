@@ -113,6 +113,7 @@ a better way to handle the results changing
 I change the expectation
 
 .. code-block:: python
+  :caption:
   :lineno-start: 11
   :emphasize-lines: 4
 

@@ -218,6 +218,7 @@ PIN                 cash                    withdrawal
 ==================  ======================= =================
 
 .. code-block:: python
+  :caption:
   :lineno-start: 4
   :emphasize-lines: 3-9
 
@@ -3243,6 +3244,7 @@ PIN                 cash                    daily limit             card expired
 I change my expectation to match reality in :ref:`test_above_limit_right_pin_not_enough_cash`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 60
   :emphasize-lines: 8
 
@@ -3428,6 +3430,7 @@ PIN                 cash                    daily limit             card expired
 I change :green:`'CASH'` to :red:`DENIED` in :ref:`test_below_limit_right_pin_not_enough_cash`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 80
   :emphasize-lines: 8
 
@@ -3613,6 +3616,7 @@ PIN                 cash                    daily limit             card expired
 I change my expectation to match reality in the second :ref:`assertion<what is an assertion?>` in :ref:`test_above_limit_wrong_pin_enough_cash`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 100
   :emphasize-lines: 8
 
@@ -3797,6 +3801,7 @@ PIN                 cash                    daily limit             card expired
 I change :green:`'CASH'` to :red:`DENIED` in :ref:`test_below_limit_wrong_pin_enough_cash`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 120
   :emphasize-lines: 8
 
@@ -3982,6 +3987,7 @@ PIN                 cash                    daily limit             card expired
 I change :green:`'CASH'` to :red:`DENIED` in the second :ref:`assertion<what is an assertion?>` of :ref:`test_above_limit_wrong_pin_not_enough_cash`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 140
   :emphasize-lines: 8
 
@@ -4170,6 +4176,7 @@ PIN                 cash                    daily limit             card expired
 I change my expectation to match reality in :ref:`test_below_limit_wrong_pin_not_enough_cash`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 160
   :emphasize-lines: 8
 

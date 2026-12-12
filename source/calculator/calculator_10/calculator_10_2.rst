@@ -680,6 +680,7 @@ Calculator buttons are arranged in Columns and Rows. I can use `streamlit column
 I add a new test to make sure the Calculator has 4 columns
 
 .. code-block:: python
+  :caption:
   :lineno-start: 34
   :emphasize-lines: 4-5
 
@@ -713,6 +714,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 I add columns to the ``main`` :ref:`function<what is a function?>` in ``streamlit_calculator.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 30
   :emphasize-lines: 6
 
@@ -1941,6 +1943,7 @@ I want to change the colors of the buttons in the ``operations`` column
 I add a test for the ``type`` parameter of `streamlit buttons`_
 
 .. code-block:: python
+  :caption:
   :lineno-start: 27
   :emphasize-lines: 21-22
 
@@ -1988,6 +1991,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 I change the expectation
 
 .. code-block:: python
+  :caption:
   :lineno-start: 47
   :emphasize-lines: 2-5
 

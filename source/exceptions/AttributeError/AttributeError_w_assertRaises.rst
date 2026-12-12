@@ -172,6 +172,7 @@ test_attribute_error_w_object_attributes
   the terminal_ is my friend, and shows SyntaxError_
 
   .. code-block:: python
+    :caption: terminal
 
     E    return function_09()
     E    ^^^^^^^^^^^^^^^^^^^^

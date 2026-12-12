@@ -2597,6 +2597,7 @@ test_park_w_brake_pressed_key_not_close_start_not_pressed
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_brake_pressed_key_not_close_start_not_pressed`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 61
   :emphasize-lines: 10
 
@@ -2774,6 +2775,7 @@ test_park_w_brake_not_pressed_key_close_start_not_pressed
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_brake_not_pressed_key_close_start_not_pressed`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 52
   :emphasize-lines: 10
 
@@ -2951,6 +2953,7 @@ test_park_w_brake_pressed_key_close_start_not_pressed
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_brake_pressed_key_close_start_not_pressed`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 43
   :emphasize-lines: 10
 
@@ -3128,6 +3131,7 @@ test_park_w_brake_not_pressed_key_not_close_start_pressed
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_brake_not_pressed_key_not_close_start_pressed`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 34
   :emphasize-lines: 10
 
@@ -3305,6 +3309,7 @@ test_park_w_brake_pressed_key_not_close_start_pressed
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_brake_pressed_key_not_close_start_pressed`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 25
   :emphasize-lines: 10
 
@@ -3482,6 +3487,7 @@ test_park_w_brake_not_pressed_key_close_start_pressed
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_brake_not_pressed_key_close_start_pressed`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 16
   :emphasize-lines: 10
 

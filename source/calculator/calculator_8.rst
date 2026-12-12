@@ -84,6 +84,7 @@ test_calculator_w_getattribute
 I add a new test
 
 .. code-block:: python
+  :caption:
   :lineno-start: 168
   :emphasize-lines: 12-16
 
@@ -132,6 +133,7 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 I change ``'BOOM!!!'`` to ``'add'``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 179
   :emphasize-lines: 4
 

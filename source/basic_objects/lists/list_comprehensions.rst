@@ -214,6 +214,7 @@ I can make a :ref:`list<what is a list?>` with the :ref:`list constructor<test_m
 I change :ref:`test_failure` to :ref:`test_making_a_list_w_a_for_loop` to show what happens when I use the :ref:`append method<test_append_adds_item_to_end_of_a_list>` with more than one item
 
 .. code-block:: python
+  :caption:
   :lineno-start: 4
   :emphasize-lines: 4-15
 
@@ -256,6 +257,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 I change the expectation to match
 
 .. code-block:: python
+  :caption:
   :lineno-start: 16
   :emphasize-lines: 3-6
 
@@ -732,6 +734,7 @@ I can also use the :ref:`extend method<test_extend_adds_items_from_an_iterable_t
 I add a test for making a :ref:`list<what is a list?>` with the :ref:`extend method<test_extend_adds_items_from_an_iterable_to_end_of_a_list>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 16
   :emphasize-lines: 6-9
 
@@ -767,6 +770,7 @@ the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 I add the :ref:`iterable<what is an iterable?>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 24
   :emphasize-lines: 1
 
@@ -1105,6 +1109,7 @@ I can use a `list comprehension`_ to make a :ref:`list<what is a list?>` from an
 I add a failing test
 
 .. code-block:: python
+  :caption:
   :lineno-start: 24
   :emphasize-lines: 3-7
 
@@ -1137,6 +1142,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 I add a `list comprehension`_ as the expectation
 
 .. code-block:: python
+  :caption:
   :lineno-start: 26
   :emphasize-lines: 4
 
@@ -2324,6 +2330,7 @@ I can use both :ref:`processes<test_making_a_list_w_processes>` and :ref:`condit
 I add a failing test
 
 .. code-block:: python
+  :caption:
   :lineno-start: 97
   :emphasize-lines: 6-12, 14-17
 

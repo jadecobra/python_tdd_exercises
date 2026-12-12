@@ -2697,6 +2697,7 @@ floor button       doors            weight limit   emergency button   output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_above_weight_doors_open_number_pushed`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 43
   :emphasize-lines: 10
 
@@ -2893,6 +2894,7 @@ floor button       doors            weight limit   emergency button   output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_below_weight_doors_open_number_pushed`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 61
   :emphasize-lines: 10
 
@@ -3089,6 +3091,7 @@ floor button       doors            weight limit   emergency button   output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_above_weight_doors_closed_number_not_pushed`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 79
   :emphasize-lines: 10
 
@@ -3285,6 +3288,7 @@ floor button       doors            weight limit   emergency button   output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_below_weight_doors_closed_number_not_pushed`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 97
   :emphasize-lines: 10
 
@@ -3481,6 +3485,7 @@ floor button       doors            weight limit   emergency button   output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_above_weight_doors_open_number_not_pushed`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 115
   :emphasize-lines: 10
 
@@ -3686,6 +3691,7 @@ floor button       doors            weight limit   emergency button   output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_below_weight_doors_open_number_not_pushed`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 133
   :emphasize-lines: 10
 

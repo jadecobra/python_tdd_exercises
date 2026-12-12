@@ -949,6 +949,7 @@ how to look at directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     cd: no such file or directory: doe
 
@@ -1083,6 +1084,7 @@ how to look at directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     cd: no such file or directory: doe
 
@@ -1120,6 +1122,7 @@ how to look at directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     cd: no such file or directory:
         .a_hidden_folder_in_doe
@@ -1396,6 +1399,7 @@ how to look at directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     cd: no such file or directory: mary
 
@@ -1440,6 +1444,7 @@ how to look at directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     cd: no such file or directory: jane
 
@@ -1473,6 +1478,7 @@ how to look at directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     cd: no such file or directory:
         .a_hidden_folder_in_jane
@@ -1514,6 +1520,7 @@ how to look at directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     cd: no such file or directory: jane
 
@@ -1694,6 +1701,7 @@ how to look at directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     cd: no such file or directory: lil
 
@@ -1738,6 +1746,7 @@ how to look at directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     cd: no such file or directory: john
 
@@ -1771,6 +1780,7 @@ how to look at directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     cd: no such file or directory:
         .a_hidden_folder_in_john
@@ -1812,6 +1822,7 @@ how to look at directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     cd: no such file or directory: john
 
@@ -2550,6 +2561,7 @@ how to use directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     cd: no such file or directory: doe
 
@@ -2680,6 +2692,7 @@ how to use directory relationships
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     cd: no such file or directory: doe
 

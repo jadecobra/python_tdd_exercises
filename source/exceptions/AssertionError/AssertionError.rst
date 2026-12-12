@@ -1,6 +1,6 @@
 .. meta::
-  :description: Step-by-step beginner Python TDD tutorial that teaches AssertionError by deliberately triggering it with bare `assert`. See exactly why a bare comparison like `1 + 1 == 11` (or reality == my expectation) does not fail the test or raise an error—Python just evaluates it and continues—while `assert` turns a false result into AssertionError and stops. Understand the pytest output beginners actually see on bare asserts ("E   assert False is True", "E       assert 0 != 0.0", collection ERROR vs FAILED, and "no tests ran" when there are no `test_*` functions yet). Master `=` (assignment) vs `==` (equality) and especially `is` / `is not` (identity, same object) vs `==` / `!=` (value equality). Concrete examples with None, True, False, 0 vs 0.0 (0 == 0.0 is True but 0 is not 0.0), strings, lists, dicts, sets, tuples using only bare `assert`. Learn to group assertions in functions so pytest names the tests and gives clear failure messages instead of "no tests ran". Full project setup with `uv init`, `tests/__init__.py` package, `uv add --requirement requirements.txt` (pytest + pytest-watcher), `uv run pytest-watcher . --now`, `git add` + `git commit --all --message` after every change, and the complete red-green-refactor cycle (including "remove the commented lines" and turning top-level asserts into `def test_*`). Perfect for absolute beginners learning Python testing, why bare expressions are ignored, pytest collection rules, None/True/False/0 identity gotchas, and how assertions control test outcomes.
-  :keywords: Jacob Itegboje, Pumping Python, python AssertionError, AssertionError python, what causes AssertionError in python, python assert statement, assert statement python for beginners, how does assert work python, python assert tutorial, TDD for beginners python, red green refactor python, red green refactor cycle, uv pytest-watcher, pytest-watcher uv, uv run pytest-watcher . --now, difference between = and == python, assignment vs equality python, python is vs ==, object identity vs value equality python, python is not vs !=, is None vs == None python, python None identity, python is not None, unexpectedly identical None, AssertionError unexpectedly identical, AssertionError True is not false, True is not false python, assert 0 is 0.0, 0 is not 0.0 python, why is 0 == 0.0 but 0 is not 0.0, 0 == 0.0 is True python, python 0 is not False, an integer is not False, python 0 is not True, testing None True False python, bare comparison does not fail test, reality == my_expectation still green, why doesn't == fail my python test, python assert makes test fail, python assert "DO NOT CONTINUE if false", setting up tests directory python, tests __init__.py python, python tests package structure, common python beginner AssertionError, AssertionError 0 == 0.0, assert 0 != 0.0, python tdd None, python singleton is, python falsy is not False, a list is not None, a dict is not False, python test driven development assert, how to cause AssertionError, python assertions expectations vs reality, what is an assertion python, common python test gotchas None True False, python 0 == 0.0 identity equality, python why does my test not fail when I write ==, python bare expression vs assert, python assert turns false into error, python tdd uv init, pytest-watcher, python None is not False, True is not None test, will_not_run, test_failure, no tests ran pytest, collected items pytest, functions for tests pytest, test_ prefix pytest, python identity vs equality tutorial
+  :description: Step-by-step beginner Python TDD tutorial that teaches AssertionError by deliberately triggering it with bare `assert`. See why a bare comparison like `1 + 1 == 11` does not fail the test or raise an error—Python evaluates it and continues—while `assert` turns a false result into AssertionError and stops. Understand the pytest output beginners see on bare asserts ("E   assert False is True", "E       assert 0 != 0.0", collection ERROR vs FAILED, and "no tests ran" when there are no `test_*` functions yet). Master `==` / `!=` (value equality) vs `is` / `is not` (object identity), with concrete examples comparing None, True, False, 0 vs 0.0 (0 == 0.0 is True but 0 is not 0.0), strings, tuples, lists, sets, and dictionaries using only bare `assert`. Learn to group assertions in `def test_*` functions to fix IndentationError and see real pytest failure output instead of "no tests ran" (including why `will_not_run` is skipped while `test_failure` runs). Full project setup with `uv init assertion_error`, `tests/__init__.py`, `uv add --requirement requirements.txt` (pytest, pytest-watcher, watchdog==6.0.0), `uv run pytest-watcher . --now`, git commits after each step, and the red-green-refactor cycle.
+  :keywords: Jacob Itegboje, Pumping Python, python AssertionError, AssertionError python, what causes AssertionError in python, python assert statement, assert statement python for beginners, how does assert work python, python assert tutorial, TDD for beginners python, red green refactor python, red green refactor cycle, uv init assertion_error, uv pytest-watcher, pytest-watcher uv, uv run pytest-watcher . --now, pytest watchdog==6.0.0, python is vs ==, object identity vs value equality python, python is not vs !=, is None vs == None python, python None identity, python is not None, assert False is True, assert 0 is 0.0, 0 is not 0.0 python, why is 0 == 0.0 but 0 is not 0.0, 0 == 0.0 is True python, python 0 is not False, an integer is not False, python 0 is not True, testing None True False python, bare comparison does not fail test, why doesn't == fail my python test, python assert makes test fail, python assert DO NOT CONTINUE if false, setting up tests directory python, tests __init__.py python, python tests package structure, IndentationError expected an indented block after function definition, common python beginner AssertionError, assert 0 != 0.0, python None is not False, True is not None test, will_not_run, test_failure, no tests ran pytest, collected items pytest, functions for tests pytest, test_ prefix pytest, test_assert_keyword, test_assertion_error_w_none, test_assertion_error_w_false, test_assertion_error_w_true, test_assertion_error_w_equality, test_assertion_error_w_is_vs_equal
 
 .. include:: ../../links.rst
 
@@ -40,57 +40,57 @@ preview
 I have these tests by the end of the chapter
 
 .. literalinclude:: ../../code/assertion_error/tests/test_assertion_error.py
+  :caption: assertion_error/tests/test_assertion_error.py
   :language: python
   :linenos:
-  :caption: assertion_error/tests/test_assertion_error.py
   :lines: 1-6
 
 .. literalinclude:: ../../code/assertion_error/tests/test_assertion_error.py
+  :caption: assertion_error/tests/test_assertion_error.py
   :language: python
   :lineno-start: 9
-  :caption: assertion_error/tests/test_assertion_error.py
   :lines: 9-28
 
 .. literalinclude:: ../../code/assertion_error/tests/test_assertion_error.py
+  :caption: assertion_error/tests/test_assertion_error.py
   :language: python
   :lineno-start: 31
-  :caption: assertion_error/tests/test_assertion_error.py
   :lines: 31-50
 
 .. literalinclude:: ../../code/assertion_error/tests/test_assertion_error.py
+  :caption: assertion_error/tests/test_assertion_error.py
   :language: python
   :lineno-start: 53
-  :caption: assertion_error/tests/test_assertion_error.py
   :lines: 53-72
 
 .. literalinclude:: ../../code/assertion_error/tests/test_assertion_error.py
+  :caption: assertion_error/tests/test_assertion_error.py
   :language: python
   :lineno-start: 75
-  :caption: assertion_error/tests/test_assertion_error.py
   :lines: 75-86
 
 .. literalinclude:: ../../code/assertion_error/tests/test_assertion_error.py
+  :caption: assertion_error/tests/test_assertion_error.py
   :language: python
   :lineno-start: 89
-  :caption: assertion_error/tests/test_assertion_error.py
   :lines: 89-103
 
 .. literalinclude:: ../../code/assertion_error/tests/test_assertion_error.py
+  :caption: assertion_error/tests/test_assertion_error.py
   :language: python
   :lineno-start: 106
-  :caption: assertion_error/tests/test_assertion_error.py
   :lines: 106-118
 
 .. literalinclude:: ../../code/assertion_error/tests/test_assertion_error.py
+  :caption: assertion_error/tests/test_assertion_error.py
   :language: python
   :lineno-start: 119
-  :caption: assertion_error/tests/test_assertion_error.py
   :lines: 119-127
 
 .. literalinclude:: ../../code/assertion_error/tests/test_assertion_error.py
+  :caption: assertion_error/tests/test_assertion_error.py
   :language: python
   :lineno-start: 128
-  :caption: assertion_error/tests/test_assertion_error.py
   :lines: 128-
 
 
@@ -129,6 +129,7 @@ start the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     cd: no such file or directory: assertion_error
 
@@ -145,7 +146,7 @@ start the project
   the terminal_ shows
 
   .. code-block:: shell
-    :caption:
+    :caption: terminal
 
     Initialized project `assertion-error`
     at `.../pumping_python/assertion_error`
@@ -234,7 +235,7 @@ start the project
 * I add :ref:`the first failing test<test_failure>` to ``tests/test_assertion_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :linenos:
     :emphasize-lines: 1
 
@@ -349,7 +350,7 @@ start the project
 
     ========================== ERRORS ==========================
     ______ ERROR collecting tests/test_assertion_error.py ______
-    tests/test_assertion_error.py:2: in <module>
+    tests/test_assertion_error.py:1: in <module>
         assert False is True
     E   assert False is True
     ================= short test summary info ==================
@@ -369,7 +370,7 @@ start the project
 * I add :ref:`AssertionError<what causes AssertionError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``test_assertion_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :linenos:
     :emphasize-lines: 4-5
     :emphasize-text: AssertionError
@@ -383,7 +384,7 @@ start the project
 * I change :ref:`True<test_what_is_true>` to :ref:`False<test_what_is_false>` in the :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -417,7 +418,7 @@ I can use :ref:`assertions<what is an assertion?>` to make the computer check if
 * I remove :ref:`the first failing assertion<test_failure>` then add the first of the two statements I am testing
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :linenos:
     :emphasize-lines: 1
 
@@ -432,7 +433,7 @@ I can use :ref:`assertions<what is an assertion?>` to make the computer check if
 * I change the result of the equation
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -448,7 +449,7 @@ I can use :ref:`assertions<what is an assertion?>` to make the computer check if
 * I want the test to fail if I write a statement that is NOT :ref:`True<test_what_is_true>`. I change it to an `assert statement`_
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :linenos:
     :emphasize-lines: 2-3
 
@@ -463,6 +464,7 @@ I can use :ref:`assertions<what is an assertion?>` to make the computer check if
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     E   assert (1 + 1) == 11
 
@@ -479,6 +481,7 @@ I can use :ref:`assertions<what is an assertion?>` to make the computer check if
 I change the result back, to make the statement :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption: assertion_error/tests/test_assertion_error.py
   :linenos:
   :emphasize-lines: 3-4
 
@@ -503,7 +506,7 @@ the test passes.
 * I add the other statement I am testing (``'1' + '1' == '11'``)
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :linenos:
     :emphasize-lines: 6
 
@@ -522,10 +525,9 @@ the test passes.
 * I add assert_ before the statement to make it an assertion_
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :linenos:
     :emphasize-lines: 6-7
-
 
     # 1 + 1 == 2
     # 1 + 1 == 11
@@ -564,7 +566,7 @@ With this statement, I tell Python_ - "DO NOT CONTINUE, if :ref:`False<test_what
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 6
     :emphasize-lines: 2-3
 
@@ -585,7 +587,7 @@ With this statement, I tell Python_ - "DO NOT CONTINUE, if :ref:`False<test_what
   I add another statement to show the "addition" of two strings_
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 6
     :emphasize-lines: 5
 
@@ -603,7 +605,7 @@ With this statement, I tell Python_ - "DO NOT CONTINUE, if :ref:`False<test_what
 * I change the statement to an :ref:`assertion<what is an assertion?>` with `the assert keyword`_
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 6
     :emphasize-lines: 5-6
 
@@ -629,7 +631,7 @@ With this statement, I tell Python_ - "DO NOT CONTINUE, if :ref:`False<test_what
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 10
     :emphasize-lines: 2-3
 
@@ -646,7 +648,7 @@ With this statement, I tell Python_ - "DO NOT CONTINUE, if :ref:`False<test_what
 * I remove the commented lines
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :linenos:
 
     assert 1 + 1 == 2
@@ -708,7 +710,7 @@ For example, if I have people fill a form and I want a test for when they leave 
 * I add a new statement to ``test_assertion_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 5
     :emphasize-lines: 3
 
@@ -723,7 +725,7 @@ For example, if I have people fill a form and I want a test for when they leave 
 * I add :ref:`the assert keyword`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 5
     :emphasize-lines: 3-4
 
@@ -737,6 +739,7 @@ For example, if I have people fill a form and I want a test for when they leave 
   the terminal_ is my friend, and shows AssertionError_
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None is not None
 
@@ -753,6 +756,7 @@ For example, if I have people fill a form and I want a test for when they leave 
 I change the statement to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption: assertion_error/tests/test_assertion_error.py
   :lineno-start: 7
   :emphasize-lines: 2-3
 
@@ -775,7 +779,7 @@ the test passes.
 * I add a note with what I learned from the experiment
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 7
     :emphasize-lines: 6-7
 
@@ -795,7 +799,7 @@ the test passes.
 * I add a new :ref:`assertion<what is an assertion?>` to compare :ref:`None<what is None?>` with :ref:`False<test_what_is_false>`.
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 7
     :emphasize-lines: 5
 
@@ -811,13 +815,14 @@ the test passes.
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E    assert False is None
 
 * I change the `assert statement`_ to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 7
     :emphasize-lines: 5-6
 
@@ -836,7 +841,7 @@ the test passes.
 * I add a note about :ref:`False<test_what_is_false>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 11
     :emphasize-lines: 6
 
@@ -855,7 +860,7 @@ the test passes.
 * I add an :ref:`assertion<what is an assertion?>` to compare :ref:`None<what is None?>` with :ref:`True<test_what_is_true>`.
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 11
     :emphasize-lines: 4
 
@@ -870,13 +875,14 @@ the test passes.
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E    assert True is None
 
 * I change the `assert statement`_ to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 11
     :emphasize-lines: 4-5
 
@@ -894,7 +900,7 @@ the test passes.
 * I add a note about :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 18
     :emphasize-lines: 2
 
@@ -911,7 +917,7 @@ the test passes.
 * I add an `assert statement`_ for an integer_ (a whole number without decimals)
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 14
     :emphasize-lines: 4
 
@@ -926,13 +932,14 @@ the test passes.
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert 0 is None
 
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 14
     :emphasize-lines: 4-5
 
@@ -950,7 +957,7 @@ the test passes.
 * I add a note about integers_
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 21
     :emphasize-lines: 2
 
@@ -965,7 +972,7 @@ the test passes.
 * I add an `assert statement`_ for a float_ (binary floating point decimal number)
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 17
     :emphasize-lines: 4
 
@@ -980,13 +987,14 @@ the test passes.
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert 0.0 is None
 
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 17
     :emphasize-lines: 4-5
 
@@ -1004,7 +1012,7 @@ the test passes.
 * I add a note about floats_
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 24
     :emphasize-lines: 2
 
@@ -1020,7 +1028,7 @@ the test passes.
 * I add an `assert statement`_ for a string_ (anything in :ref:`quotes`)
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 20
     :emphasize-lines: 4
 
@@ -1044,7 +1052,7 @@ the test passes.
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 20
     :emphasize-lines: 4-5
 
@@ -1062,7 +1070,7 @@ the test passes.
 * I add a note about strings_
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 27
     :emphasize-lines: 2
 
@@ -1079,7 +1087,7 @@ the test passes.
 * I add an `assert statement`_ for a tuple_ (anything in parentheses ``( )`` separated by a comma)
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 23
     :emphasize-lines: 4
 
@@ -1094,15 +1102,16 @@ the test passes.
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E   assert () is None
 
-  because a tuple_ is not the same :ref:`object<what is an object?>` :ref:`None<what is None?>`.
+  because a tuple_ is not the same :ref:`object<what is an object?>` as :ref:`None<what is None?>`.
 
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 23
     :emphasize-lines: 4-5
 
@@ -1115,12 +1124,12 @@ the test passes.
 
     # NOTES
 
-  the test passes because a tuple_ is not the same :ref:`object<what is an object?>` :ref:`None<what is None?>`.
+  the test passes because a tuple_ is not the same :ref:`object<what is an object?>` as :ref:`None<what is None?>`.
 
 * I add a note about tuples_
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 30
     :emphasize-lines: 2
 
@@ -1138,7 +1147,7 @@ the test passes.
 * I add an `assert statement`_ for a :ref:`list<what is a list?>` (anything in square brackets ``[ ]``)
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 26
     :emphasize-lines: 4
 
@@ -1153,6 +1162,7 @@ the test passes.
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E   assert [] is None
 
@@ -1161,7 +1171,7 @@ the test passes.
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 26
     :emphasize-lines: 4-5
 
@@ -1179,7 +1189,7 @@ the test passes.
 * I add a note about :ref:`lists<what is a list?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 33
     :emphasize-lines: 2
 
@@ -1198,7 +1208,7 @@ the test passes.
 * I add an `assert statement`_ for a set_
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 29
     :emphasize-lines: 4
 
@@ -1213,13 +1223,14 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E   assert set() is None
 
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 29
     :emphasize-lines: 4-5
 
@@ -1237,7 +1248,7 @@ the test passes.
 * I add a note about sets_
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 36
     :emphasize-lines: 2
 
@@ -1257,7 +1268,7 @@ the test passes.
 * I add an `assert statement`_ for a :ref:`dictionary<what is a dictionary?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 32
     :emphasize-lines: 4
 
@@ -1272,13 +1283,14 @@ the test passes.
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E   assert {} is None
 
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 32
     :emphasize-lines: 4-5
 
@@ -1296,7 +1308,7 @@ the test passes.
 * I add a note about :ref:`dictionaries<what is a dictionary?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 39
     :emphasize-lines: 2
 
@@ -1319,7 +1331,7 @@ the test passes.
 * I remove the commented lines
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 5
 
     assert 'I am' + ' alive' == 'I am alive'
@@ -1350,7 +1362,7 @@ the test passes.
 * I add comments to group the :ref:`assertions<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :linenos:
     :emphasize-lines: 1, 9
 
@@ -1404,7 +1416,7 @@ I can use :ref:`assertions<what is an assertion?>` to test if something is the s
 * :ref:`False<test_what_is_false>` is NOT the same :ref:`object<what is an object?>` as :ref:`None<what is None?>`. Is :ref:`None<what is None?>` the same :ref:`object<what is an object?>` as :ref:`False<test_what_is_false>`? I add a new statement to ``test_assertion_error.py`` with a comment to group the new statements that will come after
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 28
     :emphasize-lines: 4-5
 
@@ -1422,7 +1434,7 @@ I can use :ref:`assertions<what is an assertion?>` to test if something is the s
 * I add :ref:`the assert keyword`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 31
     :emphasize-lines: 2-3
 
@@ -1436,6 +1448,7 @@ I can use :ref:`assertions<what is an assertion?>` to test if something is the s
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None is False
 
@@ -1452,6 +1465,7 @@ I can use :ref:`assertions<what is an assertion?>` to test if something is the s
 I change the :ref:`assertion<what is an assertion?>` to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption: assertion_error/tests/test_assertion_error.py
   :lineno-start: 31
   :emphasize-lines: 3-4
 
@@ -1476,7 +1490,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add a note about :ref:`None<what is None?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 37
     :emphasize-lines: 11
 
@@ -1498,7 +1512,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add a failing `assert statement`_ about :ref:`False<test_what_is_false>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 31
     :emphasize-lines: 6
 
@@ -1515,6 +1529,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert False is not False
 
@@ -1523,7 +1538,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 31
     :emphasize-lines: 6-7
 
@@ -1543,7 +1558,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add a note about :ref:`False<test_what_is_false>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 40
     :emphasize-lines: 10
 
@@ -1564,7 +1579,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add an `assert statement`_ to see if :ref:`True<test_what_is_true>` is the same :ref:`object<what is an object?>` as :ref:`False<test_what_is_false>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 36
     :emphasize-lines: 4
 
@@ -1579,6 +1594,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
   the terminal_
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert True is False
 
@@ -1587,7 +1603,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 36
     :emphasize-lines: 4-5
 
@@ -1605,7 +1621,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add a note about :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 43
     :emphasize-lines: 9
 
@@ -1625,7 +1641,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add an `assert statement`_ to see if an integer_ (a whole number without decimals) is the same :ref:`object<what is an object?>` as :ref:`False<test_what_is_false>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 39
     :emphasize-lines: 4
 
@@ -1640,6 +1656,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert 0 is False
 
@@ -1648,7 +1665,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 39
     :emphasize-lines: 4-5
 
@@ -1666,7 +1683,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add a note about integers_
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 46
     :emphasize-lines: 8
 
@@ -1678,14 +1695,14 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
     # a string is not the same object as None
     # a float is not the same object as None
     # an integer is not the same object as False
-    # an integer is not the same object as None
+    # an integer is not the same object as None the same object as None
 
 ----
 
 * I add an `assert statement`_ to see if a float_ (binary floating point decimal number) is the same :ref:`object<what is an object?>` as :ref:`False<test_what_is_false>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 42
     :emphasize-lines: 4
 
@@ -1700,6 +1717,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert 0.0 is False
 
@@ -1708,7 +1726,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 42
     :emphasize-lines: 4-5
 
@@ -1726,7 +1744,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add a note about floats_
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 49
     :emphasize-lines: 7
 
@@ -1744,7 +1762,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add an `assert statement`_ to see if a string_ (anything in :ref:`quotes`) is the same :ref:`object<what is an object?>` as :ref:`False<test_what_is_false>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 45
     :emphasize-lines: 4
 
@@ -1768,10 +1786,9 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 45
     :emphasize-lines: 4-5
-
 
     # assert 0.0 is False
     assert 0.0 is not False
@@ -1787,7 +1804,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add a note about strings_
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 52
     :emphasize-lines: 6
 
@@ -1804,7 +1821,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add an `assert statement`_ to see if a tuple_ (anything in parentheses ``( )`` separated by a comma) is the same :ref:`object<what is an object?>` as :ref:`False<test_what_is_false>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 48
     :emphasize-lines: 4
 
@@ -1819,6 +1836,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E   assert () is False
 
@@ -1827,7 +1845,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 48
     :emphasize-lines: 4-5
 
@@ -1845,7 +1863,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add a note about tuples_
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 55
     :emphasize-lines: 5
 
@@ -1861,7 +1879,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add an `assert statement`_ to see if a :ref:`list<what is a list?>` (anything in square brackets ``[ ]``) is the same :ref:`object<what is an object?>` as :ref:`False<test_what_is_false>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 51
     :emphasize-lines: 4
 
@@ -1876,6 +1894,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E   assert [] is False
 
@@ -1884,7 +1903,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 51
     :emphasize-lines: 4-5
 
@@ -1902,7 +1921,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add a note about :ref:`lists<what is a list?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 58
     :emphasize-lines: 4
 
@@ -1917,7 +1936,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add an `assert statement`_ to see if a set_ is the same :ref:`object<what is an object?>` as :ref:`False<test_what_is_false>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 54
     :emphasize-lines: 4
 
@@ -1932,6 +1951,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E   assert set() is False
 
@@ -1940,7 +1960,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 54
     :emphasize-lines: 4-5
 
@@ -1957,7 +1977,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add a note about sets_
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 61
     :emphasize-lines: 3
 
@@ -1971,7 +1991,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add an `assert statement`_ to see if a :ref:`dictionary<what is a dictionary?>` is the same :ref:`object<what is an object?>` as :ref:`False<test_what_is_false>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 57
     :emphasize-lines: 4
 
@@ -1986,6 +2006,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E   assert {} is False
 
@@ -1994,7 +2015,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 57
     :emphasize-lines: 4-5
 
@@ -2012,7 +2033,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add a note about :ref:`dictionaries<what is a dictionary?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 64
     :emphasize-lines: 2
 
@@ -2023,7 +2044,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I remove the commented :ref:`assertions<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 31
 
     # test AssertionError with False
@@ -2082,7 +2103,7 @@ test AssertionError with True
 * I add a new statement to ``test_assertion_error.py`` with a comment to group these new statements
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 50
     :emphasize-lines: 4-5
 
@@ -2100,7 +2121,7 @@ test AssertionError with True
 * I add :ref:`the assert keyword`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 53
     :emphasize-lines: 2-3
 
@@ -2114,6 +2135,7 @@ test AssertionError with True
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None is True
 
@@ -2130,6 +2152,7 @@ test AssertionError with True
 I change the statement to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption: assertion_error/tests/test_assertion_error.py
   :lineno-start: 53
   :emphasize-lines: 3-4
 
@@ -2154,7 +2177,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add a note about :ref:`None<what is None?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 59
     :emphasize-lines: 20
 
@@ -2172,7 +2195,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
     # a float is not the same object as False
     # a float is not the same object as None
     # an integer is not the same object as False
-    # an integer is not the same object as None
+    # an integer is not the same object as None the same object as None
     # True is not the same object as False
     # True is not the same object as None
     # False is False
@@ -2183,10 +2206,10 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 
 ----
 
-* :ref:`True<test_what_is_true>` is not the same :ref:`object<what is an object?>` as :ref:`False<test_what_is_false>`. Is :ref:`False<test_what_is_false>` is the same :ref:`object<what is an object?>` as :ref:`True<test_what_is_true>`? I add an `assert statement`_
+* :ref:`True<test_what_is_true>` is not the same :ref:`object<what is an object?>` as :ref:`False<test_what_is_false>`. Is :ref:`False<test_what_is_false>` the same :ref:`object<what is an object?>` as :ref:`True<test_what_is_true>`? I add an `assert statement`_
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 53
     :emphasize-lines: 6
 
@@ -2203,6 +2226,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert False is True
 
@@ -2211,7 +2235,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 53
     :emphasize-lines: 6-7
 
@@ -2231,7 +2255,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add a note about :ref:`False<test_what_is_false>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 62
     :emphasize-lines: 18
 
@@ -2249,7 +2273,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
     # a float is not the same object as False
     # a float is not the same object as None
     # an integer is not the same object as False
-    # an integer is not the same object as None
+    # an integer is not the same object as None the same object as None
     # True is not the same object as False
     # True is not the same object as None
     # False is not the same object as True
@@ -2261,7 +2285,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add an `assert statement`_ about :ref:`True<test_what_is_true>` that will fail
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 58
     :emphasize-lines: 4
 
@@ -2276,13 +2300,14 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert True is not True
 
   because :ref:`True is True<test_what_is_true>`.
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 58
     :emphasize-lines: 4-5
 
@@ -2300,7 +2325,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add a note about :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 65
     :emphasize-lines: 16
 
@@ -2318,7 +2343,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
     # a float is not the same object as False
     # a float is not the same object as None
     # an integer is not the same object as False
-    # an integer is not the same object as None
+    # an integer is not the same object as None the same object as None
     # True is True
     # True is not the same object as False
     # True is not the same object as None
@@ -2328,7 +2353,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add an `assert statement`_ to see if an integer_ (a whole number without decimals) is the same :ref:`object<what is an object?>` as :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 61
     :emphasize-lines: 4
 
@@ -2343,6 +2368,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert 0 is True
 
@@ -2351,7 +2377,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 61
     :emphasize-lines: 4-5
 
@@ -2369,7 +2395,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add a note about integers_
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 68
     :emphasize-lines: 14
 
@@ -2388,14 +2414,14 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
     # a float is not the same object as None
     # an integer is not the same object as True
     # an integer is not the same object as False
-    # an integer is not
+    # an integer is not the same object as None
 
 ----
 
 * I add an `assert statement`_ to see if a float_ (binary floating point decimal number) is the same :ref:`object<what is an object?>` as :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 64
     :emphasize-lines: 4
 
@@ -2410,6 +2436,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert 0.0 is True
 
@@ -2418,7 +2445,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 64
     :emphasize-lines: 4-5
 
@@ -2436,7 +2463,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add a note about floats_
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 71
     :emphasize-lines: 12
 
@@ -2460,7 +2487,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add an `assert statement`_ to see if a string_ (anything in :ref:`quotes`) is the same :ref:`object<what is an object?>` as :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 67
     :emphasize-lines: 4
 
@@ -2484,7 +2511,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 67
     :emphasize-lines: 4-5
 
@@ -2502,7 +2529,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add a note about strings_
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 74
     :emphasize-lines: 10
 
@@ -2524,7 +2551,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add an `assert statement`_ to see if a tuple_ (anything in parentheses ``( )`` separated by a comma) is the same :ref:`object<what is an object?>` as :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 70
     :emphasize-lines: 4
 
@@ -2539,13 +2566,14 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E   assert () is True
 
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 70
     :emphasize-lines: 4-5
 
@@ -2563,7 +2591,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add a note about tuples_
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 77
     :emphasize-lines: 8
 
@@ -2583,7 +2611,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add an `assert statement`_ to see if a :ref:`list<what is a list?>` (anything in square brackets ``[ ]``) is the same :ref:`object<what is an object?>` as :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 73
     :emphasize-lines: 4
 
@@ -2598,6 +2626,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E   assert [] is True
 
@@ -2606,7 +2635,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 73
     :emphasize-lines: 4-5
 
@@ -2624,7 +2653,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add a note about :ref:`lists<what is a list?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 80
     :emphasize-lines: 6
 
@@ -2642,7 +2671,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add an `assert statement`_ to see if a set_ is the same :ref:`object<what is an object?>` as :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 76
     :emphasize-lines: 4
 
@@ -2657,6 +2686,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E   assert set() is True
 
@@ -2665,7 +2695,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 76
     :emphasize-lines: 4-5
 
@@ -2683,7 +2713,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add a note about sets_
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 83
     :emphasize-lines: 4
 
@@ -2699,7 +2729,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add an `assert statement`_ to see if a :ref:`dictionary<what is a dictionary?>` is the same :ref:`object<what is an object?>` as :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 79
     :emphasize-lines: 4
 
@@ -2714,6 +2744,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     E   assert {} is True
 
@@ -2722,7 +2753,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I change the statement to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 79
     :emphasize-lines: 4-5
 
@@ -2740,7 +2771,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I add a note about :ref:`dictionaries<what is a dictionary?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 86
     :emphasize-lines: 2
 
@@ -2752,7 +2783,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
 * I remove the commented :ref:`assertions<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 53
 
     # test AssertionError with True
@@ -2815,7 +2846,7 @@ I can also use :ref:`assertions<what is an assertion?>` to test if two things ar
 * I add a new statement to ``test_assertion_error.py`` with a comment to group these new statements
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 72
     :emphasize-lines: 4-5
 
@@ -2834,7 +2865,7 @@ I can also use :ref:`assertions<what is an assertion?>` to test if two things ar
 * I add :ref:`the assert keyword`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 75
     :emphasize-lines: 2-3
 
@@ -2848,6 +2879,7 @@ I can also use :ref:`assertions<what is an assertion?>` to test if two things ar
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     E   assert None != None
 
@@ -2864,6 +2896,7 @@ I can also use :ref:`assertions<what is an assertion?>` to test if two things ar
 I change the statement to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption: assertion_error/tests/test_assertion_error.py
   :lineno-start: 75
   :emphasize-lines: 3-4
 
@@ -2889,7 +2922,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
 * I add to the ``None is None`` note
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 81
     :emphasize-lines: 31
 
@@ -2914,7 +2947,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
     # a float is not the same object as None
     # an integer is not the same object as True
     # an integer is not the same object as False
-    # an integer is not the same object as None
+    # an integer is not the same object as None the same object as None
     # True is True
     # True is not the same object as False
     # True is not the same object as None
@@ -2928,7 +2961,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
 * I add an :ref:`assertion<what is an assertion?>` to compare :ref:`False<test_what_is_false>` with :ref:`None<what is None?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 75
     :emphasize-lines: 6
 
@@ -2945,6 +2978,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     E    assert False == None
 
@@ -2953,7 +2987,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
 * I change the `assert statement`_ to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 75
     :emphasize-lines: 6-7
 
@@ -2973,7 +3007,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
 * I add notes about :ref:`False<test_what_is_false>` and :ref:`None<what is None?>` because equality goes both ways
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 84
     :emphasize-lines: 28, 31
 
@@ -2998,7 +3032,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
     # a float is not the same object as None
     # an integer is not the same object as True
     # an integer is not the same object as False
-    # an integer is not the same object as None
+    # an integer is not the same object as None the same object as None
     # True is True
     # True is not the same object as False
     # True is not the same object as None
@@ -3014,7 +3048,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
 * I add an :ref:`assertion<what is an assertion?>` to compare :ref:`False<test_what_is_false>` with :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 80
     :emphasize-lines: 4
 
@@ -3029,6 +3063,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert False == True
 
@@ -3037,7 +3072,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
 * I change the `assert statement`_ to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 80
     :emphasize-lines: 4-5
 
@@ -3055,7 +3090,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
 * I add notes about :ref:`False<test_what_is_false>` and :ref:`True<test_what_is_true>` because equality goes both ways
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 87
     :emphasize-lines: 24, 27
 
@@ -3080,7 +3115,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
     # a float is not the same object as None
     # an integer is not the same object as True
     # an integer is not the same object as False
-    # an integer is not the same object as None
+    # an integer is not the same object as None the same object as None
     # True is True
     # True is not equal to False
     # True is not the same object as False
@@ -3094,7 +3129,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
 * I add an :ref:`assertion<what is an assertion?>` to compare :ref:`False<test_what_is_false>` with itself
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 83
     :emphasize-lines: 4
 
@@ -3109,6 +3144,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     E    assert False != False
 
@@ -3117,7 +3153,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
 * I make the statement :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 83
     :emphasize-lines: 4-5
 
@@ -3135,7 +3171,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
 * I add to the ``False is False`` note
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 90
     :emphasize-lines: 29
 
@@ -3160,7 +3196,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
     # a float is not the same object as None
     # an integer is not the same object as True
     # an integer is not the same object as False
-    # an integer is not the same object as None
+    # an integer is not the same object as None the same object as None
     # True is True
     # True is not equal to False
     # True is not the same object as False
@@ -3176,7 +3212,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
 * I add a new failing :ref:`assertion<what is an assertion?>` to compare :ref:`True<test_what_is_true>` with :ref:`None<what is None?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 86
     :emphasize-lines: 4
 
@@ -3191,6 +3227,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     E    assert True == None
 
@@ -3199,7 +3236,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
 * I change the `assert statement`_ to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 86
     :emphasize-lines: 4-5
 
@@ -3212,12 +3249,12 @@ I change the statement to make it :ref:`True<test_what_is_true>`
 
     # NOTES
 
-  the test passes because :ref:`True<test_what_is_true>` is NOT equal :ref:`None<what is None?>` and :ref:`None<what is None?>` is NOT equal to :ref:`True<test_what_is_true>`.
+  the test passes because :ref:`True<test_what_is_true>` is NOT equal to :ref:`None<what is None?>` and :ref:`None<what is None?>` is NOT equal to :ref:`True<test_what_is_true>`.
 
 * I add notes about :ref:`True<test_what_is_true>` and :ref:`None<what is None?>` because equality goes both ways
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 93
     :emphasize-lines: 26, 33
 
@@ -3242,7 +3279,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
     # a float is not the same object as None
     # an integer is not the same object as True
     # an integer is not the same object as False
-    # an integer is not the same object as None
+    # an integer is not the same object as None the same object as None
     # True is True
     # True is not equal to False
     # True is not the same object as False
@@ -3262,7 +3299,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
 * I add an :ref:`assertion<what is an assertion?>` to compare :ref:`True<test_what_is_true>` with itself
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 89
     :emphasize-lines: 4
 
@@ -3277,6 +3314,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     E    assert True != True
 
@@ -3285,7 +3323,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
 * I make the statement :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 89
     :emphasize-lines: 4-5
 
@@ -3303,7 +3341,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
 * I add to the ``True is True`` note
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 96
     :emphasize-lines: 23
 
@@ -3328,7 +3366,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
     # a float is not the same object as None
     # an integer is not the same object as True
     # an integer is not the same object as False
-    # an integer is not the same object as None
+    # an integer is not the same object as None the same object as None
     # True is True and equal to True
     # True is not equal to False
     # True is not the same object as False
@@ -3352,7 +3390,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
 * I remove the commented :ref:`assertions<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 75
 
     # test AssertionError with equality
@@ -3413,7 +3451,7 @@ Things can be equal without being the same exact :ref:`object<what is an object?
 * I add statements to test is versus equal
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 86
     :emphasize-lines: 4-5
 
@@ -3431,7 +3469,7 @@ Things can be equal without being the same exact :ref:`object<what is an object?
 * I add :ref:`the assert keyword`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 89
     :emphasize-lines: 2-3
 
@@ -3445,6 +3483,7 @@ Things can be equal without being the same exact :ref:`object<what is an object?
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     E   assert 0 is 0.0
 
@@ -3461,6 +3500,7 @@ Things can be equal without being the same exact :ref:`object<what is an object?
 I change the :ref:`assertion<what is an assertion?>` to make the statement :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption: assertion_error/tests/test_assertion_error.py
   :lineno-start: 89
   :emphasize-lines: 3-4
 
@@ -3485,7 +3525,7 @@ the test passes because an integer_ is not the same :ref:`object<what is an obje
 * I add another :ref:`assertion<what is an assertion?>`, this time with ``!=``
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 89
     :emphasize-lines: 6
 
@@ -3502,6 +3542,7 @@ the test passes because an integer_ is not the same :ref:`object<what is an obje
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert 0 != 0.0
 
@@ -3510,7 +3551,7 @@ the test passes because an integer_ is not the same :ref:`object<what is an obje
 * I change the :ref:`assertion<what is an assertion?>` to make the statement :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 89
     :emphasize-lines: 6-7
 
@@ -3530,7 +3571,7 @@ the test passes because an integer_ is not the same :ref:`object<what is an obje
 * I remove the commented :ref:`assertions<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 89
 
     # test AssertionError with is vs equal
@@ -3592,7 +3633,7 @@ test_assertion_error_w_is_vs_equal
 * I add a :ref:`function<what is a function?>` for the ``# test AssertionError with is vs equal`` group of :ref:`assertions<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 86
     :emphasize-lines: 4
 
@@ -3618,7 +3659,7 @@ test_assertion_error_w_is_vs_equal
 * I add IndentationError_ to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 134
     :emphasize-lines: 3
     :emphasize-text: IndentationError
@@ -3630,7 +3671,7 @@ test_assertion_error_w_is_vs_equal
 * I indent the :ref:`assertions<what is an assertion?>` with four spaces to make them the body of the :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 86
     :emphasize-lines: 5-6, 8
 
@@ -3651,7 +3692,7 @@ test_assertion_error_w_is_vs_equal
 * I add ``test_`` to the name of the :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 86
     :emphasize-lines: 4-5
 
@@ -3692,7 +3733,7 @@ test_assertion_error_w_is_vs_equal
 * I remove the commented lines
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 86
 
     assert True == True
@@ -3732,7 +3773,7 @@ test_assertion_error_w_equality
 * I add a :ref:`function<what is a function?>` for the ``# test AssertionError with equality`` group of :ref:`assertions<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 72
     :emphasize-lines: 4
 
@@ -3756,8 +3797,8 @@ test_assertion_error_w_equality
 * I indent the :ref:`assertions<what is an assertion?>` with four spaces to make them the body of the :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
-    :lineno-start: 75
+    :caption: assertion_error/tests/test_assertion_error.py
+    :lineno-start: 72
     :emphasize-lines: 5-6, 8, 10, 12, 14, 16
 
     assert {} is not True
@@ -3791,7 +3832,7 @@ test_assertion_error_w_equality
 * I add ``test_`` to the name of the :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 72
     :emphasize-lines: 4-5
 
@@ -3816,7 +3857,7 @@ test_assertion_error_w_equality
 * I remove the commented lines
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 72
 
     assert {} is not True
@@ -3851,7 +3892,7 @@ test_assertion_error_w_true
 * I add a :ref:`function<what is a function?>` for the ``# test AssertionError with True`` group of :ref:`assertions<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 50
     :emphasize-lines: 4
 
@@ -3875,7 +3916,7 @@ test_assertion_error_w_true
 * I indent the :ref:`assertions<what is an assertion?>` with four spaces to make them the body of the :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 50
     :emphasize-lines: 5-6, 8, 10, 12, 14, 16, 18, 20, 22, 24
 
@@ -3918,7 +3959,7 @@ test_assertion_error_w_true
 * I add ``test_`` to the name of the :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 50
     :emphasize-lines: 4-5
 
@@ -3943,7 +3984,7 @@ test_assertion_error_w_true
 * I remove the commented lines
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 50
 
     assert {} is not False
@@ -3978,7 +4019,7 @@ test_assertion_error_w_false
 * I add a :ref:`function<what is a function?>` for the ``# test AssertionError with False`` group of :ref:`assertions<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 28
     :emphasize-lines: 4
 
@@ -4002,7 +4043,7 @@ test_assertion_error_w_false
 * I indent the :ref:`assertions<what is an assertion?>` with four spaces to make them the body of the :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 28
     :emphasize-lines: 5-6, 8, 10, 12, 14, 16, 18, 20, 22, 24
 
@@ -4046,7 +4087,7 @@ test_assertion_error_w_false
 * I add ``test_`` to the name of the :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 28
     :emphasize-lines: 4-5
 
@@ -4071,7 +4112,7 @@ test_assertion_error_w_false
 * I remove the commented lines
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 28
 
     assert {} is not None
@@ -4106,7 +4147,7 @@ test_assertion_error_w_none
 * I add a :ref:`function<what is a function?>` for the ``# test AssertionError with None`` group of :ref:`assertions<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 6
     :emphasize-lines: 4
 
@@ -4130,7 +4171,7 @@ test_assertion_error_w_none
 * I indent the :ref:`assertions<what is an assertion?>` with four spaces to make them the body of the :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 6
     :emphasize-lines: 5-6, 8, 10, 12, 14, 16, 18, 20, 22, 24
 
@@ -4173,7 +4214,7 @@ test_assertion_error_w_none
 * I add ``test_`` to the name of the :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 6
     :emphasize-lines: 4-5
 
@@ -4198,7 +4239,7 @@ test_assertion_error_w_none
 * I remove the commented lines
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 6
 
     assert 'I am' + ' alive' == 'I am alive'
@@ -4233,7 +4274,7 @@ test_assert_keyword
 * I add a :ref:`function<what is a function?>` for the ``# test assert keyword``  group of :ref:`assertions<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :linenos:
     :emphasize-lines: 1
 
@@ -4254,7 +4295,7 @@ test_assert_keyword
 * I indent the :ref:`assertions<what is an assertion?>` with four spaces to make them the body of the :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :linenos:
     :emphasize-lines: 2-3, 5, 7
 
@@ -4280,7 +4321,7 @@ test_assert_keyword
 * I add ``test_`` to the name of the :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -4307,7 +4348,7 @@ test_assert_keyword
 * I remove the commented lines
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :linenos:
 
     def test_assert_keyword():
@@ -4344,7 +4385,7 @@ pytest only calls the function if the name starts with test
 * I add a :ref:`function<what is a function?>` to show that pytest_ only :ref:`calls the function<how to call a function with input>` if the name starts with ``test``
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 89
     :emphasize-lines: 7-10
 
@@ -4371,7 +4412,7 @@ pytest only calls the function if the name starts with test
 * I add a :ref:`function<what is a function?>` that starts with ``test`` with the same :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 95
     :emphasize-lines: 7-8
 
@@ -4422,7 +4463,7 @@ pytest only calls the function if the name starts with test
 * I change the :ref:`assertion<what is an assertion?>` to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 101
     :emphasize-lines: 2-3
 

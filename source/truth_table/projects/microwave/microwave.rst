@@ -2202,6 +2202,7 @@ door            timer           start button        too hot             output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_not_timer_set_open_door_pressed_start`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 70
   :emphasize-lines: 2
 
@@ -2388,6 +2389,7 @@ door            timer           start button        too hot             output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_timer_set_open_door_not_pressed_start`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 52
   :emphasize-lines: 2
 
@@ -2574,6 +2576,7 @@ door            timer           start button        too hot             output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_timer_set_open_door_pressed_start`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 43
   :emphasize-lines: 2
 
@@ -2760,6 +2763,7 @@ door            timer           start button        too hot             output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_not_timer_set_closed_door_not_pressed_start`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 34
   :emphasize-lines: 2
 
@@ -2946,6 +2950,7 @@ door            timer           start button        too hot             output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_not_timer_set_closed_door_pressed_start`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 25
   :emphasize-lines: 2
 
@@ -3132,6 +3137,7 @@ door            timer           start button        too hot             output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_timer_set_closed_door_not_pressed_start`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 16
   :emphasize-lines: 2
 

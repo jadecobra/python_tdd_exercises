@@ -289,6 +289,7 @@ What I want is something that will give me the current year.
 I add :ref:`test_dir_datetime_date` to ``tests/test_person.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 206
 
         def test_dir_datetime(self):
@@ -298,6 +299,7 @@ I add :ref:`test_dir_datetime_date` to ``tests/test_person.py``
                     'MAXYEAR',
 
 .. code-block:: python
+  :caption:
   :lineno-start: 228
   :emphasize-lines: 5-9
 
@@ -417,6 +419,7 @@ I see ``year`` in the :ref:`list of attributes and methods of datetime.date<test
 I add a test for the ``year`` :ref:`attribute<what is an object attribute?>` of the ``date`` :ref:`attribute<what is an object attribute?>` of the `datetime module`_ in ``tests/test_person.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 253
   :emphasize-lines: 5-8
 
@@ -516,6 +519,7 @@ I also saw ``today`` in the :ref:`list of attributes and methods of datetime.dat
 I change :ref:`test_dir_datetime_date_year` to a test for the ``today`` :ref:`attribute<what is an object attribute?>` of the ``date`` :ref:`attribute<what is an object attribute?>` of the `datetime module`_ in ``tests/test_person.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 253
   :emphasize-lines: 5-6, 10-11
 
@@ -678,6 +682,7 @@ It looks like I have a way to get the current year.
 I add :ref:`test_datetime_date_today_year` to test the ``year`` :ref:`attribute<what is an object attribute?>` of the result of a :ref:`call<how to call a function>` to the ``today`` :ref:`method<what is a method?>` of the ``date`` :ref:`object<what is an object?>` of the `datetime module`_ (``datetime.date.today().year``) in ``tests/test_person.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 268
   :emphasize-lines: 4-8
 
@@ -1038,6 +1043,7 @@ The :ref:`assert_say_hello_works<move assert_say_hello_works to TestPerson>` and
 I add ``self`` to the parentheses of :ref:`calculate_age<extract calculate_age method>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 10
   :emphasize-lines: 18-19
 
@@ -1909,6 +1915,7 @@ I made an :ref:`object attribute for this_year earlier<extract this_year attribu
 I comment out the :ref:`staticmethod decorator<what is the staticmethod decorator?>` then add ``self`` to the parentheses of the :ref:`calculate_age method<extract calculate_age method>`, again
 
 .. code-block:: python
+  :caption:
   :lineno-start: 27
   :emphasize-lines: 1-3
 

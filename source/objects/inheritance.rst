@@ -143,6 +143,7 @@ start the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     cd: no such file or directory: objects
 
@@ -512,6 +513,7 @@ isinstance_ checks if the thing in the parentheses on the left is an :ref:`insta
 I change the :ref:`assertion<what is an assertion?>` to make the statement :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 4
   :emphasize-lines: 2-3
 
@@ -941,6 +943,7 @@ I want to test if :ref:`None<what is None?>` is an :ref:`instance of object<how 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert not True
 
@@ -957,6 +960,7 @@ I want to test if :ref:`None<what is None?>` is an :ref:`instance of object<how 
 I change the statement to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 22
   :emphasize-lines: 2-3
 
@@ -1045,6 +1049,7 @@ I want to test if a :ref:`boolean<what are booleans?>` is a :ref:`subclass of ob
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert not True
 
@@ -1071,6 +1076,7 @@ issubclass_ checks if the thing in the parentheses on the left is a :ref:`subcla
 I change the :ref:`assertion<what is an assertion?>` to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 26
   :emphasize-lines: 2-3
 
@@ -1152,6 +1158,7 @@ I want to test if an integer_ (a whole number without decimals) is a :ref:`subcl
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert not True
 
@@ -1168,6 +1175,7 @@ I want to test if an integer_ (a whole number without decimals) is a :ref:`subcl
 I change the statement to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 30
   :emphasize-lines: 2-3
 
@@ -1249,6 +1257,7 @@ I want to test if a float_ (a binary floating point decimal number) is a :ref:`s
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert not True
 
@@ -1265,6 +1274,7 @@ I want to test if a float_ (a binary floating point decimal number) is a :ref:`s
 I change the statement to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 34
   :emphasize-lines: 2-3
 
@@ -1346,6 +1356,7 @@ I want to test if a string_ (anything in :ref:`quotes`) is a :ref:`subclass of o
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert not True
 
@@ -1362,6 +1373,7 @@ I want to test if a string_ (anything in :ref:`quotes`) is a :ref:`subclass of o
 I change the statement to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 38
   :emphasize-lines: 2-3
 
@@ -1443,6 +1455,7 @@ I want to test if a tuple_ (anything in parentheses ``( )`` separated by a comma
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert not True
 
@@ -1459,6 +1472,7 @@ I want to test if a tuple_ (anything in parentheses ``( )`` separated by a comma
 I change the statement to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 42
   :emphasize-lines: 2-3
 
@@ -1540,6 +1554,7 @@ I want to test if a :ref:`list<what is a list?>` (anything in square brackets ``
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert not True
 
@@ -1556,6 +1571,7 @@ I want to test if a :ref:`list<what is a list?>` (anything in square brackets ``
 I change the statement to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 46
   :emphasize-lines: 2-3
 
@@ -1636,6 +1652,7 @@ I want to test if a set_ (anything in curly braces ``{ }``, not :ref:`key-value 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert not True
 
@@ -1652,6 +1669,7 @@ I want to test if a set_ (anything in curly braces ``{ }``, not :ref:`key-value 
 I change the statement to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 50
   :emphasize-lines: 2-3
 
@@ -1732,6 +1750,7 @@ I want to test if a :ref:`dictionary<what is a dictionary?>` (any :ref:`key-valu
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert not True
 
@@ -1748,6 +1767,7 @@ I want to test if a :ref:`dictionary<what is a dictionary?>` (any :ref:`key-valu
 I change the statement to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 54
   :emphasize-lines: 2-3
 
@@ -1852,6 +1872,7 @@ An :ref:`instance<how to test if something is an instance>` is a copy of an :ref
 I change the :ref:`assertion<what is an assertion?>` to make the statement :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 10
   :emphasize-lines: 3-4
 
@@ -2047,6 +2068,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert not True
 
@@ -2103,6 +2125,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert not True
 
@@ -2159,6 +2182,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert not True
 
@@ -2217,6 +2241,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert not True
 
@@ -2273,6 +2298,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert not True
 
@@ -2330,6 +2356,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert not True
 
@@ -2386,6 +2413,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert not True
 
@@ -2442,6 +2470,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert not True
 
@@ -2568,6 +2597,7 @@ I want to test the :ref:`attributes<what is an object attribute?>` and :ref:`met
 * I click in the terminal_ where the tests are running then press :kbd:`v` on the keyboard for `pytest-watcher`_ to show me more of the difference between ``reality`` and ``my_expectation`` and it shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E         ...Full output truncated (24 lines hidden),
                  use '-vv' to show

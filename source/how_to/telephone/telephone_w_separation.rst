@@ -521,6 +521,7 @@ Since the solution is separate from the tests, I can write the program_ that mak
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None == "I got: <class 'object'>"
 
@@ -541,6 +542,7 @@ Since the solution is separate from the tests, I can write the program_ that mak
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert "I got: <class 'object'>"
                 == "I got: <class 'bool'>"

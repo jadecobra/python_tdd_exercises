@@ -378,6 +378,7 @@ test_assert_keyword with unittest
 I add ``self`` to the parentheses of :ref:`test_assert_keyword`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 28
   :emphasize-lines: 3-4
 
@@ -428,6 +429,7 @@ the test is green again.
   compare this with the error message for ``assert 1 + 1 == 11``
 
   .. code-block:: python
+    :caption: terminal
 
     E   assert (1 + 1) == 11
 
@@ -710,6 +712,7 @@ test_assertion_error_w_none with unittest
 I add ``self`` to the parentheses of :ref:`test_assertion_error_w_none`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 41
   :emphasize-lines: 6-7
 
@@ -794,6 +797,7 @@ the test is green again.
   compare this with the error message for ``assert None is not None``
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None is not None
 
@@ -822,6 +826,7 @@ the test is green again.
   compare this with the error message for ``assert False is None``
 
   .. code-block:: python
+    :caption: terminal
 
     E    assert False is None
 
@@ -848,6 +853,7 @@ the test is green again.
   compare this with the error message for ``assert True is None``
 
   .. code-block:: python
+    :caption: terminal
 
     E    assert True is None
 
@@ -1383,6 +1389,7 @@ test_assertion_error_w_false with unittest
 I add ``self`` to the parentheses of :ref:`test_assertion_error_w_false`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 80
   :emphasize-lines: 5-6
 
@@ -1466,6 +1473,7 @@ the test is green again.
   compare this with the error message for ``assert False is not False``
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert False is not False
 
@@ -2039,6 +2047,7 @@ test_assertion_error_w_true with unittest
 I add ``self`` to the parentheses of :ref:`test_assertion_error_w_true`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 118
   :emphasize-lines: 5-6
 
@@ -2113,6 +2122,7 @@ the test is green again.
   compare this with the error message for ``assert True is not True``
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert True is not True
 
@@ -2680,6 +2690,7 @@ test_assertion_error_w_equality with unittest
 I add ``self`` to the parentheses of :ref:`test_assertion_error_w_equality`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 156
   :emphasize-lines: 5-6
 
@@ -2743,6 +2754,7 @@ the test is green again.
   compare this with the error for ``assert None != None``
 
   .. code-block:: python
+    :caption: terminal
 
     E   assert None != None
 
@@ -2831,6 +2843,7 @@ the test is green again.
   compare this with the error for ``assert False == True``
 
   .. code-block:: python
+    :caption: terminal
 
     E    assert False == True
 
@@ -2968,6 +2981,7 @@ test_assertion_error_w_is_vs_equal with unittest
 I add ``self`` to the :ref:`definition<how to make a function that takes input>` of :ref:`test_assertion_error_w_is_vs_equal`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 176
   :emphasize-lines: 4-5
 
@@ -3184,6 +3198,7 @@ will_not_run with unittest
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert False == True
 
@@ -3200,6 +3215,7 @@ will_not_run with unittest
 I undo the change
 
 .. code-block:: python
+  :caption:
   :lineno-start: 183
   :emphasize-lines: 4, 6
 
@@ -3307,6 +3323,7 @@ test_failure with unittest
 I add ``self`` to the parentheses of :ref:`test_failure<pytest only calls the function if the name starts with test>` in :ref:`TestAssertionError<add TestAssertionError object>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 186
   :emphasize-lines: 7-8
 

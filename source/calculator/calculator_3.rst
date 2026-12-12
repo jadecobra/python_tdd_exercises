@@ -82,6 +82,7 @@ test_division_handles_zero_division_error
 I change the :ref:`assertRaises<another way to test if an Exception is raised>` to :ref:`assertEqual method<test_assertEqual>` in :ref:`test_division`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 42
   :emphasize-lines: 9, 11-12
 

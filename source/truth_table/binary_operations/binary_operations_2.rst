@@ -135,6 +135,7 @@ first input     second input   return
 ==============  ============== ==============
 
 .. code-block:: python
+  :caption:
   :lineno-start: 37
   :emphasize-lines: 3-5
 
@@ -644,6 +645,7 @@ first input     second input   return
 I add :ref:`logical_nand<test_logical_nand>` to ``src/truth_table/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 37
   :emphasize-lines: 5-6
 
@@ -1481,6 +1483,7 @@ first input     second input   return
 I add :ref:`tautology<test_tautology>` to ``src/truth_table/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 41
   :emphasize-lines: 8-9
 
@@ -1779,6 +1782,7 @@ first input     second input   return
 I add ``logical_disjunction`` to ``src/truth_table/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 48
   :emphasize-lines: 5-6
 

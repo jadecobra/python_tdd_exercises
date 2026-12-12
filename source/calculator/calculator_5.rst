@@ -86,6 +86,7 @@ I want to see what happens when I send a :ref:`list<what is a list?>` as input t
 I add a test to see what happens when I send a :ref:`list<what is a list?>` as input
 
 .. code-block:: python
+  :caption:
   :lineno-start: 88
   :emphasize-lines: 6-7, 9-12
 
@@ -123,6 +124,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 I change the expectation to match
 
 .. code-block:: python
+  :caption:
   :lineno-start: 96
   :emphasize-lines: 3
 
@@ -469,6 +471,7 @@ I can use a :ref:`list<what is a list?>` to test the :ref:`calculator functions<
 I add a new test to use the :ref:`index of the items in the list<test_index_returns_the_first_position_of_a_given_item>` to test the :ref:`calculator<how to make a calculator>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 107
   :emphasize-lines: 6-10, 12-18
 
@@ -512,6 +515,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 I change the expectation to the right calculation
 
 .. code-block:: python
+  :caption:
   :lineno-start: 118
   :emphasize-lines: 6
 
@@ -702,6 +706,7 @@ test calculator with * expression
 I can use a `starred expression`_ to unpack the :ref:`list<what is a list?>` in an :ref:`assertion<what is an assertion?>` like the :ref:`positional arguments<test_positional_arguments>` in :ref:`test_unknown_number_of_arguments`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 139
   :emphasize-lines: 8-11
 
@@ -735,6 +740,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 I change the expectation to match the result of adding the two numbers from the :ref:`list<what is a list?>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 146
   :emphasize-lines: 3
 
@@ -939,6 +945,7 @@ It is important to remember that the `starred expressions`_ always gives the ite
 I add a new test to show the problem when I have more than 2 inputs and use a `starred expressions`_
 
 .. code-block:: python
+  :caption:
   :lineno-start: 158
   :emphasize-lines: 6-7, 9
 
@@ -973,6 +980,7 @@ the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 I add the `assertRaises method`_ to handle the :ref:`Exception<how to test that an Exception is raised>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 163
   :emphasize-lines: 4-5
 

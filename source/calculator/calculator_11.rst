@@ -837,6 +837,7 @@ test_calculations
 I add a new test for doing calculations with the website
 
 .. code-block:: python
+  :caption:
   :lineno-start: 7
   :emphasize-lines: 10-19
 
@@ -1665,6 +1666,7 @@ how to make a form
 I change the assertion to look for the title and not the entire page
 
 .. code-block:: python
+  :caption:
   :lineno-start: 8
   :emphasize-lines: 5-7
 
@@ -1855,6 +1857,7 @@ I want to make sure the :ref:`division function<test_division>` returns a messag
 I add a new test
 
 .. code-block:: python
+  :caption:
   :lineno-start: 17
   :emphasize-lines: 38-40, 42-53
 

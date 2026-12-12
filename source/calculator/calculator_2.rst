@@ -82,6 +82,7 @@ test catching ZeroDivisionError in test_calculator.py
 I add a new :ref:`assertion<what is an assertion?>` to show that the ``divide`` :ref:`function<what is a function?>` raises :ref:`ZeroDivisionError<test_catching_zero_division_error>` when I try to divide a number by ``0``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 42
   :emphasize-lines: 9
 
@@ -116,6 +117,7 @@ the terminal_ is my friend, and shows :ref:`ZeroDivisionError<test_catching_zero
 I add :ref:`assertRaises<another way to test if an Exception is raised>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 48
   :emphasize-lines: 3-4
 

@@ -127,6 +127,7 @@ a better way to test why use a function
 I change the calculation to ``x+y``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 11
   :emphasize-lines: 5
 

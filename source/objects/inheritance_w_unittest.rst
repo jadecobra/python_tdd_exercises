@@ -349,6 +349,7 @@ test_making_an_object_w_pass with unittest
 I add ``self`` to the parentheses of :ref:`test_making_an_object_w_pass`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 13
   :emphasize-lines: 3-4
 
@@ -528,6 +529,7 @@ test_making_an_object_w_parentheses with unittest
 I add ``self`` to the parentheses of :ref:`test_making_an_object_w_parentheses`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 19
   :emphasize-lines: 4-5
 
@@ -717,6 +719,7 @@ test_making_an_object_w_class with unittest
 I add ``self`` to the parentheses of :ref:`test_making_an_object_w_class`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 26
   :emphasize-lines:4-5
 
@@ -898,6 +901,7 @@ test_is_none_an_object with unittest
 I add ``self`` to the parentheses of :ref:`test_is_none_an_object`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 33
   :emphasize-lines: 4-5
 
@@ -1088,6 +1092,7 @@ test_is_a_boolean_an_object with unittest
 I add ``self`` to the parentheses of :ref:`test_is_a_boolean_an_object`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 40
   :emphasize-lines: 5-6
 
@@ -1257,6 +1262,7 @@ test_is_an_integer_an_object with unittest
 I add ``self`` to the parentheses of :ref:`test_is_an_integer_an_object`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 48
   :emphasize-lines: 4-5
 
@@ -1425,6 +1431,7 @@ test_is_a_float_an_object with unittest
 I add ``self`` to the parentheses of :ref:`test_is_a_float_an_object`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 55
   :emphasize-lines: 4-5
 
@@ -1596,6 +1603,7 @@ test_is_a_string_an_object with unittest
 I add ``self`` to the parentheses of :ref:`test_is_a_string_an_object`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 62
   :emphasize-lines: 4-5
 
@@ -1766,6 +1774,7 @@ test_is_a_tuple_an_object with unittest
 I add ``self`` to the parentheses of :ref:`test_is_a_tuple_an_object`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 69
   :emphasize-lines: 4-5
 
@@ -1936,6 +1945,7 @@ test_is_a_list_an_object with unittest
 I add ``self`` to the parentheses of :ref:`test_is_a_list_an_object`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 76
   :emphasize-lines: 4-5
 
@@ -2106,6 +2116,7 @@ test_is_a_set_an_object with unittest
 I add ``self`` to the parentheses of :ref:`test_is_a_set_an_object`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 83
   :emphasize-lines: 4-5
 
@@ -2276,6 +2287,7 @@ test_is_a_dictionary_an_object with unittest
 I add ``self`` to the parentheses of :ref:`test_is_a_dictionary_an_object`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 90
   :emphasize-lines: 4-5
 
@@ -2456,6 +2468,7 @@ test_dir_object with unittest
 I add ``self`` to the parentheses of :ref:`test_dir_object`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 97
   :emphasize-lines: 4-5
 

@@ -364,6 +364,7 @@ Does it pass when another value is given or does it always return :ref:`None<wha
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None == object
 
@@ -488,6 +489,7 @@ Why would I use a :ref:`function<what is a function?>` when I can just write cod
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert (1 + 0) == 0
 
@@ -543,6 +545,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert (1 + 1) == 1
 
@@ -586,6 +589,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert (1 + 2) == 2
 
@@ -633,6 +637,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert (1 + 3) == 3
 
@@ -684,6 +689,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert (1 + 4) == 4
 
@@ -739,6 +745,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert (1 + 5) == 5
 
@@ -798,6 +805,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert (1 + 6) == 6
 
@@ -861,6 +869,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert (1 + 7) == 7
 
@@ -928,6 +937,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert (1 + 8) == 8
 
@@ -999,6 +1009,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert (1 + 9) == 9
 
@@ -1084,6 +1095,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert (2 + 0) == 1
 
@@ -1311,6 +1323,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert 3 == 2
 
@@ -1911,6 +1924,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert (0, 1) == (1, 0)
 
@@ -2287,6 +2301,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert (0, 1) == (1, 0)
 
@@ -2475,6 +2490,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert 3 == 2
 
@@ -3757,6 +3773,7 @@ A `keyword argument`_ is a key-value pair that is used to pass input in a :ref:`
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert (1, 0) == (0, 1)
 
@@ -5570,6 +5587,7 @@ Python_ has a way for a :ref:`function<what is a function?>` to take any number 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None == ()
 

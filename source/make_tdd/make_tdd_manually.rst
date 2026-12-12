@@ -1067,7 +1067,7 @@ I know :ref:`how to make a Python Test Driven Development environment manually`
 
   ../exceptions/ModuleNotFoundError/index
   run_tests_automatically
-  ../exceptions/AssertionError/index
+  ../exceptions/AssertionError/AssertionError
 
 :ref:`Would you like to find out what a module is?<what is a module?>`
 

@@ -728,6 +728,7 @@ how to view all the commands I typed to automate running tests
       :sync: unix
 
       .. literalinclude:: ../code/make_tdd/makePythonTdd2History.sh
+        :caption: terminal
         :language: python
         :emphasize-lines: 6, 9, 11, 14, 19
 
@@ -735,6 +736,7 @@ how to view all the commands I typed to automate running tests
       :sync: no_wsl
 
       .. literalinclude:: ../code/make_tdd/makePythonTdd2History.ps1
+        :caption: terminal
         :language: python
         :emphasize-lines: 6, 9, 11, 14, 20
 

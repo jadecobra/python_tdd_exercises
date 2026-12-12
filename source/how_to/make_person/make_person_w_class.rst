@@ -3981,6 +3981,7 @@ I want to use it to see the :ref:`attributes and methods of the Person object<te
 * I click in the terminal_ where the tests are running then press :kbd:`v` on the keyboard for `pytest-watcher`_ to show me more of the difference between ``reality`` and ``my_expectation`` and it shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E         ...Full output truncated (31 lines hidden),
                  use '-vv' to show

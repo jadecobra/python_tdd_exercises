@@ -468,6 +468,7 @@ I want the :ref:`calculator<how to make a calculator>` to have a place to show r
 I add a test to see all the :ref:`attributes<what is an object attribute?>` of the application
 
 .. code-block:: python
+  :caption:
   :lineno-start: 7
   :emphasize-lines: 8-13
 

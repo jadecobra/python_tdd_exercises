@@ -781,6 +781,7 @@ how to write an f-string
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert 'I got: True'
                 == 'I got: "True"
@@ -958,6 +959,7 @@ Can I pass an integer_ (a whole number without decimals) as input to a :ref:`fun
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert 'I got: 1234'
                 == 'I got: "1234"'
@@ -973,6 +975,7 @@ Can I pass an integer_ (a whole number without decimals) as input to a :ref:`fun
 I remove the :ref:`quotes` around the integer_ in my expectation
 
 .. code-block:: python
+  :caption:
   :lineno-start: 18
   :emphasize-lines: 2-3
 
@@ -1123,6 +1126,7 @@ Can I pass a float_ (binary floating point decimal number) as input to a :ref:`f
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert 'I got: 5.678'
                 == 'I got: "5.678"'
@@ -1138,6 +1142,7 @@ Can I pass a float_ (binary floating point decimal number) as input to a :ref:`f
 I remove the :ref:`quotes` around the float_ in my expectation
 
 .. code-block:: python
+  :caption:
   :lineno-start: 23
   :emphasize-lines: 2-3
 
@@ -1305,6 +1310,7 @@ Can I pass a string_ as input to a :ref:`function<what is a function?>`?
 I change my expectation to match reality
 
 .. code-block:: python
+  :caption:
   :lineno-start: 28
   :emphasize-lines: 2-3
 
@@ -1474,6 +1480,7 @@ Can I pass a tuple_ (anything in parentheses ``( )`` separated by a comma) as in
 I change the tuple_ in my expectation to match reality
 
 .. code-block:: python
+  :caption:
   :lineno-start: 33
   :emphasize-lines: 4-5
   :emphasize-text: "
@@ -1641,6 +1648,7 @@ Can I pass a :ref:`list<what is a list?>` (anything in square brackets ``[ ]``) 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert "I got: [0, 1, 2, 'n']"
                 == 'I got: [0, 1, 2, "n"]'
@@ -1656,6 +1664,7 @@ Can I pass a :ref:`list<what is a list?>` (anything in square brackets ``[ ]``) 
 I change the :ref:`list<what is a list?>` in my expectation to match reality
 
 .. code-block:: python
+  :caption:
   :lineno-start: 38
   :emphasize-lines: 4-5
   :emphasize-text: " '
@@ -1730,6 +1739,7 @@ Python_ changed the :ref:`double quotes<quotes>` (``"``) in the :ref:`list<what 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert "I got: [0, 1, 2, 'n']"
                 == 'I got: a_list'
@@ -1825,6 +1835,7 @@ Can I pass a set_ (anything in curly braces ``{ }``, not :ref:`key-value pairs<t
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert "I got: {0, 1, 2, 'n'}"
                 == 'I got: {0, 1, 2, "n"}'
@@ -1928,6 +1939,7 @@ Can I pass a set_ (anything in curly braces ``{ }``, not :ref:`key-value pairs<t
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert "I got: {0, 1, 2, 'n'}"
                 == 'I got: a_set'
@@ -2037,6 +2049,7 @@ Can I pass a :ref:`dictionary<what is a dictionary?>` (any key-value pairs in cu
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert "I got: {'key..., 1, 2, 'n']}"
                 == 'I got: {key0...[0, 1, 2, n]}'
@@ -2054,6 +2067,7 @@ Can I pass a :ref:`dictionary<what is a dictionary?>` (any key-value pairs in cu
 I change ``my_expectation`` to match ``reality``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 48
   :emphasize-lines: 8-9
   :emphasize-text: '
@@ -2145,6 +2159,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert "I got: {'key..., 1, 2, 'n']}"
                 == 'I got: {a_dictionary}'
@@ -2255,6 +2270,7 @@ Can I pass any :ref:`object<what is an object?>` as input to a :ref:`function<wh
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert "I got: <class 'object'>"
                 == 'I got: object'
@@ -2272,6 +2288,7 @@ Can I pass any :ref:`object<what is an object?>` as input to a :ref:`function<wh
 I change my expectation to match reality
 
 .. code-block:: python
+  :caption:
   :lineno-start: 58
   :emphasize-lines: 2-5
   :emphasize-text: " '
@@ -2323,6 +2340,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert "I got: <class 'bool'>"
                 == 'I got: bool'
@@ -2369,6 +2387,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert "I got: <class 'int'>"
                 == 'I got: int'
@@ -2419,6 +2438,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert "I got: <class 'float'>"
                 == 'I got: float'
@@ -2473,6 +2493,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert "I got: <class 'str'>"
                 == 'I got: str'
@@ -2531,6 +2552,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert "I got: <class 'tuple'>"
                 == 'I got: tuple'
@@ -2593,6 +2615,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert "I got: <class 'list'>"
                 == 'I got: list'
@@ -2659,6 +2682,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert "I got: <class 'set'>"
                 == 'I got: set'
@@ -2729,6 +2753,7 @@ the test passes because Python_ uses the string_ representation of the :ref:`obj
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert "I got: <class 'dict'>"
                 == 'I got: dict'

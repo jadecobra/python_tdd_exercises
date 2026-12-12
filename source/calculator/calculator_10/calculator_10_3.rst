@@ -1432,6 +1432,7 @@ Nothing happens when I click ``+/-`` in the calculator. I want it to
 I add a new test for the ``+/-`` button
 
 .. code-block:: python
+  :caption:
   :lineno-start: 108
   :emphasize-lines: 7-11, 13-16
 

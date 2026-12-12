@@ -117,6 +117,7 @@ start the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     cd: no such file or directory: unittest
 
@@ -461,6 +462,7 @@ I want to see what comes with the `unittest module`_.
 * I click in the terminal_ where the tests are running then press :kbd:`v` on the keyboard for `pytest-watcher`_ to show me more of the difference between ``reality`` and ``my_expectation`` and it shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E         ...Full output truncated (44 lines hidden),
                  use '-vv' to show
@@ -582,6 +584,7 @@ One of the names in the list of :ref:`attributes and methods of unittest<test_di
 I add a new test for the :ref:`attributes and methods of TestCase<test_dir_unittest_testcase>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 23
   :emphasize-lines: 4-7
 
@@ -619,6 +622,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 * I click in the terminal_ where the tests are running then press :kbd:`v` on the keyboard for `pytest-watcher`_ to show me more of the difference between ``reality`` and ``my_expectation`` and it shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E         ...Full output truncated (108 lines hidden),
                  use '-vv' to show
@@ -950,6 +954,7 @@ test_assertIsNot
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None is not None
 
@@ -1058,6 +1063,7 @@ test_assertIs
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert False is True
 
@@ -1072,6 +1078,7 @@ test_assertIs
 I change the :ref:`assertion<what is an assertion?>` to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 87
   :emphasize-lines: 2-3
 
@@ -1357,6 +1364,7 @@ test_assertNotEqual
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert True != True
 
@@ -1476,6 +1484,7 @@ test_assertEqual
 I change the :ref:`assertion<what is an assertion?>` to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 104
   :emphasize-lines: 2-3
 
@@ -3638,6 +3647,7 @@ I can put the test :ref:`functions<what is a function?>` together in an :ref:`ob
   the terminal_ is my friend, and shows
 
   .. code-block:: python
+    :caption: terminal
 
     E       fixture 'self' not found
 
@@ -4091,6 +4101,7 @@ It also means I will not need the ``TOOLBOX`` :ref:`object attribute<what is an 
 I add `unittest.TestCase`_ as the parent of the :ref:`TestUnittest class<extract TestUnittest object>` so that it can :ref:`have all the attributes and methods<what is an object?>` of `unittest.TestCase`_
 
 .. code-block:: python
+  :caption:
   :lineno-start: 4
   :emphasize-lines: 2-3
 

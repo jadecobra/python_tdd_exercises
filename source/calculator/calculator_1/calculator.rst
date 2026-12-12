@@ -1462,6 +1462,7 @@ test_subtraction
 I add a test for subtraction in ``test_calculator.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 12
   :emphasize-lines: 13-23
 
@@ -1627,6 +1628,7 @@ test_multiplication
 I add a failing test for multiplication in ``test_calculator.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 24
   :emphasize-lines: 13-23
 
@@ -1720,6 +1722,7 @@ test_division
 Time for division. I add a new test to ``test_calculator.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 36
   :emphasize-lines: 13-23
 

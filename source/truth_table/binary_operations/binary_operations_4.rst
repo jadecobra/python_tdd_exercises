@@ -186,6 +186,7 @@ first input     second input   return
 ==============  ============== ==============
 
 .. code-block:: python
+  :caption:
   :lineno-start: 99
   :emphasize-lines: 3-5
 
@@ -623,6 +624,7 @@ first input     second input   return
 I add :ref:`logical_nor<test_logical_nor>` to ``src/truth_table/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 100
   :emphasize-lines: 5-6
 
@@ -1268,6 +1270,7 @@ first input     second input   return
 I add a :ref:`function definition<how to make a function that takes input>` for :ref:`logical_equality<test_logical_equality>` in ``src/truth_table/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 104
   :emphasize-lines: 10-11
 
@@ -2180,6 +2183,7 @@ first input     second input   return
 I add a :ref:`function<what is a function?>` for :ref:`material_implication<test_material_implication>` to ``src/truth_table/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 122
   :emphasize-lines: 8-9
 

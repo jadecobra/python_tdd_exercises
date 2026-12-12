@@ -167,6 +167,7 @@ test_assert_keyword with assert_equal
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert 2 == 3
 
@@ -338,6 +339,7 @@ test_assertion_error_w_equality with assert_equal
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert False == None
 
@@ -380,6 +382,7 @@ test_assertion_error_w_equality with assert_equal
   the terminal_ shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert True == False
 
@@ -414,6 +417,7 @@ test_assertion_error_w_equality with assert_equal
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert False == True
 
@@ -510,6 +514,7 @@ test_assertion_error_w_is_vs_equal with assert_equal
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert 1 == 0.0
 
@@ -533,6 +538,7 @@ test_assertion_error_w_is_vs_equal with assert_equal
 I change ``1`` to ``0`` in the second :ref:`assertion<what is an assertion?>` of :ref:`test_assertion_error_w_is_vs_equal`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 87
   :emphasize-lines: 5-6
 
@@ -639,6 +645,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None != None
 
@@ -675,6 +682,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert True != True
 
@@ -706,6 +714,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None != None
 
@@ -769,6 +778,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert True != True
 
@@ -907,6 +917,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None is not None
 
@@ -947,6 +958,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None is not None
 
@@ -967,6 +979,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None is not None
 
@@ -987,6 +1000,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None is not None
 
@@ -1007,6 +1021,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None is not None
 
@@ -1027,6 +1042,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None is not None
 
@@ -1047,6 +1063,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None is not None
 
@@ -1067,6 +1084,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None is not None
 
@@ -1090,6 +1108,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None is not None
 
@@ -1127,6 +1146,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert 0.0 is not 0.0
 
@@ -1239,6 +1259,7 @@ I can use a :ref:`function<what is a function?>` to remove repetition of :ref:`N
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert None is not None
 
@@ -1265,6 +1286,7 @@ I can use a :ref:`function<what is a function?>` to remove repetition of :ref:`N
 I change :ref:`None<what is None?>` to :ref:`False<test_what_is_false>` for the second :ref:`assertion<what is an assertion?>` in :ref:`test_assertion_error_w_none`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 23
   :emphasize-lines: 7-8
 
@@ -1450,6 +1472,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert False is not False
 
@@ -1476,6 +1499,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
 I change :ref:`False<test_what_is_false>` to :ref:`None<what is None?>` for the first :ref:`assertion<what is an assertion?>` in :ref:`test_assertion_error_w_false`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 41
   :emphasize-lines: 3-4
 
@@ -1644,6 +1668,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       assert True is not True
 
@@ -1670,6 +1695,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
 I change :ref:`True<test_what_is_true>` to :ref:`None<what is None?>` for the first :ref:`assertion<what is an assertion?>` in :ref:`test_assertion_error_w_true`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 59
   :emphasize-lines: 3-4
 

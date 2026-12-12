@@ -960,6 +960,7 @@ test_red_light_timer_not_done
 I add an :ref:`if statement<if statements>` to ``src/traffic_light/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 7
   :emphasize-lines: 3-4
 
@@ -2012,6 +2013,7 @@ test_cross_yellow_parallel_red_timer_done
 I add an :ref:`if statement<if statements>` for if the current parallel light is :red:`RED` AND the current cross light is :yellow:`YELLOW` to ``if timer_done:`` in ``src/traffic_light/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 12
   :emphasize-lines: 8-9
 
@@ -2173,6 +2175,7 @@ test_cross_yellow_parallel_red_timer_not_done
 I add an :ref:`if statement<if statements>` for if the current parallel light is :red:`RED` AND the current cross light is :yellow:`YELLOW` to ``if not timer_done:`` in ``src/traffic_light/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 6
   :emphasize-lines: 4-5
 
@@ -2334,6 +2337,7 @@ test_cross_green_parallel_red_timer_done
 I add an :ref:`if statement<if statements>` for if the current parallel light is :red:`RED` AND the current cross light is :green:`GREEN` to ``if timer_done:`` in ``src/traffic_light/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 16
   :emphasize-lines: 10-11
 
@@ -2453,6 +2457,7 @@ test_cross_green_parallel_red_timer_not_done
 I add an :ref:`if statement<if statements>` for if the current parallel light is :red:`RED` AND the current cross light is :green:`GREEN` to ``if not timer_done:`` in ``src/traffic_light/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 5
   :emphasize-lines: 7-8
 
@@ -2987,6 +2992,7 @@ test_parallel_yellow_cross_red_timer_done
 I add an :ref:`if statement<if statements>` for if the current parallel light is :yellow:`YELLOW` AND the current cross light is :red:`RED` to ``if timer_done:`` in ``src/traffic_light/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 14
   :emphasize-lines: 13-14
 
@@ -3201,6 +3207,7 @@ test_parallel_yellow_cross_red_timer_not_done
 I add an :ref:`if statement<if statements>` for if the current parallel light is :yellow:`YELLOW` AND the current cross light is :red:`RED` to ``if not timer_done:`` in ``src/traffic_light/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 6
   :emphasize-lines: 6-7
 
@@ -3362,6 +3369,7 @@ test_parallel_green_cross_red_timer_done
 I add an :ref:`if statement<if statements>` to ``if red_phase == 'cross':`` in the ``if timer_done:`` block for if ``'cross'`` traffic is in the :red:`RED` phase AND the current parallel light is :green:`GREEN` AND the current cross light is :red:`RED` AND the timer is :green:`done`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 16
   :emphasize-lines: 10-11
 
@@ -3533,6 +3541,7 @@ test_parallel_green_cross_red_timer_not_done
 I add an :ref:`if statement<if statements>` for if the current parallel light is :green:`GREEN` AND the current cross light is :red:`RED` to ``if not timer_done:`` in ``src/traffic_light/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 6
   :emphasize-lines: 6-7
 
@@ -4262,6 +4271,7 @@ It should be :red:`RED` for both ``'cross'`` and ``'parallel'`` traffic for any 
 I add an :ref:`if statement<if statements>` for if ``current_parallel`` is NOT :green:`GREEN` or :yellow:`YELLOW` or :red:`RED`, in ``src/traffic_light/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 5
   :emphasize-lines: 3-8
 

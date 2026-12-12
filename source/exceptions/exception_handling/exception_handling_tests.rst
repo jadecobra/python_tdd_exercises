@@ -655,6 +655,7 @@ test_catching_type_error
 I put the failing line in :ref:`test_catching_type_error` in a :ref:`try statement<how to handle Exceptions>` to :ref:`handle TypeError<what causes TypeError?>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 25
   :emphasize-lines: 2-5
 
@@ -1356,6 +1357,7 @@ test_catching_index_error
 I use the :ref:`assert_raises method<extract assert_raises method>` in :ref:`test_catching_index_error`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 35
   :emphasize-lines: 2
 
@@ -1828,6 +1830,7 @@ I can cause an :ref:`Exception<how to test that an Exception is raised>` to happ
   the terminal_ is my friend, and shows :ref:`Exception<how to test that an Exception is raised>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       Exception
 
@@ -1907,6 +1910,7 @@ I can cause an :ref:`Exception<how to test that an Exception is raised>` to happ
   the terminal_ shows :ref:`Exception<how to test that an Exception is raised>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       Exception
 
@@ -1921,6 +1925,7 @@ I can cause an :ref:`Exception<how to test that an Exception is raised>` to happ
 I use the :ref:`assert_raises method<extract assert_raises method>` to :ref:`catch Exception<how to use try...except...else>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 55
   :emphasize-lines: 2
 
@@ -2053,6 +2058,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`Exception<how to test that an Exception is raised>`
 
   .. code-block:: python
+    :caption: terminal
 
     E       Exception
 
@@ -2480,6 +2486,7 @@ The assertRaises_ in :ref:`test_catching_index_error` all catch the same :ref:`E
   the terminal_ is my friend, and shows :ref:`Exception<how to test that an Exception is raised>`
 
   .. code-block:: python
+    :caption: terminal
 
     E           Exception
 

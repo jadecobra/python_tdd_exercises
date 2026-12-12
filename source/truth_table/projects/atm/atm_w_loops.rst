@@ -153,6 +153,7 @@ I add a test for if the card has :green:`expired`
                       ):
 
 .. code-block:: python
+  :caption:
   :lineno-start: 20
   :emphasize-lines: 1-9
 
@@ -572,6 +573,7 @@ I add a test for if the account is :green:`above limit` for daily withdrawals
                   ):
 
 .. code-block:: python
+  :caption:
   :lineno-start: 18
   :emphasize-lines: 1-9
 

@@ -84,6 +84,7 @@ test_calculator_:ref:`raises<how to raise an Exception>`type_error_w_none
 I add a new failing test to show that the :ref:`calculator<how to make a calculator>` raises TypeError_ when one of the inputs is :ref:`None<what is None?>`, just like in :ref:`test_type_error_w_objects_that_do_not_mix`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 42
   :emphasize-lines: 16-17
 
@@ -126,6 +127,7 @@ the terminal_ is my friend, and shows TypeError_
 I add :ref:`assertRaises<another way to test if an Exception is raised>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 57
   :emphasize-lines: 2-3
 
@@ -267,6 +269,7 @@ test_calculator_:ref:`raises<how to raise an Exception>`type_error_w_strings
 I add a new test with an :ref:`assertion<what is an assertion?>` from :ref:`test_assert_keyword`, to test the :ref:`add function<test_addition>` with strings_
 
 .. code-block:: python
+  :caption:
   :lineno-start: 64
   :emphasize-lines: 4-5
 
@@ -297,6 +300,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 I change the expectation to match reality
 
 .. code-block:: python
+  :caption:
   :lineno-start: 67
   :emphasize-lines: 2
 
@@ -521,6 +525,7 @@ I want the :ref:`calculator functions<how to make a calculator>` to send a messa
 I change the :ref:`assertRaises<another way to test if an Exception is raised>` to :ref:`assertEqual method<test_assertEqual>` for the :ref:`add function<test_addition>` in :ref:`test_calculator_:ref:`raises<how to raise an Exception>`type_error_w_none`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 57
   :emphasize-lines: 2,4-5
 
@@ -554,6 +559,7 @@ the terminal_ is my friend, and shows TypeError_
 I add an :ref:`exception handler<how to use try...except...else>` to the `else clause`_ of the :ref:`add function<test_addition>` in ``calculator.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 16
   :emphasize-lines: 8-12
 

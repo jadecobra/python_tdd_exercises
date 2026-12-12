@@ -68,6 +68,7 @@ start the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     cd: no such file or directory: attribute_error
 

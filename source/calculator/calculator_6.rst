@@ -86,6 +86,7 @@ I used the `setUp method`_ in :ref:`list comprehensions` to make sure that I hav
 I add the `setUp method`_ to the ``TestCalculator`` :ref:`object<what is an object?>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 10
   :emphasize-lines: 3-5
 
@@ -172,6 +173,7 @@ Since I know how to use a :ref:`for loop<what is a for loop?>` and :ref:`list co
 I add a new test with a :ref:`for loop<what is a for loop?>` and an :ref:`assertion<what is an assertion?>` to ``test_calculator.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 164
   :emphasize-lines: 13-14, 16-30
 

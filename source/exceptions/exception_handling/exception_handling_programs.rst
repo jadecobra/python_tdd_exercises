@@ -235,6 +235,7 @@ I can use the `assertRaisesRegex method`_ to test what message I get with an :re
 I change :ref:`assertRaises<another way to test if an Exception is raised>` to assertRaisesRegex_ in :ref:`test_catching_exceptions_w_messages` in ``tests/test_exceptions.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 82
   :emphasize-lines: 2-4
 
@@ -266,6 +267,7 @@ The default message of the :ref:`Exception<how to test that an Exception is rais
 I add the expected message in ``src/exceptions/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 5
   :emphasize-lines: 2
 
@@ -385,6 +387,7 @@ Exception         output
 ================= =====================
 
 .. code-block:: python
+  :caption:
   :lineno-start: 82
   :emphasize-lines: 7-13
 
@@ -531,6 +534,7 @@ Exception         output
 ================= =====================
 
 .. code-block:: python
+  :caption:
   :lineno-start: 88
   :emphasize-lines: 9-15
 

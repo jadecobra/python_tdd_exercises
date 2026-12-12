@@ -694,6 +694,7 @@ first input     second input   return
 I add :ref:`logical_conjunction<test_logical_conjunction>` to ``src/truth_table/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 17
   :emphasize-lines: 5-6
 
@@ -1641,6 +1642,7 @@ first input     second input   return
 I add ``project_second`` to ``src/truth_table/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 31
   :emphasize-lines: 5-6
 
@@ -2017,6 +2019,7 @@ first input     second input   return
 I add ``converse_non_implication`` to ``src/truth_table/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 25
   :emphasize-lines: 5-6
 

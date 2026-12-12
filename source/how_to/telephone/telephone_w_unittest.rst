@@ -321,6 +321,7 @@ test_passing_none with unittest
 I add ``self`` to the parentheses of :ref:`test_passing_none`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 12
   :emphasize-lines: 3-4
 
@@ -456,6 +457,7 @@ test_passing_booleans with unittest
 I add ``self`` to the parentheses of :ref:`test_passing_booleans`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 14
   :emphasize-lines: 4-5
 
@@ -623,6 +625,7 @@ test_passing_an_integer with unittest
 I add ``self`` to the parentheses of :ref:`test_passing_an_integer`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 17
   :emphasize-lines: 5-6
 
@@ -772,6 +775,7 @@ test_passing_a_float with unittest
 I add ``self`` to the parentheses of :ref:`test_passing_a_float`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 21
   :emphasize-lines: 7-8
 
@@ -925,6 +929,7 @@ test_passing_a_string with unittest
 I add ``self`` to the parentheses of :ref:`test_passing_a_string`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 27
   :emphasize-lines: 7-8
 
@@ -1076,6 +1081,7 @@ test_passing_a_tuple with unittest
 I add ``self`` to the parentheses of :ref:`test_passing_a_tuple`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 33
   :emphasize-lines: 7-8
 
@@ -1228,6 +1234,7 @@ test_passing_a_list with unittest
 I add ``self`` to the parentheses of :ref:`test_passing_a_list`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 39
   :emphasize-lines: 7-8
 
@@ -1384,6 +1391,7 @@ test_passing_a_set with unittest
 I add ``self`` to the parentheses of :ref:`test_passing_a_set`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 45
   :emphasize-lines: 7-8
 
@@ -1536,6 +1544,7 @@ test_passing_a_dictionary with unittest
 I add ``self`` to the parentheses of :ref:`test_passing_a_dictionary`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 51
   :emphasize-lines: 5-6
 
@@ -1706,6 +1715,7 @@ test_passing_an_object with unittest
 I add ``self`` to the parentheses of :ref:`test_passing_an_object`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 62
   :emphasize-lines: 3-4
 

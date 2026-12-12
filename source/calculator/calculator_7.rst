@@ -82,6 +82,7 @@ test_calculator_w_dictionary_items
 I add a new test
 
 .. code-block:: python
+  :caption:
   :lineno-start: 58
   :emphasize-lines: 52-56, 58-64
 
@@ -170,6 +171,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 I change the expectation to the right calculation
 
 .. code-block:: python
+  :caption:
   :lineno-start: 115
   :emphasize-lines: 6
 
@@ -381,6 +383,7 @@ test calculator with ** expression
 I use ``**`` like I did for the :ref:`keyword arguments<test_keyword_arguments>` in :ref:`test_unknown_number_of_arguments`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 136
   :emphasize-lines: 8-11
 
@@ -885,6 +888,7 @@ test calculator with dictionary values
 I can use the :ref:`values method of dictionaries<test_values_of_a_dictionary>` to make a :ref:`list<what is a list?>` to test the :ref:`calculator<how to make a calculator>` in :ref:`test_calculator_w_list_items`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 58
   :emphasize-lines: 2-9
 
@@ -924,6 +928,7 @@ the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 I add a new :ref:`variable<what is a variable?>` and make a :ref:`list<what is a list?>` from the :ref:`values<test_values_of_a_dictionary>` of the :ref:`dictionary<what is a dictionary?>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 58
   :emphasize-lines: 10
 
@@ -1179,6 +1184,7 @@ I can use a :ref:`dictionary<what is a dictionary?>` with a :ref:`for loop<what 
 I change the expectation to the error message
 
 .. code-block:: python
+  :caption:
   :lineno-start: 252
   :emphasize-lines: 5
 

@@ -342,6 +342,7 @@ add exception handler to test_when_year_of_birth_is_the_future
   the terminal_ is my friend, and shows :ref:`Exception<how to test that an Exception is raised>`
 
   .. code-block:: python
+    :caption: terminal
 
     E           Exception
 
@@ -553,6 +554,7 @@ add exception handler to test_when_year_of_birth_is_not_an_integer
   the terminal_ is my friend, and shows :ref:`Exception<how to test that an Exception is raised>`
 
   .. code-block:: python
+    :caption: terminal
 
     E           Exception
 
@@ -863,6 +865,7 @@ From the :PEP:`Zen of Python <20>`: ``Explicit is better than implicit``. I want
   the terminal_ is my friend, and shows :ref:`Exception<how to test that an Exception is raised>`
 
   .. code-block:: python
+    :caption: terminal
 
     E           Exception
 
@@ -1169,6 +1172,7 @@ raise ValueError when age is greater than 120 or less than 0
   the terminal_ is my friend, and shows :ref:`Exception<how to test that an Exception is raised>`
 
   .. code-block:: python
+    :caption: terminal
 
     E           Exception
 

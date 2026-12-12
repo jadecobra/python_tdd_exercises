@@ -634,6 +634,7 @@ input           output
 ==============  =============
 
 .. code-block:: python
+  :caption:
   :lineno-start: 20
   :emphasize-lines: 9-12
 

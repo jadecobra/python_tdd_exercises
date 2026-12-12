@@ -80,6 +80,7 @@ start the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     cd: no such file or directory: type_error
 
@@ -2500,6 +2501,7 @@ test TypeError with required and unexpected arguments
 I add ``fourth`` with a value to the :ref:`call<how to call a function with input>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 46
   :emphasize-lines: 6
 

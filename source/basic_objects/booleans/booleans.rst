@@ -1002,6 +1002,7 @@ I can test if Python_ groups an :ref:`object<what is an object?>` as :ref:`False
 I change the :ref:`assertIsNot<test_assertIsNot>` to :ref:`assertIs<test_assertIs>` to make the statement :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 33
   :emphasize-lines: 3-4
 
@@ -1099,6 +1100,7 @@ it raises :ref:`AssertionError<what causes AssertionError?>` if the :ref:`object
 I change :ref:`True<test_what_is_true>` to :ref:`False<test_what_is_false>` in the parentheses
 
 .. code-block:: python
+  :caption:
   :lineno-start: 35
   :emphasize-lines: 3-4
 
@@ -1223,6 +1225,7 @@ test_what_is_true
 I add :ref:`test_what_is_true` with :ref:`assertNotIsInstance<test_assertNotIsInstance>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 17
   :emphasize-lines: 4-5
 
@@ -1256,6 +1259,7 @@ this was also in :ref:`test_is_none_a_boolean`, without the tuple_ of :ref:`obje
 I change :ref:`assertNotIsInstance<test_assertNotIsInstance>` to the :ref:`assertIsInstance method<test_assertIs_instance>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 18
   :emphasize-lines: 4-5
 
@@ -1476,6 +1480,7 @@ I can test if Python_ groups an :ref:`object<what is an object?>` as :ref:`True<
 I change :ref:`assertIsNot<test_assertIsNot>` to :ref:`assertIs<test_assertIs>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 31
   :emphasize-lines: 3-4
 
@@ -1581,6 +1586,7 @@ it raises :ref:`AssertionError<what causes AssertionError?>` if the :ref:`object
 I change :ref:`False<test_what_is_false>` to :ref:`True<test_what_is_true>` in the parentheses
 
 .. code-block:: python
+  :caption:
   :lineno-start: 33
   :emphasize-lines: 3-4
 
@@ -1726,6 +1732,7 @@ Is :ref:`None<what is None?>` grouped as :ref:`False<test_what_is_false>` or :re
 I change :ref:`assertEqual<test_assertEqual>` to :ref:`assertNotEqual<test_assertNotEqual>` for ``None, False``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 34
   :emphasize-lines: 2-3
 
@@ -2035,6 +2042,7 @@ Is an integer_ grouped as :ref:`False<test_what_is_false>` or :ref:`True<test_wh
 I change :ref:`assertEqual<test_assertEqual>` to :ref:`assertNotEqual<test_assertNotEqual>` for ``-1, False``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 42
   :emphasize-lines: 2-3
 
@@ -2995,6 +3003,7 @@ Is a float_ grouped as :ref:`False<test_what_is_false>` or :ref:`True<test_what_
 I change :ref:`assertEqual<test_assertEqual>` to :ref:`assertNotEqual<test_assertNotEqual>` for ``a_negative_float, False``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 66
   :emphasize-lines: 3-4
 
@@ -3880,6 +3889,7 @@ Is a string_ grouped as :ref:`False<test_what_is_false>` or :ref:`True<test_what
 I change :ref:`assertEqual<test_assertEqual>` to :ref:`assertNotEqual<test_assertNotEqual>` for ``str(), False``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 88
   :emphasize-lines: 4-5
 
@@ -4491,6 +4501,7 @@ Is a tuple_ grouped as :ref:`False<test_what_is_false>` or :ref:`True<test_what_
 I change :ref:`assertEqual<test_assertEqual>` to :ref:`assertNotEqual<test_assertNotEqual>` for ``tuple(), False``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 104
   :emphasize-lines: 4-5
 
@@ -5071,6 +5082,7 @@ Is a :ref:`list<what is a list?>` grouped as :ref:`False<test_what_is_false>` or
 I change :ref:`assertEqual<test_assertEqual>` to :ref:`assertNotEqual<test_assertNotEqual>` for ``list(), False``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 120
   :emphasize-lines: 4-5
 
@@ -5653,6 +5665,7 @@ Is a set_ grouped as :ref:`False<test_what_is_false>` or :ref:`True<test_what_is
 I change :ref:`assertEqual<test_assertEqual>` to :ref:`assertNotEqual<test_assertNotEqual>` for ``set(), False``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 136
   :emphasize-lines: 4-5
 
@@ -6234,6 +6247,7 @@ Is a :ref:`dictionary<what is a dictionary?>` grouped as :ref:`False<test_what_i
 I change :ref:`assertEqual<test_assertEqual>` to :ref:`assertNotEqual<test_assertNotEqual>` for ``dict(), False``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 152
   :emphasize-lines: 4-5
 

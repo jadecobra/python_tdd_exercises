@@ -146,6 +146,7 @@ first input     second input   return
 ==============  ============== ==============
 
 .. code-block:: python
+  :caption:
   :lineno-start: 67
   :emphasize-lines: 3-5
 
@@ -1272,6 +1273,7 @@ first input     second input   return
 I add :ref:`material_non_implication<test_material_non_implication>` to ``src/truth_table/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 74
   :emphasize-lines: 8-9
 
@@ -2020,6 +2022,7 @@ first input     second input   return
 I add a :ref:`function<what is a function?>` for :ref:`project_first<test_project_first>` to ``src/truth_table/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 80
   :emphasize-lines: 9-10
 
@@ -2517,6 +2520,7 @@ first input     second input   return
 I add a :ref:`function definition<how to make a function that takes input>` for :ref:`converse_implication<test_converse_implication>` to ``src/truth_table/__init__.py``
 
 .. code-block:: python
+  :caption:
   :lineno-start: 88
   :emphasize-lines: 5-6
 

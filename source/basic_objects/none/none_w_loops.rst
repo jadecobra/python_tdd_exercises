@@ -101,6 +101,7 @@ start the project
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     cd: no such file or directory: none
 
@@ -411,6 +412,7 @@ test_what_is_none
 I change :ref:`assertIsNot<test_assertIsNot>` to :ref:`assertIs<test_assertIs>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 6
   :emphasize-lines: 2-3
 
@@ -442,6 +444,7 @@ I can also use another :ref:`assert method<test_dir_unittest_testcase>` from the
 I add an :ref:`assertion<what is an assertion?>` with the `assertIsNotNone method`_
 
 .. code-block:: python
+  :caption:
   :lineno-start: 6
   :emphasize-lines: 4
 
@@ -482,6 +485,7 @@ I can use the `assertIsNone method`_ from the :ref:`unittest.TestCase class<test
 I change :ref:`assertIsNotNone<another way to test if something is NOT None>` to the `assertIsNone method`_
 
 .. code-block:: python
+  :caption:
   :lineno-start: 6
   :emphasize-lines: 4-5
 
@@ -617,6 +621,7 @@ Is :ref:`None<what is None?>` a :ref:`boolean<what are booleans?>`?
 I change :ref:`assertIsNone<another way to test if something is None>` to the :ref:`assertIsNotNone method<another way to test if something is NOT None>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 10
   :emphasize-lines: 2-3
 
@@ -963,6 +968,7 @@ Is :ref:`None<what is None?>` an integer_?
 I make the statement :ref:`True<test_what_is_true>` with :ref:`assertIsNotNone<another way to test if something is NOT None>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 17
   :emphasize-lines: 2-3
 
@@ -1358,6 +1364,7 @@ Is :ref:`None<what is None?>` a float_?
 * I add a test to see if :ref:`None<what is None?>` is a float_ (binary floating point decimal number)
 
 .. code-block:: python
+  :caption:
   :lineno-start: 24
   :emphasize-lines: 3-4
 
@@ -1387,6 +1394,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 I make the statement :ref:`True<test_what_is_true>` with :ref:`assertIsNotNone<another way to test if something is NOT None>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 26
   :emphasize-lines: 2-3
 
@@ -1815,6 +1823,7 @@ Is :ref:`None<what is None?>` a string_?
 I make the statement :ref:`True<test_what_is_true>` with :ref:`assertIsNotNone<another way to test if something is NOT None>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 35
   :emphasize-lines: 2-3
 
@@ -2118,6 +2127,7 @@ Is :ref:`None<what is None?>` a tuple_?
 I make the statement :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 42
   :emphasize-lines: 2-3
   :emphasize-text: Not
@@ -2429,6 +2439,7 @@ Is :ref:`None<what is None?>` a :ref:`list<what is a list?>`?
 I change the :ref:`assertion<what is an assertion?>` to make the statement :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 49
   :emphasize-lines: 2-3
   :emphasize-text: Not
@@ -2735,6 +2746,7 @@ Is :ref:`None<what is None?>` a set_?
 I make the statement :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 56
   :emphasize-lines: 2-3
   :emphasize-text: Not
@@ -2987,6 +2999,7 @@ Is :ref:`None<what is None?>` a :ref:`dictionary<what is a dictionary?>`?
 I make the statement :ref:`True<test_what_is_true>`
 
 .. code-block:: python
+  :caption:
   :lineno-start: 62
   :emphasize-lines: 2-3
   :emphasize-text: Not
