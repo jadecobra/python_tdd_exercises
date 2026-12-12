@@ -24,4 +24,12 @@ docs = [
 dev = [
     "sphinx-autobuild>=2025.8.25",
     "watchdog>=6.0.0",
+    "pytest>=9.2.0",
+    "pytest-watcher>=0.6.3",
+    "sniffer>=0.4.1",
+    "sphinx>=9.2.0",
+    "sphinx-notfound-page>=1.1.0",
+    "sphinx-sitemap>=2.9.1",
+    "sphinxawesome-theme>=6.0.6",
+    "watchdog==6.0.0",
 ]

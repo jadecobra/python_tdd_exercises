@@ -16,4 +16,3 @@ These chapters cover :ref:`TypeError<what causes TypeError?>`
 
   TypeError
   TypeError_w_objects
-  TypeError_w_assertRaises

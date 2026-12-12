@@ -1,6 +1,6 @@
 .. meta::
-  :description: Master Python functions that take input step-by-step using Test-Driven Development (TDD) in the functions project. Learn def with parameters, the identity/passthrough function, positional vs keyword arguments (order independence via names, swap examples like last_input=0 first_input=1), optional/default values, *args and **kwargs plus unpacking (*a_tuple, **a_dict), moving helpers out of tests for cross-calls, and bare assert == / is. See real errors: "NameError: name 'identity' is not defined", "TypeError: ... takes 0 positional arguments but 1 was given", "got an unexpected keyword argument", "SyntaxError: positional argument follows keyword argument", "SyntaxError: duplicate argument", AssertionError on wrong returns or order. Practice constant functions "assert constant() == 'the same thing'", unknown_number_of_arguments(*a_tuple, **a_dictionary) == (tuple, dict), uv run pytest-watcher, red green refactor. Builds directly on the prior functions chapter. Part of Jacob Itegboje's Pumping Python TDD series for beginners.
-  :keywords: Jacob Itegboje, Pumping Python, Python functions that take input, TDD functions with parameters, positional vs keyword arguments, keyword arguments order independence, identity function return the_input, *args **kwargs unpacking, optional default arguments, bare assert in tests, "NameError: name 'identity' is not defined", "TypeError: takes 0 positional arguments but 1 was given", "got an unexpected keyword argument", "SyntaxError: positional argument follows keyword argument", constant function "the same thing", swap last_input first_input, functions red green refactor, uv run pytest-watcher functions, test_identity_function, test_positional_arguments, test_keyword_arguments, test_args_and_kwargs, test_optional_arguments, test_unknown_number_of_arguments, argument unpacking python
+  :description: Master Python functions that take input step-by-step using Test-Driven Development (TDD) in the functions project. Learn def with parameters, the identity/passthrough function, positional vs keyword arguments (order independence via names, swap examples like last_input=0, first_input=1), optional/default values, *args and **kwargs plus unpacking (*a_tuple, **a_dictionary), extracting assert_equal and assert_is_none helpers, moving positional_arguments and keyword_arguments out of tests for cross-calls, and bare assert == / is. See real errors: "NameError: name 'identity' is not defined", "TypeError: test_identity_function.<locals>.identity() takes 0 positional arguments but 1 was given", "got an unexpected keyword argument", "SyntaxError: positional argument follows keyword argument", "SyntaxError: duplicate argument 'last_input'", "SyntaxError: arguments cannot follow var-keyword argument", AssertionError on wrong returns or order. Practice constant functions, unknown_number_of_arguments(*a_tuple, **a_dictionary) returning (a_tuple, a_dictionary), uv run pytest-watcher . --now, red green refactor. Builds directly on the prior functions chapter. Part of Jacob Itegboje's Pumping Python TDD series for beginners.
+  :keywords: Jacob Itegboje, Pumping Python, Python functions that take input, TDD functions with parameters, positional vs keyword arguments, keyword arguments order independence, identity function return the_input, *args **kwargs unpacking, optional default arguments, extract assert_equal assert_is_none, bare assert in tests, "NameError: name 'identity' is not defined", "TypeError: takes 0 positional arguments but 1 was given", "got an unexpected keyword argument", "SyntaxError: positional argument follows keyword argument", "SyntaxError: duplicate argument", "SyntaxError: arguments cannot follow var-keyword argument", constant function "the same thing", swap last_input first_input, functions red green refactor, uv run pytest-watcher functions, test_identity_function, test_why_use_a_function, test_positional_arguments, test_keyword_arguments, test_args_and_kwargs, test_optional_arguments, test_unknown_number_of_arguments, argument unpacking python
 
 .. include:: ../links.rst
 
@@ -68,51 +68,51 @@ preview
 I have these tests by the end of the chapter
 
 .. literalinclude:: ../code/functions/tests/test_functions_w_input.py
+  :caption: functions/tests/test_functions.py
   :language: python
   :linenos:
-  :caption: functions/tests/test_functions.py
   :lines: 1-20
 
 .. literalinclude:: ../code/functions/tests/test_functions_w_input.py
+  :caption: functions/tests/test_functions.py
   :language: python
   :lineno-start: 23
-  :caption: functions/tests/test_functions.py
   :lines: 23-42
 
 .. literalinclude:: ../code/functions/tests/test_functions_w_input.py
+  :caption: functions/tests/test_functions.py
   :language: python
   :lineno-start: 45
-  :caption: functions/tests/test_functions.py
   :lines: 45-66
 
 .. literalinclude:: ../code/functions/tests/test_functions_w_input.py
+  :caption: functions/tests/test_functions.py
   :language: python
   :lineno-start: 69
-  :caption: functions/tests/test_functions.py
   :lines: 69-103
 
 .. literalinclude:: ../code/functions/tests/test_functions_w_input.py
+  :caption: functions/tests/test_functions.py
   :language: python
   :lineno-start: 106
-  :caption: functions/tests/test_functions.py
   :lines: 106-151
 
 .. literalinclude:: ../code/functions/tests/test_functions_w_input.py
+  :caption: functions/tests/test_functions.py
   :language: python
   :lineno-start: 154
-  :caption: functions/tests/test_functions.py
   :lines: 154-165
 
 .. literalinclude:: ../code/functions/tests/test_functions_w_input.py
+  :caption: functions/tests/test_functions.py
   :language: python
   :lineno-start: 168
-  :caption: functions/tests/test_functions.py
   :lines: 168-205
 
 .. literalinclude:: ../code/functions/tests/test_functions_w_input.py
+  :caption: functions/tests/test_functions.py
   :language: python
   :lineno-start: 208
-  :caption: functions/tests/test_functions.py
   :lines: 208-
 
 *********************************************************************************
@@ -378,8 +378,6 @@ Does it pass when another value is given or does it always return :ref:`None<wha
     I get :ref:`AssertionError<what causes AssertionError?>` since :ref:`None is only equal to None<what is None?>`.
 
   - :ref:`object<what is an object?>` is the mother of everything in Python_ - :ref:`everything in Python is an object (they inherit from it)<what is an object?>`.
-
-
 
 * I make the ``identity`` :ref:`function<what is a function?>` return what it gets
 
@@ -1655,7 +1653,7 @@ the test passes.
 
   .. code-block:: python
     :caption: functions/tests/test_functions.py
-    :lineno-start: 65
+    :lineno-start: 61
     :emphasize-lines: 9-13
 
     def test_positional_arguments():
@@ -2115,7 +2113,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
 * I add a :ref:`function<what is a function?>` named ``assert_equal`` that takes two inputs and :ref:`asserts<what is an assertion?>` that they are equal
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -2127,7 +2125,8 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
 
 * I use the new :ref:`function<what is a function?>` for the first :ref:`assertion<what is an assertion?>` in :ref:`test_positional_arguments`
 
-  .. code-block::
+  .. code-block:: python
+    :caption: functions/tests/test_functions.py
     :lineno-start: 65
     :emphasize-lines: 7-14
 
@@ -2215,7 +2214,8 @@ the test passes.
 
 * I use the :ref:`assert_equal function<extract assert_equal function>` for the second :ref:`assertion<what is an assertion?>` in :ref:`test_positional_arguments`
 
-  .. code-block::
+  .. code-block:: python
+    :caption: functions/tests/test_functions.py
     :lineno-start: 80
     :emphasize-lines: 1-8
 
@@ -2451,11 +2451,12 @@ the test passes.
         )
 
 
-    # Exceptions
+    # Exceptions seen
 
 * I use the :ref:`assert_equal function<extract assert_equal function>` for the :ref:`assertions<what is an assertion?>` in :ref:`test_why_use_a_function`
 
-  .. code-block::
+  .. code-block:: python
+    :caption: functions/tests/test_functions.py
     :lineno-start: 49
     :emphasize-lines: 5-25
 
@@ -2795,7 +2796,7 @@ I can use a :ref:`function<what is a function?>` to :ref:`assert<what is an asse
 * I add a :ref:`function<what is a function?>` named ``assert_is_none`` that takes one input and :ref:`asserts<what is an assertion?>` if the input is :ref:`None<what is None?>`
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :linenos:
     :emphasize-lines: 5-6
 

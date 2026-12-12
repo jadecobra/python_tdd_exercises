@@ -3,4 +3,6 @@ sphinx
 sphinx-sitemap
 sphinx-notfound-page
 sphinxawesome-theme
-watchdog
+watchdog==6.0.0
+pytest
+pytest-watcher
