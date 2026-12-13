@@ -3414,7 +3414,7 @@ A `keyword argument`_ is a key-value pair that is used to pass input in a :ref:`
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError:
         test_keyword_arguments.<locals>.keyword_arguments()

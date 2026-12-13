@@ -1,8 +1,9 @@
 """Mechanical checks for a chapter RST before it is saved.
 
 Fails when a literalinclude path is missing, when :emphasize-lines: points
-outside the shown block, or when an option line before the body is missing
-its leading colon. Prints each :lineno-start: and does not judge jumps.
+outside the shown block, when an option line before the body is missing
+its leading colon, or when a directive option is not indented under its
+directive. Prints each :lineno-start: and does not judge jumps.
 """
 
 from __future__ import annotations
@@ -131,6 +132,18 @@ def check_rst(path: Path) -> tuple[list[str], list[str]]:
         argument = stripped.split("::", 1)[1].strip()
         if kind == "code-block" and not argument:
             errors.append(f"{path}:{i + 1}: code-block directive missing language argument")
+        k = i + 1
+        while k < len(lines) and lines[k].strip() != "":
+            opt_line = lines[k]
+            opt_stripped = opt_line.lstrip(" ")
+            if _indent(opt_line) <= base and re.match(r":[a-zA-Z0-9_-]+:", opt_stripped):
+                errors.append(
+                    f"{path}:{k + 1}: option line must be indented under {kind} directive "
+                    f"({opt_stripped})"
+                )
+            elif _indent(opt_line) <= base:
+                break
+            k += 1
         body, nxt, bad_options = _directive_body(lines, i + 1, base)
         for bad in bad_options:
             errors.append(

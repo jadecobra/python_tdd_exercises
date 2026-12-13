@@ -409,7 +409,7 @@ I want to see what comes with the `unittest module`_.
   the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     NameError: name 'unittest' is not defined.
                Did you forget to import 'unittest'?

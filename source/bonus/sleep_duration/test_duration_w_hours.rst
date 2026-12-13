@@ -92,7 +92,7 @@ requirements
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: TestCase.assertEqual() missing 2 required positional arguments: 'first' and 'second'
 
@@ -129,7 +129,7 @@ requirements
   the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     NameError: name 'src' is not defined
 
@@ -172,7 +172,7 @@ requirements
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.sleep_duration' has no attribute 'duration'
 
@@ -193,7 +193,7 @@ requirements
   the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     NameError: name 'duration' is not defined
 
@@ -215,7 +215,7 @@ requirements
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: 'NoneType' object is not callable
 
@@ -240,7 +240,7 @@ requirements
   then get :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: duration() got an unexpected keyword argument 'wake_time'
 
@@ -266,7 +266,7 @@ requirements
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: duration() got an unexpected keyword argument 'sleep_time'
 
@@ -442,7 +442,7 @@ requirements
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: unsupported operand type(s) for -: 'str' and 'str'
 

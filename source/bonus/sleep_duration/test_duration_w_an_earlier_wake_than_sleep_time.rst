@@ -124,7 +124,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
   the terminal_ is my friend, and shows a random ValueError_ for ``test_duration_w_hours_and_minutes`` when ``wake_time`` is earlier than ``sleep_time``
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     ValueError: wake_time: "07:33" is earlier than sleep_time: "08:12"
     ValueError: wake_time: "07:46" is earlier than sleep_time: "14:47"

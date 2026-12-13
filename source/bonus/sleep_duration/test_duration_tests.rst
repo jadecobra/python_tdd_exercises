@@ -27,7 +27,7 @@ I want to write a program_ that makes the tests in ``test_sleep_duration.py`` pa
 * then delete all the text in ``sleep_duration.py`` the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.sleep_duration' has no attribute 'get_datetime'
 
@@ -51,7 +51,7 @@ I want to write a program_ that makes the tests in ``test_sleep_duration.py`` pa
   the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     NameError: name 'get_datetime' is not defined
 
@@ -72,7 +72,7 @@ I want to write a program_ that makes the tests in ``test_sleep_duration.py`` pa
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: 'NoneType' object is not callable
 
@@ -95,7 +95,7 @@ I want to write a program_ that makes the tests in ``test_sleep_duration.py`` pa
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: get_datetime() takes 0 positional arguments
                but 1 was given
@@ -135,7 +135,7 @@ I want to write a program_ that makes the tests in ``test_sleep_duration.py`` pa
   the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     NameError: name 'datetime' is not defined. Did you forget to import 'datetime'
 
@@ -189,7 +189,7 @@ I want to write a program_ that makes the tests in ``test_sleep_duration.py`` pa
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.sleep_duration' has no attribute 'duration'
 
@@ -202,7 +202,7 @@ I want to write a program_ that makes the tests in ``test_sleep_duration.py`` pa
   the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     NameError: name 'duration' is not defined
 
@@ -217,7 +217,7 @@ I want to write a program_ that makes the tests in ``test_sleep_duration.py`` pa
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: 'NoneType' object is not callable
 
@@ -231,7 +231,7 @@ I want to write a program_ that makes the tests in ``test_sleep_duration.py`` pa
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: duration() got an unexpected keyword argument 'sleep_time'
 
@@ -244,7 +244,7 @@ I want to write a program_ that makes the tests in ``test_sleep_duration.py`` pa
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: duration() got an unexpected keyword argument 'wake_time'
 
@@ -293,7 +293,7 @@ I want to write a program_ that makes the tests in ``test_sleep_duration.py`` pa
   this tells me that the :ref:`assertion<what is an assertion?>` expects a message with the ValueError_, or I get ValueError_ that looks like this
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     ValueError: ('0887/08/27 17:21', '5668/08/15 20:16')
     ValueError: ('2880/08/20 10:10', '9134/08/22 20:28')
@@ -314,14 +314,14 @@ I want to write a program_ that makes the tests in ``test_sleep_duration.py`` pa
   the terminal_ is my friend, and shows SyntaxError_
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     SyntaxError: invalid syntax. Perhaps you forgot a comma?
 
   or this message
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     SyntaxError: leading zeros in decimal integer literals are not first_inputermitted; use an 0o prefix for octal integers
 
@@ -359,7 +359,7 @@ I want to write a program_ that makes the tests in ``test_sleep_duration.py`` pa
   or ValueError_
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     ValueError: wake_time: "7413/05/24 15:04" is earlier than sleep_time: "8720/08/18 01:02"
 
@@ -392,7 +392,7 @@ I want to write a program_ that makes the tests in ``test_sleep_duration.py`` pa
   the terminal_ is my friend, and shows ValueError_
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     ValueError: wake_time: "9251/06/04 01:20" is earlier than sleep_time: "1034/03/24 22:35"
     ValueError: wake_time: "2669/08/09 17:30" is earlier than sleep_time: "2520/01/27 06:40"
@@ -453,7 +453,7 @@ I want to write a program_ that makes the tests in ``test_sleep_duration.py`` pa
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: unsupported operand type(s) for -: 'str' and 'str'
 

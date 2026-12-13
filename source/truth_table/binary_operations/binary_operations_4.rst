@@ -605,7 +605,7 @@ first input     second input   return
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.truth_table'
                     has no attribute 'logical_nor'.
@@ -1251,7 +1251,7 @@ first input     second input   return
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.truth_table'
                     has no attribute 'logical_equality'.
@@ -2164,7 +2164,7 @@ first input     second input   return
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.truth_table'
                     has no attribute 'material_implication'.

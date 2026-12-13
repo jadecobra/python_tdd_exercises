@@ -181,7 +181,7 @@ I want to see what comes with the `datetime module`_.
   the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     NameError: name 'datetime' is not defined.
                Did you forget to import 'datetime'?
@@ -1648,7 +1648,7 @@ the test passes.
   - The ``short test summary info`` shows me what test the error happened in
 
     .. code-block:: python
-    :caption: terminal
+      :caption: terminal
 
       FAILED ...test_when_person_is_older_than_120 - AssertionError
 

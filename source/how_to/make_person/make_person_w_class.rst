@@ -9,7 +9,7 @@
 .. _staticmethod decorator: https://docs.python.org/3/library/functions.html#staticmethod
 
 #################################################################################
-how to make a person with an object
+how to make a person with class
 #################################################################################
 
 ----
@@ -46,63 +46,63 @@ preview
 I have these tests by the end of the chapter
 
 .. literalinclude:: ../../code/person/tests/test_person_w_class.py
+  :caption: person/tests/test_person.py
   :language: python
   :linenos:
-  :caption: person/tests/test_person.py
   :lines: 1-5
 
 .. literalinclude:: ../../code/person/tests/test_person_w_class.py
+  :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 8
-  :caption: person/tests/test_person.py
   :lines: 8-24
 
 .. literalinclude:: ../../code/person/tests/test_person_w_class.py
+  :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 27
-  :caption: person/tests/test_person.py
   :lines: 27-42
 
 .. literalinclude:: ../../code/person/tests/test_person_w_class.py
+  :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 45
-  :caption: person/tests/test_person.py
   :lines: 45-60
 
 .. literalinclude:: ../../code/person/tests/test_person_w_class.py
+  :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 63
-  :caption: person/tests/test_person.py
   :lines: 63-87
 
 .. literalinclude:: ../../code/person/tests/test_person_w_class.py
+  :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 90
-  :caption: person/tests/test_person.py
   :lines: 90-114
 
 .. literalinclude:: ../../code/person/tests/test_person_w_class.py
+  :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 117
-  :caption: person/tests/test_person.py
   :lines: 117-141
 
 .. literalinclude:: ../../code/person/tests/test_person_w_class.py
+  :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 144
-  :caption: person/tests/test_person.py
   :lines: 144-168
 
 .. literalinclude:: ../../code/person/tests/test_person_w_class.py
+  :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 171
-  :caption: person/tests/test_person.py
   :lines: 171-186
 
 .. literalinclude:: ../../code/person/tests/test_person_w_class.py
+  :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 188
-  :caption: person/tests/test_person.py
   :lines: 188-
 
 -----
@@ -136,15 +136,6 @@ open the project
     :emphasize-lines: 1
 
     uv run pytest-watcher . --now
-
-  the terminal_ shows
-
-  .. code-block:: python
-    :caption: terminal
-
-    tests/test_person.py ....                           [100%]
-
-    =================== 4 passed in A.BCs ====================
 
 ----
 
@@ -223,7 +214,7 @@ because there is no definition for ``Person`` in ``tests/test_person.py``.
 * I add an :ref:`object definition<how to make an object>` for ``Person``
 
   .. code-block:: python
-    :caption:
+    :caption: person/tests/test_person.py
     :linenos:
     :emphasize-lines: 4, 6
 

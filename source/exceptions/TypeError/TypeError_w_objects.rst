@@ -241,7 +241,7 @@ because ``AnObject`` is not defined in ``src/type_error/__init__.py``.
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: 'AnObject' object
                     has no attribute 'method_01'.
@@ -307,7 +307,7 @@ because ``AnObject`` is not defined in ``src/type_error/__init__.py``.
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: 'AnObject' object
                     has no attribute 'method_02'.
@@ -412,7 +412,7 @@ because ``AnObject`` is not defined in ``src/type_error/__init__.py``.
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: type object 'AnObject'
                     has no attribute 'method_03'.
@@ -497,7 +497,7 @@ because ``AnObject`` is not defined in ``src/type_error/__init__.py``.
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: type object 'AnObject'
                     has no attribute 'method_04'.
@@ -561,7 +561,7 @@ because ``AnObject`` is not defined in ``src/type_error/__init__.py``.
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: 'AnObject' object
                     has no attribute 'method_05'.
@@ -642,7 +642,7 @@ because ``AnObject`` is not defined in ``src/type_error/__init__.py``.
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: 'AnObject' object
                     has no attribute 'method_06'.
@@ -703,7 +703,7 @@ because ``AnObject`` is not defined in ``src/type_error/__init__.py``.
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: type object 'AnObject'
                     has no attribute 'method_07'.
@@ -795,7 +795,7 @@ because ``AnObject`` is not defined in ``src/type_error/__init__.py``.
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: type object 'AnObject'
                     has no attribute 'method_08'.
@@ -893,7 +893,7 @@ because ``AnObject`` is not defined in ``src/type_error/__init__.py``.
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: 'AnObject' object
                     has no attribute 'method_09'.
@@ -1072,7 +1072,7 @@ Is every :ref:`object callable<how to make a function>`?
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.type_error' has no attribute 'none'
 
@@ -1098,7 +1098,7 @@ Is every :ref:`object callable<how to make a function>`?
   the terminal_ is my friend, and shows TypeError_
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: 'NoneType' object is not callable
 
@@ -1156,7 +1156,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.type_error'
                     has no attribute 'false'
@@ -1181,7 +1181,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
   the terminal_ is my friend, and shows TypeError_
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: 'bool' object is not callable
 
@@ -1231,7 +1231,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.type_error'
                     has no attribute 'true'
@@ -1256,7 +1256,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
   the terminal_ is my friend, and shows TypeError_
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: 'bool' object is not callable
 
@@ -1297,7 +1297,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.type_error'
                     has no attribute 'an_integer'
@@ -1369,7 +1369,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.type_error'
                     has no attribute 'a_float'
@@ -1392,7 +1392,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
   the terminal_ is my friend, and shows TypeError_
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: 'float' object is not callable
 
@@ -1441,7 +1441,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.type_error'
                     has no attribute 'a_string'
@@ -1464,7 +1464,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
   the terminal_ is my friend, and shows TypeError_
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: 'str' object is not callable
 
@@ -1513,7 +1513,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.type_error'
                     has no attribute 'a_tuple'
@@ -1536,7 +1536,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
   the terminal_ is my friend, and shows TypeError_
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: 'tuple' object is not callable
 
@@ -1585,7 +1585,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.type_error'
                     has no attribute 'a_list'
@@ -1608,7 +1608,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
   the terminal_ is my friend, and shows TypeError_
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: 'list' object is not callable
 
@@ -1658,7 +1658,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.type_error'
                     has no attribute 'a_set'
@@ -1681,7 +1681,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
   the terminal_ is my friend, and shows TypeError_
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: 'set' object is not callable
 
@@ -1734,7 +1734,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.type_error'
                     has no attribute 'a_dictionary'
@@ -1757,7 +1757,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
   the terminal_ is my friend, and shows TypeError_
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: 'dict' object is not callable
 

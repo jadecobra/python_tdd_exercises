@@ -63,7 +63,7 @@ I want to test the ``duration`` :ref:`function<what is a function?>` with timest
   the terminal_ is my friend, and shows ValueError_
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     ValueError: invalid literal for int() with base 10: '1999/12/31 03'
     ValueError: invalid literal for int() with base 10: '1999/12/31 07'
@@ -98,7 +98,7 @@ I want to test the ``duration`` :ref:`function<what is a function?>` with timest
   the terminal_ is my friend, and shows ValueError_ with the same message from ``test_duration_w_date_and_time``
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     ValueError: invalid literal for int() with base 10: '1999/12/31 21'
 
@@ -145,7 +145,7 @@ I want to test the ``duration`` :ref:`function<what is a function?>` with timest
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.sleep_duration' has no attribute 'duration_a'...
 
@@ -166,7 +166,7 @@ I want to test the ``duration`` :ref:`function<what is a function?>` with timest
   the terminal_ is my friend, and shows ValueError_
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     ValueError: invalid literal for int() with base 10: '1999/12/31 22'
 
@@ -391,7 +391,7 @@ there are more details in `strftime() and strptime() behavior <https://docs.pyth
   the terminal_ is my friend, and shows ValueError_
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     ValueError: time data '2006/11/21 16:30' does not match format '%y/%m/%d %H:%M'
 
@@ -478,7 +478,7 @@ there are more details in `strftime() and strptime() behavior <https://docs.pyth
   the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     NameError: name 'datetime' is not defined. Did you forget to import 'datetime'
 
@@ -768,14 +768,14 @@ and the test is still green.
 * which means I can remove ``read_timestamp`` because no one calls it anymore. the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.sleep_duration' has no attribute 'duration'...
 
 * I change the name of ``duration_a`` to ``duration`` in ``sleep_duration.py`` and ``test_sleep_duration.py`` which leaves me with ValueError_
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     ValueError: time data '04:51' does not match format '%Y/%m/%d %H:%M'
     ValueError: time data '13:35' does not match format '%Y/%m/%d %H:%M'
@@ -810,7 +810,7 @@ and the test is still green.
   the terminal_ is my friend, and shows a random ValueError_
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     ValueError: day is out of range for month
 

@@ -1096,7 +1096,7 @@ the test passes.
   - the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
     .. code-block:: shell
-  :caption: terminal
+      :caption: terminal
 
       AssertionError: -1 is an instance of <class 'int'>
 
@@ -1902,7 +1902,7 @@ the test passes.
   - the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
     .. code-block:: shell
-  :caption: terminal
+      :caption: terminal
 
       AssertionError: '' is an instance of <class 'str'>
 
@@ -3083,7 +3083,7 @@ the test passes.
   - the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
     .. code-block:: shell
-  :caption: terminal
+      :caption: terminal
 
       AssertionError: {} is an instance of <class 'dict'>
 

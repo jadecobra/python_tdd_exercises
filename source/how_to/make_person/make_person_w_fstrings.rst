@@ -21,39 +21,39 @@ preview
 I have these tests by the end of the chapter
 
 .. literalinclude:: ../../code/person/tests/test_person_w_fstrings.py
+  :caption: person/tests/test_person.py
   :language: python
   :linenos:
-  :caption: person/tests/test_person.py
   :lines: 1-18
 
 .. literalinclude:: ../../code/person/tests/test_person_w_fstrings.py
+  :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 21
-  :caption: person/tests/test_person.py
   :lines: 21-35
 
 .. literalinclude:: ../../code/person/tests/test_person_w_fstrings.py
+  :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 38
-  :caption: person/tests/test_person.py
   :lines: 38-55
 
 .. literalinclude:: ../../code/person/tests/test_person_w_fstrings.py
+  :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 58
-  :caption: person/tests/test_person.py
   :lines: 58-75
 
 .. literalinclude:: ../../code/person/tests/test_person_w_fstrings.py
+  :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 78
-  :caption: person/tests/test_person.py
   :lines: 78-95
 
 .. literalinclude:: ../../code/person/tests/test_person_w_fstrings.py
+  :caption: person/tests/test_person.py
   :language: python
   :lineno-start: 98
-  :caption: person/tests/test_person.py
   :lines: 98-
 
 

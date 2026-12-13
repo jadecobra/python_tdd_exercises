@@ -1017,7 +1017,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: numbers_only.<locals>.wrapper() takes 2 positional arguments but 3 were given
 
@@ -1049,7 +1049,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: numbers_only.<locals>.wrapper() takes 2 positional arguments but 3 were given
 
@@ -1081,7 +1081,7 @@ the test passes.
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: numbers_only.<locals>.wrapper() takes 2 positional arguments but 3 were given
 

@@ -117,7 +117,7 @@ test_catching_exceptions_w_messages
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     AttributeError: module 'src.exceptions'
                     has no attribute 'raise_exception'
@@ -146,7 +146,7 @@ test_catching_exceptions_w_messages
   the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     NameError: name 'raise_exception' is not defined
 
@@ -162,7 +162,7 @@ test_catching_exceptions_w_messages
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: 'NoneType' object is not callable
 
@@ -436,7 +436,7 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
   the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     NameError: name 'an_exception_handler' is not defined
 
@@ -452,7 +452,7 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: 'NoneType' object is not callable
 
@@ -469,7 +469,7 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     TypeError: an_exception_handler() takes
                0 positional arguments but 1 was given
@@ -588,7 +588,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: shell
-  :caption: terminal
+    :caption: terminal
 
     ...test_catching_failure - AssertionError:
             <function raise_exception at 0xabcd12e34567> != 'failed'
