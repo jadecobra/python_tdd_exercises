@@ -1240,6 +1240,7 @@ Compare the error message for ``assertIs(False, True)`` with the one for ``asser
 vs
 
 .. code-block:: python
+  :caption: terminal
 
   E       assert False is True
 
@@ -1429,6 +1430,7 @@ Compare the error message for ``assertNotEqual(True, True)`` with the one for ``
 vs
 
 .. code-block:: python
+  :caption: terminal
 
   E       assert True != True
 
@@ -4909,7 +4911,7 @@ what is next?
 * :ref:`I know how to make a person say hello with f-strings<how to make a person with f-strings>`.
 * :ref:`I know how to separate tests from solutions<separate and equal>`.
 * :ref:`I know what causes AttributeError<what causes AttributeError?>`.
-* :ref:`I know how to make a person with an object<how to make a person with an object>`.
+* :ref:`I know how to make a person with class<how to make a person with class>`.
 * :ref:`I know that everything in Python is an object<what is an object?>`.
 * :ref:`I know how to use the unittest library<another way to write tests>`.
 

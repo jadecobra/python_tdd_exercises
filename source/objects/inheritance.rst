@@ -26,7 +26,7 @@ I think of objects_ as :ref:`attributes (variables)<what is an object attribute?
 what is an object attribute?
 *********************************************************************************
 
-A :ref:`object attribute<what is an object attribute?>` is a :ref:`variable<what is a variable?>` that belongs to an object_.
+An :ref:`object attribute<what is an object attribute?>` is a :ref:`variable<what is a variable?>` that belongs to an object_.
 
 ----
 
@@ -79,6 +79,7 @@ questions about objects
 * :ref:`is a dictionary an object?<test_is_a_dictionary_an_object>`
 * :ref:`what is the difference between an instance and a subclass?<instance vs subclass>`
 * :ref:`what do all Python objects inherit from?<what is an object?>`
+* :ref:`how can I see the attributes and methods of an object?<test_dir_object>`
 
 ----
 
@@ -89,39 +90,39 @@ preview
 I have these tests by the end of the chapter
 
 .. literalinclude:: ../code/objects/test_objects.py
+  :caption: objects/tests/test_objects.py
   :language: python
   :linenos:
-  :caption: objects/tests/test_objects.py
   :lines: 1-7
 
 .. literalinclude:: ../code/objects/test_objects.py
+  :caption: objects/tests/test_objects.py
   :language: python
   :lineno-start: 10
-  :caption: objects/tests/test_objects.py
   :lines: 10-22
 
 .. literalinclude:: ../code/objects/test_objects.py
+  :caption: objects/tests/test_objects.py
   :language: python
   :lineno-start: 25
-  :caption: objects/tests/test_objects.py
   :lines: 25-38
 
 .. literalinclude:: ../code/objects/test_objects.py
+  :caption: objects/tests/test_objects.py
   :language: python
   :lineno-start: 41
-  :caption: objects/tests/test_objects.py
   :lines: 41-53
 
 .. literalinclude:: ../code/objects/test_objects.py
+  :caption: objects/tests/test_objects.py
   :language: python
   :lineno-start: 56
-  :caption: objects/tests/test_objects.py
   :lines: 56-68
 
 .. literalinclude:: ../code/objects/test_objects.py
+  :caption: objects/tests/test_objects.py
   :language: python
   :lineno-start: 71
-  :caption: objects/tests/test_objects.py
   :lines: 71-
 
 ----
@@ -138,7 +139,7 @@ start the project
     :caption: terminal
     :emphasize-lines: 1
 
-    cd object
+    cd objects
 
   the terminal_ shows
 
@@ -241,7 +242,7 @@ start the project
 * I add :ref:`the first failing test<test_failure>` to ``test_objects.py``
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -373,7 +374,7 @@ start the project
 * I add :ref:`AssertionError<what causes AssertionError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :linenos:
     :emphasize-lines: 5-6
     :emphasize-text: AssertionError
@@ -388,7 +389,7 @@ start the project
 * I change :ref:`False<test_what_is_false>` to :ref:`True<test_what_is_true>` in the :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :linenos:
     :emphasize-lines: 2-3
 
@@ -408,7 +409,7 @@ start the project
 how to test if something is NOT an instance
 *********************************************************************************
 
-I can make an :ref:`object<what is an object?>` with the :ref:`object<what is an object?>` keyword, use :ref:`CapWords format<CapWords>` for the name and use a name that tells what the group of :ref:`attributes<what is an object attribute?>` and :ref:`methods<what is a method?>` do.
+I can make an :ref:`object<what is an object?>` with the class_ keyword, use :ref:`CapWords format<CapWords>` for the name and use a name that tells what the group of :ref:`attributes<what is an object attribute?>` and :ref:`methods<what is a method?>` do.
 
 .. code-block:: python
 
@@ -441,7 +442,7 @@ test_making_an_object_w_pass
 * I change :ref:`test_failure` to :ref:`test_making_an_object_w_pass` then add an :ref:`assertion<what is an assertion?>` with isinstance_
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -463,7 +464,7 @@ test_making_an_object_w_pass
 * I add :ref:`NameError<test_catching_name_error>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 5
     :emphasize-lines: 3
     :emphasize-text: NameError
@@ -483,7 +484,7 @@ test_making_an_object_w_pass
 I add an :ref:`object definition<how to make an object>` for ``WPass``
 
 .. code-block:: python
-  :caption:
+  :caption: objects/tests/test_objects.py
   :linenos:
   :emphasize-lines: 1
 
@@ -496,6 +497,7 @@ I add an :ref:`object definition<how to make an object>` for ``WPass``
 the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
 .. code-block:: python
+  :caption: terminal
 
   E       assert not True
 
@@ -514,7 +516,7 @@ isinstance_ checks if the thing in the parentheses on the left is an :ref:`insta
 I change the :ref:`assertion<what is an assertion?>` to make the statement :ref:`True<test_what_is_true>`
 
 .. code-block:: python
-  :caption:
+  :caption: objects/tests/test_objects.py
   :lineno-start: 4
   :emphasize-lines: 2-3
 
@@ -541,7 +543,7 @@ I change the :ref:`assertion<what is an assertion?>` to make the statement :ref:
 * I remove the commented line from :ref:`test_making_an_object_w_pass`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 4
 
     def test_making_an_object_w_pass():
@@ -590,7 +592,7 @@ I can also make an :ref:`object<what is an object?>` with parentheses/brackets `
 * I add another test to ``test_objects.py``
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 4
     :emphasize-lines: 5-6
 
@@ -622,7 +624,7 @@ I can also make an :ref:`object<what is an object?>` with parentheses/brackets `
 * I add an :ref:`object definition<how to make an object>` for ``WParentheses`` like I did for ``WPass``
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :linenos:
     :emphasize-lines: 4
 
@@ -646,8 +648,8 @@ I can also make an :ref:`object<what is an object?>` with parentheses/brackets `
 * I change the :ref:`assertion<what is an assertion?>` in :ref:`test_making_an_object_w_parentheses` to make the statement :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
-    :lineno-start: 12
+    :caption: objects/tests/test_objects.py
+    :lineno-start: 11
     :emphasize-lines: 2-3
 
     def test_making_an_object_w_parentheses():
@@ -670,7 +672,7 @@ I can also make an :ref:`object<what is an object?>` with parentheses/brackets `
 * I add parentheses to the :ref:`definition<how to make an object>` of ``WParentheses``
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 4
     :emphasize-lines: 1-2
     :emphasize-text: ()
@@ -690,7 +692,7 @@ I can also make an :ref:`object<what is an object?>` with parentheses/brackets `
 * I remove the commented lines
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :linenos:
 
     class WPass: pass
@@ -752,7 +754,7 @@ I can make an :ref:`object<what is an object?>` with :ref:`object (the mother of
 * I add a test with an :ref:`assertion<what is an assertion?>` for a new :ref:`object<what is an object?>` to ``test_objects.py``
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 11
     :emphasize-lines: 5-6
 
@@ -784,7 +786,7 @@ I can make an :ref:`object<what is an object?>` with :ref:`object (the mother of
 * I add an :ref:`object definition<how to make an object>` for ``WObject``
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 4
     :emphasize-lines: 4
 
@@ -808,7 +810,7 @@ I can make an :ref:`object<what is an object?>` with :ref:`object (the mother of
 * I change the :ref:`assertion<what is an assertion?>` in :ref:`test_making_an_object_w_class` to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 18
     :emphasize-lines: 2-3
 
@@ -832,7 +834,7 @@ I can make an :ref:`object<what is an object?>` with :ref:`object (the mother of
 * I add :ref:`object<what is an object?>` to the parentheses of the :ref:`object definition<how to make an object>` for ``WObject``
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 7
     :emphasize-lines: 1-2
     :emphasize-text: object
@@ -848,7 +850,7 @@ I can make an :ref:`object<what is an object?>` with :ref:`object (the mother of
 * I remove the commented lines
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :linenos:
 
     class WPass: pass
@@ -860,7 +862,7 @@ I can make an :ref:`object<what is an object?>` with :ref:`object (the mother of
     class WObject(object): pass
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 10
 
     def test_making_an_object_w_pass():
@@ -927,7 +929,7 @@ I want to test if :ref:`None<what is None?>` is an :ref:`instance of object<how 
 * I add a test with an :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 18
     :emphasize-lines: 5-6
 
@@ -961,7 +963,7 @@ I want to test if :ref:`None<what is None?>` is an :ref:`instance of object<how 
 I change the statement to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
-  :caption:
+  :caption: objects/tests/test_objects.py
   :lineno-start: 22
   :emphasize-lines: 2-3
 
@@ -985,7 +987,7 @@ the test passes.
 * I remove the commented line from :ref:`test_is_none_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 22
 
     def test_is_none_an_object():
@@ -1033,7 +1035,7 @@ I want to test if a :ref:`boolean<what are booleans?>` is a :ref:`subclass of ob
 * I add a test with an :ref:`assertion<what is an assertion?>` for :ref:`bool (the class for booleans)<how to test if something is grouped as True>` to show that :ref:`in Python everything is an object<what is an object?>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 22
     :emphasize-lines: 5-6
 
@@ -1077,7 +1079,7 @@ issubclass_ checks if the thing in the parentheses on the left is a :ref:`subcla
 I change the :ref:`assertion<what is an assertion?>` to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
-  :caption:
+  :caption: objects/tests/test_objects.py
   :lineno-start: 26
   :emphasize-lines: 2-3
 
@@ -1101,7 +1103,7 @@ the test passes.
 * I remove the commented line from :ref:`test_is_a_boolean_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 26
 
     def test_is_a_boolean_an_object():
@@ -1142,7 +1144,7 @@ I want to test if an integer_ (a whole number without decimals) is a :ref:`subcl
 * I add a test with an :ref:`assertion<what is an assertion?>` for int_ (the :ref:`object<what is an object?>` for whole numbers without decimals), to show that everything in Python_ is a :ref:`child of object.<what is an object?>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 26
     :emphasize-lines: 5-6
 
@@ -1176,7 +1178,7 @@ I want to test if an integer_ (a whole number without decimals) is a :ref:`subcl
 I change the statement to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
-  :caption:
+  :caption: objects/tests/test_objects.py
   :lineno-start: 30
   :emphasize-lines: 2-3
 
@@ -1200,7 +1202,7 @@ the test passes.
 * I remove the commented line from :ref:`test_is_an_integer_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 30
 
     def test_is_an_integer_an_object():
@@ -1241,7 +1243,7 @@ I want to test if a float_ (a binary floating point decimal number) is a :ref:`s
 * I add a test with an :ref:`assertion<what is an assertion?>` for float_ (the :ref:`object<what is an object?>` for binary floating point decimal numbers), to show that everything in Python_ is a :ref:`child of object.<what is an object?>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 30
     :emphasize-lines: 5-6
 
@@ -1275,7 +1277,7 @@ I want to test if a float_ (a binary floating point decimal number) is a :ref:`s
 I change the statement to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
-  :caption:
+  :caption: objects/tests/test_objects.py
   :lineno-start: 34
   :emphasize-lines: 2-3
 
@@ -1299,7 +1301,7 @@ the test passes.
 * I remove the commented line from :ref:`test_is_a_float_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 34
 
     def test_is_a_float_an_object():
@@ -1340,7 +1342,7 @@ I want to test if a string_ (anything in :ref:`quotes`) is a :ref:`subclass of o
 * I add a test with an :ref:`assertion<what is an assertion?>` for str_ (the :ref:`object<what is an object?>` for anything in :ref:`quotes`), to show that :ref:`in Python everything is an object<what is an object?>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 34
     :emphasize-lines: 5-6
 
@@ -1374,7 +1376,7 @@ I want to test if a string_ (anything in :ref:`quotes`) is a :ref:`subclass of o
 I change the statement to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
-  :caption:
+  :caption: objects/tests/test_objects.py
   :lineno-start: 38
   :emphasize-lines: 2-3
 
@@ -1398,7 +1400,7 @@ the test passes.
 * I remove the commented line from :ref:`test_is_a_string_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 38
 
     def test_is_a_string_an_object():
@@ -1439,7 +1441,7 @@ I want to test if a tuple_ (anything in parentheses ``( )`` separated by a comma
 * I add a test with an :ref:`assertion<what is an assertion?>` for tuple_ (the :ref:`object<what is an object?>` for anything in parentheses ``( )`` separated by a comma), to show that :ref:`in Python everything is an object<what is an object?>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 38
     :emphasize-lines: 5-6
 
@@ -1473,7 +1475,7 @@ I want to test if a tuple_ (anything in parentheses ``( )`` separated by a comma
 I change the statement to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
-  :caption:
+  :caption: objects/tests/test_objects.py
   :lineno-start: 42
   :emphasize-lines: 2-3
 
@@ -1497,7 +1499,7 @@ the test passes.
 * I remove the commented line from :ref:`test_is_a_tuple_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 42
 
     def test_is_a_tuple_an_object():
@@ -1538,7 +1540,7 @@ I want to test if a :ref:`list<what is a list?>` (anything in square brackets ``
 * I add a test with an :ref:`assertion<what is an assertion?>` for :ref:`list (the class for anything in square brackets '[ ]')<what is a list?>`, to show that :ref:`in Python everything is an object<what is an object?>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 42
     :emphasize-lines: 5-6
 
@@ -1572,7 +1574,7 @@ I want to test if a :ref:`list<what is a list?>` (anything in square brackets ``
 I change the statement to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
-  :caption:
+  :caption: objects/tests/test_objects.py
   :lineno-start: 46
   :emphasize-lines: 2-3
 
@@ -1596,7 +1598,7 @@ the test passes.
 * I remove the commented line from :ref:`test_is_a_list_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 46
 
     def test_is_a_list_an_object():
@@ -1636,7 +1638,7 @@ I want to test if a set_ (anything in curly braces ``{ }``, not :ref:`key-value 
 * I add a test with an :ref:`assertion<what is an assertion?>` for set_ (the :ref:`object<what is an object?>` for anything in curly braces ``{ }``, not :ref:`key-value pairs<test_items_returns_iterable_of_key_value_pairs_of_a_dictionary>`), to show that :ref:`in Python everything is an object<what is an object?>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 46
     :emphasize-lines: 5-6
 
@@ -1670,7 +1672,7 @@ I want to test if a set_ (anything in curly braces ``{ }``, not :ref:`key-value 
 I change the statement to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
-  :caption:
+  :caption: objects/tests/test_objects.py
   :lineno-start: 50
   :emphasize-lines: 2-3
 
@@ -1694,7 +1696,7 @@ the test passes.
 * I remove the commented line from :ref:`test_is_a_set_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 50
 
     def test_is_a_set_an_object():
@@ -1734,7 +1736,7 @@ I want to test if a :ref:`dictionary<what is a dictionary?>` (any :ref:`key-valu
 * I add a test with an :ref:`assertion<what is an assertion?>` for :ref:`dict (the class for key-value pairs in curly braces '{ }' separated by commas)<what is a dictionary?>`, to show that :ref:`in Python everything is an object<what is an object?>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 50
     :emphasize-lines: 5-6
 
@@ -1768,7 +1770,7 @@ I want to test if a :ref:`dictionary<what is a dictionary?>` (any :ref:`key-valu
 I change the statement to make it :ref:`True<test_what_is_true>`
 
 .. code-block:: python
-  :caption:
+  :caption: objects/tests/test_objects.py
   :lineno-start: 54
   :emphasize-lines: 2-3
 
@@ -1792,7 +1794,7 @@ the test passes.
 * I remove the commented line from :ref:`test_is_a_dictionary_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 54
 
     def test_is_a_dictionary_an_object():
@@ -1829,7 +1831,7 @@ An :ref:`instance<how to test if something is an instance>` is a copy of an :ref
 * I add an :ref:`assertion<what is an assertion?>` to :ref:`test_making_an_object_w_pass` to show that :ref:`an instance (a copy)<how to test if something is an instance>` is different from a :ref:`subclass (child)<how to test if something is a subclass>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 10
     :emphasize-lines: 3
 
@@ -1847,12 +1849,12 @@ An :ref:`instance<how to test if something is an instance>` is a copy of an :ref
 
     TypeError: issubclass() arg 1 must be a class
 
-  because the first argument given in this :ref:`call<how to call a function with input>` to the :ref:`issubclass function<how to test if something is a subclass>` is an :ref:`instance<how to test if something is an instance>` not an :ref:`object<what is an object?>`.
+  because the first argument given in this :ref:`call<how to call a function with input>` to the :ref:`issubclass function<how to test if something is a subclass>` is an :ref:`instance<how to test if something is an instance>` not a class_.
 
 * I add :ref:`TypeError<what causes TypeError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 59
     :emphasize-lines: 4
     :emphasize-text: TypeError
@@ -1873,7 +1875,7 @@ An :ref:`instance<how to test if something is an instance>` is a copy of an :ref
 I change the :ref:`assertion<what is an assertion?>` to make the statement :ref:`True<test_what_is_true>`
 
 .. code-block:: python
-  :caption:
+  :caption: objects/tests/test_objects.py
   :lineno-start: 10
   :emphasize-lines: 3-4
 
@@ -1898,7 +1900,7 @@ the test passes.
 * I remove the commented line from :ref:`test_making_an_object_w_pass`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 10
 
     def test_making_an_object_w_pass():
@@ -1911,7 +1913,7 @@ the test passes.
 * I add an :ref:`assertion<what is an assertion?>` to :ref:`test_making_an_object_w_parentheses` to show that :ref:`an instance (a copy)<how to test if something is an instance>` is different from a :ref:`subclass (child)<how to test if something is a subclass>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 15
     :emphasize-lines: 3
 
@@ -1929,12 +1931,12 @@ the test passes.
 
     TypeError: issubclass() arg 1 must be a class
 
-  because ``WParentheses()`` is an :ref:`instance<how to test if something is an instance>` and the argument I put in the parentheses on the left should be an :ref:`object<what is an object?>`.
+  because ``WParentheses()`` is an :ref:`instance<how to test if something is an instance>` and the argument I put in the parentheses on the left should be a class_.
 
 * I change the :ref:`assertion<what is an assertion?>` to make the statement :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 15
     :emphasize-lines: 3-4
 
@@ -1951,7 +1953,7 @@ the test passes.
 * I remove the commented line from :ref:`test_making_an_object_w_parentheses`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 15
 
     def test_making_an_object_w_parentheses():
@@ -1964,7 +1966,7 @@ the test passes.
 * I add an :ref:`assertion<what is an assertion?>` to :ref:`test_making_an_object_w_class`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 20
     :emphasize-lines: 3
 
@@ -1987,7 +1989,7 @@ the test passes.
 * I change the :ref:`assertion<what is an assertion?>` to make the statement :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 20
     :emphasize-lines: 3-4
 
@@ -2004,7 +2006,7 @@ the test passes.
 * I remove the commented line from :ref:`test_making_an_object_w_class`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 20
 
     def test_making_an_object_w_class():
@@ -2017,7 +2019,7 @@ the test passes.
 * I add an :ref:`assertion<what is an assertion?>` to :ref:`test_is_none_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 25
     :emphasize-lines: 3
 
@@ -2035,12 +2037,12 @@ the test passes.
 
     TypeError: issubclass() arg 1 must be a class
 
-  because :ref:`None<what is None?>` is not an :ref:`object<what is an object?>`.
+  because :ref:`None<what is None?>` is not a class_.
 
 * I add a note and comment the line out
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 25
     :emphasize-lines: 3-4
 
@@ -2055,7 +2057,7 @@ the test passes.
 * I add an :ref:`assertion<what is an assertion?>` to :ref:`test_is_a_boolean_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 31
     :emphasize-lines: 2
 
@@ -2078,7 +2080,7 @@ the test passes.
 * I change the :ref:`assertion<what is an assertion?>` to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 31
     :emphasize-lines: 2-3
 
@@ -2090,16 +2092,15 @@ the test passes.
 
     def test_is_an_integer_an_object():
 
-  the test passes because :ref:`bool<what are booleans?>` is a
+  the test passes because :ref:`bool<what are booleans?>`
 
-  - :ref:`built-in function<what is a function?>` that comes with Python_
   - is an :ref:`instance<how to test if something is an instance>` of :ref:`object<what is an object?>`
   - is a :ref:`subclass<how to test if something is a subclass>` of :ref:`object<what is an object?>`
 
 * I remove the commented line from :ref:`test_is_a_boolean_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 31
 
     def test_is_a_boolean_an_object():
@@ -2112,7 +2113,7 @@ the test passes.
 * I add an :ref:`assertion<what is an assertion?>` to :ref:`test_is_an_integer_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 36
     :emphasize-lines: 2
 
@@ -2135,7 +2136,7 @@ the test passes.
 * I change the :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 36
     :emphasize-lines: 2-3
 
@@ -2147,16 +2148,15 @@ the test passes.
 
     def test_is_a_float_an_object():
 
-  the test passes because int_ is a
+  the test passes because int_
 
-  - :ref:`built-in function<what is a function?>` that comes with Python_
   - is an :ref:`instance<how to test if something is an instance>` of :ref:`object<what is an object?>`
   - is a :ref:`subclass<how to test if something is a subclass>` of :ref:`object<what is an object?>`
 
 * I remove the commented line from :ref:`test_is_an_integer_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 36
 
     def test_is_an_integer_an_object():
@@ -2169,7 +2169,7 @@ the test passes.
 * I add an :ref:`assertion<what is an assertion?>` to :ref:`test_is_a_float_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 41
     :emphasize-lines: 2
 
@@ -2192,7 +2192,7 @@ the test passes.
 * I change the :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 41
     :emphasize-lines: 2-3
 
@@ -2204,16 +2204,15 @@ the test passes.
 
     def test_is_a_string_an_object():
 
-  the test passes because float_ is a
+  the test passes because float_
 
-  - :ref:`built-in function<what is a function?>` that comes with Python_
   - is an :ref:`instance<how to test if something is an instance>` of :ref:`object<what is an object?>`
   - is a :ref:`subclass<how to test if something is a subclass>` of :ref:`object<what is an object?>`
 
 * I remove the commented line from :ref:`test_is_a_float_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 41
 
     def test_is_a_float_an_object():
@@ -2227,7 +2226,7 @@ the test passes.
 * I add an :ref:`assertion<what is an assertion?>` to :ref:`test_is_a_string_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 46
     :emphasize-lines: 2
 
@@ -2251,7 +2250,7 @@ the test passes.
 * I change the :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 46
     :emphasize-lines: 2-3
 
@@ -2263,16 +2262,15 @@ the test passes.
 
     def test_is_a_tuple_an_object():
 
-  the test passes because str_ is a
+  the test passes because str_
 
-  - :ref:`built-in function<what is a function?>` that comes with Python_
   - is an :ref:`instance<how to test if something is an instance>` of :ref:`object<what is an object?>`
   - is a :ref:`subclass<how to test if something is a subclass>` of :ref:`object<what is an object?>`
 
 * I remove the commented line from :ref:`test_is_a_string_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 46
 
     def test_is_a_string_an_object():
@@ -2285,7 +2283,7 @@ the test passes.
 * I add an :ref:`assertion<what is an assertion?>` to :ref:`test_is_a_tuple_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 51
     :emphasize-lines: 2
 
@@ -2308,7 +2306,7 @@ the test passes.
 * I change the :ref:`assertion<what is an assertion?>` to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 51
     :emphasize-lines: 2-3
 
@@ -2320,16 +2318,15 @@ the test passes.
 
     def test_is_a_list_an_object():
 
-  the test passes because tuple_ is a
+  the test passes because tuple_
 
-  - :ref:`built-in function<what is a function?>` that comes with Python_
   - is an :ref:`instance<how to test if something is an instance>` of :ref:`object<what is an object?>`
   - is a :ref:`subclass<how to test if something is a subclass>` of :ref:`object<what is an object?>`
 
 * I remove the commented line from :ref:`test_is_a_tuple_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 51
 
     def test_is_a_tuple_an_object():
@@ -2343,7 +2340,7 @@ the test passes.
 * I add an :ref:`assertion<what is an assertion?>` to :ref:`test_is_a_list_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 56
     :emphasize-lines: 2
 
@@ -2366,7 +2363,7 @@ the test passes.
 * I change the :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 56
     :emphasize-lines: 2-3
 
@@ -2378,16 +2375,15 @@ the test passes.
 
     def test_is_a_set_an_object():
 
-  the test passes because :ref:`list<what is a list?>` is a
+  the test passes because :ref:`list<what is a list?>`
 
-  - :ref:`built-in function<what is a function?>` that comes with Python_
   - is an :ref:`instance<how to test if something is an instance>` of :ref:`object<what is an object?>`
   - is a :ref:`subclass<how to test if something is a subclass>` of :ref:`object<what is an object?>`
 
 * I remove the commented line from :ref:`test_is_a_list_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 56
 
     def test_is_a_list_an_object():
@@ -2400,7 +2396,7 @@ the test passes.
 * I add an :ref:`assertion<what is an assertion?>` to :ref:`test_is_a_set_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 61
     :emphasize-lines: 2
 
@@ -2423,7 +2419,7 @@ the test passes.
 * I change the :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 61
     :emphasize-lines: 2-3
 
@@ -2435,16 +2431,15 @@ the test passes.
 
     def test_is_a_dictionary_an_object():
 
-  the test passes because set_ is a
+  the test passes because set_
 
-  - :ref:`built-in function<what is a function?>` that comes with Python_
   - is an :ref:`instance<how to test if something is an instance>` of :ref:`object<what is an object?>`
   - is a :ref:`subclass<how to test if something is a subclass>` of :ref:`object<what is an object?>`
 
 * I remove the commented line from :ref:`test_is_a_set_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 61
 
     def test_is_a_set_an_object():
@@ -2457,7 +2452,7 @@ the test passes.
 * I add an :ref:`assertion<what is an assertion?>` to :ref:`test_is_a_dictionary_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 66
     :emphasize-lines: 2
 
@@ -2480,7 +2475,7 @@ the test passes.
 * I change the :ref:`assertion<what is an assertion?>` to make it :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 66
     :emphasize-lines: 2-3
 
@@ -2492,17 +2487,15 @@ the test passes.
 
     # Exceptions seen
 
+  the test passes because :ref:`dict<what is a dictionary?>`
 
-  the test passes because :ref:`dict<what is a dictionary?>` is a
-
-  - :ref:`built-in function<what is a function?>` that comes with Python_
   - is an :ref:`instance<how to test if something is an instance>` of :ref:`object<what is an object?>`
   - is a :ref:`subclass<how to test if something is a subclass>` of :ref:`object<what is an object?>`
 
 * I remove the commented line from :ref:`test_is_a_dictionary_an_object`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 66
 
     def test_is_a_dictionary_an_object():
@@ -2557,7 +2550,7 @@ I want to test the :ref:`attributes<what is an object attribute?>` and :ref:`met
 * I add a test to ``test_objects.py`` with a call to the `dir built-in function`_ to get the :ref:`attributes<what is an object attribute?>` and :ref:`methods<what is a method?>` of :ref:`object<what is an object?>`
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 66
     :emphasize-lines: 6-9
 
@@ -2629,7 +2622,7 @@ I want to test the :ref:`attributes<what is an object attribute?>` and :ref:`met
     :emphasize-lines: 7, 14
 
     [pytest-watcher]
-    Current runner args: []
+    Current runner args: [-v]
 
     Controls:
     > Enter : Invoke test runner
@@ -2650,7 +2643,7 @@ I want to test the :ref:`attributes<what is an object attribute?>` and :ref:`met
   .. caution:: Your list of attributes and methods may be different because of your Python version.
 
   .. code-block:: python
-    :caption:
+    :caption: objects/tests/test_objects.py
     :lineno-start: 71
     :emphasize-lines: 3-12
     :emphasize-text: __init__
@@ -2715,6 +2708,7 @@ Everything in Python_ is an :ref:`object<what is an object?>`
 * :ref:`A set is an object<test_is_a_set_an_object>`
 * :ref:`A dictionary is an object<test_is_a_dictionary_an_object>`
 * :ref:`An instance is NOT a subclass<instance vs subclass>`
+* :ref:`dir shows the attributes and methods of an object<test_dir_object>`
 
 :ref:`How many questions can you answer about objects?<questions about objects>`
 
@@ -2771,7 +2765,7 @@ what is next?
 * :ref:`I know how to make a person say hello with f-strings<how to make a person with f-strings>`.
 * :ref:`I know how to separate tests from solutions<separate and equal>`.
 * :ref:`I know what causes AttributeError<what causes AttributeError?>`.
-* :ref:`I know how to make a person with an object<how to make a person with an object>`.
+* :ref:`I know how to make a person with class<how to make a person with class>`.
 * :ref:`I know that everything in Python is an object<what is an object?>`.
 
 :ref:`Would you like to test AttributeError with objects?<AttributeError with objects>`

@@ -7,7 +7,7 @@ objects: tests and solutions
 everything is an object: tests
 *********************************************************************************
 
-The code in ``objects/tests/test_objects.py`` from :ref:`everything is an object`
+The code in ``objects/tests/test_objects.py`` from :ref:`everything is an object<what is an object?>`
 
 .. literalinclude:: objects/test_objects.py
   :caption: objects/tests/test_objects.py

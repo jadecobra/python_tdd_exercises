@@ -1,6 +1,6 @@
 .. meta::
-  :description: Beginner Python TDD tutorial (Jacob Itegboje, Pumping Python): how to make a person with f-strings. Use f-strings + one person function (instead of one function per person) that takes first_name, last_name, sex, year_of_birth and returns 'name, surname, X, YYYY'. Add say_hello using f-strings for 'Hello, my name is ... and I am N.'. Start in the person project; uv run pytest-watcher . --now. Progressively introduce f-strings in the return, required args then keyword arguments, extract assert_person_factory_works and assert_say_hello_works, move person and say_hello to src/person/__init__.py (AttributeError: module 'src.person' has no attribute 'person'), rewrite src/person/__init__.py from scratch (None, TypeError, identity return), use local variables in tests to remove repetition, remove commented lines. Ends with 4 tests calling src.person.person + src.person.say_hello + # Exceptions seen (AssertionError, NameError, TypeError, AttributeError). Shows why even with f-strings the 4 tests are repetitive. What is next: how to make a person with an object (class). Code: person/tests/test_person.py (source/code/person/tests/test_person_w_fstrings.py) and person/src/person/__init__.py (source/code/person/src/person_w_fstrings.py).
-  :keywords: Jacob Itegboje, Pumping Python, how to make a person with f-strings, python f-strings, f-string person function, one function instead of one per person, src.person, import src.person, AttributeError module 'src.person' has no attribute 'person', TypeError missing required positional argument, TypeError unexpected keyword argument, uv run pytest-watcher, red green refactor f-strings, variables remove repetition in tests, first_name last_name sex year_of_birth, say_hello f-string age 2027-year_of_birth, assert_person_factory_works, assert_say_hello_works, remove the commented lines, test_joe test_jane test_john test_mary, person factory with f-strings, separate tests and solution, what is next how to make a person with an object
+  :description: Beginner Python TDD tutorial (Jacob Itegboje, Pumping Python): how to make a person with f-strings. Use f-strings + one person function (instead of one function per person) that takes first_name, last_name, sex, year_of_birth and returns 'name, surname, X, YYYY'. Add say_hello using f-strings for 'Hello, my name is ... and I am N.'. Start in the person project; uv run pytest-watcher . --now. Progressively introduce f-strings in the return, required args then keyword arguments, extract assert_person_factory_works and assert_say_hello_works, move person and say_hello to src/person/__init__.py (AttributeError: module 'src.person' has no attribute 'person'), rewrite src/person/__init__.py from scratch (None, TypeError, identity return), use local variables in tests to remove repetition, remove commented lines. Ends with 4 tests calling src.person.person + src.person.say_hello + # Exceptions seen (AssertionError, NameError, TypeError, AttributeError). Shows why even with f-strings the 4 tests are repetitive. What is next: how to make a person with class (class). Code: person/tests/test_person.py (source/code/person/tests/test_person_w_fstrings.py) and person/src/person/__init__.py (source/code/person/src/person_w_fstrings.py).
+  :keywords: Jacob Itegboje, Pumping Python, how to make a person with f-strings, python f-strings, f-string person function, one function instead of one per person, src.person, import src.person, AttributeError module 'src.person' has no attribute 'person', TypeError missing required positional argument, TypeError unexpected keyword argument, uv run pytest-watcher, red green refactor f-strings, variables remove repetition in tests, first_name last_name sex year_of_birth, say_hello f-string age 2027-year_of_birth, assert_person_factory_works, assert_say_hello_works, remove the commented lines, test_joe test_jane test_john test_mary, person factory with f-strings, separate tests and solution, what is next how to make a person with class
 
 .. include:: ../../links.rst
 
@@ -4123,7 +4123,7 @@ review
     * ``last_name``
     * ``year_of_birth``
 
-    There has to be :ref:`a better way<how to make a person with an object>`, where I can give those values once, and get a representation for a person when I :ref:`call<how to call a function with input>` the :ref:`person function<extract person function>` and a message when I call the :ref:`say_hello function<test say_hello function>`.
+    There has to be :ref:`a better way<how to make a person with class>`, where I can give those values once, and get a representation for a person when I :ref:`call<how to call a function with input>` the :ref:`person function<extract person function>` and a message when I call the :ref:`say_hello function<test say_hello function>`.
 
 ----
 
@@ -4150,7 +4150,7 @@ what is next?
 * :ref:`I know how to place values in strings<telephone>`.
 * :ref:`I know how to make a person say hello with f-strings<how to make a person with f-strings>`.
 
-:ref:`Would you like to test making a person with a class?<how to make a person with an object>`
+:ref:`Would you like to test making a person with a class?<how to make a person with class>`
 
 ----
 

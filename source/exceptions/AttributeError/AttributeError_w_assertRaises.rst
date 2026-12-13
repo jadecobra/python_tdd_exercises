@@ -1561,7 +1561,7 @@ what is next?
 * :ref:`I know how to make a person say hello with f-strings<how to make a person with f-strings>`.
 * :ref:`I know how to separate tests from solutions<separate and equal>`.
 * :ref:`I know what causes AttributeError<what causes AttributeError?>`.
-* :ref:`I know how to make a person with an object<how to make a person with an object>`.
+* :ref:`I know how to make a person with class<how to make a person with class>`.
 
 :ref:`Would you like to know where the extra attributes and methods of the Person object came from?<what is an object?>`
 

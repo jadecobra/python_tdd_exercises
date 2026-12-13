@@ -89,16 +89,16 @@ The code in ``person/src/person/__init__.py`` from :ref:`how to make a person wi
 ----
 
 *********************************************************************************
-how to make a person with an object: tests and solution
+how to make a person with class: tests and solution
 *********************************************************************************
 
 =================================================================================
-how to make a person with an object: tests
+how to make a person with class: tests
 =================================================================================
 
 ----
 
-The code in ``person/tests/test_person.py`` from :ref:`how to make a person with an object`
+The code in ``person/tests/test_person.py`` from :ref:`how to make a person with class`
 
 .. literalinclude:: person/tests/test_person_w_class.py
   :caption: person/tests/test_person.py
@@ -157,19 +157,18 @@ The code in ``person/tests/test_person.py`` from :ref:`how to make a person with
 .. literalinclude:: person/tests/test_person_w_class.py
   :caption: person/tests/test_person.py
   :language: python
-  :lineno-start: 188
-  :lines: 188-
-
+  :lineno-start: 189
+  :lines: 189-
 
 ----
 
 =================================================================================
-how to make a person with an object: solutions
+how to make a person with class: solutions
 =================================================================================
 
 ----
 
-The code in ``person/src/person/__init__.py`` from :ref:`how to make a person with an object`
+The code in ``person/src/person/__init__.py`` from :ref:`how to make a person with class`
 
 .. literalinclude:: person/src/person_w_class.py
   :caption: person/src/person/__init__.py
