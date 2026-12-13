@@ -31,15 +31,15 @@ preview
 I have these tests by the end of the chapter
 
 .. literalinclude:: ../../code/attribute_error/tests/test_attribute_error.py
+  :caption: attribute_error/tests/test_attribute_error.py
   :language: python
   :linenos:
-  :caption: attribute_error/tests/test_attribute_error.py
   :lines: 1-14
 
 .. literalinclude:: ../../code/attribute_error/tests/test_attribute_error.py
+  :caption: attribute_error/tests/test_attribute_error.py
   :language: python
   :lineno-start: 17
-  :caption: attribute_error/tests/test_attribute_error.py
   :lines: 17-
 
 *********************************************************************************
@@ -174,7 +174,7 @@ start the project
 * I add :ref:`the first failing test<test_failure>` to ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -312,7 +312,7 @@ start the project
 * I add :ref:`AssertionError<what causes AssertionError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :linenos:
     :emphasize-lines: 5-6
     :emphasize-text: AssertionError
@@ -327,7 +327,7 @@ start the project
 * I change :ref:`True<test_what_is_true>` to :ref:`False<test_what_is_false>` in the :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :linenos:
     :emphasize-lines: 2-3
 
@@ -341,10 +341,10 @@ start the project
 
   the test passes.
 
-* I add an `import statement`_ at the top of  ``tests/test_attribute_error.py``
+* I add an `import statement`_ at the top of ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :linenos:
     :emphasize-lines: 1
 
@@ -369,7 +369,7 @@ test_attribute_error_w_variables
 * I change :ref:`test_failure` to ``test_attribute_error_w_variables``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :linenos:
     :emphasize-lines: 4-5
 
@@ -405,7 +405,7 @@ test_attribute_error_w_variables
 * I add AttributeError_ to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 8
     :emphasize-lines: 3
     :emphasize-text: AttributeError
@@ -427,7 +427,7 @@ test_attribute_error_w_variables
 * I delete the text in the file_ then add ``variable_00`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :linenos:
     :emphasize-lines: 1
 
@@ -445,7 +445,7 @@ test_attribute_error_w_variables
 * I add :ref:`NameError<test_catching_name_error>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 8
     :emphasize-lines: 4
     :emphasize-text: NameError
@@ -458,7 +458,7 @@ test_attribute_error_w_variables
 * I point ``variable_00`` to :ref:`None<what is None?>` to define it, in ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -496,7 +496,7 @@ test_attribute_error_w_variables
 * I add a statement for ``variable_01`` to ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 4
     :emphasize-lines: 3
 
@@ -519,7 +519,7 @@ test_attribute_error_w_variables
 * I add ``variable_01`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :linenos:
     :emphasize-lines: 3
 
@@ -534,10 +534,10 @@ test_attribute_error_w_variables
 
     NameError: name 'variable_01' is not defined
 
-* I point it to :ref:`None<what is None?>` to define it
+* I point it to ``variable_00`` to define it
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :linenos:
     :emphasize-lines: 3-4
 
@@ -559,7 +559,7 @@ test_attribute_error_w_variables
 * I add a statement for ``variable_02`` to ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 4
     :emphasize-lines: 4
 
@@ -574,16 +574,17 @@ test_attribute_error_w_variables
   the terminal_ is my friend, and shows AttributeError_
 
   .. code-block:: shell
+    :caption: terminal
     :force:
 
     AttributeError: module 'src.attribute_error'
                     has no attribute 'variable_02'.
                     Did you mean: 'variable_00'?
 
-* I add ``variable_02`` and point it to :ref:`None<what is None?>` in ``src/attribute_error/__init__.py``
+* I add ``variable_02`` and point it to ``variable_01`` in ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :linenos:
     :emphasize-lines: 5
 
@@ -606,7 +607,7 @@ test_attribute_error_w_variables
 * I add a line for ``variable_03`` to ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 4
     :emphasize-lines: 5
 
@@ -631,7 +632,7 @@ test_attribute_error_w_variables
 * I add ``variable_03`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :linenos:
     :emphasize-lines: 6
 
@@ -655,7 +656,7 @@ test_attribute_error_w_variables
 * I add a line for ``variable_04`` to ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 4
     :emphasize-lines: 6
 
@@ -681,7 +682,7 @@ test_attribute_error_w_variables
 * I add ``variable_04`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :linenos:
     :emphasize-lines: 7
 
@@ -706,7 +707,7 @@ test_attribute_error_w_variables
 * I add a line for ``variable_05`` to ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 4
     :emphasize-lines: 7
 
@@ -733,7 +734,7 @@ test_attribute_error_w_variables
 * I add ``variable_05`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :linenos:
     :emphasize-lines: 8
 
@@ -759,7 +760,7 @@ test_attribute_error_w_variables
 * I add a line for ``variable_06`` to ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 4
     :emphasize-lines: 8
 
@@ -787,7 +788,7 @@ test_attribute_error_w_variables
 * I add ``variable_06`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :linenos:
     :emphasize-lines: 9
 
@@ -814,7 +815,7 @@ test_attribute_error_w_variables
 * I add a line for ``variable_07`` to ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 4
     :emphasize-lines: 9
 
@@ -843,7 +844,7 @@ test_attribute_error_w_variables
 * I add ``variable_07`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :linenos:
     :emphasize-lines: 10
 
@@ -871,7 +872,7 @@ test_attribute_error_w_variables
 * I add a line for ``variable_08`` to ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 4
     :emphasize-lines: 10
 
@@ -901,7 +902,7 @@ test_attribute_error_w_variables
 * I add ``variable_08`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :linenos:
     :emphasize-lines: 11
 
@@ -930,7 +931,7 @@ test_attribute_error_w_variables
 * I add a line for ``variable_09`` to ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 4
     :emphasize-lines: 11
 
@@ -961,7 +962,7 @@ test_attribute_error_w_variables
 * I add ``variable_09`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :linenos:
     :emphasize-lines: 12
 
@@ -991,7 +992,7 @@ test_attribute_error_w_variables
 * I remove the commented lines
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :linenos:
 
     variable_00 = None
@@ -1032,7 +1033,7 @@ test_attribute_error_w_functions
 * I add a test with a :ref:`function call<how to call a function>`, to ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 14
     :emphasize-lines: 4-5
 
@@ -1063,10 +1064,10 @@ test_attribute_error_w_functions
 
 ----
 
-* I add the name and point it to :ref:`None<what is None?>` in ``src/attribute_error/__init__.py``
+* I add the name and point it to ``variable_09`` in ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :lineno-start: 10
     :emphasize-lines: 4
 
@@ -1087,7 +1088,7 @@ test_attribute_error_w_functions
 * I add :ref:`TypeError<what causes TypeError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 21
     :emphasize-lines: 5
     :emphasize-text: TypeError
@@ -1101,7 +1102,7 @@ test_attribute_error_w_functions
 * I change the :ref:`variable<what is a variable?>` to a :ref:`function<what is a function?>` in ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :lineno-start: 10
     :emphasize-lines: 4-5
 
@@ -1132,8 +1133,8 @@ test_attribute_error_w_functions
 * I remove the commented line
 
   .. code-block:: python
-    :caption:
-    :linenos:
+    :caption: attribute_error/src/attribute_error/__init__.py
+    :lineno-start: 10
 
     variable_09 = variable_08
 
@@ -1145,7 +1146,7 @@ test_attribute_error_w_functions
 * I add a :ref:`call<how to call a function>` to ``function_01`` from :ref:`test_attribute_error_w_functions` in ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 17
     :emphasize-lines: 3
 
@@ -1168,7 +1169,7 @@ test_attribute_error_w_functions
 * I add a :ref:`definition<how to make a function>` for ``function_01`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :lineno-start: 13
     :emphasize-lines: 2
 
@@ -1188,7 +1189,7 @@ test_attribute_error_w_functions
 * I add a :ref:`call<how to call a function>` to ``function_02`` from :ref:`test_attribute_error_w_functions` in ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 17
     :emphasize-lines: 4
 
@@ -1212,7 +1213,7 @@ test_attribute_error_w_functions
 * I add a :ref:`definition<how to make a function>` for ``function_02`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :lineno-start: 13
     :emphasize-lines: 3
 
@@ -1233,7 +1234,7 @@ test_attribute_error_w_functions
 * I add a :ref:`call<how to call a function>` to ``function_03`` from :ref:`test_attribute_error_w_functions` in ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 17
     :emphasize-lines: 5
 
@@ -1258,7 +1259,7 @@ test_attribute_error_w_functions
 * I add a :ref:`definition<how to make a function>` for ``function_03`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :lineno-start: 13
     :emphasize-lines: 4
 
@@ -1280,7 +1281,7 @@ test_attribute_error_w_functions
 * I add a :ref:`call<how to call a function>` to ``function_04`` from :ref:`test_attribute_error_w_functions` in ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 17
     :emphasize-lines: 6
 
@@ -1306,7 +1307,7 @@ test_attribute_error_w_functions
 * I add a :ref:`definition<how to make a function>` for ``function_04`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :lineno-start: 13
     :emphasize-lines: 5
 
@@ -1329,7 +1330,7 @@ test_attribute_error_w_functions
 * I add a :ref:`call<how to call a function>` to ``function_05`` from :ref:`test_attribute_error_w_functions` in ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 17
     :emphasize-lines: 7
 
@@ -1356,7 +1357,7 @@ test_attribute_error_w_functions
 * I add a :ref:`definition<how to make a function>` for ``function_05`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :lineno-start: 13
     :emphasize-lines: 6
 
@@ -1380,7 +1381,7 @@ test_attribute_error_w_functions
 * I add a :ref:`call<how to call a function>` to ``function_06`` from :ref:`test_attribute_error_w_functions` in ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 17
     :emphasize-lines: 8
 
@@ -1408,7 +1409,7 @@ test_attribute_error_w_functions
 * I add a :ref:`definition<how to make a function>` for ``function_06`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :lineno-start: 13
     :emphasize-lines: 7
 
@@ -1433,7 +1434,7 @@ test_attribute_error_w_functions
 * I add a :ref:`call<how to call a function>` to ``function_07`` from :ref:`test_attribute_error_w_functions` in ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 17
     :emphasize-lines: 9
 
@@ -1462,7 +1463,7 @@ test_attribute_error_w_functions
 * I add a :ref:`definition<how to make a function>` for ``function_07`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :lineno-start: 13
     :emphasize-lines: 8
 
@@ -1488,7 +1489,7 @@ test_attribute_error_w_functions
 * I add a :ref:`call<how to call a function>` to ``function_08`` from :ref:`test_attribute_error_w_functions` in ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 17
     :emphasize-lines: 10
 
@@ -1518,7 +1519,7 @@ test_attribute_error_w_functions
 * I add a :ref:`definition<how to make a function>` for ``function_08`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :lineno-start: 13
     :emphasize-lines: 9
 
@@ -1545,7 +1546,7 @@ test_attribute_error_w_functions
 * I add a :ref:`call<how to call a function>` to ``function_09`` from :ref:`test_attribute_error_w_functions` in ``tests/test_attribute_error.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/tests/test_attribute_error.py
     :lineno-start: 17
     :emphasize-lines: 11
 
@@ -1576,7 +1577,7 @@ test_attribute_error_w_functions
 * I add a :ref:`definition<how to make a function>` for ``function_09`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: attribute_error/src/attribute_error/__init__.py
     :lineno-start: 13
     :emphasize-lines: 10
 
@@ -1650,7 +1651,7 @@ I ran tests for :ref:`AttributeError<what causes AttributeError?>` that showed
 * :ref:`A function in a module is an attribute of the module<test_attribute_error_w_functions>`.
 * :ref:`A variable in a module is an attribute of the module<test_attribute_error_w_variables>`.
 
-My problem with the tests is that they all show the correct way to use :ref:`attributes<what is an object attribute?>` I made in ``src/attribute_error/__init__.py``. If someone reads the file_ or runs it, there is no way for them to know how the code relates to :ref:`AttributeError<what causes AttributeError?>` unless they go through the process with me, there has to be a better way.
+My problem with the tests is that they all show the correct way to use :ref:`attributes<what is an object attribute?>` I made in ``src/attribute_error/__init__.py``. If someone reads the file_ or runs it, there is no way for them to know how the code relates to :ref:`AttributeError<what causes AttributeError?>` unless they go through the process with me, :ref:`there has to be a better way<another way to test if an Exception is raised>`.
 
 ----
 

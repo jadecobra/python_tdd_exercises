@@ -6818,6 +6818,7 @@ what is next?
   ../exceptions/AssertionError/AssertionError_w_functions
   ../how_to/telephone/telephone
   ../exceptions/ModuleNotFoundError/separate_and_equal
+  ../exceptions/AttributeError/AttributeError
 
 I am going for a walk. :ref:`Would you like to test TypeError?<what causes TypeError?>`
 
