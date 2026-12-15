@@ -335,7 +335,7 @@ the test passes.
 
   because
 
-  - I called the :ref:`person function<extract person function>` with one input (``jane``).
+  - I called the :ref:`person function<extract person function>` with one input (``'jane'``).
   - The :ref:`function definition (signature)<how to make a function that takes input>` of ``person`` has two required arguments (``first_name`` and ``last_name``).
   - :ref:`The call to a function must match its signature (definition)<what causes TypeError?>`.
 
@@ -511,7 +511,7 @@ the test passes.
         return (
             f'{first_name}, {last_name},'
             # ' M, 1996'
-            # f'{sex}, 1996'
+            # f' {sex}, 1996'
             f' {sex}, {year_of_birth}'
         )
 
@@ -1495,6 +1495,7 @@ the test passes.
   .. code-block:: python
     :caption: person/tests/test_person.py
     :lineno-start: 97
+    :emphasize-lines: 5-6
 
         my_expectation = (
             f'{first_name}, {last_name},'
@@ -1562,9 +1563,9 @@ the test passes.
     :linenos:
 
     def person(
-        first_name, last_name,
-        sex, year_of_birth,
-    ):
+            first_name, last_name,
+            sex, year_of_birth,
+        ):
         return (
             f'{first_name}, {last_name},'
             f' {sex}, {year_of_birth}'
@@ -3946,7 +3947,7 @@ Since the solutions are separate from the tests, I can write the programs_ that 
     AssertionError: assert 'Hello, my name ... and I am 27.'
                         == 'Hello, my name ...and I am 447.'
 
-  because the :ref:`say_hello function<test say_hello function>` always returns ``'Hello, my name is mary public and I am 27.'`` and this test expects ``'Hello, my name is john smith and I am 447.'``
+  because the :ref:`say_hello function<test say_hello function>` always returns ``'Hello, my name is mary public and I am 27.'`` and this test expects ``'Hello, my name is john smith and I am 447.'``.
 
 * I change :ref:`the return statement` of the :ref:`say_hello function<test say_hello function>` to see the difference between the input and the expected output
 

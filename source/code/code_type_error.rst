@@ -84,21 +84,21 @@ separate and equal TypeError: solutions
 The code in ``type_error/src/type_error/__init__.py`` from :ref:`separate and equal TypeError`
 
 .. literalinclude:: type_error/src/type_error_w_separation.py
+  :caption: type_error/src/type_error/__init__.py
   :language: python
   :linenos:
-  :caption: type_error/src/type_error/__init__.py
   :lines: 1-12
 
 .. literalinclude:: type_error/src/type_error_w_separation.py
+  :caption: type_error/src/type_error/__init__.py
   :language: python
   :lineno-start: 15
-  :caption: type_error/src/type_error/__init__.py
   :lines: 15-26
 
 .. literalinclude:: type_error/src/type_error_w_separation.py
+  :caption: type_error/src/type_error/__init__.py
   :language: python
   :lineno-start: 29
-  :caption: type_error/src/type_error/__init__.py
   :lines: 29-
 
 ----
@@ -116,16 +116,16 @@ TypeError with objects: tests
 The code added to ``type_error/tests/test_type_error.py`` from :ref:`TypeError with objects`
 
 .. literalinclude:: type_error/tests/test_type_error_w_objects.py
+  :caption: type_error/tests/test_type_error.py
   :language: python
   :lineno-start: 89
-  :caption: type_error/tests/test_type_error.py
   :lines: 89-99
 
 .. literalinclude:: type_error/tests/test_type_error_w_objects.py
-  :language: python
-  :lineno-start: 101
   :caption: type_error/tests/test_type_error.py
-  :lines: 101-
+  :language: python
+  :lineno-start: 102
+  :lines: 102-
 
 ----
 
@@ -138,19 +138,19 @@ TypeError with objects: solutions
 The code added to ``type_error/src/type_error/__init__.py`` from :ref:`TypeError with objects`
 
 .. literalinclude:: type_error/src/type_error_w_objects.py
+  :caption: type_error/src/type_error/__init__.py
   :language: python
   :linenos:
-  :caption: type_error/src/type_error/__init__.py
-  :lines: 1-13
+  :lines: 1-10
 
 .. literalinclude:: type_error/src/type_error_w_objects.py
+  :caption: type_error/src/type_error/__init__.py
   :language: python
-  :lineno-start: 52
-  :caption: type_error/src/type_error/__init__.py
-  :lines: 52-69
+  :lineno-start: 56
+  :lines: 56-69
 
 .. literalinclude:: type_error/src/type_error_w_objects.py
+  :caption: type_error/src/type_error/__init__.py
   :language: python
   :lineno-start: 71
-  :caption: type_error/src/type_error/__init__.py
   :lines: 71-
