@@ -51,14 +51,6 @@ open the project
 
     uv run pytest-watcher . --now
 
-  the terminal_ is my friend, and shows
-
-  .. code-block:: shell
-
-    tests/test_assertion_error.py .......             [100%]
-
-    ================== 7 passed in D.EFs ===================
-
 ----
 
 *********************************************************************************
@@ -68,7 +60,7 @@ use assertIsNotNone and assertIsNone
 * I add a :ref:`call<how to call a function with input>` to :ref:`assertIsNotNone<another way to test if something is NOT None>` in :ref:`test_assertion_error_w_none`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 54
     :emphasize-lines: 4
 
@@ -91,7 +83,7 @@ use assertIsNotNone and assertIsNone
 * I change :ref:`assertIsNotNone<another way to test if something is NOT None>` to a call to :ref:`the assertIsNone method<another way to test if something is None>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 54
     :emphasize-lines: 4-5
 
@@ -108,7 +100,7 @@ use assertIsNotNone and assertIsNone
 * I add :ref:`assertIsNone<another way to test if something is None>` for :ref:`False<test_what_is_false>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 60
     :emphasize-lines: 3
 
@@ -128,7 +120,7 @@ use assertIsNotNone and assertIsNone
 * I change the call from :ref:`assertIsNone<another way to test if something is None>` to :ref:`assertIsNotNone<another way to test if something is NOT None>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 60
     :emphasize-lines: 3-4
 
@@ -144,7 +136,7 @@ use assertIsNotNone and assertIsNone
 * I add :ref:`assertIsNone<another way to test if something is None>` for :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 65
     :emphasize-lines: 3
 
@@ -164,7 +156,7 @@ use assertIsNotNone and assertIsNone
 * I change the call from :ref:`assertIsNone<another way to test if something is None>` to :ref:`assertIsNotNone<another way to test if something is NOT None>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 65
     :emphasize-lines: 3-4
 
@@ -180,7 +172,7 @@ use assertIsNotNone and assertIsNone
 * I add :ref:`assertIsNone<another way to test if something is None>` for an integer_ (a whole number without decimals)
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 70
     :emphasize-lines: 3
 
@@ -200,7 +192,7 @@ use assertIsNotNone and assertIsNone
 * I change the call from :ref:`assertIsNone<another way to test if something is None>` to :ref:`assertIsNotNone<another way to test if something is NOT None>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 70
     :emphasize-lines: 3-4
 
@@ -216,7 +208,7 @@ use assertIsNotNone and assertIsNone
 * I add :ref:`assertIsNone<another way to test if something is None>` for a float_ (binary floating point decimal number)
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 75
     :emphasize-lines: 3
 
@@ -236,7 +228,7 @@ use assertIsNotNone and assertIsNone
 * I change the call from :ref:`assertIsNone<another way to test if something is None>` to :ref:`assertIsNotNone<another way to test if something is NOT None>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 75
     :emphasize-lines: 3-4
 
@@ -252,7 +244,7 @@ use assertIsNotNone and assertIsNone
 * I add :ref:`assertIsNone<another way to test if something is None>` for a string_ (anything in :ref:`quotes`)
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 80
     :emphasize-lines: 3
 
@@ -272,7 +264,7 @@ use assertIsNotNone and assertIsNone
 * I change the call from :ref:`assertIsNone<another way to test if something is None>` to :ref:`assertIsNotNone<another way to test if something is NOT None>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 80
     :emphasize-lines: 3-4
 
@@ -288,7 +280,7 @@ use assertIsNotNone and assertIsNone
 * I add :ref:`assertIsNone<another way to test if something is None>` for a tuple_ (anything in parentheses ``( )`` separated by a comma)
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 85
     :emphasize-lines: 3
 
@@ -308,7 +300,7 @@ use assertIsNotNone and assertIsNone
 * I change the call from :ref:`assertIsNone<another way to test if something is None>` to :ref:`assertIsNotNone<another way to test if something is NOT None>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 85
     :emphasize-lines: 3-4
 
@@ -324,7 +316,7 @@ use assertIsNotNone and assertIsNone
 * I add :ref:`assertIsNone<another way to test if something is None>` for a :ref:`list<what is a list?>` (anything in square brackets ``[ ]``)
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 90
     :emphasize-lines: 3
 
@@ -344,7 +336,7 @@ use assertIsNotNone and assertIsNone
 * I change the call from :ref:`assertIsNone<another way to test if something is None>` to :ref:`assertIsNotNone<another way to test if something is NOT None>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 90
     :emphasize-lines: 3-4
 
@@ -360,7 +352,7 @@ use assertIsNotNone and assertIsNone
 * I add :ref:`assertIsNone<another way to test if something is None>` for a set_ (anything in curly braces ``{ }``, not :ref:`key-value pairs<test_items_returns_iterable_of_key_value_pairs_of_a_dictionary>`)
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 95
     :emphasize-lines: 3
 
@@ -380,7 +372,7 @@ use assertIsNotNone and assertIsNone
 * I change the call from :ref:`assertIsNone<another way to test if something is None>` to :ref:`assertIsNotNone<another way to test if something is NOT None>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 95
     :emphasize-lines: 3-4
 
@@ -396,7 +388,7 @@ use assertIsNotNone and assertIsNone
 * I add :ref:`assertIsNone<another way to test if something is None>` for a :ref:`dictionary (key-value pairs in curly braces '{ }' separated by commas)<what is a dictionary?>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 100
     :emphasize-lines: 3
 
@@ -416,7 +408,7 @@ use assertIsNotNone and assertIsNone
 * I change the call from :ref:`assertIsNone<another way to test if something is None>` to :ref:`assertIsNotNone<another way to test if something is NOT None>`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 100
     :emphasize-lines: 3-4
 
@@ -432,7 +424,7 @@ use assertIsNotNone and assertIsNone
 * I remove the commented lines from :ref:`test_assertion_error_w_none`
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 54
 
         def test_assertion_error_w_none(self):
@@ -449,7 +441,7 @@ use assertIsNotNone and assertIsNone
             self.assertIsNotNone(True)
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 67
 
             assert_is_not_none(self.an_integer)
@@ -465,7 +457,7 @@ use assertIsNotNone and assertIsNone
             self.assertIsNotNone(self.a_string)
 
   .. code-block:: python
-    :caption:
+    :caption: assertion_error/tests/test_assertion_error.py
     :lineno-start: 79
 
             assert_is_not_none(self.a_tuple)
@@ -485,7 +477,6 @@ use assertIsNotNone and assertIsNone
             self.assertIsNotNone(self.a_dictionary)
 
         def test_assertion_error_w_false(self):
-
 
 * I open a new terminal_ then change directories to ``assertion_error``
 
@@ -539,7 +530,7 @@ close the project
 review
 *********************************************************************************
 
-I can use :ref:`assertIsNone methods<another way to test if something is None>` and :ref:`assertIsNotNone<another way to test if something is NOT None>` for :ref:`assertions<what is an assertion?>` that test if something is :ref:`None<what is None?>` or not - ``assertIs(x, None)`` and ``assertIsNot(x, None)``.
+I can use :ref:`assertIsNone<another way to test if something is None>` and :ref:`assertIsNotNone<another way to test if something is NOT None>` for :ref:`assertions<what is an assertion?>` that test if something is :ref:`None<what is None?>` or not - ``assertIs(x, None)`` and ``assertIsNot(x, None)``.
 
 ----
 

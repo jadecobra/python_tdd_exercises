@@ -8,7 +8,7 @@
 test functions with None
 #################################################################################
 
-I want to use the :ref:`assertIsNotNone<another way to test if something is NOT None>` and :ref:`assertIsNone methods<another way to test if something is None>` for the :ref:`assertions<what is a function?>` that check if the result of a :ref:`function call<how to call a function>` is :ref:`None<what is None?>`.
+I want to use the :ref:`assertIsNotNone<another way to test if something is NOT None>` and :ref:`assertIsNone methods<another way to test if something is None>` for the :ref:`assertions<what is an assertion?>` that check if the result of a :ref:`function call<how to call a function>` is :ref:`None<what is None?>`.
 
 ----
 
@@ -67,14 +67,6 @@ open the project
     :emphasize-lines: 1
 
     uv run pytest-watcher . --now
-
-  the terminal_ shows
-
-  .. code-block:: python
-
-    test_functions.py ............                      [100%]
-
-    =================== 12 passed in J.KLs ===================
 
 ----
 
@@ -504,7 +496,7 @@ the test passes.
 * I remove my :ref:`assert_is_none function<extract assert_is_none function>` since it is no longer used
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :linenos:
 
     import src.functions
@@ -525,7 +517,7 @@ the test passes.
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1-2
+    :emphasize-lines: 1
 
     git commit -am 'use assertIsNone'
 

@@ -44,19 +44,19 @@ The code in ``none/tests/test_none.py`` from :ref:`what is None?`
 ----
 
 *********************************************************************************
-test AssertionError with None: tests
+AssertionError with None: tests
 *********************************************************************************
 
 The code in ``assertion_error/tests/test_assertion_error.py`` from :ref:`test AssertionError with None`
 
-  .. literalinclude:: assertion_error/test_assertion_error_w_none.py
-    :language: python
-    :linenos:
+.. literalinclude:: assertion_error/tests/test_assertion_error_w_none.py
+  :language: python
+  :linenos:
 
 ----
 
 *********************************************************************************
-test functions with None
+functions with None: tests
 *********************************************************************************
 
 The code in ``functions/tests/test_functions.py`` from :ref:`test functions with None`
