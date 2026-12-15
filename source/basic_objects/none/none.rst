@@ -2473,6 +2473,9 @@ the test passes.
             self.assertIsNotNone([])
             self.assertIsNone([0, 1, 2, 'n'])
 
+
+    # NOTES
+
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
@@ -2945,7 +2948,7 @@ the test passes.
     git commit -am 'add test_is_none_a_set'
 
 
-:ref:`None is NOT a set<test_is_none_a_set>`
+:ref:`None is NOT a set<test_is_none_a_set>`.
 
 ----
 
@@ -3079,7 +3082,7 @@ the test passes.
 
     # NOTES
 
-  - :ref:`dict<dictionaries>` is the :ref:`object<what is an object?>` for :ref:`dictionaries<what is a dictionary?>`
+  - :ref:`dict<what is a dictionary?>` is the :ref:`object<what is an object?>` for :ref:`dictionaries<what is a dictionary?>`
   - the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
     .. code-block:: shell
