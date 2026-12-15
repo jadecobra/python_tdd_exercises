@@ -110,14 +110,6 @@ open the project
 
     uv run pytest-watcher . --now
 
-  the terminal_ shows
-
-  .. code-block:: python
-
-    test_functions.py ............                      [100%]
-
-    =================== 12 passed in G.HIs ===================
-
 ----
 
 *********************************************************************************
@@ -208,7 +200,7 @@ add TestFunctions object
 * I add an `import statement`_ at the top of the file_
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :linenos:
     :emphasize-lines: 2
 
@@ -388,7 +380,7 @@ the test is green again.
 
   .. code-block:: python
     :caption: functions/tests/test_functions.py
-    :lineno-start: 7
+    :lineno-start: 15
     :emphasize-lines: 4-5
 
         # def test_making_a_function_w_pass():
@@ -3289,7 +3281,7 @@ green.
 * I remove my :ref:`assert_equal function<extract assert_equal function>` since it is no longer used
 
   .. code-block:: python
-    :caption:
+    :caption: functions/tests/test_functions.py
     :linenos:
 
     import src.functions
@@ -3678,7 +3670,7 @@ extract a_set object attribute
 
         def test_args_and_kwargs(self):
 
-  still green
+  still green.
 
 * I add a git_ commit message in the other terminal_
 

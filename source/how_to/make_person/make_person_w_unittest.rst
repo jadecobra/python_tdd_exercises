@@ -99,15 +99,6 @@ open the project
 
     uv run pytest-watcher . --now
 
-  the terminal_ shows
-
-  .. code-block:: python
-    :caption: terminal
-
-    tests/test_person.py ......                         [100%]
-
-    =================== 6 passed in A.BCs ====================
-
 ----
 
 *********************************************************************************
@@ -128,7 +119,7 @@ I add an :ref:`object<what is an object?>` named ``TestPerson`` to ``test_person
 
   def assert_person_factory_works(
           first_name, last_name,
-          sex, year_of_birth
+          sex, year_of_birth,
       ):
       assert_equal(
           src.person.person(
@@ -249,7 +240,7 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 
     def assert_person_factory_works(
             first_name, last_name,
-            sex, year_of_birth
+            sex, year_of_birth,
         ):
         assert_equal(
             src.person.person(
@@ -324,7 +315,7 @@ move test_joe to TestPerson
                 first_name=first_name,
                 last_name=last_name,
                 sex=sex,
-                year_of_birth=year_of_birth
+                year_of_birth=year_of_birth,
             )
 
   .. code-block:: python
@@ -342,7 +333,7 @@ move test_joe to TestPerson
                 first_name=first_name,
                 last_name=last_name,
                 sex=sex,
-                year_of_birth=year_of_birth
+                year_of_birth=year_of_birth,
             )
 
 
@@ -414,7 +405,7 @@ move test_jane to TestPerson
                 first_name=first_name,
                 last_name=last_name,
                 sex=sex,
-                year_of_birth=year_of_birth
+                year_of_birth=year_of_birth,
             )
 
         def test_jane():
@@ -480,7 +471,7 @@ move test_jane to TestPerson
                 first_name=first_name,
                 last_name=last_name,
                 sex=sex,
-                year_of_birth=year_of_birth
+                year_of_birth=year_of_birth,
             )
 
         @staticmethod
@@ -1144,7 +1135,7 @@ move assert_person_can_say_hello to TestPerson
                 first_name=first_name,
                 last_name=last_name,
                 sex=sex,
-                year_of_birth=year_of_birth
+                year_of_birth=year_of_birth,
             )
 
   .. code-block:: python
@@ -1163,7 +1154,7 @@ move assert_person_can_say_hello to TestPerson
                 first_name=first_name,
                 last_name=last_name,
                 sex=sex,
-                year_of_birth=year_of_birth
+                year_of_birth=year_of_birth,
             )
 
         @staticmethod
@@ -1297,7 +1288,7 @@ move assert_person_can_say_hello to TestPerson
 
         def assert_person_can_say_hello(
                 # first_name, last_name,
-                self,first_name, last_name,
+                self, first_name, last_name,
                 sex, year_of_birth,
             ):
             # assert_equal(
@@ -1327,7 +1318,7 @@ move assert_person_can_say_hello to TestPerson
     class TestPerson(unittest.TestCase):
 
         def assert_person_can_say_hello(
-                self,first_name, last_name,
+                self, first_name, last_name,
                 sex, year_of_birth,
             ):
             self.assertEqual(
@@ -1657,7 +1648,7 @@ move assert_say_hello_works to TestPerson
                 src.person.say_hello(
                     first_name=first_name,
                     last_name=last_name,
-                    year_of_birth=year_of_birth
+                    year_of_birth=year_of_birth,
                 ),
                 (
                     f'Hello, my name is {first_name}'
@@ -1690,7 +1681,7 @@ move assert_say_hello_works to TestPerson
                 first_name=first_name,
                 last_name=last_name,
                 sex=sex,
-                year_of_birth=year_of_birth
+                year_of_birth=year_of_birth,
             )
 
             # assert_say_hello_works(
@@ -1752,7 +1743,7 @@ move assert_say_hello_works to TestPerson
     class TestPerson(unittest.TestCase):
 
         def assert_say_hello_works(
-                self,first_name, last_name,
+                self, first_name, last_name,
                 year_of_birth,
             ):
 
@@ -1873,7 +1864,7 @@ move assert_say_hello_works to TestPerson
                 src.person.say_hello(
                     first_name=first_name,
                     last_name=last_name,
-                    year_of_birth=year_of_birth
+                    year_of_birth=year_of_birth,
                 ),
                 (
                     f'Hello, my name is {first_name}'
@@ -1917,7 +1908,7 @@ move assert_say_hello_works to TestPerson
                 src.person.say_hello(
                     first_name=first_name,
                     last_name=last_name,
-                    year_of_birth=year_of_birth
+                    year_of_birth=year_of_birth,
                 ),
                 (
                     f'Hello, my name is {first_name}'
@@ -1942,7 +1933,7 @@ move assert_say_hello_works to TestPerson
                 src.person.say_hello(
                     first_name=first_name,
                     last_name=last_name,
-                    year_of_birth=year_of_birth
+                    year_of_birth=year_of_birth,
                 ),
                 (
                     f'Hello, my name is {first_name}'
@@ -1969,7 +1960,7 @@ move assert_say_hello_works to TestPerson
 
     def assert_person_factory_works(
             first_name, last_name,
-            sex, year_of_birth
+            sex, year_of_birth,
         ):
 
   the tests are still green.
@@ -2008,7 +1999,7 @@ move assert_person_factory_works to TestPerson
 
         def assert_person_factory_works(
                 first_name, last_name,
-                sex, year_of_birth
+                sex, year_of_birth,
             ):
             assert_equal(
                 src.person.person(
@@ -2048,7 +2039,7 @@ move assert_person_factory_works to TestPerson
                 first_name=first_name,
                 last_name=last_name,
                 sex=sex,
-                year_of_birth=year_of_birth
+                year_of_birth=year_of_birth,
             )
 
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
@@ -2079,7 +2070,7 @@ move assert_person_factory_works to TestPerson
         def assert_person_factory_works(
                 # first_name, last_name,
                 self, first_name, last_name,
-                sex, year_of_birth
+                sex, year_of_birth,
             ):
 
   green again.
@@ -2102,7 +2093,7 @@ move assert_person_factory_works to TestPerson
 
         def assert_person_factory_works(
                 self, first_name, last_name,
-                sex, year_of_birth
+                sex, year_of_birth,
             ):
 
 * I remove the commented lines from :ref:`test_joe`
@@ -2112,7 +2103,7 @@ move assert_person_factory_works to TestPerson
     :lineno-start: 63
 
         def assert_person_can_say_hello(
-                self,first_name, last_name,
+                self, first_name, last_name,
                 sex, year_of_birth,
             ):
             self.assertEqual(
@@ -2143,7 +2134,7 @@ move assert_person_factory_works to TestPerson
                 first_name=first_name,
                 last_name=last_name,
                 sex=sex,
-                year_of_birth=year_of_birth
+                year_of_birth=year_of_birth,
             )
 
   .. code-block:: python
@@ -2160,7 +2151,7 @@ move assert_person_factory_works to TestPerson
                 first_name=first_name,
                 last_name=last_name,
                 sex=sex,
-                year_of_birth=year_of_birth
+                year_of_birth=year_of_birth,
             )
 
         # @staticmethod
@@ -2393,7 +2384,7 @@ move assert_person_factory_works to TestPerson
 
         def assert_person_factory_works(
                 self, first_name, last_name,
-                sex, year_of_birth
+                sex, year_of_birth,
             ):
             # assert_equal(
             self.assertNotEqual(
@@ -2432,7 +2423,7 @@ move assert_person_factory_works to TestPerson
 
         def assert_person_factory_works(
                 self, first_name, last_name,
-                sex, year_of_birth
+                sex, year_of_birth,
             ):
             # assert_equal(
             # self.assertNotEqual(
@@ -2461,7 +2452,7 @@ move assert_person_factory_works to TestPerson
 
         def assert_person_factory_works(
                 self, first_name, last_name,
-                sex, year_of_birth
+                sex, year_of_birth,
             ):
             self.assertEqual(
                 src.person.person(

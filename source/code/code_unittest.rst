@@ -4,31 +4,31 @@ another way to write tests: tests
 
 The code in ``unittest/tests/test_unittest.py`` from :ref:`another way to write tests`
 
-.. literalinclude:: tests/test_unittest.py
+.. literalinclude:: objects/test_unittest.py
   :caption: unittest/tests/test_unittest.py
   :language: python
   :linenos:
   :lines: 1-26
 
-.. literalinclude:: tests/test_unittest.py
+.. literalinclude:: objects/test_unittest.py
   :caption: unittest/tests/test_unittest.py
   :language: python
   :lineno-start: 28
   :lines: 28-78
 
-.. literalinclude:: tests/test_unittest.py
+.. literalinclude:: objects/test_unittest.py
   :caption: unittest/tests/test_unittest.py
   :language: python
   :lineno-start: 80
   :lines: 80-94
 
-.. literalinclude:: tests/test_unittest.py
+.. literalinclude:: objects/test_unittest.py
   :caption: unittest/tests/test_unittest.py
   :language: python
   :lineno-start: 96
   :lines: 96-114
 
-.. literalinclude:: tests/test_unittest.py
+.. literalinclude:: objects/test_unittest.py
   :caption: unittest/tests/test_unittest.py
   :language: python
   :lineno-start: 116
@@ -42,55 +42,55 @@ test AssertionError with unittest: tests
 
 The code in ``assertion_error/tests/test_assertion_error.py`` from :ref:`test AssertionError with unittest`
 
-.. literalinclude:: assertion_error/test_assertion_error_w_unittest.py
+.. literalinclude:: assertion_error/tests/test_assertion_error_w_unittest.py
   :caption: assertion_error/tests/test_assertion_error.py
   :language: python
   :lineno-start: 28
   :lines: 28-36
 
-.. literalinclude:: assertion_error/test_assertion_error_w_unittest.py
+.. literalinclude:: assertion_error/tests/test_assertion_error_w_unittest.py
   :caption: assertion_error/tests/test_assertion_error.py
   :language: python
   :lineno-start: 38
   :lines: 38-52
 
-.. literalinclude:: assertion_error/test_assertion_error_w_unittest.py
+.. literalinclude:: assertion_error/tests/test_assertion_error_w_unittest.py
   :caption: assertion_error/tests/test_assertion_error.py
   :language: python
   :lineno-start: 54
   :lines: 54-83
 
-.. literalinclude:: assertion_error/test_assertion_error_w_unittest.py
+.. literalinclude:: assertion_error/tests/test_assertion_error_w_unittest.py
   :caption: assertion_error/tests/test_assertion_error.py
   :language: python
   :lineno-start: 85
   :lines: 85-114
 
-.. literalinclude:: assertion_error/test_assertion_error_w_unittest.py
+.. literalinclude:: assertion_error/tests/test_assertion_error_w_unittest.py
   :caption: assertion_error/tests/test_assertion_error.py
   :language: python
   :lineno-start: 116
   :lines: 116-145
 
-.. literalinclude:: assertion_error/test_assertion_error_w_unittest.py
+.. literalinclude:: assertion_error/tests/test_assertion_error_w_unittest.py
   :caption: assertion_error/tests/test_assertion_error.py
   :language: python
   :lineno-start: 147
   :lines: 147-164
 
-.. literalinclude:: assertion_error/test_assertion_error_w_unittest.py
+.. literalinclude:: assertion_error/tests/test_assertion_error_w_unittest.py
   :caption: assertion_error/tests/test_assertion_error.py
   :language: python
   :lineno-start: 166
   :lines: 166-171
 
-.. literalinclude:: assertion_error/test_assertion_error_w_unittest.py
+.. literalinclude:: assertion_error/tests/test_assertion_error_w_unittest.py
   :caption: assertion_error/tests/test_assertion_error.py
   :language: python
   :lineno-start: 173
   :lines: 173-184
 
-.. literalinclude:: assertion_error/test_assertion_error_w_unittest.py
+.. literalinclude:: assertion_error/tests/test_assertion_error_w_unittest.py
   :caption: assertion_error/tests/test_assertion_error.py
   :language: python
   :lineno-start: 220
@@ -102,43 +102,42 @@ The code in ``assertion_error/tests/test_assertion_error.py`` from :ref:`test As
 test objects with unittest: tests
 *********************************************************************************
 
-
 The code in ``objects/tests/test_objects.py`` from :ref:`test objects with unittest`
 
 .. literalinclude:: objects/test_objects.py
+  :caption: objects/tests/test_objects.py
   :language: python
   :linenos:
-  :caption: objects/tests/test_objects.py
   :lines: 1-7
 
 .. literalinclude:: objects/test_objects.py
+  :caption: objects/tests/test_objects.py
   :language: python
   :lineno-start: 10
-  :caption: objects/tests/test_objects.py
   :lines: 10-22
 
 .. literalinclude:: objects/test_objects.py
+  :caption: objects/tests/test_objects.py
   :language: python
   :lineno-start: 25
-  :caption: objects/tests/test_objects.py
   :lines: 25-38
 
 .. literalinclude:: objects/test_objects.py
+  :caption: objects/tests/test_objects.py
   :language: python
   :lineno-start: 41
-  :caption: objects/tests/test_objects.py
   :lines: 41-53
 
 .. literalinclude:: objects/test_objects.py
+  :caption: objects/tests/test_objects.py
   :language: python
   :lineno-start: 56
-  :caption: objects/tests/test_objects.py
   :lines: 56-68
 
 .. literalinclude:: objects/test_objects.py
+  :caption: objects/tests/test_objects.py
   :language: python
   :lineno-start: 71
-  :caption: objects/tests/test_objects.py
   :lines: 71-
 
 ----
