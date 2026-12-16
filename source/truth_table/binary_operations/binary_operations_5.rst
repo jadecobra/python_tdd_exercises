@@ -160,7 +160,8 @@ the :ref:`truth table` shows all the logically possible states of the alarm
 
   outputs :red:`OFF` only if there is :red:`no motion` AND the :red:`wrong code` is entered. How is the code entered without motion?
 
-* :ref:`exclusive_disjunction<test_exclusive_disjunction>`: ``return (not (first and second) and (first or second))``
+* :ref:`exclusive_disjunction<test_exclusive_disjunction>`: ``return (not (first and
+  second)) and (first or second)``
 
   =====================  =====================  =====================
   motion (first)          code (second)         output
@@ -304,7 +305,7 @@ and the possible outputs are
 * :green:`HIRE`
 * :red:`REJECT`
 
-the :ref:`truth table` shows all the logically possible states of
+the :ref:`truth table` shows all the logically possible states of the hiring
 
 * :ref:`contradiction<test_contradiction>`: ``return False``
 
@@ -410,7 +411,8 @@ the :ref:`truth table` shows all the logically possible states of
 
   :red:`REJECT` only if it is a :red:`weak option` and :red:`NOT a strong fit`. I hire just about anybody but have to draw the line somewhere.
 
-* :ref:`exclusive_disjunction<test_exclusive_disjunction>`: ``return (not (first and second) and (first or second))``
+* :ref:`exclusive_disjunction<test_exclusive_disjunction>`: ``return (not (first and
+  second)) and (first or second)``
 
   ======================  =====================  =====================
   option (first)          fit (second)           output
@@ -555,7 +557,7 @@ and the possible outputs are
 * :green:`DISCOUNT PRICE`
 * :red:`REGULAR PRICE`
 
-the :ref:`truth table` shows all the logically possible states of
+the :ref:`truth table` shows all the logically possible states of the discount policy
 
 * :ref:`contradiction<test_contradiction>`: ``return False``
 
@@ -661,7 +663,8 @@ the :ref:`truth table` shows all the logically possible states of
 
   :red:`REGULAR PRICE` only if the person does :red:`NOT have a coupon` AND is :red:`NOT a member`. The person has to be a member, have a coupon, or both to get the discount.
 
-* :ref:`exclusive_disjunction<test_exclusive_disjunction>`: ``return (not (first and second) and (first or second))``
+* :ref:`exclusive_disjunction<test_exclusive_disjunction>`: ``return (not (first and
+  second)) and (first or second)``
 
   ======================  =====================  =====================
   coupon (first)          member (second)        output
@@ -675,7 +678,7 @@ the :ref:`truth table` shows all the logically possible states of
   - :red:`REGULAR PRICE` if the person has a :green:`coupon` AND is a :green:`member`
   - :red:`REGULAR PRICE` if the person does :red:`NOT have a coupon` AND is :red:`NOT a member`
 
-  Why is "coupon AND member" the same as "no coupon AND not member"? I do not want a member to have a coupon and I do not want someone who is not a member and does not have a coupon.
+  Why is "coupon AND member" the same as "no coupon AND NOT member"? I do not want a member to have a coupon and I do not want someone who is NOT a member and does not have a coupon.
 
 * :ref:`material_non_implication<test_material_non_implication>`: ``return first and (not second)``
 
@@ -688,7 +691,7 @@ the :ref:`truth table` shows all the logically possible states of
   :red:`no coupon`        :red:`NOT a member`    :red:`REGULAR PRICE`
   ======================  =====================  =====================
 
-  :green:`DISCOUNT PRICE` only if the person has a :green:`coupon` AND is :red:`NOT a member`. A coupon for people that are not members.
+  :green:`DISCOUNT PRICE` only if the person has a :green:`coupon` AND is :red:`NOT a member`. A coupon for people that are NOT members.
 
 * :ref:`project_first<test_project_first>`: ``return first``
 
@@ -769,14 +772,14 @@ the :ref:`truth table` shows all the logically possible states of
   :red:`no coupon`        :red:`NOT a member`    :green:`DISCOUNT PRICE`
   ======================  =====================  =====================
 
-  :red:`REGULAR PRICE` if the person has a :green:`coupon` AND :red:`NOT a member`.
+  :red:`REGULAR PRICE` only if the person has a :green:`coupon` AND is :red:`NOT a member`.
 
 I do not need to know or memorize every operation, the only operations that I want in this case are:
 
 * :ref:`logical_conjunction<test_logical_conjunction>`, if I give a :green:`DISCOUNT PRICE` only if the person has a :green:`coupon` AND is a :green:`member` because I want to reward my most loyal customers.
 * :ref:`material_non_implication<test_material_non_implication>`, if I give a :green:`DISCOUNT PRICE` to someone who has a :green:`coupon` and is :red:`NOT a member` (a way to pull people in, though it is not as good as rewarding members).
 * :ref:`project_second<test_project_second>` if I give a :green:`DISCOUNT PRICE` only if the person is a :green:`member`, or
-* :ref:`logical_disjunction<test_logical_disjunction>`, if I only charge a :red:`REGULAR PRICE` to the person who :red:`does NOT have a coupon` AND is :red:`not a member`.
+* :ref:`logical_disjunction<test_logical_disjunction>`, if I only charge a :red:`REGULAR PRICE` to the person who :red:`does NOT have a coupon` AND is :red:`NOT a member`.
 
 ----
 
@@ -807,7 +810,7 @@ and the possible outputs are
 * :green:`WATER`
 * :red:`DO NOT WATER`
 
-the :ref:`truth table` shows all the logically possible states of
+the :ref:`truth table` shows all the logically possible states of if I should water the plants or not
 
 * :ref:`contradiction<test_contradiction>`: ``return False``
 
@@ -913,7 +916,8 @@ the :ref:`truth table` shows all the logically possible states of
 
   :red:`DO NOT WATER` only if the :red:`soil is wet` AND it did :red:`NOT rain`. I pretty much always water unless the soil is wet and it did not rain.
 
-* :ref:`exclusive_disjunction<test_exclusive_disjunction>`: ``return (not (first and second) and (first or second))``
+* :ref:`exclusive_disjunction<test_exclusive_disjunction>`: ``return (not (first and
+  second)) and (first or second)``
 
   ======================  =====================  =====================
   soil (first)            rain (second)          output
@@ -1019,7 +1023,7 @@ the :ref:`truth table` shows all the logically possible states of
   :red:`soil is wet`      :red:`NOT rain`        :green:`WATER`
   ======================  =====================  =====================
 
-  :red:`DO NOT WATER` if the :green:`soil is dry` AND it did :red:`NOT rain`. I want to kill the plants.
+  :red:`DO NOT WATER` only if the :green:`soil is dry` AND it did :red:`NOT rain`. I want to kill the plants.
 
 I do not need to know or memorize every operation, the only operations that I want in this case are:
 
@@ -1176,7 +1180,7 @@ The examples above show
   :ref:`negate_second<test_negate_second>`                        :green:`DISCOUNT PRICE` only if the person is :red:`NOT a member`, I do not care if they have a coupon or not
   :ref:`logical_nor<test_logical_nor>`                            :green:`DISCOUNT PRICE` only if the person :red:`does NOT have a coupon` AND is :red:`NOT a member`
   :ref:`logical_equality<test_logical_equality>`                  :green:`DISCOUNT PRICE` if the person has a :green:`coupon` AND is a :green:`member`, OR if the person :red:`does NOT have a coupon` AND is :red:`NOT a member`
-  :ref:`material_implication<test_material_implication>`          :red:`REGULAR PRICE` if the person has a :green:`coupon` AND :red:`NOT a member`
+  :ref:`material_implication<test_material_implication>`          :red:`REGULAR PRICE` only if the person has a :green:`coupon` AND is :red:`NOT a member`
   ==============================================================  ================================================================================================================================================================
 
 * :ref:`watering plants`
