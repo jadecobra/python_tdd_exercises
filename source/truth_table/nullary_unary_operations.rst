@@ -90,7 +90,7 @@ test_logical_true
 * I add an `import statement`_ at the top of ``tests/test_nullary_unary.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_nullary_unary.py
     :linenos:
     :emphasize-lines: 1
 
@@ -100,7 +100,7 @@ test_logical_true
 * I change the name of the :ref:`object<what is an object?>` from ``TestTruthTable`` to ``TestNullaryOperations``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_nullary_unary.py
     :linenos:
     :emphasize-lines: 5
 
@@ -115,7 +115,7 @@ test_logical_true
 * I change :ref:`test_failure` to :ref:`test_logical_true`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_nullary_unary.py
     :lineno-start: 5
     :emphasize-lines: 3-6
 
@@ -150,7 +150,7 @@ test_logical_true
 * I add :ref:`AttributeError<what causes AttributeError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``tests/test_nullary_unary.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_nullary_unary.py
     :lineno-start: 13
     :emphasize-lines: 3
     :emphasize-text: AttributeError
@@ -165,7 +165,7 @@ test_logical_true
 * I add a :ref:`function<what is a function?>` to ``src/truth_table/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -191,7 +191,7 @@ test_logical_true
 * I change :ref:`None<what is None?>` to :ref:`True <test_what_is_true>` in :ref:`the return statement`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :linenos:
     :emphasize-lines: 2-3
 
@@ -204,7 +204,7 @@ test_logical_true
 * I remove the commented line from :ref:`logical_true<test_logical_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :linenos:
 
     def logical_true():
@@ -246,7 +246,7 @@ test_logical_false
 * I add a test for :ref:`logical_false<test_logical_false>` to ``tests/test_nullary_unary.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_nullary_unary.py
     :lineno-start: 7
     :emphasize-lines: 6-9
 
@@ -285,7 +285,7 @@ test_logical_false
 * I add a :ref:`function<what is a function?>` to ``src/truth_table/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :linenos:
     :emphasize-lines: 5-6
 
@@ -308,7 +308,7 @@ test_logical_false
 * I change :ref:`True <test_what_is_true>` to :red:`False` in :ref:`the return statement`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 5
     :emphasize-lines: 2-3
 
@@ -321,7 +321,7 @@ test_logical_false
 * I remove the commented line from :ref:`logical_false<test_logical_false>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :linenos:
 
     def logical_true():
@@ -383,7 +383,7 @@ test_logical_identity
   ==============  =============
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_nullary_unary.py
     :lineno-start: 12
     :emphasize-lines: 7, 9-12
 
@@ -424,7 +424,7 @@ test_logical_identity
 * I add a :ref:`function<what is a function?>` named ``logical_identity`` to ``src/truth_table/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 5
     :emphasize-lines: 5-6
 
@@ -448,7 +448,7 @@ test_logical_identity
 * I add :ref:`TypeError<what causes TypeError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``tests/test_nullary_unary.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_nullary_unary.py
     :lineno-start: 26
     :emphasize-lines: 4
     :emphasize-text: TypeError
@@ -461,7 +461,7 @@ test_logical_identity
 * I add a name in parentheses so that :ref:`logical_identity<test_logical_identity>` can take calls with one input, in ``src/truth_table/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 9
     :emphasize-lines: 1-2
 
@@ -481,7 +481,7 @@ test_logical_identity
 * I change :ref:`the return statement` to give the test what it wants
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 9
     :emphasize-lines: 3-4
 
@@ -509,7 +509,7 @@ test_logical_identity
   ==============  =============
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_nullary_unary.py
     :lineno-start: 20
     :emphasize-lines: 5-7
 
@@ -536,7 +536,7 @@ test_logical_identity
 * I change :ref:`the return statement` of :ref:`logical_identity<test_logical_identity>` in ``src/truth_table/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 9
     :emphasize-lines: 3-4
 
@@ -557,7 +557,7 @@ test_logical_identity
 * I change :ref:`the return statement` of the :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 9
     :emphasize-lines: 3, 5
 
@@ -576,7 +576,7 @@ test_logical_identity
 * I remove the commented lines from :ref:`logical_identity<test_logical_identity>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 5
 
     def logical_false():
@@ -634,7 +634,7 @@ input           output
 ==============  =============
 
 .. code-block:: python
-  :caption:
+  :caption: truth_table/tests/test_nullary_unary.py
   :lineno-start: 20
   :emphasize-lines: 9-12
 
@@ -675,7 +675,7 @@ there is no definition for :ref:`logical_negation<test_logical_negation>` in ``s
 * I add ``logical_negation`` to ``src/truth_table/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 9
     :emphasize-lines: 5-6
 
@@ -698,7 +698,7 @@ there is no definition for :ref:`logical_negation<test_logical_negation>` in ``s
 * I change :ref:`the return statement` to give the test what it wants
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 13
     :emphasize-lines: 2-3
 
@@ -725,7 +725,7 @@ there is no definition for :ref:`logical_negation<test_logical_negation>` in ``s
   ==============  =============
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_nullary_unary.py
     :lineno-start: 28
     :emphasize-lines: 5-7
 
@@ -752,7 +752,7 @@ there is no definition for :ref:`logical_negation<test_logical_negation>` in ``s
 * I change :ref:`the return statement` of the :ref:`logical_negation function<test_logical_negation>` in ``src/truth_table/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 13
     :emphasize-lines: 3-4
 
@@ -773,7 +773,7 @@ there is no definition for :ref:`logical_negation<test_logical_negation>` in ``s
 * I make the :ref:`function<what is a function?>` return its input again
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 13
     :emphasize-lines: 2, 4
 
@@ -808,7 +808,7 @@ I can use the not_ keyword to return the opposite of the :ref:`boolean<what are 
 * I add not_ to :ref:`the return statement`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 13
     :emphasize-lines: 2, 5
 
@@ -818,7 +818,7 @@ I can use the not_ keyword to return the opposite of the :ref:`boolean<what are 
         # return True
         return not the_input
 
-  the test passes :ref:`logical_negation<test_logical_negation>` returns the not_ of the input
+  the test passes because :ref:`logical_negation<test_logical_negation>` returns the not_ of the input
 
   - if ``the_input`` is :green:`True` it returns :red:`False`
 
@@ -835,7 +835,7 @@ I can use the not_ keyword to return the opposite of the :ref:`boolean<what are 
 
     .. code-block:: shell
 
-      logical_negation(False) -> True
+      src.truth_table.logical_negation(False) -> True
       └── src/truth_table/__init__.py
           └── def logical_negation(the_input):
               ├── the_input = False
@@ -845,7 +845,7 @@ I can use the not_ keyword to return the opposite of the :ref:`boolean<what are 
 * I remove the commented lines from :ref:`logical_negation<test_logical_negation>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 13
 
     def logical_negation(the_input):
@@ -854,7 +854,7 @@ I can use the not_ keyword to return the opposite of the :ref:`boolean<what are 
 * I add to the name of the test as a note, in ``tests/test_nullary_unary.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_nullary_unary.py
     :lineno-start: 24
     :emphasize-lines: 5
     :emphasize-text: _aka_not
@@ -923,7 +923,7 @@ I ran these tests for :ref:`Nullary Operations<Nullary Operations>` which take n
 * :ref:`test_logical_true`
 * :ref:`test_logical_false`
 
-and for :ref:`Unary operations<Unary Operations>` which take one input
+and for :ref:`Unary Operations<Unary Operations>` which take one input
 
 * :ref:`test_logical_identity`
 * :ref:`test_logical_negation_aka_not<test_logical_negation>`

@@ -105,6 +105,7 @@ start the project
       * I run ``makePythonTdd.sh`` in the terminal_ to make the ``elevator`` project
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           ./makePythonTdd.sh
@@ -122,6 +123,7 @@ start the project
       * I run ``makePythonTdd.ps1`` in the terminal_ to make the ``elevator`` project
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           .\makePythonTdd.ps1

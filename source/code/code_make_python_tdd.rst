@@ -25,6 +25,7 @@ makePythonTdd with no variables
       * use chmod_ in the terminal_ to make the program_ executable
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           chmod +x makePythonTdd.sh
@@ -84,6 +85,7 @@ makePythonTdd with variables
       * use chmod_ to make the program_ executable
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           chmod +x makePythonTdd.sh

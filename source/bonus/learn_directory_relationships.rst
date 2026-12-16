@@ -695,6 +695,7 @@ how to see what is in a directory
       * ls_ has a few options. I try ls_ again with one of them
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           ls --all
@@ -702,6 +703,7 @@ how to see what is in a directory
         the terminal_ shows
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           .  ..
@@ -1164,6 +1166,7 @@ how to look at directory relationships
       - I use ls_ with the ``-a`` option to see everything that is in ``doe`` even things that are hidden
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           ls -a
@@ -1217,6 +1220,7 @@ how to look at directory relationships
       * I can also use tree_ with the ``-a`` option to show things that are hidden
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           tree -a
@@ -1353,6 +1357,7 @@ how to look at directory relationships
       - I use ls_ with the short form of the ``--all`` option
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           ls -a
@@ -1570,6 +1575,7 @@ how to look at directory relationships
       * I use tree_ with the ``-a`` option
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           tree -a
@@ -1655,6 +1661,7 @@ how to look at directory relationships
       - I use ls_ with the short form of the ``--all`` option
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           ls -a
@@ -1872,6 +1879,7 @@ how to look at directory relationships
       * I use tree_ with the ``-a`` option
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           tree -a
@@ -1949,6 +1957,7 @@ how to look at directory relationships
       * I use the ``-a`` option with tree_
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           tree -a
@@ -2129,6 +2138,7 @@ I can use the touch_ or `New-Item`_ program to make empty files_ in a folder_
       * I use touch_ to make an empty file_ in ``jane``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           touch aka_jane_doe
@@ -2138,6 +2148,7 @@ I can use the touch_ or `New-Item`_ program to make empty files_ in a folder_
       * I use touch_ to make an empty hidden file_ in ``jane``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           touch .a_hidden_file_in_jane
@@ -2147,6 +2158,7 @@ I can use the touch_ or `New-Item`_ program to make empty files_ in a folder_
       * I use ls_ to show what is in ``jane``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           ls -a
@@ -2168,6 +2180,7 @@ I can use the touch_ or `New-Item`_ program to make empty files_ in a folder_
       * I use `New-Item`_ to make an empty file_ in ``jane``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           New-Item aka_jane_doe
@@ -2177,6 +2190,7 @@ I can use the touch_ or `New-Item`_ program to make empty files_ in a folder_
       * I use `New-Item`_ to make an empty hidden file_ in ``jane``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           New-Item .a_hidden_file_in_jane
@@ -2186,6 +2200,7 @@ I can use the touch_ or `New-Item`_ program to make empty files_ in a folder_
       * I use ls_ to show what is in ``jane``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           ls
@@ -2246,6 +2261,7 @@ I can use the touch_ or `New-Item`_ program to make empty files_ in a folder_
       * I use touch_ to make an empty file_ in ``john``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           touch aka_john_doe
@@ -2255,6 +2271,7 @@ I can use the touch_ or `New-Item`_ program to make empty files_ in a folder_
       * I use touch_ to make an empty hidden file_ in ``john``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           touch .a_hidden_file_in_john
@@ -2264,6 +2281,7 @@ I can use the touch_ or `New-Item`_ program to make empty files_ in a folder_
       * I use ls_ to show what is in ``john``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           ls -a
@@ -2285,6 +2303,7 @@ I can use the touch_ or `New-Item`_ program to make empty files_ in a folder_
       * I use `New-Item`_ to make an empty file_ in ``john``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           New-Item aka_john_doe
@@ -2294,6 +2313,7 @@ I can use the touch_ or `New-Item`_ program to make empty files_ in a folder_
       * I use `New-Item`_ to make an empty hidden file_ in ``john``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           New-Item .a_hidden_file_in_john
@@ -2303,6 +2323,7 @@ I can use the touch_ or `New-Item`_ program to make empty files_ in a folder_
       * I use ls_ to show what is in ``john``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           ls
@@ -2484,6 +2505,7 @@ how to use directory relationships
       * I use tree_ with the ``-d`` option to show only the directories_
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           tree -d
@@ -2513,6 +2535,7 @@ how to use directory relationships
       * I use tree_ to show only the directories_
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           tree
@@ -2615,6 +2638,7 @@ how to use directory relationships
       * I use tree_ with the ``-d`` option to show only the directories_
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           tree -d
@@ -2644,6 +2668,7 @@ how to use directory relationships
       * I use tree_ to show only the directories_
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           tree
@@ -2818,6 +2843,7 @@ how to use touch with directory relationships
       * I use touch_ to make an empty file_ in ``mary``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           touch aka_mary_jane_doe
@@ -2827,6 +2853,7 @@ how to use touch with directory relationships
       * I use touch_ to make an empty hidden file_ in ``mary``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           touch .a_hidden_file_in_mary
@@ -2839,6 +2866,7 @@ how to use touch with directory relationships
       * I use `New-Item`_ to make an empty file_ in ``mary``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           New-Item aka_mary_jane_doe
@@ -2848,6 +2876,7 @@ how to use touch with directory relationships
       * I use `New-Item`_ to make an empty hidden file_ in ``mary``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           New-Item .a_hidden_file_in_mary
@@ -2951,6 +2980,7 @@ how to use touch with directory relationships
       * I use touch_ to make an empty file_ in ``lil``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           touch aka_lil_john_doe
@@ -2958,6 +2988,7 @@ how to use touch with directory relationships
       * I use touch_ to make an empty hidden file_ in ``lil``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           touch .a_hidden_file_in_lil
@@ -2968,6 +2999,7 @@ how to use touch with directory relationships
       * I use `New-Item`_ to make an empty file_ in ``lil``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           New-Item aka_lil_john_doe
@@ -2975,6 +3007,7 @@ how to use touch with directory relationships
       * I use `New-Item`_ to make an empty hidden file_ in ``lil``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           New-Item .a_hidden_file_in_lil
@@ -3343,6 +3376,7 @@ how to use touch with directory relationships
       * I use touch_ to make an empty file_ in ``mary`` from inside ``jane``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           touch mary/child_of_jane
@@ -3350,6 +3384,7 @@ how to use touch with directory relationships
       * I use touch_ to make an empty file_ in ``doe`` from inside ``jane``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           touch ../aka_parent_of_jane
@@ -3357,6 +3392,7 @@ how to use touch with directory relationships
       * I use touch_ to make an empty file_ in ``john`` from inside ``jane``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           touch ../john/aka_sibling_of_jane
@@ -3367,6 +3403,7 @@ how to use touch with directory relationships
       * I use touch_ to make an empty file_ in ``lil`` from inside ``jane``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1-2
 
           touch ../john/lil/child_of_sibling_of_john
@@ -3377,6 +3414,7 @@ how to use touch with directory relationships
       * I use `New-Item`_ to make an empty file_ in ``mary`` from inside ``jane``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           New-Item mary/child_of_jane
@@ -3384,6 +3422,7 @@ how to use touch with directory relationships
       * I use `New-Item`_ to make an empty file_ in ``doe`` from inside ``jane``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           New-Item ../aka_parent_of_jane
@@ -3391,6 +3430,7 @@ how to use touch with directory relationships
       * I use `New-Item`_ to make an empty file_ in ``john`` from inside ``jane``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           New-Item ../john/aka_sibling_of_jane
@@ -3401,6 +3441,7 @@ how to use touch with directory relationships
       * I use `New-Item`_ to make an empty file_ in ``lil`` from inside ``jane``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1-2
 
           New-Item ../john/lil/child_of_sibling_of_john
@@ -3586,6 +3627,7 @@ mv_ means move, it takes two arguments
       * I use touch_ to make an empty file_ in ``lil`` from inside ``john``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           touch lil/child_of_john
@@ -3593,6 +3635,7 @@ mv_ means move, it takes two arguments
       * I use touch_ to make an empty file_ in ``doe`` from inside ``john``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           touch ../aka_parent_of_john
@@ -3600,6 +3643,7 @@ mv_ means move, it takes two arguments
       * I use touch_ to make an empty file_ in ``jane`` from inside ``john``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           touch ../jane/aka_sibling_of_john
@@ -3610,6 +3654,7 @@ mv_ means move, it takes two arguments
       * I use touch_ to make an empty file_ in ``mary`` from inside ``john``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1-2
 
           touch ../jane/mary/child_of_sibling_of_jane
@@ -3620,6 +3665,7 @@ mv_ means move, it takes two arguments
       * I use `New-Item`_ to make an empty file_ in ``lil`` from inside ``john``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           New-Item lil/child_of_john
@@ -3627,6 +3673,7 @@ mv_ means move, it takes two arguments
       * I use `New-Item`_ to make an empty file_ in ``doe`` from inside ``john``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           New-Item ../aka_parent_of_john
@@ -3634,6 +3681,7 @@ mv_ means move, it takes two arguments
       * I use `New-Item`_ to make an empty file_ in ``jane`` from inside ``john``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           New-Item ../jane/aka_sibling_of_john
@@ -3644,6 +3692,7 @@ mv_ means move, it takes two arguments
       * I use `New-Item`_ to make an empty file_ in ``mary`` from inside ``john``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1-2
 
           New-Item ../jane/mary/child_of_sibling_of_jane
@@ -3807,6 +3856,7 @@ mv_ means move, it takes two arguments
       * I use touch_ to make an empty file_ in ``jane`` from inside ``mary``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           touch ../aka_parent_of_mary
@@ -3814,6 +3864,7 @@ mv_ means move, it takes two arguments
       * I use touch_ to make an empty file_ in ``doe`` from inside ``mary``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           touch ../../aka_grandparent_of_mary
@@ -3821,6 +3872,7 @@ mv_ means move, it takes two arguments
       * I use touch_ to make an empty file_ in ``john`` from inside ``mary``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           touch ../../john/aka_aunt_of_mary
@@ -3831,6 +3883,7 @@ mv_ means move, it takes two arguments
       * I use `New-Item`_ to make an empty file_ in ``jane`` from inside ``mary``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           New-Item ../aka_parent_of_mary
@@ -3838,6 +3891,7 @@ mv_ means move, it takes two arguments
       * I use `New-Item`_ to make an empty file_ in ``doe`` from inside ``mary``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           New-Item ../../aka_grandparent_of_mary
@@ -3845,6 +3899,7 @@ mv_ means move, it takes two arguments
       * I use `New-Item`_ to make an empty file_ in ``john`` from inside ``mary``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           New-Item ../../john/aka_aunt_of_mary
@@ -3884,6 +3939,7 @@ mv_ means move, it takes two arguments
       * I use touch_ to make an empty file_ in ``lil`` from inside ``mary``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1-2
 
           touch ../../john/lil/cousin_of_mary
@@ -3894,6 +3950,7 @@ mv_ means move, it takes two arguments
       * I use `New-Item`_ to make an empty file_ in ``lil`` from inside ``mary``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1-2
 
           New-Item ../../john/lil/cousin_of_mary
@@ -4025,6 +4082,7 @@ mv_ means move, it takes two arguments
       * I use touch_ to make an empty file_ in ``john`` from inside ``lil``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           touch ../aka_parent_of_lil
@@ -4032,6 +4090,7 @@ mv_ means move, it takes two arguments
       * I use touch_ to make an empty file_ in ``doe`` from inside ``lil``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           touch ../../aka_grandparent_of_lil
@@ -4039,6 +4098,7 @@ mv_ means move, it takes two arguments
       * I use touch_ to make an empty file_ in ``jane`` from inside ``lil``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           touch ../../jane/aka_uncle_of_lil
@@ -4051,6 +4111,7 @@ mv_ means move, it takes two arguments
       * I use `New-Item`_ to make an empty file_ in ``john`` from inside ``lil``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           New-Item ../aka_parent_of_lil
@@ -4058,6 +4119,7 @@ mv_ means move, it takes two arguments
       * I use `New-Item`_ to make an empty file_ in ``doe`` from inside ``lil``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           New-Item ../../aka_grandparent_of_lil
@@ -4065,6 +4127,7 @@ mv_ means move, it takes two arguments
       * I use `New-Item`_ to make an empty file_ in ``jane`` from inside ``lil``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           New-Item ../../jane/aka_uncle_of_lil
@@ -4104,6 +4167,7 @@ mv_ means move, it takes two arguments
       * I use touch_ to make an empty file_ in ``mary`` from inside ``lil``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1-2
 
           touch ../../jane/mary/cousin_of_lil
@@ -4114,6 +4178,7 @@ mv_ means move, it takes two arguments
       * I use `New-Item`_ to make an empty file_ in ``mary`` from inside ``lil``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1-2
 
           New-Item ../../jane/mary/cousin_of_lil
@@ -4213,6 +4278,7 @@ I can see what is in any folder_ when I know its path or relation to where I am.
       .. tip:: I can also use ``dir``
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           dir doe
@@ -4887,6 +4953,7 @@ how to remove a directory and all the things in it
         .. danger:: This is a destructive operation that takes a lot of work and time to undo on MacOS_ or Linux_/`Windows Subsystem for Linux`_. Do you want to do it?
 
         .. code-block:: python
+          :caption:
           :emphasize-lines: 1
 
           rm --recursive doe

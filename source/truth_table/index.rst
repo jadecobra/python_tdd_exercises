@@ -58,6 +58,7 @@ start the project
       * I change ``more_magic`` to ``truth_table`` in ``makePythonTdd.sh``
 
         .. literalinclude:: ../code/truth_table/make_tdd/makePythonTddTruthTable.sh
+          :caption: makePythonTdd.sh
           :language: python
           :linenos:
           :emphasize-lines: 2-3, 10, 18
@@ -65,6 +66,7 @@ start the project
       * I run ``makePythonTdd.sh`` in the terminal_ to make the ``truth_table`` project
 
         .. code-block:: python
+          :caption: terminal
           :emphasize-lines: 1
 
           ./makePythonTdd.sh
@@ -75,6 +77,7 @@ start the project
       * I change ``more_magic`` to ``truth_table`` in ``makePythonTdd.ps1``
 
         .. literalinclude:: ../code/truth_table/make_tdd/makePythonTddTruthTable.ps1
+          :caption: makePythonTdd.ps1
           :language: Powershell
           :linenos:
           :emphasize-lines: 1-2, 9, 17
@@ -82,6 +85,7 @@ start the project
       * I run ``makePythonTdd.ps1`` in the terminal_ to make the ``truth_table`` project
 
         .. code-block:: python
+          :caption: terminal
           :emphasize-lines: 1
 
           .\makePythonTdd.ps1
@@ -110,7 +114,7 @@ start the project
 * I change :ref:`True<test_what_is_true>` to :ref:`False<test_what_is_false>` in ``test_truth_table.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_truth_table.py
     :lineno-start: 4
     :emphasize-lines: 4-5
 
