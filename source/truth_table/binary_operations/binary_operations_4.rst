@@ -1,6 +1,6 @@
 .. meta::
-  :description: Truth table Binary Operations 4 in Python using TDD—complete all sixteen binary operations in test_binary.py by adding negate_second (not second), logical_nor (not (first or second), True only when both False), logical_equality (first == second), and material_implication (not first or second). Full cumulative unittest suite: 16 test methods, 64 assertions across TT/TF/FT/FF. Refactor nested if-statements to return not (first or second), first == second, and not first or second; debug SyntaxError invalid syntax; factor not from if/else and return not (something). Real-world examples: defective product return rule, fire alarm works when power and sensor, logical equality matching pairs, material implication promise logic. Review includes complete sixteen-row truth table (logical_nor returns True only when both inputs False). Requires Binary Operations 3. Jacob Itegboje Pumping Python.
-  :keywords: Jacob Itegboje, Pumping Python, truth table Binary Operations 4, test_binary.py all sixteen operations, negate_second not second, logical_nor not (first or second), logical_equality first == second, material_implication not first or second, complete binary truth table 16 gates, TDD red green refactor final binary chapter, SyntaxError invalid syntax boolean refactor, return not something if else pattern, defective product return logic, fire alarm power and sensor rule, logical equality vs exclusive disjunction XOR, material implication promise logic, assertTrue assertFalse 64 assertions, not (A or B) NOR gate python, programming truth tables beginners, boolean algebra software engineering, unittest truth_table project
+  :description: Truth table Binary Operations 4 in Python using TDD: complete all sixteen binary operations in tests/test_binary.py and src/truth_table/__init__.py by adding negate_second (not second_input), logical_nor (not (first_input or second_input), True only when both False), logical_equality (first_input == second_input), and material_implication (not first_input or second_input). Refactor nested if statements with bool(), not, and, or, conditional expressions, and De Morgan style factoring; debug AttributeError (Did you mean logical_nand, logical_identity, material_non_implication), AssertionError (False is not true, True is not false), and SyntaxError invalid syntax. Extract TT, TF, FT, FF global variables with single starred expressions (*TT, *TF, *FT, *FF) across 16 test methods and 64 assertions. Real-world examples: defective product return, calls not in contact list, fitness discipline, late fee, expectation matches reality, balanced market, agreement, and fire alarm (fire and alarm ringing). Review includes all 16 truth tables and the complete 16-row summary table. Requires Binary Operations 3. Jacob Itegboje Pumping Python.
+  :keywords: Jacob Itegboje, Pumping Python, truth table Binary Operations 4, test_binary.py all sixteen operations, negate_second not second, logical_nor not (first or second), logical_equality first == second, material_implication not first or second, complete binary truth table 16 gates, TDD red green refactor final binary chapter, SyntaxError invalid syntax boolean refactor, single starred expression TT TF FT FF, defective product return logic, fitness discipline late fee NOR, expectation matches reality equality, fire alarm material implication, assertTrue assertFalse 64 assertions, not (A or B) NOR gate python, programming truth tables beginners, unittest truth_table project
 
 .. include:: ../../links.rst
 
@@ -186,7 +186,7 @@ first input     second input   return
 ==============  ============== ==============
 
 .. code-block:: python
-  :caption:
+  :caption: truth_table/tests/test_binary.py
   :lineno-start: 99
   :emphasize-lines: 3-5
 
@@ -222,7 +222,7 @@ I do not have a definition for :ref:`negate_second<test_negate_second>` in ``src
 * I add a :ref:`function definition<how to make a function that takes input>` for :ref:`negate_second<test_negate_second>` to ``src/truth_table/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 92
     :emphasize-lines: 9-10
 
@@ -260,7 +260,7 @@ I do not have a definition for :ref:`negate_second<test_negate_second>` in ``src
   ==============  ============== ==============
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 101
     :emphasize-lines: 4
 
@@ -284,7 +284,7 @@ I do not have a definition for :ref:`negate_second<test_negate_second>` in ``src
 * I add an :ref:`if statement<if statements>` to :ref:`negate_second<test_negate_second>` in ``src/truth_table/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 100
     :emphasize-lines: 2-3
 
@@ -333,7 +333,7 @@ I do not have a definition for :ref:`negate_second<test_negate_second>` in ``src
   ==============  ============== ==============
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 101
     :emphasize-lines: 5
 
@@ -363,7 +363,7 @@ I do not have a definition for :ref:`negate_second<test_negate_second>` in ``src
   ==============  ============== ==============
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 101
     :emphasize-lines: 6
 
@@ -389,7 +389,7 @@ I do not have a definition for :ref:`negate_second<test_negate_second>` in ``src
 * I add :ref:`the bool built-in function<how to test if something is grouped as True>` to the :ref:`negate_second function<test_negate_second>` in ``src/truth_table/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 100
     :emphasize-lines: 2-3
 
@@ -404,7 +404,7 @@ I do not have a definition for :ref:`negate_second<test_negate_second>` in ``src
 * I use :ref:`Logical Negation (NOT)<test_logical_negation>` to write the statement in terms of :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 100
     :emphasize-lines: 3-4
 
@@ -420,7 +420,7 @@ I do not have a definition for :ref:`negate_second<test_negate_second>` in ``src
 * I remove ``== True``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 100
     :emphasize-lines: 4-5
 
@@ -437,7 +437,7 @@ I do not have a definition for :ref:`negate_second<test_negate_second>` in ``src
 * I remove :ref:`bool<how to test if something is grouped as True>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 100
     :emphasize-lines: 5-6
 
@@ -467,7 +467,7 @@ I do not have a definition for :ref:`negate_second<test_negate_second>` in ``src
 * I add a :ref:`conditional expression<conditional expressions>` to :ref:`negate_second<test_negate_second>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 100
     :emphasize-lines: 2
 
@@ -486,7 +486,7 @@ I do not have a definition for :ref:`negate_second<test_negate_second>` in ``src
 * I remove ``True if`` and ``else False`` to make the statement simpler
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 100
     :emphasize-lines: 2
 
@@ -497,7 +497,7 @@ I do not have a definition for :ref:`negate_second<test_negate_second>` in ``src
 * I remove the commented lines and other statements from :ref:`negate_second<test_negate_second>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 100
 
     def negate_second(first_input, second_input):
@@ -589,7 +589,7 @@ first input     second input   return
   ==============  ============== ==============
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 106
     :emphasize-lines: 3-5
 
@@ -624,7 +624,7 @@ first input     second input   return
 I add :ref:`logical_nor<test_logical_nor>` to ``src/truth_table/__init__.py``
 
 .. code-block:: python
-  :caption:
+  :caption: truth_table/src/truth_table/__init__.py
   :lineno-start: 100
   :emphasize-lines: 5-6
 
@@ -658,8 +658,8 @@ the test passes. :ref:`logical_nor<test_logical_nor>` returns :red:`False`, if t
   ==============  ============== ==============
 
   .. code-block:: python
-    :caption:
-    :lineno-start: 100
+    :caption: truth_table/tests/test_binary.py
+    :lineno-start: 108
     :emphasize-lines: 4
 
         def test_logical_nor(self):
@@ -690,8 +690,8 @@ the test passes. :ref:`logical_nor<test_logical_nor>` returns :red:`False`, if t
   ==============  ============== ==============
 
   .. code-block:: python
-    :caption:
-    :lineno-start: 100
+    :caption: truth_table/tests/test_binary.py
+    :lineno-start: 108
     :emphasize-lines: 5
 
         def test_logical_nor(self):
@@ -723,8 +723,8 @@ the test passes. :ref:`logical_nor<test_logical_nor>` returns :red:`False`, if t
   ==============  ============== ==============
 
   .. code-block:: python
-    :caption:
-    :lineno-start: 100
+    :caption: truth_table/tests/test_binary.py
+    :lineno-start: 108
     :emphasize-lines: 6
 
         def test_logical_nor(self):
@@ -749,7 +749,7 @@ the test passes. :ref:`logical_nor<test_logical_nor>` returns :red:`False`, if t
 * I add :ref:`if statements` for this case to :ref:`logical_nor<test_logical_nor>` in ``src/truth_table/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 104
     :emphasize-lines: 2-4
 
@@ -827,7 +827,7 @@ the test passes. :ref:`logical_nor<test_logical_nor>` returns :red:`False`, if t
 * I add :ref:`the bool built-in function<how to test if something is grouped as True>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 104
     :emphasize-lines: 2-5
 
@@ -844,7 +844,7 @@ the test passes. :ref:`logical_nor<test_logical_nor>` returns :red:`False`, if t
 * I use :ref:`Logical Negation (NOT)<test_logical_negation>` to write the :ref:`if statements` in terms of :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 104
     :emphasize-lines: 3-4, 6-7
 
@@ -863,7 +863,7 @@ the test passes. :ref:`logical_nor<test_logical_nor>` returns :red:`False`, if t
 * I remove ``== True``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 104
     :emphasize-lines: 4-5, 8-9
 
@@ -884,7 +884,7 @@ the test passes. :ref:`logical_nor<test_logical_nor>` returns :red:`False`, if t
 * I remove :ref:`bool<how to test if something is grouped as True>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 104
     :emphasize-lines: 5-6, 10-11
 
@@ -919,7 +919,7 @@ the test passes. :ref:`logical_nor<test_logical_nor>` returns :red:`False`, if t
 * I use :ref:`Logical Conjunction (AND)<test_logical_conjunction>` to put the two :ref:`if statements` together
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 104
     :emphasize-lines: 6, 11-12
 
@@ -954,7 +954,7 @@ the test passes. :ref:`logical_nor<test_logical_nor>` returns :red:`False`, if t
 * I add a :ref:`conditional expression<conditional expressions>` to :ref:`logical_nor<test_logical_nor>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 104
     :emphasize-lines: 2-6
 
@@ -971,7 +971,7 @@ the test passes. :ref:`logical_nor<test_logical_nor>` returns :red:`False`, if t
 * I remove ``True if`` and ``else False``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 104
     :emphasize-lines: 3, 5
 
@@ -987,7 +987,7 @@ the test passes. :ref:`logical_nor<test_logical_nor>` returns :red:`False`, if t
 * I write the statement in terms of :ref:`not<test_logical_negation>` because it happens 2 times
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 104
     :emphasize-lines: 4-7
 
@@ -1013,7 +1013,7 @@ the test passes. :ref:`logical_nor<test_logical_nor>` returns :red:`False`, if t
 * I "factor" out the :ref:`nots<test_logical_negation>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 105
     :emphasize-lines: 4-7
 
@@ -1093,7 +1093,7 @@ the test passes. :ref:`logical_nor<test_logical_nor>` returns :red:`False`, if t
   I add a :ref:`return statement<the return statement>` to show this
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 104
     :emphasize-lines: 2-6
 
@@ -1132,7 +1132,7 @@ the test passes. :ref:`logical_nor<test_logical_nor>` returns :red:`False`, if t
 * I remove the commented lines and other statements from :ref:`logical_nor<test_logical_nor>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 104
     :emphasize-lines: 7
 
@@ -1233,7 +1233,7 @@ first input     second input   return
   ==============  ============== ==============
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 113
     :emphasize-lines: 3-7
 
@@ -1270,7 +1270,7 @@ first input     second input   return
 I add a :ref:`function definition<how to make a function that takes input>` for :ref:`logical_equality<test_logical_equality>` in ``src/truth_table/__init__.py``
 
 .. code-block:: python
-  :caption:
+  :caption: truth_table/src/truth_table/__init__.py
   :lineno-start: 104
   :emphasize-lines: 10-11
 
@@ -1309,7 +1309,7 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
   ==============  ============== ==============
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 115
     :emphasize-lines: 6
 
@@ -1335,7 +1335,7 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
 * I add an :ref:`if statement<if statements>` to :ref:`logical_equality<test_logical_equality>` in ``src/truth_table/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 113
     :emphasize-lines: 2-3
 
@@ -1363,7 +1363,7 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
   ==============  ============== ==============
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 115
     :emphasize-lines: 7
 
@@ -1394,7 +1394,7 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
 * I add another :ref:`if statement<if statements>` to the :ref:`logical_equality function<test_logical_equality>` in ``src/truth_table/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 113
     :emphasize-lines: 2-3
 
@@ -1429,7 +1429,7 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
   ==============  ============== ==============
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 115
     :emphasize-lines: 8
 
@@ -1464,7 +1464,7 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
 * I add an :ref:`if statement<if statements>` to the :ref:`logical_equality function<test_logical_equality>` in ``src/truth_table/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 113
     :emphasize-lines: 3-4
 
@@ -1486,7 +1486,7 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
     logical_equality(True , False) -> False
     logical_equality(True , True ) -> True
 
-  Python_ checks ``if first_input == False:`` when  :ref:`logical_equality<test_logical_equality>` is :ref:`called<how to call a function with input>`
+  Python_ checks ``if first_input == False:`` when :ref:`logical_equality<test_logical_equality>` is :ref:`called<how to call a function with input>`
 
   - if ``first_input`` is NOT equal to :red:`False`, it runs the next :ref:`if statement<if statements>` - ``if second_input == False:``
 
@@ -1559,7 +1559,7 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
 * I add :ref:`the bool built-in function<how to test if something is grouped as True>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 113
     :emphasize-lines: 2-5, 8-9
 
@@ -1580,7 +1580,7 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
 * I use :ref:`Logical Negation (NOT)<test_logical_negation>` to write the statements in terms of :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 113
     :emphasize-lines: 3-4, 6-7, 11-12
 
@@ -1597,14 +1597,14 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
         # if bool(second_input) == False:
         if not bool(second_input) == True:
             return False
-        return
+        return True
 
   still green.
 
 * I remove ``== True``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 113
     :emphasize-lines: 4-5, 8-9, 14-15
 
@@ -1631,7 +1631,7 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
 * I remove :ref:`bool<how to test if something is grouped as True>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 113
     :emphasize-lines: 5-6, 10-11, 17-18
 
@@ -1673,7 +1673,7 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
 * I use :ref:`Logical Conjunction (AND)<test_logical_conjunction>` to make two of the cases clearer
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 113
     :emphasize-lines: 6, 11-13, 19-22
 
@@ -1719,7 +1719,7 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
 * I do the same thing for the other two cases
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 130
     :emphasize-lines: 6-10
 
@@ -1739,7 +1739,7 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
 * I put the :ref:`if statements` that return the same thing together
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 130
     :emphasize-lines: 9-10
 
@@ -1749,7 +1749,7 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
         # if not second_input:
         if first_input and not second_input:
             return False
-        if first_input and second_input
+        if first_input and second_input:
             return True
         if not first_input and not second_input:
             return True
@@ -1757,7 +1757,7 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
 * I use :ref:`Logical Disjunction (OR)<test_logical_disjunction>` to put the two :ref:`if statements` that return :green:`True` together, then use an :ref:`else<if statements>` clause for when :ref:`logical_equality<test_logical_equality>` returns :ref:`False<test_what_is_false>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 130
     :emphasize-lines: 2-3, 5-18
 
@@ -1799,7 +1799,7 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
 * I add a :ref:`conditional expression<conditional expressions>` to :ref:`logical_equality<test_logical_equality>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 113
     :emphasize-lines: 2-8
 
@@ -1818,7 +1818,7 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
 * I remove ``True if`` and ``else False``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 113
     :emphasize-lines: 3, 7
 
@@ -1836,7 +1836,7 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
 * I write the second part of the statement in terms of :ref:`not<test_logical_negation>` because it happens twice
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 113
     :emphasize-lines: 6-11
 
@@ -1866,7 +1866,7 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
 * I "factor" out the :ref:`nots<test_logical_negation>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 113
     :emphasize-lines: 7-12
 
@@ -1975,16 +1975,16 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
                                                                   or                or
                                                                   second)           not (first or second))
   ============= ============= ================  ================  ================  ======================
-  :green:`True` :green:`True` :green:`True`     :red:`False`      :green:`True`     :green:`True`
-  :green:`True` :red:`False`  :red:`False`      :green:`True`     :green:`True`     :red:`False`
-  :red:`False`  :green:`True` :red:`False`      :red:`False`      :red:`False`      :red:`False`
-  :red:`False`  :red:`False`  :red:`False`      :green:`True`     :green:`True`     :green:`True`
+  :green:`True` :green:`True` :green:`True`     :green:`True`     :red:`False`      :green:`True`
+  :green:`True` :red:`False`  :red:`False`      :green:`True`     :red:`False`      :red:`False`
+  :red:`False`  :green:`True` :red:`False`      :green:`True`     :red:`False`      :red:`False`
+  :red:`False`  :red:`False`  :red:`False`      :red:`False`      :green:`True`     :green:`True`
   ============= ============= ================  ================  ================  ======================
 
   I add a :ref:`return statement<the return statement>` to show this
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 113
     :emphasize-lines: 2-5
 
@@ -2012,7 +2012,7 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
 * :ref:`logical_equality<test_logical_equality>` returns :green:`True`, if the first input and second input are equal, which means I can write a much simpler :ref:`return statement<the return statement>` thanks to the equality (``==``) symbol (two equal signs together :kbd:`=+=` on the keyboard)
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 113
     :emphasize-lines: 2
 
@@ -2028,7 +2028,7 @@ the test passes. :ref:`logical_equality<test_logical_equality>` returns :green:`
 * I remove the commented lines and other statements from :ref:`logical_equality<test_logical_equality>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 113
 
     def logical_equality(first_input, second_input):
@@ -2146,7 +2146,7 @@ first input     second input   return
   ==============  ============== ==============
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 122
     :emphasize-lines: 3-7
 
@@ -2183,8 +2183,8 @@ first input     second input   return
 I add a :ref:`function<what is a function?>` for :ref:`material_implication<test_material_implication>` to ``src/truth_table/__init__.py``
 
 .. code-block:: python
-  :caption:
-  :lineno-start: 122
+  :caption: truth_table/src/truth_table/__init__.py
+  :lineno-start: 119
   :emphasize-lines: 8-9
 
       return (
@@ -2211,7 +2211,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
 
 ----
 
-* I add an :ref:`assertion<what is an assertion?>` to :ref:`test_material_implication` for the next case, which is if the first input is :green:`True` and the second input is :red:`False`,  in ``tests/test_binary.py``
+* I add an :ref:`assertion<what is an assertion?>` to :ref:`test_material_implication` for the next case, which is if the first input is :green:`True` and the second input is :red:`False`, in ``tests/test_binary.py``
 
   ==============  ============== ==============
   first input     second input   return
@@ -2220,7 +2220,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
   ==============  ============== ==============
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 124
     :emphasize-lines: 6
 
@@ -2246,7 +2246,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
 * I add an :ref:`if statement<if statements>` to :ref:`material_implication<test_material_implication>` in ``src/truth_table/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 126
     :emphasize-lines: 2-3
 
@@ -2265,7 +2265,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
     material_implication(True , False) -> False
     material_implication(True , True ) -> True
 
-* I add an :ref:`assertion<what is an assertion?>`  to :ref:`test_material_implication` for the next case, which is if the first input is :red:`False` and the second input is :green:`True` in ``tests/test_binary.py``
+* I add an :ref:`assertion<what is an assertion?>` to :ref:`test_material_implication` for the next case, which is if the first input is :red:`False` and the second input is :green:`True` in ``tests/test_binary.py``
 
   ==============  ============== ==============
   first input     second input   return
@@ -2274,7 +2274,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
   ==============  ============== ==============
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 124
     :emphasize-lines: 7
 
@@ -2311,7 +2311,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
   ==============  ============== ==============
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 124
     :emphasize-lines: 8
 
@@ -2343,7 +2343,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
 * I add an :ref:`if statement<if statements>` to the :ref:`material_implication function<test_material_implication>` for the one case where it returns :red:`False`, in ``src/truth_table/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 126
     :emphasize-lines: 2-4
 
@@ -2421,7 +2421,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
 * I use :ref:`the bool built-in function<how to test if something is grouped as True>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 126
     :emphasize-lines: 2-5
 
@@ -2438,7 +2438,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
 * I use :ref:`Logical Negation (NOT)<test_logical_negation>` to write the second :ref:`if statement<if statements>` in terms of :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 126
     :emphasize-lines: 5-6
 
@@ -2456,7 +2456,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
 * I remove ``== True``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 126
     :emphasize-lines: 3-4, 7-8
 
@@ -2476,7 +2476,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
 * I remove :ref:`bool<how to test if something is grouped as True>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 126
     :emphasize-lines: 4-5, 9-10
 
@@ -2525,7 +2525,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
 * I use :ref:`Logical Conjunction (AND)<test_logical_conjunction>` to put the two :ref:`if statements` together
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 126
     :emphasize-lines: 5, 10-11
 
@@ -2559,7 +2559,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
 * I add an :ref:`else clause<if statements>` to make it clearer
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 136
     :emphasize-lines: 2-4
 
@@ -2573,7 +2573,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
 * I change the :ref:`else clause<if statements>` to the :ref:`Logical Negation (NOT)<if statements>` of the :ref:`if statement<if statements>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 136
     :emphasize-lines: 3-4
 
@@ -2588,7 +2588,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
 * I add a :ref:`conditional expression<conditional expressions>` to :ref:`material_implication<test_material_implication>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 126
     :emphasize-lines: 2-6
 
@@ -2605,7 +2605,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
 * I remove ``True if`` and ``else False`` to make it simpler
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 126
     :emphasize-lines: 3, 5
 
@@ -2621,7 +2621,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
 * I "multiply" :ref:`not<test_logical_negation>` by the symbols in parentheses
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 126
     :emphasize-lines: 4-7
 
@@ -2647,7 +2647,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
 * I change ``not and`` to :ref:`or<test_logical_disjunction>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 126
     :emphasize-lines: 6-7
 
@@ -2667,7 +2667,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
 * I remove ``not not`` because they cancel out
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 126
     :emphasize-lines: 8-9
 
@@ -2755,7 +2755,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
   I add a :ref:`return statement<the return statement>` to show this
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 126
     :emphasize-lines: 2-5
 
@@ -2794,7 +2794,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
 * I remove the commented lines and other statements from :ref:`material_implication<test_material_implication>`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/src/truth_table/__init__.py
     :lineno-start: 126
     :emphasize-lines: 6
 
@@ -2855,7 +2855,7 @@ extract global variables for truth table cases
 * I add :ref:`variables<what is a variable?>` for the four test cases that are repeated in every test, in ``tests/test_binary.py``
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :linenos:
     :emphasize-lines: 5-8
 
@@ -2876,7 +2876,7 @@ extract global variables for truth table cases
 * I use the :ref:`variables<what is a variable?>` with a :ref:`single starred expression<single starred expressions>` to remove repetition of ``True, True``, ``True, False``, ``False, True`` and ``False, False`` from :ref:`test_contradiction`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 13
     :emphasize-lines: 3-10
 
@@ -2895,10 +2895,10 @@ extract global variables for truth table cases
 
   the test is still green.
 
-* I remove the commented lines from :ref:`test_logical_conjunction`
+* I remove the commented lines from :ref:`test_contradiction`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 13
 
         def test_contradiction(self):
@@ -2913,7 +2913,7 @@ extract global variables for truth table cases
 * I use the :ref:`variables<what is a variable?>` with a :ref:`single starred expression<single starred expressions>` to remove repetition of ``True, True``, ``True, False``, ``False, True`` and ``False, False`` from :ref:`test_logical_conjunction`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 20
     :emphasize-lines: 5-8
 
@@ -2933,7 +2933,7 @@ extract global variables for truth table cases
 * I use the :ref:`variables<what is a variable?>` with a :ref:`single starred expression<single starred expressions>` to remove repetition of ``True, True``, ``True, False``, ``False, True`` and ``False, False`` from :ref:`test_project_second`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 29
     :emphasize-lines: 3-6
 
@@ -2951,7 +2951,7 @@ extract global variables for truth table cases
 * I use the :ref:`variables<what is a variable?>` with a :ref:`single starred expression<single starred expressions>` to remove repetition of ``True, True``, ``True, False``, ``False, True`` and ``False, False`` from :ref:`test_converse_non_implication`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 36
     :emphasize-lines: 5-8
 
@@ -2971,7 +2971,7 @@ extract global variables for truth table cases
 * I use the :ref:`variables<what is a variable?>` with a :ref:`single starred expression<single starred expressions>` to remove repetition of ``True, True``, ``True, False``, ``False, True`` and ``False, False`` from :ref:`test_negate_first`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 45
     :emphasize-lines: 3-6
 
@@ -2989,7 +2989,7 @@ extract global variables for truth table cases
 * I use the :ref:`variables<what is a variable?>` with a :ref:`single starred expression<single starred expressions>` to remove repetition of ``True, True``, ``True, False``, ``False, True`` and ``False, False`` from :ref:`test_logical_nand`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 52
     :emphasize-lines: 3-6
 
@@ -3007,7 +3007,7 @@ extract global variables for truth table cases
 * I use the :ref:`variables<what is a variable?>` with a :ref:`single starred expression<single starred expressions>` to remove repetition of ``True, True``, ``True, False``, ``False, True`` and ``False, False`` from :ref:`test_tautology`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 59
     :emphasize-lines: 3-6
 
@@ -3025,7 +3025,7 @@ extract global variables for truth table cases
 * I use the :ref:`variables<what is a variable?>` with a :ref:`single starred expression<single starred expressions>` to remove repetition of ``True, True``, ``True, False``, ``False, True`` and ``False, False`` from :ref:`test_logical_disjunction`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 66
     :emphasize-lines: 5-8
 
@@ -3045,7 +3045,7 @@ extract global variables for truth table cases
 * I use the :ref:`variables<what is a variable?>` with a :ref:`single starred expression<single starred expressions>` to remove repetition of ``True, True``, ``True, False``, ``False, True`` and ``False, False`` from :ref:`test_exclusive_disjunction`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 75
     :emphasize-lines: 3-6
 
@@ -3063,7 +3063,7 @@ extract global variables for truth table cases
 * I use the :ref:`variables<what is a variable?>` with a :ref:`single starred expression<single starred expressions>` to remove repetition of ``True, True``, ``True, False``, ``False, True`` and ``False, False`` from :ref:`test_material_non_implication`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 82
     :emphasize-lines: 5-8
 
@@ -3083,7 +3083,7 @@ extract global variables for truth table cases
 * I use the :ref:`variables<what is a variable?>` with a :ref:`single starred expression<single starred expressions>` to remove repetition of ``True, True``, ``True, False``, ``False, True`` and ``False, False`` from :ref:`test_project_first`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 91
     :emphasize-lines: 3-6
 
@@ -3101,7 +3101,7 @@ extract global variables for truth table cases
 * I use the :ref:`variables<what is a variable?>` with a :ref:`single starred expression<single starred expressions>` to remove repetition of ``True, True``, ``True, False``, ``False, True`` and ``False, False`` from :ref:`test_converse_implication`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 98
     :emphasize-lines: 5-8
 
@@ -3121,7 +3121,7 @@ extract global variables for truth table cases
 * I use the :ref:`variables<what is a variable?>` with a :ref:`single starred expression<single starred expressions>` to remove repetition of ``True, True``, ``True, False``, ``False, True`` and ``False, False`` from :ref:`test_negate_second`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 107
     :emphasize-lines: 3-6
 
@@ -3139,7 +3139,7 @@ extract global variables for truth table cases
 * I use the :ref:`variables<what is a variable?>` with a :ref:`single starred expression<single starred expressions>` to remove repetition of ``True, True``, ``True, False``, ``False, True`` and ``False, False`` from :ref:`test_logical_nor`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 114
     :emphasize-lines: 3-6
 
@@ -3157,7 +3157,7 @@ extract global variables for truth table cases
 * I use the :ref:`variables<what is a variable?>` with a :ref:`single starred expression<single starred expressions>` to remove repetition of ``True, True``, ``True, False``, ``False, True`` and ``False, False`` from :ref:`test_logical_equality`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 121
     :emphasize-lines: 5-8
 
@@ -3177,7 +3177,7 @@ extract global variables for truth table cases
 * I use the :ref:`variables<what is a variable?>` with a :ref:`single starred expression<single starred expressions>` to remove repetition of ``True, True``, ``True, False``, ``False, True`` and ``False, False`` from :ref:`test_material_implication`
 
   .. code-block:: python
-    :caption:
+    :caption: truth_table/tests/test_binary.py
     :lineno-start: 130
     :emphasize-lines: 5-8
 
@@ -3382,7 +3382,7 @@ review
 
   - always returns :green:`True`
   - never returns :red:`False`
-  - is the :ref:`Logical Negation (NOT)<test_logical_negation>` of :ref:`contradiction<test_contradiction>`  which always returns :red:`False`
+  - is the :ref:`Logical Negation (NOT)<test_logical_negation>` of :ref:`contradiction<test_contradiction>` which always returns :red:`False`
 
   ==============  ============== ==============
   first input     second input   return

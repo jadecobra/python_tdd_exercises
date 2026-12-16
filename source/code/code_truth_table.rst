@@ -285,12 +285,6 @@ The code in ``truth_table/src/truth_table/__init__.py`` from :ref:`truth table: 
 .. literalinclude:: truth_table/src/truth_table_binary_4.py
   :caption: truth_table/src/truth_table/__init__.py
   :language: python
-  :lineno-start: 37
-  :lines: 37-59
-
-.. literalinclude:: truth_table/src/truth_table_binary_4.py
-  :caption: truth_table/src/truth_table/__init__.py
-  :language: python
   :lineno-start: 62
   :lines: 62-77
 
