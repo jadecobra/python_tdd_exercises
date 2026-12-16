@@ -67,7 +67,8 @@ open the project
 
   the terminal_ is my friend, and shows
 
-  .. code-block:: shell
+  .. code-block:: python
+    :caption: terminal
 
     rootdir: .../pumping_python/truth_table
     configfile: pyproject.toml

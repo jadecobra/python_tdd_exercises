@@ -409,7 +409,8 @@ Here are a few other examples
     .. tab-item:: no WSL
       :sync: no_wsl
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 1
 
         tree pro_magic_plus

@@ -902,7 +902,8 @@ how to look at directory relationships
     .. tab-item:: WSL/Linux/Mac
       :sync: unix
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 1-2
 
         .
@@ -913,7 +914,8 @@ how to look at directory relationships
     .. tab-item:: no WSL
       :sync: no_wsl
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 1-2
 
         C:.
@@ -1243,7 +1245,8 @@ how to look at directory relationships
     .. tab-item:: no WSL
       :sync: no_wsl
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 2
 
         C:.
@@ -1564,7 +1567,8 @@ how to look at directory relationships
     .. tab-item:: WSL/Linux/Mac
       :sync: unix
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 2
 
         .
@@ -1599,7 +1603,8 @@ how to look at directory relationships
     .. tab-item:: no WSL
       :sync: no_wsl
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 2
 
         C:.
@@ -1868,7 +1873,8 @@ how to look at directory relationships
     .. tab-item:: WSL/Linux/Mac
       :sync: unix
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 2
 
         .
@@ -1903,7 +1909,8 @@ how to look at directory relationships
     .. tab-item:: no WSL
       :sync: no_wsl
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 2
 
         C:.
@@ -1943,7 +1950,8 @@ how to look at directory relationships
     .. tab-item:: WSL/Linux/Mac
       :sync: unix
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 3, 5
 
         .
@@ -1981,7 +1989,8 @@ how to look at directory relationships
     .. tab-item:: no WSL
       :sync: no_wsl
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 2, 4, 7
 
         C:.
@@ -2376,7 +2385,8 @@ I can use the touch_ or `New-Item`_ program to make empty files_ in a folder_
 
       the terminal_ shows
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 2, 4, 7
 
         .
@@ -2400,7 +2410,8 @@ I can use the touch_ or `New-Item`_ program to make empty files_ in a folder_
 
       the terminal_ shows
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 3, 6, 11
 
         .
@@ -2431,7 +2442,8 @@ I can use the touch_ or `New-Item`_ program to make empty files_ in a folder_
 
       the terminal_ shows
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 2, 4, 7
 
         C:.
@@ -2453,7 +2465,8 @@ I can use the touch_ or `New-Item`_ program to make empty files_ in a folder_
 
       the terminal_ shows
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 2, 7, 13
 
         C:.
@@ -3096,7 +3109,8 @@ how to use touch with directory relationships
 
       the terminal_ shows
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 6, 10
 
         .
@@ -3122,7 +3136,8 @@ how to use touch with directory relationships
 
       the terminal_ shows
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 10-11, 18-19
 
         .
@@ -3159,7 +3174,8 @@ how to use touch with directory relationships
 
       the terminal_ shows
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 12-13, 15, 22-23, 25
 
         C:.
@@ -3295,7 +3311,8 @@ how to use touch with directory relationships
 
       the terminal_ shows
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 5, 8, 11, 14
 
         .
@@ -3326,7 +3343,8 @@ how to use touch with directory relationships
 
       the terminal_ shows
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 9, 15, 21, 27
 
         C:.
@@ -3536,7 +3554,8 @@ mv_ means move, it takes two arguments
 
       the terminal_ shows
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 3, 9, 13, 17
 
         .
@@ -3571,7 +3590,8 @@ mv_ means move, it takes two arguments
 
       the terminal_ shows
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 3, 16, 23, 30
 
         C:.
@@ -3759,7 +3779,8 @@ mv_ means move, it takes two arguments
 
       the terminal_ shows
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 4, 7, 12, 20
 
         .
@@ -3798,7 +3819,8 @@ mv_ means move, it takes two arguments
 
       the terminal_ shows
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 4, 11, 19, 33
 
         C:.
@@ -3971,7 +3993,8 @@ mv_ means move, it takes two arguments
 
       the terminal_ shows
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 1, 3, 8, 19, 25
 
         ../..
@@ -4014,7 +4037,8 @@ mv_ means move, it takes two arguments
 
       the terminal_ shows
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 3, 12, 29, 38
 
         C:.\...\PUMPING_PYTHON\DOE
@@ -4481,7 +4505,8 @@ how to use tree with directory relationships
 
       the terminal_ shows
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 1
 
         ../../john/lil
@@ -4533,7 +4558,8 @@ how to use tree with directory relationships
 
       the terminal_ shows
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 1
 
         ../../john
@@ -4653,7 +4679,8 @@ how to use tree with directory relationships
 
       the terminal_ shows
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 1
 
         ../../jane/mary
@@ -4705,7 +4732,8 @@ how to use tree with directory relationships
 
       the terminal_ shows
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: terminal
         :emphasize-lines: 1
 
         ../../jane
