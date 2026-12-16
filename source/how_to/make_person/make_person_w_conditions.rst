@@ -4,8 +4,6 @@
 
 .. include:: ../../links.rst
 
-.. _if statement: https://docs.python.org/3/tutorial/controlflow.html#if-statements
-.. _if statements: :ref:`if statement<if statements>`
 .. _unittest.skip decorator: https://docs.python.org/3/library/unittest.html#unittest.skip
 
 #################################################################################
@@ -132,15 +130,6 @@ open the project
     :emphasize-lines: 1
 
     uv run pytest-watcher . --now
-
-  the terminal_ shows
-
-  .. code-block:: python
-    :caption: terminal
-
-    tests/test_person.py .........                      [100%]
-
-    =================== 9 passed in P.QRs ====================
 
 ----
 
@@ -984,7 +973,7 @@ add can_get_license method
             self.is_citizen = is_citizen
 
         def can_get_license():
-            return False
+            return True
 
         def can_vote(self):
 
@@ -1993,7 +1982,7 @@ I add a :ref:`method<what is a method?>` to the :ref:`Person object<add Person o
   :emphasize-lines: 4-7
 
             self.passed_test = passed_test
-            self.age = calculate_age(year_of_birth)
+            self.age = calculate_age(self.year_of_birth)
 
         def check_age(status):
             if self.age < 18:
@@ -2136,7 +2125,7 @@ because I added a new :ref:`method<what is a method?>`.
     :emphasize-lines: 4
 
             self.passed_test = passed_test
-            self.age = calculate_age(year_of_birth)
+            self.age = calculate_age(self.year_of_birth)
 
         def check_age(self, status):
             if self.age < 18:

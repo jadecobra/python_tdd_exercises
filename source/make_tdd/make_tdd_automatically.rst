@@ -183,6 +183,7 @@ I make a new file_ with a name that describes automatically making a :ref:`Test 
         New-Item tests/test_magic.py
         "pytest" | Out-File requirements.txt -Encoding UTF8
         "pytest-watcher" >> requirements.txt
+        "watchdog==6.0.0" >> requirements.txt
         uv add --requirement requirements.txt
         uv run pytest-watcher . --now
 
@@ -230,6 +231,7 @@ I make a new file_ with a name that describes automatically making a :ref:`Test 
         "" | Out-File tests/test_magic.py -Encoding UTF8
         "pytest" | Out-File requirements.txt -Encoding UTF8
         "pytest-watcher" >> requirements.txt
+        "watchdog==6.0.0" >> requirements.txt
         uv add --requirement requirements.txt
         uv run pytest-watcher . --now
 
@@ -299,6 +301,7 @@ I make a new file_ with a name that describes automatically making a :ref:`Test 
 
         "pytest" | Out-File requirements.txt -Encoding UTF8
         "pytest-watcher" >> requirements.txt
+        "watchdog==6.0.0" >> requirements.txt
         uv add --requirement requirements.txt
         uv run pytest-watcher . --now
 
@@ -358,7 +361,7 @@ I go back to the terminal_ to run the program_
 
     .. code-block:: python
 
-      command not found: makePythonTdd.ps1
+      The term 'makePythonTdd.ps1' is not recognized...
 
     I have to tell the computer where the file_ is
 
@@ -367,7 +370,7 @@ I go back to the terminal_ to run the program_
 
       .\makePythonTdd.ps1
 
-    ``.\`` is shorthand for ``this directory`` which in this case is ``pumping_python`` where ``makePythonTdd.ps1`` is saved. the terminal_ is my friend, and shows
+    ``.\`` is shorthand for ``this directory`` which in this case is ``pumping_python`` where ``makePythonTdd.ps1`` is saved. The terminal_ is my friend, and shows
 
     .. code-block:: python
       :emphasize-lines: 10
@@ -518,7 +521,7 @@ how to use makePythonTdd to make a different project
 * I change :ref:`True<test_what_is_true>` to :ref:`False<test_what_is_false>` in ``test_magic.py``
 
   .. code-block:: python
-    :caption:
+    :caption: tests/test_magic.py
     :lineno-start: 4
     :emphasize-lines: 4-5
 
@@ -605,7 +608,7 @@ how to use makePythonTdd to make a different project
 * I change :ref:`assertFalse<another way to test if something is grouped as False>` to :ref:`assertTrue<another way to test if something is grouped as True>` in ``test_more_magic.py``
 
   .. code-block:: python
-    :caption:
+    :caption: tests/test_more_magic.py
     :lineno-start: 4
     :emphasize-lines: 4-5
 

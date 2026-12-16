@@ -1,6 +1,6 @@
 .. meta::
-  :description: What are booleans in Python? TDD chapter (project booleans, uv init, pytest-watcher) that divides basic objects into False and True groups with unittest. Builds test_what_is_false / test_what_is_true (bool and int instances; not float/str/tuple/list/set/dict; assertIs identity; bool() then assertFalse/assertTrue). Then falsy/truthy drills for None, integers, floats, strings, tuples, lists, sets, dictionaries — each with bool(x), bare assertFalse/assertTrue, and assertIsNot vs False/True so 0, 0.0, '', empty containers, and None are falsy but not the False object. Ends with numeric values: False is 0 (ZeroDivisionError on 1/False), True is 1. Introduces assertFalse / assertTrue raise-by-negation. Real errors: AssertionError False != True, True is not false, 0 is not False, 0.0 is not False. Next: truth table. Part of Jacob Itegboje's Pumping Python series.
-  :keywords: Jacob Itegboje, Pumping Python, what are booleans, python True False, bool built-in, python truthiness, python falsiness, assertTrue, assertFalse, assertIs, assertIsNot, assertIsInstance, bool and int, False is 0, True is 1, ZeroDivisionError 1/False, 0 is not False, 0.0 is not False, empty list is not False, None is not False, None falsy, empty string falsy, empty dict falsy, TDD booleans, red green refactor, uv run pytest-watcher, test_what_is_false, test_what_is_true, test_is_none_falsy_or_truthy, bool() python, truth table next, Pumping Python basic objects
+  :description: What are booleans in Python? Beginner TDD chapter (project booleans, uv init, pytest-watcher) that divides basic objects into False and True groups with unittest. Builds test_what_is_false and test_what_is_true (bool and int instances; not float/tuple/str/list/set/dict; assertIs identity; bool() then assertFalse/assertTrue). Tests falsiness and truthiness for None, integers (-1, 0, 1), floats (-0.1, 0.0, 0.1), strings, tuples, lists, sets, and dictionaries — discovering 0 == False, 0.0 == False, and 1 == True while none of them is the False or True object (assertIsNot). Refactors repeated checks into assert_is_falsy, assert_is_truthy, and assert_is_not_the_same_as_false_or_true. Introduces assertFalse and assertTrue raise-by-negation. Real errors: AssertionError False != True, unexpectedly identical: False, True is not false, False is not true, 0 == False, 1 == True. Next: makePythonTdd automatically and truth table. Part of Jacob Itegboje's Pumping Python series.
+  :keywords: Jacob Itegboje, Pumping Python, what are booleans, python True False, bool built-in, python truthiness, python falsiness, assertTrue, assertFalse, assertIs, assertIsNot, assertIsInstance, assertNotIsInstance, bool and int, False value is 0, True value is 1, 0 is not False, 0.0 is not False, 1 is not True, None falsy, empty string falsy, empty dict falsy, assert_is_falsy, assert_is_truthy, assert_is_not_the_same_as_false_or_true, TDD booleans, red green refactor, uv run pytest-watcher, test_what_is_false, test_what_is_true, test_is_none_falsy_or_truthy, Pumping Python basic objects
 
 .. include:: ../../links.rst
 
@@ -201,7 +201,7 @@ start the project
 * I add :ref:`the first failing test<test_failure>` to ``test_booleans.py``
 
   .. code-block:: python
-    :caption:
+    :caption: booleans/tests/test_booleans.py
     :linenos:
     :emphasize-lines: 1, 4, 6-7
 
@@ -314,7 +314,6 @@ start the project
   .. code-block:: python
     :caption: terminal
     :emphasize-lines: 8, 10
-
 
     ======================== FAILURES ========================
     _______________ TestBooleans.test_failure ________________
@@ -1002,7 +1001,7 @@ I can test if Python_ groups an :ref:`object<what is an object?>` as :ref:`False
 I change the :ref:`assertIsNot<test_assertIsNot>` to :ref:`assertIs<test_assertIs>` to make the statement :ref:`True<test_what_is_true>`
 
 .. code-block:: python
-  :caption:
+  :caption: booleans/tests/test_booleans.py
   :lineno-start: 33
   :emphasize-lines: 3-4
 
@@ -1100,7 +1099,7 @@ it raises :ref:`AssertionError<what causes AssertionError?>` if the :ref:`object
 I change :ref:`True<test_what_is_true>` to :ref:`False<test_what_is_false>` in the parentheses
 
 .. code-block:: python
-  :caption:
+  :caption: booleans/tests/test_booleans.py
   :lineno-start: 35
   :emphasize-lines: 3-4
 
@@ -1225,7 +1224,7 @@ test_what_is_true
 I add :ref:`test_what_is_true` with :ref:`assertNotIsInstance<test_assertNotIsInstance>`
 
 .. code-block:: python
-  :caption:
+  :caption: booleans/tests/test_booleans.py
   :lineno-start: 17
   :emphasize-lines: 4-5
 
@@ -1259,7 +1258,7 @@ this was also in :ref:`test_is_none_a_boolean`, without the tuple_ of :ref:`obje
 I change :ref:`assertNotIsInstance<test_assertNotIsInstance>` to the :ref:`assertIsInstance method<test_assertIs_instance>`
 
 .. code-block:: python
-  :caption:
+  :caption: booleans/tests/test_booleans.py
   :lineno-start: 18
   :emphasize-lines: 4-5
 
@@ -1480,7 +1479,7 @@ I can test if Python_ groups an :ref:`object<what is an object?>` as :ref:`True<
 I change :ref:`assertIsNot<test_assertIsNot>` to :ref:`assertIs<test_assertIs>`
 
 .. code-block:: python
-  :caption:
+  :caption: booleans/tests/test_booleans.py
   :lineno-start: 31
   :emphasize-lines: 3-4
 
@@ -1586,7 +1585,7 @@ it raises :ref:`AssertionError<what causes AssertionError?>` if the :ref:`object
 I change :ref:`False<test_what_is_false>` to :ref:`True<test_what_is_true>` in the parentheses
 
 .. code-block:: python
-  :caption:
+  :caption: booleans/tests/test_booleans.py
   :lineno-start: 33
   :emphasize-lines: 3-4
 
@@ -1732,7 +1731,7 @@ Is :ref:`None<what is None?>` grouped as :ref:`False<test_what_is_false>` or :re
 I change :ref:`assertEqual<test_assertEqual>` to :ref:`assertNotEqual<test_assertNotEqual>` for ``None, False``
 
 .. code-block:: python
-  :caption:
+  :caption: booleans/tests/test_booleans.py
   :lineno-start: 34
   :emphasize-lines: 2-3
 
@@ -2042,7 +2041,7 @@ Is an integer_ grouped as :ref:`False<test_what_is_false>` or :ref:`True<test_wh
 I change :ref:`assertEqual<test_assertEqual>` to :ref:`assertNotEqual<test_assertNotEqual>` for ``-1, False``
 
 .. code-block:: python
-  :caption:
+  :caption: booleans/tests/test_booleans.py
   :lineno-start: 42
   :emphasize-lines: 2-3
 
@@ -3003,7 +3002,7 @@ Is a float_ grouped as :ref:`False<test_what_is_false>` or :ref:`True<test_what_
 I change :ref:`assertEqual<test_assertEqual>` to :ref:`assertNotEqual<test_assertNotEqual>` for ``a_negative_float, False``
 
 .. code-block:: python
-  :caption:
+  :caption: booleans/tests/test_booleans.py
   :lineno-start: 66
   :emphasize-lines: 3-4
 
@@ -3889,7 +3888,7 @@ Is a string_ grouped as :ref:`False<test_what_is_false>` or :ref:`True<test_what
 I change :ref:`assertEqual<test_assertEqual>` to :ref:`assertNotEqual<test_assertNotEqual>` for ``str(), False``
 
 .. code-block:: python
-  :caption:
+  :caption: booleans/tests/test_booleans.py
   :lineno-start: 88
   :emphasize-lines: 4-5
 
@@ -4327,7 +4326,7 @@ the test passes.
 
   .. code-block:: python
     :caption: booleans/tests/test_booleans.py
-    :lineno-start: 77
+    :lineno-start: 105
     :emphasize-lines: 3-4
 
             # self.assertIs(a_string, True)
@@ -4501,7 +4500,7 @@ Is a tuple_ grouped as :ref:`False<test_what_is_false>` or :ref:`True<test_what_
 I change :ref:`assertEqual<test_assertEqual>` to :ref:`assertNotEqual<test_assertNotEqual>` for ``tuple(), False``
 
 .. code-block:: python
-  :caption:
+  :caption: booleans/tests/test_booleans.py
   :lineno-start: 104
   :emphasize-lines: 4-5
 
@@ -5082,7 +5081,7 @@ Is a :ref:`list<what is a list?>` grouped as :ref:`False<test_what_is_false>` or
 I change :ref:`assertEqual<test_assertEqual>` to :ref:`assertNotEqual<test_assertNotEqual>` for ``list(), False``
 
 .. code-block:: python
-  :caption:
+  :caption: booleans/tests/test_booleans.py
   :lineno-start: 120
   :emphasize-lines: 4-5
 
@@ -5665,7 +5664,7 @@ Is a set_ grouped as :ref:`False<test_what_is_false>` or :ref:`True<test_what_is
 I change :ref:`assertEqual<test_assertEqual>` to :ref:`assertNotEqual<test_assertNotEqual>` for ``set(), False``
 
 .. code-block:: python
-  :caption:
+  :caption: booleans/tests/test_booleans.py
   :lineno-start: 136
   :emphasize-lines: 4-5
 
@@ -6247,7 +6246,7 @@ Is a :ref:`dictionary<what is a dictionary?>` grouped as :ref:`False<test_what_i
 I change :ref:`assertEqual<test_assertEqual>` to :ref:`assertNotEqual<test_assertNotEqual>` for ``dict(), False``
 
 .. code-block:: python
-  :caption:
+  :caption: booleans/tests/test_booleans.py
   :lineno-start: 152
   :emphasize-lines: 4-5
 
@@ -6397,7 +6396,7 @@ the test passes.
   .. code-block:: python
     :caption: booleans/tests/test_booleans.py
     :lineno-start: 161
-    :emphasize-lines: 3-4
+    :emphasize-lines: 3
 
             # self.assertIs(dict(), True)
             self.assertIsNot(dict(), True)
@@ -7058,7 +7057,7 @@ I can make a :ref:`function<what is a function?>` to remove the repetition.
 
   because the value of :ref:`False<test_what_is_false>` is ``0``.
 
-* I remove the :ref:`call<how to call a function with input>` to the :ref:`assert_is_falsy method<extract assert_is_falsy method>` because I cannot it use it for ``0``
+* I remove the :ref:`call<how to call a function with input>` to the :ref:`assert_is_falsy method<extract assert_is_falsy method>` because I cannot use it for ``0``
 
   .. code-block:: python
     :caption: booleans/tests/test_booleans.py
@@ -7113,7 +7112,7 @@ I can make a :ref:`function<what is a function?>` to remove the repetition.
 
   because the value of :ref:`False<test_what_is_false>` is ``0`` which is equal to ``0.0``.
 
-* I remove the :ref:`call<how to call a function with input>` to the :ref:`assert_is_falsy method<extract assert_is_falsy method>` because I cannot it use it for ``0.0``
+* I remove the :ref:`call<how to call a function with input>` to the :ref:`assert_is_falsy method<extract assert_is_falsy method>` because I cannot use it for ``0.0``
 
   .. code-block:: python
     :caption: booleans/tests/test_booleans.py
@@ -7339,7 +7338,7 @@ All the :ref:`objects<what is an object?>` had the same :ref:`assertions<what is
   self.assertTrue(bool(an_object))
   self.assertTrue(an_object)
 
-I can make a :ref:`method<what is a method?>` like I did with :ref:`assert_is_falsy<extract assert_is_falsy method>`to remove the repetition.
+I can make a :ref:`method<what is a method?>` like I did with :ref:`assert_is_falsy<extract assert_is_falsy method>` to remove the repetition.
 
 ----
 
@@ -7579,7 +7578,7 @@ I can make a :ref:`method<what is a method?>` like I did with :ref:`assert_is_fa
 
   because the value of :ref:`True<test_what_is_true>` is ``1``.
 
-* I remove the :ref:`call<how to call a function with input>` to the :ref:`assert_is_truthy method<extract assert_is_truthy method>` because I cannot it use it for ``1``
+* I remove the :ref:`call<how to call a function with input>` to the :ref:`assert_is_truthy method<extract assert_is_truthy method>` because I cannot use it for ``1``
 
   .. code-block:: python
     :caption: booleans/tests/test_booleans.py
@@ -7602,6 +7601,7 @@ I can make a :ref:`method<what is a method?>` like I did with :ref:`assert_is_fa
   .. code-block:: python
     :caption: booleans/tests/test_booleans.py
     :lineno-start: 151
+    :emphasize-lines: 2
 
     # NOTES
     # the value of True is 1
@@ -8025,7 +8025,7 @@ close the project
 review
 *********************************************************************************
 
-I know that :ref:`bool is an object<test_is_a_boolean_an_object>`. It only has two instances - :ref:`False<test_what_is_false>` and :ref:`True<test_what_is_true>`
+I know that :ref:`bool is an object<test_is_a_boolean_an_object>`. It only has two instances - :ref:`False<test_what_is_false>` and :ref:`True<test_what_is_true>`.
 
 In Python_ the following :ref:`objects<what is an object?>` are grouped as
 

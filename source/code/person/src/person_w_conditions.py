@@ -14,7 +14,7 @@ class Person:
         self.sex = sex
         self.is_citizen = is_citizen
         self.passed_test = passed_test
-        self.age = calculate_age(year_of_birth)
+        self.age = calculate_age(self.year_of_birth)
 
     def check_age(self, status):
         if self.age < 18:
