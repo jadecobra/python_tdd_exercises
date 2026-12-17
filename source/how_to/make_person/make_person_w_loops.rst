@@ -2626,7 +2626,7 @@ extract people object attribute
             ('joe', 'blow', 'M', 1996),
             ('mary', 'public', 'F', 2000),
             ('john', 'smith', 'M', 1980),
-            ('first_name', 'last_name', 'F', ' a string')
+            ('first_name', 'last_name', 'F', 'a string')
         )
 
         def calculate_age(self, year_of_birth):
@@ -3467,7 +3467,7 @@ The ``truth_table`` tuple_ was used in both :ref:`test_person_can_vote_method<ex
             ('joe', 'blow', 'M', 1996),
             ('mary', 'public', 'F', 2000),
             ('john', 'smith', 'M', 1980),
-            ('first_name', 'last_name', 'F', ' a string')
+            ('first_name', 'last_name', 'F', 'a string')
         )
         truth_table = (
             (this_year-17, True, False),
@@ -3782,7 +3782,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
                 False,
             ),
             (
-                'first_name', 'last_name', 'F', ' a string',
+                'first_name', 'last_name', 'F', 'a string',
                 False,
             )
         )
@@ -3945,7 +3945,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
                 False, False,
             ),
             (
-                'first_name', 'last_name', 'F', ' a string',
+                'first_name', 'last_name', 'F', 'a string',
                 False, False,
             )
         )
@@ -4137,7 +4137,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
             False, False,
         ),
         (
-            'first_name', 'last_name', 'F', ' a string',
+            'first_name', 'last_name', 'F', 'a string',
             False, False,
         )
     )
@@ -4250,7 +4250,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
                 False, False, False,
             ),
             (
-                'first_name', 'last_name', 'F', ' a string',
+                'first_name', 'last_name', 'F', 'a string',
                 False, False, False,
             )
         )
@@ -4583,7 +4583,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
     :lineno-start: 50
 
             (
-                'first_name', 'last_name', 'F', ' a string',
+                'first_name', 'last_name', 'F', 'a string',
                 False, False, False, False,
             )
         )

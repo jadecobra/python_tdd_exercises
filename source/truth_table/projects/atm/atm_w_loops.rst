@@ -153,7 +153,7 @@ I add a test for if the card has :green:`expired`
                       ):
 
 .. code-block:: python
-  :caption:
+  :caption: atm/tests/test_atm.py
   :lineno-start: 20
   :emphasize-lines: 1-9
 
@@ -573,7 +573,7 @@ I add a test for if the account is :green:`above limit` for daily withdrawals
                   ):
 
 .. code-block:: python
-  :caption:
+  :caption: atm/tests/test_atm.py
   :lineno-start: 18
   :emphasize-lines: 1-9
 
@@ -1382,7 +1382,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
   .. code-block:: python
     :caption: atm/tests/test_atm.py
-    :lineno-start: 39
+    :lineno-start: 34
     :emphasize-lines: 8-18
 
                                     if above_daily_limit:
@@ -1412,7 +1412,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
   .. code-block:: python
     :caption: atm/tests/test_atm.py
-    :lineno-start: 40
+    :lineno-start: 41
     :emphasize-lines: 7-17
 
                                         if not right_pin:
@@ -1435,7 +1435,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
         def test_if_wrong_pin(self):
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for the only cash where I get :green:`'CASH'`
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for the only case where I get :green:`'CASH'`
 
   .. code-block:: python
     :caption: terminal
@@ -1451,7 +1451,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
   .. code-block:: python
     :caption: atm/tests/test_atm.py
-    :lineno-start: 45
+    :lineno-start: 46
     :emphasize-lines: 11
 
                                         else:
@@ -1666,7 +1666,7 @@ PIN                 cash                    daily limit             card expired
 
 * I used four nested loops to put all the tests together which makes for one test but ugly nesting.
 * The :ref:`for loops<what is a for loop?>` led to significantly less lines of code.
-* It is also now harder to understand what each thing tests, compared to when I had one :ref:`assertion<what is an assertion?>` for each case, :ref:`there has to be a better way<AssertionError with list comprehensions>`.
+* It is also now harder to understand what each thing tests, compared to when I had one :ref:`assertion<what is an assertion?>` for each case, :ref:`there has to be a better way<test atm with generators>`.
 
 ----
 

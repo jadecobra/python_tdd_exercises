@@ -246,7 +246,7 @@ I add a :ref:`for loop<what is a for loop?>` to :ref:`test_assertion_error_w_non
           ):
               with self.subTest(object=an_object):
                   assert_is_not_none(None)
-                  self.assertIsNot(an_object, object)
+                  self.assertIsNot(an_object, an_object)
                   self.assertIsNotNone(None)
 
           assert_is_not_none(False)
@@ -280,7 +280,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
-  .. code-block::
+  .. code-block:: shell
     :caption: terminal
 
     SUBFAILED(object=False) ::test_assertion_error_w_none -
@@ -443,7 +443,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
-  .. code-block::
+  .. code-block:: shell
     :caption: terminal
 
     SUBFAILED(object=True) test_assertion_error_w_false -
@@ -568,7 +568,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
-  .. code-block::
+  .. code-block:: shell
     :caption: terminal
 
     SUBFAILED(object=False) ...test_assertion_error_w_true -
@@ -708,7 +708,7 @@ I can use an :ref:`object attribute<what is an object attribute?>` with a :ref:`
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
-  .. code-block::
+  .. code-block:: shell
     :caption: terminal
 
     SUBFAILED(object=False) test_assertion_error_w_none -
@@ -743,7 +743,8 @@ I can use an :ref:`object attribute<what is an object attribute?>` with a :ref:`
 I undo the change
 
 .. code-block:: python
-  :caption: terminal
+  :caption: assertion_error/tests/test_assertion_error.py
+  :lineno-start: 61
   :emphasize-lines: 2
 
               with self.subTest(object=an_object):
@@ -861,7 +862,7 @@ test_assertion_error_w_equality with a for loop
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
-  .. code-block::
+  .. code-block:: shell
     :caption: terminal
 
     SUBFAILED(pair=(None, False)) ...test_assertion_error_w_equality -
@@ -1101,7 +1102,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
-  .. code-block::
+  .. code-block:: shell
     :caption: terminal
 
     SUBFAILED(object=False) ...
@@ -1193,7 +1194,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
-  .. code-block::
+  .. code-block:: shell
     :caption: terminal
 
     SUBFAILED(object=None) ...
@@ -1217,7 +1218,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
-  .. code-block::
+  .. code-block:: shell
     :caption: terminal
 
     SUBFAILED(object=None)...
@@ -1245,7 +1246,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
-  .. code-block::
+  .. code-block:: shell
     :caption: terminal
 
     SUBFAILED(object=None) ...
@@ -1671,7 +1672,7 @@ the test passes.
 
   green.
 
-* I add a simple :ref:`assert statement<what is an assertion?>` for when the first :ref:`object<what is an object?>` for the cases where the first item is the same :ref:`object<what is an object?>` as the second one
+* I add a simple :ref:`assert statement<what is an assertion?>` for the cases where the first item is the same :ref:`object<what is an object?>` as the second one
 
   .. code-block:: python
     :caption: assertion_error/tests/test_assertion_error.py
@@ -1810,9 +1811,9 @@ review
 
 I can use :ref:`for loops<what is a for loop?>`, :ref:`object attributes<what is an object attribute?>` and :ref:`functions<what is a function?>` to remove repetition. In this case I used them to make a test that has one hundred sub tests which would not have been fun to write one at a time, yet there is a problem. Can you tell just by looking at the code, that all :ref:`test_assertion_error` is doing is :ref:`asserting<what is an assertion?>` that
 
-* an item is the same :ref:`object<what is an object?>` as another, If this is :ref:`False<test_what_is_false>` then :ref:`assert<what is an assertion?>` that they are NOT the same :ref:`objects<what is an object?>`
-* an item is NOT the same :ref:`object<what is an object?>` as another, If this is :ref:`False<test_what_is_false>` then :ref:`assert<what is an assertion?>` that they are the same :ref:`objects<what is an object?>`
-* an item is equal to another, If this is :ref:`False<test_what_is_false>` then :ref:`assert<what is an assertion?>` that they are NOT equal
+* an item is the same :ref:`object<what is an object?>` as another, if this is :ref:`False<test_what_is_false>` then :ref:`assert<what is an assertion?>` that they are NOT the same :ref:`objects<what is an object?>`
+* an item is NOT the same :ref:`object<what is an object?>` as another, if this is :ref:`False<test_what_is_false>` then :ref:`assert<what is an assertion?>` that they are the same :ref:`objects<what is an object?>`
+* an item is equal to another, if this is :ref:`False<test_what_is_false>` then :ref:`assert<what is an assertion?>` that they are NOT equal
 
 ----
 
