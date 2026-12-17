@@ -70,7 +70,7 @@ open the project
 
   the terminal_ is my friend, and shows
 
-  .. code-block:: shell
+  .. code-block:: python
     :caption: terminal
     :emphasize-lines: 5
 
@@ -99,7 +99,7 @@ test_catching_exceptions_w_messages
 * I add a failing test to ``tests/test_exceptions.py``
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/tests/test_exceptions.py
     :lineno-start: 77
     :emphasize-lines: 6-7
 
@@ -116,7 +116,7 @@ test_catching_exceptions_w_messages
 
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
-  .. code-block:: shell
+  .. code-block:: python
     :caption: terminal
 
     AttributeError: module 'src.exceptions'
@@ -133,7 +133,7 @@ test_catching_exceptions_w_messages
 * I add the name to ``src/exceptions/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/src/exceptions/__init__.py
     :linenos:
     :emphasize-lines: 5
 
@@ -145,7 +145,7 @@ test_catching_exceptions_w_messages
 
   the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 
-  .. code-block:: shell
+  .. code-block:: python
     :caption: terminal
 
     NameError: name 'raise_exception' is not defined
@@ -153,7 +153,7 @@ test_catching_exceptions_w_messages
 * I point it to :ref:`None<what is None?>` to define it
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/src/exceptions/__init__.py
     :lineno-start: 5
     :emphasize-lines: 1
 
@@ -161,7 +161,7 @@ test_catching_exceptions_w_messages
 
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
-  .. code-block:: shell
+  .. code-block:: python
     :caption: terminal
 
     TypeError: 'NoneType' object is not callable
@@ -169,7 +169,7 @@ test_catching_exceptions_w_messages
 * I make ``raise_exception`` a :ref:`function<what is a function?>` to make it :ref:`callable<how to make a function>`
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/src/exceptions/__init__.py
     :lineno-start: 5
     :emphasize-lines: 1-2
 
@@ -189,7 +189,7 @@ test_catching_exceptions_w_messages
 * I want the :ref:`function<what is a function?>` to :ref:`raise Exception<how to raise an Exception>` when it is :ref:`called<how to call a function with input>`, as a way to make a failure happen. I add :ref:`assertRaises<another way to test if an Exception is raised>` to :ref:`test_catching_exceptions_w_messages` in ``tests/test_exceptions.py``
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/tests/test_exceptions.py
     :lineno-start: 82
     :emphasize-lines: 2-3
 
@@ -199,7 +199,7 @@ test_catching_exceptions_w_messages
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
-  .. code-block:: shell
+  .. code-block:: python
     :caption: terminal
 
     AssertionError: Exception not raised
@@ -207,7 +207,7 @@ test_catching_exceptions_w_messages
 * I add a :ref:`raise statement<how to raise an Exception>` to the ``raise_exception`` :ref:`function<what is a function?>` in ``src/exceptions/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/src/exceptions/__init__.py
     :lineno-start: 5
     :emphasize-lines: 2
 
@@ -235,7 +235,7 @@ I can use the `assertRaisesRegex method`_ to test what message I get with an :re
 I change :ref:`assertRaises<another way to test if an Exception is raised>` to assertRaisesRegex_ in :ref:`test_catching_exceptions_w_messages` in ``tests/test_exceptions.py``
 
 .. code-block:: python
-  :caption:
+  :caption: exceptions/tests/test_exceptions.py
   :lineno-start: 82
   :emphasize-lines: 2-4
 
@@ -267,7 +267,7 @@ The default message of the :ref:`Exception<how to test that an Exception is rais
 I add the expected message in ``src/exceptions/__init__.py``
 
 .. code-block:: python
-  :caption:
+  :caption: exceptions/src/exceptions/__init__.py
   :lineno-start: 5
   :emphasize-lines: 2
 
@@ -289,7 +289,7 @@ This means I can make my :ref:`assert_raises method<extract assert_raises method
 * I add an :ref:`f-string<telephone>` to my :ref:`assert_raises method<extract assert_raises method>` in ``tests/test_exceptions.py``
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/tests/test_exceptions.py
     :lineno-start: 7
     :emphasize-lines: 8
 
@@ -307,7 +307,7 @@ This means I can make my :ref:`assert_raises method<extract assert_raises method
 * I change the statement in :ref:`test_catching_module_not_found_error` to make the test fail
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/tests/test_exceptions.py
     :lineno-start: 16
     :emphasize-lines: 3-4
 
@@ -333,7 +333,7 @@ This means I can make my :ref:`assert_raises method<extract assert_raises method
 * I undo the change to :ref:`test_catching_module_not_found_error`
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/tests/test_exceptions.py
     :lineno-start: 16
 
     def test_catching_module_not_found_error(self):
@@ -387,7 +387,7 @@ Exception         output
 ================= =====================
 
 .. code-block:: python
-  :caption:
+  :caption: exceptions/tests/test_exceptions.py
   :lineno-start: 82
   :emphasize-lines: 7-13
 
@@ -407,7 +407,8 @@ Exception         output
 
 the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
-.. code-block::
+.. code-block:: python
+  :caption: terminal
 
   AttributeError: module 'src.exceptions'
                   has no attribute 'an_exception_handler'
@@ -423,7 +424,7 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 * I add ``an_exception_handler`` to ``src/exceptions/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/src/exceptions/__init__.py
     :lineno-start: 5
     :emphasize-lines: 5
 
@@ -435,7 +436,7 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 
   the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 
-  .. code-block:: shell
+  .. code-block:: python
     :caption: terminal
 
     NameError: name 'an_exception_handler' is not defined
@@ -443,7 +444,7 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 * I point ``an_exception_handler`` to :ref:`None<what is None?>` to define it
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/src/exceptions/__init__.py
     :lineno-start: 9
     :emphasize-lines: 1
 
@@ -451,7 +452,7 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
-  .. code-block:: shell
+  .. code-block:: python
     :caption: terminal
 
     TypeError: 'NoneType' object is not callable
@@ -459,7 +460,7 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 * I make ``an_exception_handler`` a :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/src/exceptions/__init__.py
     :lineno-start: 9
     :emphasize-lines: 1-2
 
@@ -468,7 +469,7 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 
   the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
-  .. code-block:: shell
+  .. code-block:: python
     :caption: terminal
 
     TypeError: an_exception_handler() takes
@@ -477,7 +478,7 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 * I make ``an_exception_handler`` take input
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/src/exceptions/__init__.py
     :lineno-start: 9
     :emphasize-lines: 1
 
@@ -486,7 +487,7 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
-  .. code-block:: shell
+  .. code-block:: python
     :caption: terminal
 
     AssertionError: None != 'failed'
@@ -496,7 +497,7 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 * I change :ref:`the return statement` to match the expectation
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/src/exceptions/__init__.py
     :lineno-start: 9
     :emphasize-lines: 2
 
@@ -534,7 +535,7 @@ Exception         output
 ================= =====================
 
 .. code-block:: python
-  :caption:
+  :caption: exceptions/tests/test_exceptions.py
   :lineno-start: 88
   :emphasize-lines: 9-15
 
@@ -577,7 +578,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 * I make ``an_exception_handler`` return its input
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/src/exceptions/__init__.py
     :lineno-start: 9
     :emphasize-lines: 2
 
@@ -587,7 +588,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
-  .. code-block:: shell
+  .. code-block:: python
     :caption: terminal
 
     ...test_catching_failure - AssertionError:
@@ -622,7 +623,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 * I change the name of the input parameter to make it clearer
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/src/exceptions/__init__.py
     :lineno-start: 9
     :emphasize-lines: 1-2
 
@@ -633,7 +634,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 * I make ``an_exception_handler`` return the result of a :ref:`call<how to call a function with input>` to its input
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/src/exceptions/__init__.py
     :lineno-start: 9
     :emphasize-lines: 2
 
@@ -681,7 +682,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 * I move the statements into a :ref:`try statement<how to handle Exceptions>` in ``an_exception_handler`` to make it choose what to do if an :ref:`Exception is raised<how to raise an Exception>`,  in ``src/exceptions/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/src/exceptions/__init__.py
     :lineno-start: 9
     :emphasize-lines: 2-5
 
@@ -693,7 +694,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
   :ref:`test_catching_failure` passes. The terminal_ still shows :ref:`AssertionError<what causes AssertionError?>` for :ref:`test_catching_success`
 
-  .. code-block:: shell
+  .. code-block:: python
     :caption: terminal
 
     AssertionError: None != 'succeeded'
@@ -703,7 +704,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 * I add :ref:`else to the try statement<how to use try...except...else>` for if ``a_function()`` runs and does NOT :ref:`raise an Exception<how to raise an Exception>`, to make it clearer
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/src/exceptions/__init__.py
     :lineno-start: 9
     :emphasize-lines: 3, 6-7
 
@@ -720,7 +721,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 * I change :ref:`the return statement` in the `else clause`_ to give the test what it wants
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/src/exceptions/__init__.py
     :lineno-start: 9
     :emphasize-lines: 7
 
@@ -737,7 +738,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 * I can be more :ref:`explicit with the Exception<test_catching_exceptions>` in the :ref:`except<how to handle Exceptions>` block
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/src/exceptions/__init__.py
     :lineno-start: 9
     :emphasize-lines: 4-5
 
@@ -763,7 +764,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 * I change it back to what works
 
   .. code-block:: python
-    :caption:
+    :caption: exceptions/src/exceptions/__init__.py
     :lineno-start: 9
     :emphasize-lines: 4
 
@@ -872,7 +873,7 @@ review
 I ran tests to show that
 
 * I can use assertRaisesRegex_ to catch :ref:`Exceptions<how to test that an Exception is raised>` with messages.
-* I can use :ref:`try..except...else<how to use try...except...else>` to make programs that make a choice when :ref:`Exceptions are raised<how to raise an Exception>`.
+* I can use :ref:`try...except...else<how to use try...except...else>` to make programs that make a choice when :ref:`Exceptions are raised<how to raise an Exception>`.
 
 ----
 
