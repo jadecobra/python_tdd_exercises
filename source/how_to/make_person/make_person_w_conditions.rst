@@ -2266,6 +2266,7 @@ what is next?
   ../../basic_objects/booleans/index
   ../../make_tdd/make_tdd_automatically
   ../../truth_table/index
+  ../../truth_table/projects/index
 
 :ref:`Would you like to test booleans (there are only two)?<what are booleans?>`
 

@@ -37,17 +37,17 @@ Here is the code I have in ``makePythonTdd`` at the end of the chapter
     :sync: unix
 
     .. literalinclude:: ../code/make_tdd/makePythonTdd.sh
+      :caption: makePythonTdd.sh
       :language: shell
       :linenos:
-      :caption: makePythonTdd.sh
 
   .. tab-item:: no WSL
     :sync: no_wsl
 
     .. literalinclude:: ../code/make_tdd/makePythonTdd.ps1
+      :caption: makePythonTdd.ps1
       :language: shell
       :linenos:
-      :caption: makePythonTdd.ps1
 
 ----
 
@@ -57,16 +57,14 @@ how to use a variable in a shell script
 
 The ``makePythonTdd`` program_ works and always makes a :ref:`Python Test Driven Development environment<what is a Test Driven Development Environment?>` the way I want it. The problem is I have to change the name of the project in a few places every time I use the program to make a project.
 
-I want the program_ to take the name of the project once and use the name to make the
+I want the program_ to take the name of the project once and use the name when it makes the
 
 - project folder_
 - file_ for the test in the ``tests`` folder_
 - :ref:`test class<what is an object?>` in the test file_
 - :ref:`virtual environment<what is a virtual environment?>` in the ``.venv`` folder_
-- install dependencies
-- automatically run tests
 
-This way I give one command for the program_ with the name of the project and have it do all the steps for me except
+then it installs the dependencies and automatically runs tests. This way I give one command for the program_ with the name of the project and have it do all the steps for me except
 
 * give the project a name
 * make the test pass and
@@ -107,7 +105,8 @@ I can use a :ref:`variable<what is a variable?>` for the name of the project
 
     * I add ``NAME_OF_THE_PROJECT`` for any project name I use to make a project
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: makePythonTdd.sh
         :linenos:
         :emphasize-lines: 2
         :emphasize-text: NAME_OF_THE_PROJECT
@@ -122,7 +121,8 @@ I can use a :ref:`variable<what is a variable?>` for the name of the project
 
     * I add ``$NAME_OF_THE_PROJECT`` for any project name I use to make a project
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: makePythonTdd.ps1
         :linenos:
         :emphasize-lines: 1
         :emphasize-text: NAME_OF_THE_PROJECT
@@ -178,7 +178,7 @@ I can use a :ref:`variable<what is a variable?>` for the name of the project
 
 * the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
-  .. code-block:: shell
+  .. code-block:: python
     :caption: terminal
     :emphasize-lines: 2, 4, 10, 12
     :emphasize-text: pro_magic
@@ -204,7 +204,7 @@ I can use a :ref:`variable<what is a variable?>` for the name of the project
 * I change :ref:`True<test_what_is_true>` to :ref:`False<test_what_is_false>` in the :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: pro_magic/tests/test_pro_magic.py
     :lineno-start: 7
     :emphasize-lines: 1
 
@@ -224,6 +224,7 @@ I can use a :ref:`variable<what is a variable?>` for the name of the project
     :sync: unix
 
     .. code-block:: python
+      :caption: terminal
       :emphasize-lines: 1
 
       tree -a -L 1 pro_magic
@@ -232,6 +233,7 @@ I can use a :ref:`variable<what is a variable?>` for the name of the project
     :sync: no_wsl
 
     .. code-block:: python
+      :caption: terminal
       :emphasize-lines: 1
 
       tree pro_magic
@@ -276,7 +278,7 @@ I want to be able to call the program_ and give it a name for the project from t
 
     I can do this with ``$args[0]`` in PowerShell_. ``$args[0]`` is for the first argument given after the name of a program_ when it is called. For example
 
-.. code-block:: shell
+.. code-block:: python
 
   command argument
 
@@ -296,7 +298,7 @@ I want to be able to call the program_ and give it a name for the project from t
 
 Here are a few other examples
 
-.. code-block:: shell
+.. code-block:: python
 
   mkdir folder_name
   touch file_name
@@ -329,7 +331,8 @@ Here are a few other examples
 
     * I change ``pro_magic`` to ``$1`` in ``makePythonTdd.sh``
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: makePythonTdd.sh
         :linenos:
         :emphasize-lines: 2
         :emphasize-text: 1
@@ -351,7 +354,8 @@ Here are a few other examples
 
     * I change ``pro_magic`` to ``$args[0]`` in ``makePythonTdd.ps1``
 
-      .. code-block:: shell
+      .. code-block:: python
+        :caption: makePythonTdd.ps1
         :linenos:
         :emphasize-lines: 1
         :emphasize-text: args
@@ -369,7 +373,7 @@ Here are a few other examples
 
 * the terminal_ is my friend, and shows
 
-  .. code-block:: shell
+  .. code-block:: python
     :caption: terminal
     :emphasize-lines: 2, 4, 10, 12
     :emphasize-text: pro_magic_plus
@@ -457,9 +461,10 @@ Here are a few other examples
 
   it does all the steps then shows :ref:`AssertionError<what causes AssertionError?>`
 
-  .. code-block:: shell
+  .. code-block:: python
     :caption: terminal
     :emphasize-lines: 2, 4, 10, 12
+    :emphasize-text: exceptions
 
     ======================== FAILURES ==========================
     ______________ Testexceptions.test_failure _________________
@@ -475,7 +480,7 @@ Here are a few other examples
     FAILED tests/test_exceptions.py::Testexceptions::test_failure - AssertionError: True is not false
     ===================== 1 failed in X.YZs =====================
 
-the computer makes a :ref:`Python Test Driven Development environment<what is a Test Driven Development Environment?>` for a project called :ref:`exceptions<how to test that an Exception is raised>` and runs :ref:`the first failing test<test_failure>`. I continue this in :ref:`how to test that an Exception is raised`
+the computer makes a :ref:`Python Test Driven Development environment<what is a Test Driven Development Environment?>` for a project called :ref:`exceptions<how to test that an Exception is raised>` and runs :ref:`the first failing test<test_failure>`. I continue this in :ref:`how to test that an Exception is raised`.
 
 ----
 

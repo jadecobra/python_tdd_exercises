@@ -1,8 +1,6 @@
-:orphan:
-
 .. meta::
-  :description: Build an elevator controller with Python TDD (Red-Green-Refactor): translate a four-input truth table (floor button pushed, doors closed, above weight limit, emergency) into ``src.elevator.controller`` that returns True only when the button is pushed AND doors are closed AND not above weight AND emergency is not pushed. Beginners use uv, unittest, and pytest-watcher; hit NameError, AttributeError, TypeError (unexpected keywords / missing args), SyntaxError (non-default after default), and AssertionError; learn default parameters, keyword calls, nested if / Logical Negation (NOT) / Logical Conjunction (AND), and assertTrue/assertFalse until only that one row of the 16-row table moves the elevator.
-  :keywords: Jacob Itegboje, Python elevator controller project, TDD Red Green Refactor, truth table to code, unittest assertTrue assertFalse, uv package manager, pytest-watcher, number_pushed, doors_closed, above_weight, emergency, default parameters, keyword arguments, SyntaxError parameter without a default, TypeError unexpected keyword argument, NameError src not defined, AttributeError, Logical Negation NOT, Logical Conjunction AND, if statements, failsafe logic, pumping python
+  :description: Build an elevator controller with Python TDD (Red-Green-Refactor): translate a four-input truth table (floor button pushed, doors closed, above weight limit, emergency) into ``src.elevator.controller`` that returns True only when the button is pushed AND doors are closed AND not above weight AND emergency is not pushed. Beginners use uv, unittest, and pytest-watcher; hit NameError, AttributeError, TypeError (unexpected keywords / missing args), SyntaxError (non-default after default), and AssertionError; learn default parameters, keyword calls, if statements / Logical Negation (NOT) / Logical Disjunction (OR) / Logical Conjunction (AND), and assertTrue/assertFalse until only that one row of the 16-row table moves the elevator.
+  :keywords: Jacob Itegboje, Python elevator controller project, TDD Red Green Refactor, truth table to code, unittest assertTrue assertFalse, uv package manager, pytest-watcher, number_pushed, doors_closed, above_weight, emergency, default parameters, keyword arguments, SyntaxError parameter without a default, TypeError unexpected keyword argument, NameError src not defined, AttributeError, Logical Negation NOT, Logical Disjunction OR, Logical Conjunction AND, if statements, failsafe logic, pumping python
 
 .. include:: ../../../links.rst
 
@@ -97,7 +95,8 @@ start the project
 
       * I change the name of the project to ``elevator`` in ``makePythonTdd.sh``
 
-        .. literalinclude:: ../../code/elevator/make_tdd/makePythonTddElevator.sh
+        .. literalinclude:: ../../../code/elevator/make_tdd/makePythonTddElevator.sh
+          :caption: makePythonTdd.sh
           :language: python
           :linenos:
           :emphasize-lines: 2-3, 10, 18
@@ -105,7 +104,7 @@ start the project
       * I run ``makePythonTdd.sh`` in the terminal_ to make the ``elevator`` project
 
         .. code-block:: python
-          :caption:
+          :caption: terminal
           :emphasize-lines: 1
 
           ./makePythonTdd.sh
@@ -115,7 +114,8 @@ start the project
 
       * I change the name of the project to ``elevator`` in ``makePythonTdd.ps1``
 
-        .. literalinclude:: ../../code/elevator/make_tdd/makePythonTddElevator.ps1
+        .. literalinclude:: ../../../code/elevator/make_tdd/makePythonTddElevator.ps1
+          :caption: makePythonTdd.ps1
           :language: Powershell
           :linenos:
           :emphasize-lines: 1-2, 9, 17
@@ -123,7 +123,7 @@ start the project
       * I run ``makePythonTdd.ps1`` in the terminal_ to make the ``elevator`` project
 
         .. code-block:: python
-          :caption:
+          :caption: terminal
           :emphasize-lines: 1
 
           .\makePythonTdd.ps1
@@ -152,7 +152,7 @@ start the project
 * I change :ref:`assertFalse<another way to test if something is grouped as False>` to :ref:`assertTrue<another way to test if something is grouped as True>` in ``tests/test_elevator.py``
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 4
     :emphasize-lines: 4-5
 
@@ -226,7 +226,7 @@ test_number_pushed
   ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 4
     :emphasize-lines: 3-8
 
@@ -255,7 +255,7 @@ test_number_pushed
 * I add :ref:`NameError<test_catching_name_error>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 14
     :emphasize-lines: 3
     :emphasize-text: NameError
@@ -275,7 +275,7 @@ test_number_pushed
 * I add an `import statement`_ at the top of the file_
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :linenos:
     :emphasize-lines: 1
 
@@ -298,7 +298,7 @@ test_number_pushed
 * I add :ref:`AttributeError<what causes AttributeError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 15
     :emphasize-lines: 4
     :emphasize-text: AttributeError
@@ -313,7 +313,7 @@ test_number_pushed
 * I delete all the text in the file_ then add a :ref:`function<what is a function?>` named ``controller`` to ``src/elevator/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/src/elevator/__init__.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -325,7 +325,7 @@ test_number_pushed
   .. code-block:: python
     :caption: terminal
 
-    TypeError: elevator() got
+    TypeError: controller() got
                an unexpected keyword argument 'number_pushed'
 
   because the test :ref:`called<how to call a function with input>` the ``controller`` :ref:`function<what is a function?>` with a :ref:`name<test_keyword_arguments>` (``number_pushed``) that is not in the parentheses of its :ref:`definition<how to make a function that takes input>`.
@@ -333,7 +333,7 @@ test_number_pushed
 * I add :ref:`TypeError<what causes TypeError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``tests/test_elevator.py``
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 15
     :emphasize-lines: 5
     :emphasize-text: TypeError
@@ -347,7 +347,7 @@ test_number_pushed
 * I add ``number_pushed`` to the :ref:`function signature<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/src/elevator/__init__.py
     :linenos:
     :emphasize-lines: 1
 
@@ -366,7 +366,7 @@ test_number_pushed
 * I change :ref:`the return statement` to give the test what it wants
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/src/elevator/__init__.py
     :linenos:
     :emphasize-lines: 2
 
@@ -377,7 +377,7 @@ test_number_pushed
 
   .. code-block:: python
 
-    elevator(number_pushed=True ) -> True
+    controller(number_pushed=True ) -> True
 
 * I add a git_ commit message in the other terminal_
 
@@ -409,7 +409,7 @@ test_number_not_pushed
   ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 7
     :emphasize-lines: 8-13
 
@@ -450,7 +450,7 @@ test_number_not_pushed
 * I make the :ref:`function<what is a function?>` return its input
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/src/elevator/__init__.py
     :linenos:
     :emphasize-lines: 2
 
@@ -461,8 +461,8 @@ test_number_not_pushed
 
   .. code-block:: python
 
-    elevator(number_pushed=True ) -> True
-    elevator(number_pushed=False) -> False
+    controller(number_pushed=True ) -> True
+    controller(number_pushed=False) -> False
 
 * I add a git_ commit message in the other terminal_
 
@@ -512,7 +512,7 @@ test_doors_closed_number_pushed
   =================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 7
     :emphasize-lines: 5
 
@@ -529,7 +529,7 @@ test_doors_closed_number_pushed
   .. code-block:: python
     :caption: terminal
 
-    TypeError: elevator() got
+    TypeError: controller() got
                an unexpected keyword argument 'doors_closed'
 
   because the test :ref:`called<how to call a function with input>` the ``controller`` :ref:`function<what is a function?>` with a :ref:`name<test_keyword_arguments>` (``doors_closed``) that is not in the parentheses of its :ref:`definition<how to make a function that takes input>`.
@@ -545,7 +545,7 @@ test_doors_closed_number_pushed
 * I add ``doors_closed`` to the :ref:`function<what is a function?>` in ``src/elevator/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/src/elevator/__init__.py
     :linenos:
     :emphasize-lines: 1
 
@@ -557,7 +557,7 @@ test_doors_closed_number_pushed
   .. code-block:: python
     :caption: terminal
 
-    TypeError: elevator() missing
+    TypeError: controller() missing
                1 required positional argument: 'doors_closed'
 
   because the :ref:`assertion<what is an assertion?>` in :ref:`test_number_not_pushed` :ref:`calls<how to call a function with input>` the ``controller`` :ref:`function<what is a function?>` with one argument (``number_pushed``) and I just changed the :ref:`function<what is a function?>` to make it take two required arguments (``number_pushed`` and ``doors_closed``). I have to make ``doors_closed`` a :ref:`choice<test_optional_arguments>`.
@@ -565,7 +565,7 @@ test_doors_closed_number_pushed
 * I add a :ref:`default value<test_optional_arguments>` for ``doors_closed`` to make it a :ref:`choice<test_optional_arguments>`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/src/elevator/__init__.py
     :linenos:
     :emphasize-lines: 1
 
@@ -576,7 +576,7 @@ test_doors_closed_number_pushed
 
   .. code-block:: python
 
-    elevator(number_pushed=True , doors_closed=True ) -> True
+    controller(number_pushed=True , doors_closed=True ) -> True
 
 ----
 
@@ -589,7 +589,7 @@ test_doors_closed_number_pushed
 * I change the name of :ref:`test_number_pushed` to :ref:`test_doors_closed_number_pushed`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 5
     :emphasize-lines: 3
 
@@ -634,7 +634,7 @@ test_doors_open_number_pushed
   =================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 7
     :emphasize-lines: 9-15
 
@@ -676,7 +676,7 @@ test_doors_open_number_pushed
 I add an :ref:`if statement<if statements>` to the ``controller`` :ref:`function<what is a function?>` in ``src/elevator/__init__.py``
 
 .. code-block:: python
-  :caption:
+  :caption: elevator/src/elevator/__init__.py
   :linenos:
   :emphasize-lines: 2-3
 
@@ -689,8 +689,8 @@ the test passes.
 
 .. code-block:: python
 
-  elevator(number_pushed=True , doors_closed=True ) -> True
-  elevator(number_pushed=True , doors_closed=False) -> False
+  controller(number_pushed=True , doors_closed=True ) -> True
+  controller(number_pushed=True , doors_closed=False) -> False
 
 ----
 
@@ -703,7 +703,7 @@ the test passes.
 * I want the **Elevator** to only check if the doors are :green:`closed` if the button for a floor is :green:`pushed`. I change the :ref:`if statement<if statements>`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/src/elevator/__init__.py
     :linenos:
     :emphasize-lines: 2-3, 5-6
 
@@ -719,7 +719,7 @@ the test passes.
 * I remove the commented lines from the ``controller`` :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/src/elevator/__init__.py
     :linenos:
 
     def controller(number_pushed, doors_closed=False):
@@ -754,7 +754,7 @@ test_doors_closed_number_not_pushed
   =================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 23
     :emphasize-lines: 5
 
@@ -773,14 +773,14 @@ test_doors_closed_number_not_pushed
 
   .. code-block:: python
 
-    elevator(number_pushed=True , doors_closed=True ) -> True
-    elevator(number_pushed=True , doors_closed=False) -> False
-    elevator(number_pushed=False, doors_closed=True ) -> False
+    controller(number_pushed=True , doors_closed=True ) -> True
+    controller(number_pushed=True , doors_closed=False) -> False
+    controller(number_pushed=False, doors_closed=True ) -> False
 
 * I change the name of :ref:`test_number_not_pushed` to :ref:`test_doors_closed_number_not_pushed`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 15
     :emphasize-lines: 9
 
@@ -834,7 +834,7 @@ test_doors_open_number_not_pushed
   =================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 23
     :emphasize-lines: 9-15
 
@@ -875,7 +875,7 @@ test_doors_open_number_not_pushed
 * I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_doors_open_number_not_pushed`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 31
     :emphasize-lines: 2
 
@@ -894,10 +894,10 @@ test_doors_open_number_not_pushed
 
   .. code-block:: python
 
-    elevator(number_pushed=True , doors_closed=True ) -> True
-    elevator(number_pushed=True , doors_closed=False) -> False
-    elevator(number_pushed=False, doors_closed=True ) -> False
-    elevator(number_pushed=False, doors_closed=False) -> False
+    controller(number_pushed=True , doors_closed=True ) -> True
+    controller(number_pushed=True , doors_closed=False) -> False
+    controller(number_pushed=False, doors_closed=True ) -> False
+    controller(number_pushed=False, doors_closed=False) -> False
 
 * I add a git_ commit message in the other terminal_
 
@@ -1023,7 +1023,7 @@ test_above_weight_doors_open_number_not_pushed
   =================  ===============  ============== =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 31
     :emphasize-lines: 6
 
@@ -1044,7 +1044,7 @@ test_above_weight_doors_open_number_not_pushed
   .. code-block:: python
     :caption: terminal
 
-    TypeError: elevator() got
+    TypeError: controller() got
                an unexpected keyword argument 'above_weight'
 
   because the test :ref:`called<how to call a function with input>` the ``controller`` :ref:`function<what is a function?>` with a :ref:`name<test_keyword_arguments>` (``above_weight``) that is not in the parentheses of its :ref:`definition<how to make a function that takes input>`.
@@ -1060,7 +1060,7 @@ test_above_weight_doors_open_number_not_pushed
 * I add ``above_weight`` to the :ref:`function signature<what is a function?>` in ``src/elevator/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/src/elevator/__init__.py
     :linenos:
     :emphasize-lines: 1-4
 
@@ -1085,7 +1085,7 @@ test_above_weight_doors_open_number_not_pushed
 * I add SyntaxError_ to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``tests/test_elevator.py``
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 41
     :emphasize-lines: 6
     :emphasize-text: SyntaxError
@@ -1100,7 +1100,7 @@ test_above_weight_doors_open_number_not_pushed
 * I add a :ref:`default value<test_optional_arguments>` to make ``above_weight`` a choice, in ``src/elevator/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/src/elevator/__init__.py
     :linenos:
     :emphasize-lines: 3
 
@@ -1113,7 +1113,7 @@ test_above_weight_doors_open_number_not_pushed
 
   .. code-block:: python
 
-    elevator(
+    controller(
         number_pushed=False, doors_closed=False,
         above_weight=True
     ) -> False
@@ -1129,7 +1129,7 @@ test_above_weight_doors_open_number_not_pushed
 * I change the name of the test from :ref:`test_doors_open_number_not_pushed` to :ref:`test_above_weight_doors_open_number_not_pushed`, in ``tests/test_elevator.py``
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 23
     :emphasize-lines: 9
 
@@ -1181,7 +1181,7 @@ test_below_weight_doors_open_number_not_pushed
   =================  ===============  ============== =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 31
     :emphasize-lines: 10-17
 
@@ -1226,7 +1226,7 @@ test_below_weight_doors_open_number_not_pushed
 * I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_below_weight_doors_open_number_not_pushed`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 40
     :emphasize-lines: 2
 
@@ -1246,11 +1246,11 @@ test_below_weight_doors_open_number_not_pushed
 
   .. code-block:: python
 
-    elevator(
+    controller(
         number_pushed=False, doors_closed=False,
         above_weight=True
     ) -> False
-    elevator(
+    controller(
         number_pushed=False, doors_closed=False,
         above_weight=False
     ) -> False
@@ -1286,7 +1286,7 @@ test_above_weight_doors_closed_number_not_pushed
   =================  ===============  ============== =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 23
     :emphasize-lines: 6
 
@@ -1305,15 +1305,15 @@ test_above_weight_doors_closed_number_not_pushed
 
   .. code-block:: python
 
-    elevator(
+    controller(
         number_pushed=False, doors_closed=True,
         above_weight=True
     ) -> False
-    elevator(
+    controller(
         number_pushed=False, doors_closed=False,
         above_weight=True
     ) -> False
-    elevator(
+    controller(
         number_pushed=False, doors_closed=False,
         above_weight=False
     ) -> False
@@ -1321,7 +1321,7 @@ test_above_weight_doors_closed_number_not_pushed
 * I change the name of the test from :ref:`test_doors_closed_number_not_pushed` to :ref:`test_above_weight_doors_closed_number_not_pushed`, in ``tests/test_elevator.py``
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 15
     :emphasize-lines: 9
 
@@ -1373,7 +1373,7 @@ test_below_weight_doors_closed_number_not_pushed
   =================  ===============  ============== =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 23
     :emphasize-lines: 10-17
 
@@ -1415,7 +1415,7 @@ test_below_weight_doors_closed_number_not_pushed
 * I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_below_weight_doors_closed_number_not_pushed`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 32
     :emphasize-lines: 2
 
@@ -1434,19 +1434,19 @@ test_below_weight_doors_closed_number_not_pushed
 
   .. code-block:: python
 
-    elevator(
+    controller(
         number_pushed=False, doors_closed=True,
         above_weight=True
     ) -> False
-    elevator(
+    controller(
         number_pushed=False, doors_closed=True,
         above_weight=False
     ) -> False
-    elevator(
+    controller(
         number_pushed=False, doors_closed=False,
         above_weight=True
     ) -> False
-    elevator(
+    controller(
         number_pushed=False, doors_closed=False,
         above_weight=False
     ) -> False
@@ -1482,7 +1482,7 @@ test_above_weight_doors_open_number_pushed
   =================  ===============  ============== =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 15
     :emphasize-lines: 6
 
@@ -1501,7 +1501,7 @@ test_above_weight_doors_open_number_pushed
 
   .. code-block:: python
 
-    elevator(
+    controller(
         number_pushed=True, doors_closed=False,
         above_weight=True
     ) -> False
@@ -1509,7 +1509,7 @@ test_above_weight_doors_open_number_pushed
 * I change the name of the test from :ref:`test_doors_open_number_pushed` to :ref:`test_above_weight_doors_open_number_pushed`, in ``tests/test_elevator.py``
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 7
     :emphasize-lines: 9
 
@@ -1563,7 +1563,7 @@ test_below_weight_doors_open_number_pushed
   =================  ===============  ============== =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 15
     :emphasize-lines: 10-17
 
@@ -1607,7 +1607,7 @@ test_below_weight_doors_open_number_pushed
 * I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_below_weight_doors_open_number_pushed`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 24
     :emphasize-lines: 2
 
@@ -1626,11 +1626,11 @@ test_below_weight_doors_open_number_pushed
 
   .. code-block:: python
 
-    elevator(
+    controller(
         number_pushed=True, doors_closed=False,
         above_weight=True
     ) -> False
-    elevator(
+    controller(
         number_pushed=True, doors_closed=False,
         above_weight=False
     ) -> False
@@ -1666,7 +1666,7 @@ test_above_weight_doors_closed_number_pushed
   =================  ===============  ============== =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 7
     :emphasize-lines: 6
 
@@ -1686,7 +1686,7 @@ test_above_weight_doors_closed_number_pushed
 * I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_doors_closed_number_pushed`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 7
     :emphasize-lines: 2
 
@@ -1711,7 +1711,7 @@ test_above_weight_doors_closed_number_pushed
 * I add an :ref:`if statement<if statements>` for ``above_weight`` in ``src/elevator/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/src/elevator/__init__.py
     :linenos:
     :emphasize-lines: 7-8
 
@@ -1729,15 +1729,15 @@ test_above_weight_doors_closed_number_pushed
 
   .. code-block:: python
 
-    elevator(
+    controller(
         number_pushed=True, doors_closed=True,
         above_weight=True
     ) -> False
-    elevator(
+    controller(
         number_pushed=True, doors_closed=False,
         above_weight=True
     ) -> False
-    elevator(
+    controller(
         number_pushed=True, doors_closed=False,
         above_weight=False
     ) -> False
@@ -1753,7 +1753,7 @@ test_above_weight_doors_closed_number_pushed
 * I change the name of the test from :ref:`test_doors_closed_number_pushed` to :ref:`test_above_weight_doors_closed_number_pushed`, in ``tests/test_elevator.py``
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 5
     :emphasize-lines: 3
 
@@ -1799,7 +1799,7 @@ test_below_weight_doors_closed_number_pushed
   =================  ===============  ============== =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 7
     :emphasize-lines: 10-17
 
@@ -1843,7 +1843,7 @@ test_below_weight_doors_closed_number_pushed
 * I change :ref:`assertFalse<another way to test if something is grouped as False>` to :ref:`assertTrue<another way to test if something is grouped as True>` in :ref:`test_below_weight_doors_closed_number_pushed`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 16
     :emphasize-lines: 2
 
@@ -1862,19 +1862,19 @@ test_below_weight_doors_closed_number_pushed
 
   .. code-block:: python
 
-    elevator(
+    controller(
         number_pushed=True, doors_closed=True,
         above_weight=True
     ) -> False
-    elevator(
+    controller(
         number_pushed=True, doors_closed=True,
         above_weight=False
     ) -> True
-    elevator(
+    controller(
         number_pushed=True, doors_closed=False,
         above_weight=True
     ) -> False
-    elevator(
+    controller(
         number_pushed=True, doors_closed=False,
         above_weight=False
     ) -> False
@@ -2100,7 +2100,7 @@ floor button       doors            weight limit   emergency button   output
   =================  ===============  ============== =================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 7
     :emphasize-lines: 7
 
@@ -2121,7 +2121,7 @@ floor button       doors            weight limit   emergency button   output
   .. code-block:: python
     :caption: terminal
 
-    TypeError: elevator() got
+    TypeError: controller() got
                an unexpected keyword argument 'emergency'
 
   because the test :ref:`called<how to call a function with input>` the ``controller`` :ref:`function<what is a function?>` with a :ref:`name<test_keyword_arguments>` (``emergency``) that is not in the parentheses of its :ref:`definition<how to make a function that takes input>`.
@@ -2137,7 +2137,7 @@ floor button       doors            weight limit   emergency button   output
 * I add ``emergency`` to the ``controller`` :ref:`function signature<what is a function?>` in ``src/elevator/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/src/elevator/__init__.py
     :linenos:
     :emphasize-lines: 3
 
@@ -2159,7 +2159,7 @@ floor button       doors            weight limit   emergency button   output
 * I add a :ref:`default value<test_optional_arguments>` for the ``emergency`` parameter in the :ref:`function signature<what is a function?>` to make it a choice
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/src/elevator/__init__.py
     :linenos:
     :emphasize-lines: 3
 
@@ -2172,7 +2172,7 @@ floor button       doors            weight limit   emergency button   output
 
   .. code-block:: python
 
-    elevator(
+    controller(
         number_pushed=True, doors_closed=True,
         above_weight=True, emergency=True,
     ) -> False
@@ -2194,7 +2194,7 @@ floor button       doors            weight limit   emergency button   output
   =================  ===============  ============== =================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 7
     :emphasize-lines: 10-17
 
@@ -2230,7 +2230,7 @@ floor button       doors            weight limit   emergency button   output
 * I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_above_weight_doors_closed_number_pushed`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 7
     :emphasize-lines: 10
 
@@ -2258,11 +2258,11 @@ floor button       doors            weight limit   emergency button   output
 
   .. code-block:: python
 
-    elevator(
+    controller(
         number_pushed=True, doors_closed=True,
         above_weight=True, emergency=True,
     ) -> False
-    elevator(
+    controller(
         number_pushed=True, doors_closed=True,
         above_weight=True, emergency=False,
     ) -> False
@@ -2270,7 +2270,7 @@ floor button       doors            weight limit   emergency button   output
 * I change the name of the test from :ref:`test_above_weight_doors_closed_number_pushed` to :ref:`test_emergency_w_above_weight_doors_closed_number_pushed`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 7
     :emphasize-lines: 3
 
@@ -2328,7 +2328,7 @@ floor button       doors            weight limit   emergency button   output
   =================  ===============  ============== =================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 25
     :emphasize-lines: 7
 
@@ -2349,7 +2349,7 @@ floor button       doors            weight limit   emergency button   output
 * I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_below_weight_doors_closed_number_pushed`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 25
     :emphasize-lines: 2
 
@@ -2383,7 +2383,7 @@ floor button       doors            weight limit   emergency button   output
 * I add an :ref:`if statement<if statements>` for the ``emergency`` parameter to the :ref:`function definition<how to make a function that takes input>` in ``src/elevator/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/src/elevator/__init__.py
     :linenos:
     :emphasize-lines: 9-10
 
@@ -2403,15 +2403,15 @@ floor button       doors            weight limit   emergency button   output
 
   .. code-block:: python
 
-    elevator(
+    controller(
         number_pushed=True, doors_closed=True,
         above_weight=True, emergency=True,
     ) -> False
-    elevator(
+    controller(
         number_pushed=True, doors_closed=True,
         above_weight=True, emergency=False,
     ) -> False
-    elevator(
+    controller(
         number_pushed=True, doors_closed=True,
         above_weight=False, emergency=True,
     ) -> False
@@ -2427,7 +2427,7 @@ floor button       doors            weight limit   emergency button   output
 * I want the :ref:`function<what is a function?>` to check if the **Elevator** doors are :green:`closed` before it checks if the emergency button is :green:`pushed`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/src/elevator/__init__.py
     :linenos:
     :emphasize-lines: 9-10, 13-14
 
@@ -2449,7 +2449,7 @@ floor button       doors            weight limit   emergency button   output
 * I remove the commented line from the ``controller`` :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/src/elevator/__init__.py
     :linenos:
 
     def controller(
@@ -2475,7 +2475,7 @@ floor button       doors            weight limit   emergency button   output
   =================  ===============  ============== =================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 25
     :emphasize-lines: 10-17
 
@@ -2511,7 +2511,7 @@ floor button       doors            weight limit   emergency button   output
 * I change :ref:`assertFalse<another way to test if something is grouped as False>` to :ref:`assertTrue<another way to test if something is grouped as True>` in :ref:`test_below_weight_doors_closed_number_pushed`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 25
     :emphasize-lines: 10
 
@@ -2539,19 +2539,19 @@ floor button       doors            weight limit   emergency button   output
 
   .. code-block:: python
 
-    elevator(
+    controller(
         number_pushed=True, doors_closed=True,
         above_weight=True, emergency=True,
     ) -> False
-    elevator(
+    controller(
         number_pushed=True, doors_closed=True,
         above_weight=True, emergency=False,
     ) -> False
-    elevator(
+    controller(
         number_pushed=True, doors_closed=True,
         above_weight=False, emergency=True,
     ) -> False
-    elevator(
+    controller(
         number_pushed=True, doors_closed=True,
         above_weight=False, emergency=False,
     ) -> True
@@ -2559,7 +2559,7 @@ floor button       doors            weight limit   emergency button   output
 * I change the name of the test from :ref:`test_below_weight_doors_closed_number_pushed` to :ref:`test_emergency_w_below_weight_doors_closed_number_pushed`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 16
     :emphasize-lines: 10
 
@@ -2624,7 +2624,7 @@ floor button       doors            weight limit   emergency button   output
   =================  ===============  ============== =================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 43
     :emphasize-lines: 7
 
@@ -2644,7 +2644,7 @@ floor button       doors            weight limit   emergency button   output
 
   .. code-block:: python
 
-    elevator(
+    controller(
         number_pushed=True, doors_closed=False,
         above_weight=True, emergency=True,
     ) -> False
@@ -2658,7 +2658,7 @@ floor button       doors            weight limit   emergency button   output
   =================  ===============  ============== =================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 43
     :emphasize-lines: 10-17
 
@@ -2700,7 +2700,7 @@ floor button       doors            weight limit   emergency button   output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_above_weight_doors_open_number_pushed`
 
 .. code-block:: python
-  :caption:
+  :caption: elevator/tests/test_elevator.py
   :lineno-start: 43
   :emphasize-lines: 10
 
@@ -2728,11 +2728,11 @@ the test passes.
 
 .. code-block:: python
 
-  elevator(
+  controller(
       number_pushed=True, doors_closed=False,
       above_weight=True, emergency=True,
   ) -> False
-  elevator(
+  controller(
       number_pushed=True, doors_closed=False,
       above_weight=True, emergency=False,
   ) -> False
@@ -2748,7 +2748,7 @@ the test passes.
 * I change the name of the test from :ref:`test_above_weight_doors_open_number_pushed` to :ref:`test_emergency_w_above_weight_doors_open_number_pushed`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 34
     :emphasize-lines: 10
 
@@ -2813,7 +2813,7 @@ floor button       doors            weight limit   emergency button   output
   =================  ===============  ============== =================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 61
     :emphasize-lines: 7
 
@@ -2833,15 +2833,15 @@ floor button       doors            weight limit   emergency button   output
 
   .. code-block:: python
 
-    elevator(
+    controller(
         number_pushed=True, doors_closed=False,
         above_weight=True, emergency=True,
     ) -> False
-    elevator(
+    controller(
         number_pushed=True, doors_closed=False,
         above_weight=True, emergency=False,
     ) -> False
-    elevator(
+    controller(
         number_pushed=True, doors_closed=False,
         above_weight=False, emergency=True,
     ) -> False
@@ -2855,7 +2855,7 @@ floor button       doors            weight limit   emergency button   output
   =================  ===============  ============== =================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 61
     :emphasize-lines: 10-17
 
@@ -2897,7 +2897,7 @@ floor button       doors            weight limit   emergency button   output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_below_weight_doors_open_number_pushed`
 
 .. code-block:: python
-  :caption:
+  :caption: elevator/tests/test_elevator.py
   :lineno-start: 61
   :emphasize-lines: 10
 
@@ -2925,19 +2925,19 @@ the test passes.
 
 .. code-block:: python
 
-  elevator(
+  controller(
       number_pushed=True, doors_closed=False,
       above_weight=True, emergency=True,
   ) -> False
-  elevator(
+  controller(
       number_pushed=True, doors_closed=False,
       above_weight=True, emergency=False,
   ) -> False
-  elevator(
+  controller(
       number_pushed=True, doors_closed=False,
       above_weight=False, emergency=True,
   ) -> False
-  elevator(
+  controller(
       number_pushed=True, doors_closed=False,
       above_weight=False, emergency=False,
   ) -> False
@@ -2953,7 +2953,7 @@ the test passes.
 * I change the name of the test from :ref:`test_below_weight_doors_open_number_pushed` to :ref:`test_emergency_w_below_weight_doors_open_number_pushed`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 52
     :emphasize-lines: 10
 
@@ -3018,7 +3018,7 @@ floor button       doors            weight limit   emergency button   output
   =================  ===============  ============== =================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 79
     :emphasize-lines: 7
 
@@ -3038,7 +3038,7 @@ floor button       doors            weight limit   emergency button   output
 
   .. code-block:: python
 
-    elevator(
+    controller(
         number_pushed=False, doors_closed=True,
         above_weight=True, emergency=True,
     ) -> False
@@ -3052,7 +3052,7 @@ floor button       doors            weight limit   emergency button   output
   =================  ===============  ============== =================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 79
     :emphasize-lines: 10-17
 
@@ -3094,7 +3094,7 @@ floor button       doors            weight limit   emergency button   output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_above_weight_doors_closed_number_not_pushed`
 
 .. code-block:: python
-  :caption:
+  :caption: elevator/tests/test_elevator.py
   :lineno-start: 79
   :emphasize-lines: 10
 
@@ -3122,11 +3122,11 @@ the test passes.
 
 .. code-block:: python
 
-  elevator(
+  controller(
       number_pushed=False, doors_closed=True,
       above_weight=True, emergency=True,
   ) -> False
-  elevator(
+  controller(
       number_pushed=False, doors_closed=True,
       above_weight=True, emergency=False,
   ) -> False
@@ -3142,7 +3142,7 @@ the test passes.
 * I change the name of the test from :ref:`test_above_weight_doors_closed_number_not_pushed` to :ref:`test_emergency_w_above_weight_doors_closed_number_not_pushed`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 70
     :emphasize-lines: 10
 
@@ -3207,7 +3207,7 @@ floor button       doors            weight limit   emergency button   output
   =================  ===============  ============== =================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 97
     :emphasize-lines: 7
 
@@ -3227,15 +3227,15 @@ floor button       doors            weight limit   emergency button   output
 
   .. code-block:: python
 
-    elevator(
+    controller(
         number_pushed=False, doors_closed=True,
         above_weight=True, emergency=True,
     ) -> False
-    elevator(
+    controller(
         number_pushed=False, doors_closed=True,
         above_weight=True, emergency=False,
     ) -> False
-    elevator(
+    controller(
         number_pushed=False, doors_closed=True,
         above_weight=False, emergency=True,
     ) -> False
@@ -3249,7 +3249,7 @@ floor button       doors            weight limit   emergency button   output
   =================  ===============  ============== =================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 97
     :emphasize-lines: 10-17
 
@@ -3291,7 +3291,7 @@ floor button       doors            weight limit   emergency button   output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_below_weight_doors_closed_number_not_pushed`
 
 .. code-block:: python
-  :caption:
+  :caption: elevator/tests/test_elevator.py
   :lineno-start: 97
   :emphasize-lines: 10
 
@@ -3319,19 +3319,19 @@ the test passes.
 
 .. code-block:: python
 
-  elevator(
+  controller(
       number_pushed=False, doors_closed=True,
       above_weight=True, emergency=True,
   ) -> False
-  elevator(
+  controller(
       number_pushed=False, doors_closed=True,
       above_weight=True, emergency=False,
   ) -> False
-  elevator(
+  controller(
       number_pushed=False, doors_closed=True,
       above_weight=False, emergency=True,
   ) -> False
-  elevator(
+  controller(
       number_pushed=False, doors_closed=True,
       above_weight=False, emergency=False,
   ) -> False
@@ -3347,7 +3347,7 @@ the test passes.
 * I change the name of the test from :ref:`test_below_weight_doors_closed_number_not_pushed` to :ref:`test_emergency_w_below_weight_doors_closed_number_not_pushed`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 88
     :emphasize-lines: 10
 
@@ -3412,7 +3412,7 @@ floor button       doors            weight limit   emergency button   output
   =================  ===============  ============== =================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 115
     :emphasize-lines: 7
 
@@ -3432,7 +3432,7 @@ floor button       doors            weight limit   emergency button   output
 
   .. code-block:: python
 
-    elevator(
+    controller(
         number_pushed=False, doors_closed=False,
         above_weight=True, emergency=True,
     ) -> False
@@ -3446,7 +3446,7 @@ floor button       doors            weight limit   emergency button   output
   =================  ===============  ============== =================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 115
     :emphasize-lines: 10-17
 
@@ -3488,7 +3488,7 @@ floor button       doors            weight limit   emergency button   output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_above_weight_doors_open_number_not_pushed`
 
 .. code-block:: python
-  :caption:
+  :caption: elevator/tests/test_elevator.py
   :lineno-start: 115
   :emphasize-lines: 10
 
@@ -3516,11 +3516,11 @@ the test passes.
 
 .. code-block:: python
 
-  elevator(
+  controller(
       number_pushed=False, doors_closed=False,
       above_weight=True, emergency=True,
   ) -> False
-  elevator(
+  controller(
       number_pushed=False, doors_closed=False,
       above_weight=True, emergency=False,
   ) -> False
@@ -3536,7 +3536,7 @@ the test passes.
 * I change the name of the test from :ref:`test_above_weight_doors_open_number_not_pushed` to :ref:`test_emergency_w_above_weight_doors_open_number_not_pushed`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 106
     :emphasize-lines: 10
 
@@ -3601,7 +3601,7 @@ floor button       doors            weight limit   emergency button   output
   =================  ===============  ============== =================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 133
     :emphasize-lines: 7
 
@@ -3627,15 +3627,15 @@ floor button       doors            weight limit   emergency button   output
 
   .. code-block:: python
 
-    elevator(
+    controller(
         number_pushed=False, doors_closed=False,
         above_weight=True, emergency=True,
     ) -> False
-    elevator(
+    controller(
         number_pushed=False, doors_closed=False,
         above_weight=True, emergency=False,
     ) -> False
-    elevator(
+    controller(
         number_pushed=False, doors_closed=False,
         above_weight=False, emergency=True,
     ) -> False
@@ -3649,7 +3649,7 @@ floor button       doors            weight limit   emergency button   output
   =================  ===============  ============== =================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 133
     :emphasize-lines: 10-17
 
@@ -3694,7 +3694,7 @@ floor button       doors            weight limit   emergency button   output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_below_weight_doors_open_number_not_pushed`
 
 .. code-block:: python
-  :caption:
+  :caption: elevator/tests/test_elevator.py
   :lineno-start: 133
   :emphasize-lines: 10
 
@@ -3723,19 +3723,19 @@ the test passes.
 
 .. code-block:: python
 
-  elevator(
+  controller(
       number_pushed=False, doors_closed=False,
       above_weight=True, emergency=True,
   ) -> False
-  elevator(
+  controller(
       number_pushed=False, doors_closed=False,
       above_weight=True, emergency=False,
   ) -> False
-  elevator(
+  controller(
       number_pushed=False, doors_closed=False,
       above_weight=False, emergency=True,
   ) -> False
-  elevator(
+  controller(
       number_pushed=False, doors_closed=False,
       above_weight=False, emergency=False,
   ) -> False
@@ -3751,7 +3751,7 @@ the test passes.
 * I change the name of the test from :ref:`test_below_weight_doors_open_number_not_pushed` to :ref:`test_emergency_w_below_weight_doors_open_number_not_pushed`
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/tests/test_elevator.py
     :lineno-start: 124
     :emphasize-lines: 10
 
@@ -4156,7 +4156,7 @@ refactor controller
 * All the :ref:`if statements` in the ``controller`` :ref:`function<what is a function?>` return :red:`False` which means I can use :ref:`Logical Disjunction (OR)<test_logical_disjunction>` to put them together
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/src/elevator/__init__.py
     :linenos:
     :emphasize-lines: 5-11
 
@@ -4178,7 +4178,7 @@ refactor controller
 * I put the two statements that have ``not`` together
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/src/elevator/__init__.py
     :lineno-start: 5
     :emphasize-lines: 3
 
@@ -4196,8 +4196,8 @@ refactor controller
 * I "factor" out the :ref:`nots<test_logical_negation>`
 
   .. code-block:: python
-    :caption:
-    :linenos:
+    :caption: elevator/src/elevator/__init__.py
+    :lineno-start: 5
     :emphasize-lines: 2-4
 
         if (
@@ -4215,7 +4215,7 @@ refactor controller
 * I remove the commented lines
 
   .. code-block:: python
-    :caption:
+    :caption: elevator/src/elevator/__init__.py
     :linenos:
 
     def controller(

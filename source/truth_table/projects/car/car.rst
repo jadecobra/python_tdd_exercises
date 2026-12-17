@@ -85,7 +85,8 @@ start the project
       * I open ``makePythonTdd.sh``
       * I change the name of the project to ``car`` in ``makePythonTdd.sh``
 
-        .. literalinclude:: ../../code/car/make_tdd/makePythonTddCar.sh
+        .. literalinclude:: ../../../code/car/make_tdd/makePythonTddCar.sh
+          :caption: makePythonTdd.sh
           :language: python
           :linenos:
           :emphasize-lines: 2-3, 10, 18
@@ -93,7 +94,7 @@ start the project
       * I run ``makePythonTdd.sh`` in the terminal_ to make the ``car`` project
 
         .. code-block:: python
-          :caption:
+          :caption: terminal
           :emphasize-lines: 1
 
           ./makePythonTdd.sh
@@ -104,7 +105,8 @@ start the project
       * I open ``makePythonTdd.ps1``
       * I change the name of the project to ``car`` in ``makePythonTdd.ps1``
 
-        .. literalinclude:: ../../code/car/make_tdd/makePythonTddCar.ps1
+        .. literalinclude:: ../../../code/car/make_tdd/makePythonTddCar.ps1
+          :caption: makePythonTdd.ps1
           :language: Powershell
           :linenos:
           :emphasize-lines: 1-2, 9, 17
@@ -112,7 +114,7 @@ start the project
       * I run ``makePythonTdd.ps1`` in the terminal_ to make the ``car`` project
 
         .. code-block:: python
-          :caption:
+          :caption: terminal
           :emphasize-lines: 1
 
           .\makePythonTdd.ps1
@@ -141,7 +143,7 @@ start the project
 * I change :green:`True` to :red:`False` in ``tests/test_car.py``
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 4
     :emphasize-lines: 4-5
 
@@ -215,7 +217,7 @@ test_start_pressed
   ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 4
     :emphasize-lines: 3-7
 
@@ -252,7 +254,7 @@ test_start_pressed
 * I add :ref:`NameError<test_catching_name_error>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 13
     :emphasize-lines: 3
     :emphasize-text: NameError
@@ -264,7 +266,7 @@ test_start_pressed
 * I add an `import statement`_ at the top of the file_
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :linenos:
     :emphasize-lines: 1
 
@@ -286,7 +288,7 @@ test_start_pressed
 * I add :ref:`AttributeError<what causes AttributeError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 14
     :emphasize-lines: 4
     :emphasize-text: AttributeError
@@ -301,7 +303,7 @@ test_start_pressed
 * I delete all the text in the file_ then add a :ref:`function<what is a function?>` named ``ignition`` to ``src/car/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -321,7 +323,7 @@ test_start_pressed
 * I add :ref:`TypeError<what causes TypeError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``tests/test_car.py``
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 14
     :emphasize-lines: 5
     :emphasize-text: TypeError
@@ -335,7 +337,7 @@ test_start_pressed
 * I add ``start_is_pressed`` to the :ref:`function signature<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :linenos:
     :emphasize-lines: 1
 
@@ -354,7 +356,7 @@ test_start_pressed
 * I change :ref:`the return statement` to give the test what it wants
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :linenos:
     :emphasize-lines: 2
 
@@ -400,7 +402,7 @@ test_start_not_pressed
   ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 11
     :emphasize-lines: 3-7
 
@@ -435,7 +437,7 @@ test_start_not_pressed
 * I change :ref:`the return statement`
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :linenos:
     :emphasize-lines: 2
 
@@ -497,7 +499,7 @@ test_key_close_start_pressed
   ================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 7
     :emphasize-lines: 4
 
@@ -531,7 +533,7 @@ test_key_close_start_pressed
 * I add ``key_is_close`` to the :ref:`function definition<how to make a function that takes input>` in ``src/car/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :linenos:
     :emphasize-lines: 1
 
@@ -551,7 +553,7 @@ test_key_close_start_pressed
 * I add a :ref:`default value<test_optional_arguments>` for ``key_is_close`` to make it a :ref:`choice<test_optional_arguments>`
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :linenos:
     :emphasize-lines: 1
 
@@ -575,7 +577,7 @@ test_key_close_start_pressed
 * I change the name of :ref:`test_start_pressed` to :ref:`test_key_close_start_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 5
     :emphasize-lines: 3
 
@@ -619,7 +621,7 @@ test_key_not_close_start_pressed
   ================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 12
     :emphasize-lines: 3-7
 
@@ -673,7 +675,7 @@ test_key_not_close_start_pressed
 I add an :ref:`if statement<if statements>` to ``src/car/__init__.py``
 
 .. code-block:: python
-  :caption:
+  :caption: car/src/car/__init__.py
   :linenos:
   :emphasize-lines: 2-3
 
@@ -695,7 +697,7 @@ the test passes.
 * I want the ``ignition`` :ref:`function<what is a function?>` to check if the start button is :green:`pressed` before it checks if the key is :green:`close` to the ignition since there is no need to check for the key if the button is :red:`NOT pressed`. I change the :ref:`if statement<if statements>`
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :linenos:
     :emphasize-lines: 2-6
 
@@ -711,7 +713,7 @@ the test passes.
 * I remove the commented lines from the ``ignition`` :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :linenos:
 
     def ignition(start_is_pressed, key_is_close=False):
@@ -727,7 +729,7 @@ the test passes.
     git commit -am \
     'add test_key_not_close_start_pressed'
 
-When the ``ignition`` :ref:`function is called<how to call a function with input>` it checks if the start button is :green:`pressed`. If the start button is :green:`pressed` it returns the value of ``key_is_close`` (:green:`True` if it is :green:`close`, :red:`False` if it is :red:`NOT close`.
+When the ``ignition`` :ref:`function is called<how to call a function with input>` it checks if the start button is :green:`pressed`. If the start button is :green:`pressed` it returns the value of ``key_is_close`` (:green:`True` if it is :green:`close`, :red:`False` if it is :red:`NOT close`).
 
 .. code-block:: python
 
@@ -751,7 +753,7 @@ test_key_close_start_not_pressed
   ================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 18
     :emphasize-lines: 6
 
@@ -769,7 +771,7 @@ test_key_close_start_not_pressed
 * I change the name from :ref:`test_start_not_pressed` to :ref:`test_key_close_start_not_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 18
     :emphasize-lines: 3
 
@@ -794,7 +796,7 @@ test_key_close_start_not_pressed
     git commit -am \
     'add test_key_close_start_not_pressed'
 
-When the ``ignition`` :ref:`function is called<how to call a function with input>` it checks if the start button is :green:`pressed`. If the start button is :green:`pressed` it returns the value of ``key_is_close`` (:green:`True` if it is :green:`close`, :red:`False` if it is :red:`NOT close`.
+When the ``ignition`` :ref:`function is called<how to call a function with input>` it checks if the start button is :green:`pressed`. If the start button is :green:`pressed` it returns the value of ``key_is_close`` (:green:`True` if it is :green:`close`, :red:`False` if it is :red:`NOT close`).
 
 .. code-block:: python
 
@@ -824,7 +826,7 @@ test_key_not_close_start_not_pressed
   ================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 25
     :emphasize-lines: 3-7
 
@@ -878,7 +880,7 @@ test_key_not_close_start_not_pressed
 * I add a :ref:`return statement<the return statement>` to the ``ignition`` :ref:`function<what is a function?>` to make it clearer, in ``src/car/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :linenos:
     :emphasize-lines: 4
 
@@ -892,7 +894,7 @@ test_key_not_close_start_not_pressed
 * I change :ref:`None<what is None?>` to :red:`False` in :ref:`the return statement`
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :linenos:
     :emphasize-lines: 4
 
@@ -911,7 +913,7 @@ test_key_not_close_start_not_pressed
 * I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` to match ``reality`` in :ref:`test_key_not_close_start_not_pressed` in ``tests/test_car.py``
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 27
     :emphasize-lines: 5
 
@@ -935,7 +937,8 @@ test_key_not_close_start_not_pressed
 
 * I add a git_ commit message in the other terminal_
 
-  .. code-block::
+  .. code-block:: python
+    :caption: terminal
     :emphasize-lines: 1-2
 
     git commit -am \
@@ -1008,7 +1011,7 @@ I can :ref:`call<how to call a function with input>` the ``ignition`` :ref:`func
 * I :ref:`call<how to call a function with input>` ``src.car.ignition`` directly in the :ref:`assertion<what is an assertion?>` of :ref:`test_key_not_close_start_not_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 27
     :emphasize-lines: 2-10
 
@@ -1031,7 +1034,7 @@ I can :ref:`call<how to call a function with input>` the ``ignition`` :ref:`func
 * I remove the commented lines from :ref:`test_key_not_close_start_not_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 27
 
         def test_key_not_close_start_not_pressed(self):
@@ -1047,7 +1050,7 @@ I can :ref:`call<how to call a function with input>` the ``ignition`` :ref:`func
 * I :ref:`call<how to call a function with input>` ``src.car.ignition`` directly in the :ref:`assertion<what is an assertion?>` of :ref:`test_key_close_start_not_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 20
     :emphasize-lines: 2-12
 
@@ -1071,7 +1074,7 @@ I can :ref:`call<how to call a function with input>` the ``ignition`` :ref:`func
 * I remove the commented lines from :ref:`test_key_close_start_not_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 20
 
         def test_key_close_start_not_pressed(self):
@@ -1087,7 +1090,7 @@ I can :ref:`call<how to call a function with input>` the ``ignition`` :ref:`func
 * I :ref:`call<how to call a function with input>` ``src.car.ignition`` directly in the :ref:`assertion<what is an assertion?>` of :ref:`test_key_not_close_start_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 14
     :emphasize-lines: 2-10
 
@@ -1109,7 +1112,7 @@ I can :ref:`call<how to call a function with input>` the ``ignition`` :ref:`func
 * I remove the commented lines from :ref:`test_key_not_close_start_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 14
 
         def test_key_not_close_start_pressed(self):
@@ -1124,7 +1127,7 @@ I can :ref:`call<how to call a function with input>` the ``ignition`` :ref:`func
 * I :ref:`call<how to call a function with input>` ``src.car.ignition`` directly in the :ref:`assertion<what is an assertion?>` of :ref:`test_key_close_start_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 7
     :emphasize-lines: 2-12
 
@@ -1148,7 +1151,7 @@ I can :ref:`call<how to call a function with input>` the ``ignition`` :ref:`func
 * I remove the commented lines from :ref:`test_key_close_start_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 7
 
         def test_key_close_start_pressed(self):
@@ -1208,7 +1211,7 @@ test_brake_pressed_key_close_start_pressed
   ================  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 7
     :emphasize-lines: 6
 
@@ -1245,7 +1248,7 @@ test_brake_pressed_key_close_start_pressed
 * I add ``brake_is_pressed`` to the :ref:`function signature<what is a function?>` in ``src/car/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :linenos:
     :emphasize-lines: 1-4
 
@@ -1270,7 +1273,7 @@ test_brake_pressed_key_close_start_pressed
 * I add SyntaxError_ to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``tests/test_car.py``
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 39
     :emphasize-lines: 6
     :emphasize-text: SyntaxError
@@ -1285,7 +1288,7 @@ test_brake_pressed_key_close_start_pressed
 * I add a :ref:`default value<test_optional_arguments>` for the ``brake_is_pressed`` parameter, in ``src/car/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :linenos:
     :emphasize-lines: 3
 
@@ -1293,9 +1296,9 @@ test_brake_pressed_key_close_start_pressed
             start_is_pressed, key_is_close=False,
             brake_is_pressed=False,
         ):
-        if not key_is_close:
-            return False
-        return start_is_pressed
+        if start_is_pressed:
+            return key_is_close
+        return False
 
   the test passes.
 
@@ -1317,7 +1320,7 @@ test_brake_pressed_key_close_start_pressed
 * I change the name from :ref:`test_key_close_start_pressed` to :ref:`test_brake_pressed_key_close_start_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 5
     :emphasize-lines: 3
 
@@ -1363,7 +1366,7 @@ test_brake_not_pressed_key_close_start_pressed
   ================  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 7
     :emphasize-lines: 10-17
 
@@ -1407,7 +1410,7 @@ test_brake_not_pressed_key_close_start_pressed
 * I add an :ref:`if statement<if statements>` to the ``ignition`` :ref:`function<what is a function?>` in ``src/car/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :linenos:
     :emphasize-lines: 5-6
 
@@ -1426,7 +1429,7 @@ test_brake_not_pressed_key_close_start_pressed
 * I write a simpler version of the new :ref:`if statement<if statements>`
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :lineno-start: 5
     :emphasize-lines: 1-2
 
@@ -1439,7 +1442,7 @@ test_brake_not_pressed_key_close_start_pressed
 * I want the ``ignition`` :ref:`function<what is a function?>` to only check if the brake is :green:`pressed` if the start button is :green:`pressed` AND the key is :green:`close` to the ignition. I change the :ref:`if statements`
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :lineno-start: 5
     :emphasize-lines: 2-3, 5-7
 
@@ -1452,12 +1455,12 @@ test_brake_not_pressed_key_close_start_pressed
                 return brake_is_pressed
         return False
 
-    the test is still green.
+  the test is still green.
 
 * I remove the commented lines from the ``ignition`` :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :linenos:
 
     def ignition(
@@ -1515,7 +1518,7 @@ test_brake_pressed_key_not_close_start_pressed
   ================  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 25
     :emphasize-lines: 5-6
 
@@ -1550,7 +1553,7 @@ test_brake_pressed_key_not_close_start_pressed
 * I change the name of the test from :ref:`test_key_not_close_start_pressed` to :ref:`test_brake_pressed_key_not_close_start_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 16
     :emphasize-lines: 10
 
@@ -1603,7 +1606,7 @@ test_brake_not_pressed_key_not_close_start_pressed
   ================  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 25
     :emphasize-lines: 10-17
 
@@ -1645,7 +1648,7 @@ test_brake_not_pressed_key_not_close_start_pressed
 * I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` to match the result of the :ref:`call<how to call a function with input>` to the ``ignition`` :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 34
     :emphasize-lines: 2
 
@@ -1766,7 +1769,7 @@ test_brake_pressed_key_close_start_not_pressed
   ================  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 43
     :emphasize-lines: 6
 
@@ -1793,7 +1796,7 @@ test_brake_pressed_key_close_start_not_pressed
 * I change the name from :ref:`test_key_close_start_not_pressed` to :ref:`test_brake_pressed_key_close_start_not_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 34
     :emphasize-lines: 10
 
@@ -1846,7 +1849,7 @@ test_brake_not_pressed_key_close_start_not_pressed
   ================  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 43
     :emphasize-lines: 10-17
 
@@ -1888,7 +1891,7 @@ test_brake_not_pressed_key_close_start_not_pressed
 * I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` to match reality
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 52
     :emphasize-lines: 2
 
@@ -1941,7 +1944,7 @@ test_brake_pressed_key_not_close_start_not_pressed
   ================  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 61
     :emphasize-lines: 5-6
 
@@ -1977,7 +1980,7 @@ test_brake_pressed_key_not_close_start_not_pressed
 * I change the name from :ref:`test_key_not_close_start_not_pressed` to :ref:`test_brake_pressed_key_not_close_start_not_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 52
     :emphasize-lines: 10
 
@@ -2027,7 +2030,7 @@ test_brake_not_pressed_key_not_close_start_not_pressed
   ================  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 61
     :emphasize-lines: 10-17
 
@@ -2070,7 +2073,7 @@ test_brake_not_pressed_key_not_close_start_not_pressed
 * I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` to match the result of the :ref:`call<how to call a function with input>` to ``src.car.ignition`` in :ref:`test_brake_not_pressed_key_not_close_start_not_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 70
     :emphasize-lines: 2
 
@@ -2288,7 +2291,7 @@ test_park_w_brake_not_pressed_key_not_close_start_not_pressed
   ================  ==================  ==================  ==================  ============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 70
     :emphasize-lines: 7
 
@@ -2326,7 +2329,7 @@ test_park_w_brake_not_pressed_key_not_close_start_not_pressed
 * I add ``in_park`` to the :ref:`function signature<what is a function?>` in ``src/car/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :linenos:
     :emphasize-lines: 3
 
@@ -2334,10 +2337,10 @@ test_park_w_brake_not_pressed_key_not_close_start_not_pressed
             start_is_pressed, key_is_close=False,
             brake_is_pressed=False, in_park,
         ):
-            if start_is_pressed:
-                if key_is_close:
-                    return brake_is_pressed
-            return False
+        if start_is_pressed:
+            if key_is_close:
+                return brake_is_pressed
+        return False
 
   the terminal_ is my friend, and shows SyntaxError_
 
@@ -2352,7 +2355,7 @@ test_park_w_brake_not_pressed_key_not_close_start_not_pressed
 * I add a :ref:`default value<test_optional_arguments>` for the ``in_park`` parameter in the :ref:`function signature<what is a function?>` to make it a choice
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :linenos:
     :emphasize-lines: 3
 
@@ -2387,7 +2390,7 @@ test_park_w_brake_not_pressed_key_not_close_start_not_pressed
   ================  ==================  ==================  ==================  ============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 70
     :emphasize-lines: 10-17
 
@@ -2424,7 +2427,7 @@ test_park_w_brake_not_pressed_key_not_close_start_not_pressed
 * I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` to match the result of the :ref:`call<how to call a function with input>`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 70
     :emphasize-lines: 10
 
@@ -2470,7 +2473,7 @@ test_park_w_brake_not_pressed_key_not_close_start_not_pressed
 * I change the name of the test to from :ref:`test_brake_not_pressed_key_not_close_start_not_pressed` to :ref:`test_park_w_brake_not_pressed_key_not_close_start_not_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 61
     :emphasize-lines: 10
 
@@ -2524,7 +2527,7 @@ test_park_w_brake_pressed_key_not_close_start_not_pressed
   ================  ================  ==================  ==================  ============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 61
     :emphasize-lines: 7
 
@@ -2558,7 +2561,7 @@ test_park_w_brake_pressed_key_not_close_start_not_pressed
   ================  ================  ==================  ==================  ============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 61
     :emphasize-lines: 10-17
 
@@ -2600,7 +2603,7 @@ test_park_w_brake_pressed_key_not_close_start_not_pressed
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_brake_pressed_key_not_close_start_not_pressed`
 
 .. code-block:: python
-  :caption:
+  :caption: car/tests/test_car.py
   :lineno-start: 61
   :emphasize-lines: 10
 
@@ -2648,7 +2651,7 @@ the test passes.
 * I change the name from :ref:`test_brake_pressed_key_not_close_start_not_pressed` to :ref:`test_park_w_brake_pressed_key_not_close_start_not_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 52
     :emphasize-lines: 10
 
@@ -2702,7 +2705,7 @@ test_park_w_brake_not_pressed_key_close_start_not_pressed
   ==============  ==================  ==================  ==================  ============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 52
     :emphasize-lines: 7
 
@@ -2736,7 +2739,7 @@ test_park_w_brake_not_pressed_key_close_start_not_pressed
   ==============  ==================  ==================  ==================  ============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 52
     :emphasize-lines: 10-17
 
@@ -2778,7 +2781,7 @@ test_park_w_brake_not_pressed_key_close_start_not_pressed
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_brake_not_pressed_key_close_start_not_pressed`
 
 .. code-block:: python
-  :caption:
+  :caption: car/tests/test_car.py
   :lineno-start: 52
   :emphasize-lines: 10
 
@@ -2826,7 +2829,7 @@ the test passes.
 * I change the name of the test from :ref:`test_brake_not_pressed_key_close_start_not_pressed` to :ref:`test_park_w_brake_not_pressed_key_close_start_not_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 43
     :emphasize-lines: 10
 
@@ -2880,7 +2883,7 @@ test_park_w_brake_pressed_key_close_start_not_pressed
   ==============  ================  ==================  ==================  ================
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 43
     :emphasize-lines: 7
 
@@ -2914,7 +2917,7 @@ test_park_w_brake_pressed_key_close_start_not_pressed
   ==============  ==================  ==================  ==================  ============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 43
     :emphasize-lines: 10-17
 
@@ -2956,7 +2959,7 @@ test_park_w_brake_pressed_key_close_start_not_pressed
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_brake_pressed_key_close_start_not_pressed`
 
 .. code-block:: python
-  :caption:
+  :caption: car/tests/test_car.py
   :lineno-start: 43
   :emphasize-lines: 10
 
@@ -3004,7 +3007,7 @@ the test passes.
 * I change the name from :ref:`test_brake_pressed_key_close_start_not_pressed` to :ref:`test_park_w_brake_pressed_key_close_start_not_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 34
     :emphasize-lines: 10
 
@@ -3058,7 +3061,7 @@ test_park_w_brake_not_pressed_key_not_close_start_pressed
   ================  ==================  ==================  ==================  ============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 34
     :emphasize-lines: 7
 
@@ -3092,7 +3095,7 @@ test_park_w_brake_not_pressed_key_not_close_start_pressed
   ================  ==================  ==================  ==================  ============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 34
     :emphasize-lines: 10-17
 
@@ -3134,7 +3137,7 @@ test_park_w_brake_not_pressed_key_not_close_start_pressed
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_brake_not_pressed_key_not_close_start_pressed`
 
 .. code-block:: python
-  :caption:
+  :caption: car/tests/test_car.py
   :lineno-start: 34
   :emphasize-lines: 10
 
@@ -3182,7 +3185,7 @@ the test passes.
 * I change the name from :ref:`test_brake_not_pressed_key_not_close_start_pressed` to :ref:`test_park_w_brake_not_pressed_key_not_close_start_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 25
     :emphasize-lines: 10
 
@@ -3236,7 +3239,7 @@ test_park_w_brake_pressed_key_not_close_start_pressed
   ================  ==================  ==================  ==================  ============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 25
     :emphasize-lines: 7
 
@@ -3270,7 +3273,7 @@ test_park_w_brake_pressed_key_not_close_start_pressed
   ================  ==================  ==================  ==================  ============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 25
     :emphasize-lines: 10-17
 
@@ -3312,7 +3315,7 @@ test_park_w_brake_pressed_key_not_close_start_pressed
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_brake_pressed_key_not_close_start_pressed`
 
 .. code-block:: python
-  :caption:
+  :caption: car/tests/test_car.py
   :lineno-start: 25
   :emphasize-lines: 10
 
@@ -3360,7 +3363,7 @@ the test passes.
 * I change the name from :ref:`test_brake_pressed_key_not_close_start_pressed` to :ref:`test_park_w_brake_pressed_key_not_close_start_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 16
     :emphasize-lines: 10
 
@@ -3414,7 +3417,7 @@ test_park_w_brake_not_pressed_key_close_start_pressed
   ==============  ==================  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 16
     :emphasize-lines: 7
 
@@ -3448,7 +3451,7 @@ test_park_w_brake_not_pressed_key_close_start_pressed
   ==============  ==================  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 16
     :emphasize-lines: 10-17
 
@@ -3490,7 +3493,7 @@ test_park_w_brake_not_pressed_key_close_start_pressed
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_brake_not_pressed_key_close_start_pressed`
 
 .. code-block:: python
-  :caption:
+  :caption: car/tests/test_car.py
   :lineno-start: 16
   :emphasize-lines: 10
 
@@ -3538,7 +3541,7 @@ the test passes.
 * I change the name from :ref:`test_brake_not_pressed_key_close_start_pressed` to :ref:`test_park_w_brake_not_pressed_key_close_start_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 7
     :emphasize-lines: 10
 
@@ -3592,7 +3595,7 @@ test_park_w_brake_pressed_key_close_start_pressed
   ==============  ==================  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 7
     :emphasize-lines: 7
 
@@ -3626,7 +3629,7 @@ test_park_w_brake_pressed_key_close_start_pressed
   ==============  ==================  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 7
     :emphasize-lines: 10-17
 
@@ -3668,7 +3671,7 @@ test_park_w_brake_pressed_key_close_start_pressed
 I add an :ref:`if statement<if statements>` to the ``ignition`` :ref:`function<what is a function?>` in ``src/car/__init__.py``
 
 .. code-block:: python
-  :caption:
+  :caption: car/src/car/__init__.py
   :linenos:
   :emphasize-lines: 5-6
 
@@ -3707,7 +3710,7 @@ the test passes.
 * I make the :ref:`if statement<if statements>` simpler with :ref:`Logical Negation (NOT)<test_logical_negation>`
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :lineno-start: 5
     :emphasize-lines: 1-2
 
@@ -3720,7 +3723,7 @@ the test passes.
 * I want the :ref:`function<what is a function?>` to check if the start button is :green:`pressed` before it checks the other :ref:`conditions<if statements>`. I add an :ref:`if statement<if statements>`, then change :ref:`the return statement`
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :lineno-start: 5
     :emphasize-lines: 2-3, 6-8
 
@@ -3739,7 +3742,7 @@ the test passes.
 * I use :ref:`Logical Conjunction (AND)<test_logical_conjunction>` to put the :ref:`if statements` together
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :lineno-start: 5
     :emphasize-lines: 4-5, 7-14
 
@@ -3764,7 +3767,7 @@ the test passes.
 * I remove the commented lines from the ``ignition`` :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: car/src/car/__init__.py
     :linenos:
 
     def ignition(
@@ -3782,7 +3785,7 @@ the test passes.
 * I change the name from :ref:`test_brake_pressed_key_close_start_pressed` to :ref:`test_park_w_brake_pressed_key_close_start_pressed`
 
   .. code-block:: python
-    :caption:
+    :caption: car/tests/test_car.py
     :lineno-start: 5
     :emphasize-lines: 3
 

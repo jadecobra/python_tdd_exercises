@@ -94,12 +94,12 @@ The code in ``car/tests/test_car.py`` from :ref:`Car`
 Car: solution
 *********************************************************************************
 
-The code in ``car/src/__init__.py`` from :ref:`Car`
+The code in ``car/src/car/__init__.py`` from :ref:`Car`
 
 .. literalinclude:: car/src/car.py
   :language: python
   :linenos:
-  :caption: car/src/__init__.py
+  :caption: car/src/car/__init__.py
 
 ----
 

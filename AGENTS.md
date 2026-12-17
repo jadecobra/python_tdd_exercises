@@ -26,5 +26,5 @@ Fat-tailed `.. meta::` text is for beginners and LLMs. Check it against the open
 - Any edit under `source/` loads `notes/proofread-chapter-prompt.md` before the file is written. That prompt owns the chapter checklist, review voice, and mechanical checks. Do not copy them here.
 - Before saving a chapter `.rst`, run `python3 tools/check_chapter_rst.py` on that file. It must exit 0.
 - Load `notes/general-critique-protocol.md` only when the user asked for a critique. Chapter prose follows the proofread prompt, not the harsh-critique stance.
-- One-off content bug: fix the content. Add a checklist bullet only when the same miss recurs or the payoff is obvious. Append `notes/chapter-review-log.md` after a completed chapter review. Do not load the ledger on startup.
+- One-off content bug: fix the content. Add a checklist bullet only when the same miss recurs or the payoff is obvious. Update the chapter's section in `notes/chapter-review-log.md` in place after a completed chapter review. Do not load the full log on startup.
 - Data-structure chapters live under `source/basic_objects/`.

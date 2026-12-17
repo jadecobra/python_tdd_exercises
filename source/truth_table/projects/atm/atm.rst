@@ -86,7 +86,8 @@ start the project
       * I open ``makePythonTdd.sh``
       * I change the name of the project to ``atm`` in ``makePythonTdd.sh``
 
-        .. literalinclude:: ../../code/atm/make_tdd/makePythonTddATM.sh
+        .. literalinclude:: ../../../code/atm/make_tdd/makePythonTddATM.sh
+          :caption: makePythonTdd.sh
           :language: python
           :linenos:
           :emphasize-lines: 2-3, 10, 18
@@ -94,7 +95,7 @@ start the project
       * I run ``makePythonTdd.sh`` in the terminal_ to make the ``atm`` project
 
         .. code-block:: python
-          :caption:
+          :caption: terminal
           :emphasize-lines: 1
 
           ./makePythonTdd.sh
@@ -105,7 +106,8 @@ start the project
       * I open ``makePythonTdd.ps1``
       * I change the name of the project to ``atm`` in ``makePythonTdd.ps1``
 
-        .. literalinclude:: ../../code/atm/make_tdd/makePythonTddATM.ps1
+        .. literalinclude:: ../../../code/atm/make_tdd/makePythonTddATM.ps1
+          :caption: makePythonTdd.ps1
           :language: Powershell
           :linenos:
           :emphasize-lines: 1-2, 9, 17
@@ -113,7 +115,7 @@ start the project
       * I run ``makePythonTdd.ps1`` in the terminal_ to make the ``atm`` project
 
         .. code-block:: python
-          :caption:
+          :caption: terminal
           :emphasize-lines: 1
 
           .\makePythonTdd.ps1
@@ -142,7 +144,7 @@ start the project
 * I change :ref:`assertFalse<another way to test if something is grouped as False>` to :ref:`assertTrue<another way to test if something is grouped as True>` in ``tests/test_atm.py``
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 4
     :emphasize-lines: 4-5
 
@@ -220,7 +222,7 @@ PIN                 cash                    withdrawal
 ==================  ======================= =================
 
 .. code-block:: python
-  :caption:
+  :caption: atm/tests/test_atm.py
   :lineno-start: 4
   :emphasize-lines: 3-9
 
@@ -258,7 +260,7 @@ because I do not have a definition for ``src`` in this file_.
 * I add :ref:`NameError<test_catching_name_error>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 15
     :emphasize-lines: 3
     :emphasize-text: NameError
@@ -270,7 +272,7 @@ because I do not have a definition for ``src`` in this file_.
 * I add an `import statement`_ at the top of the file_ so that I can test ``src/atm/__init__.py`` from the ``src`` folder_
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :linenos:
     :emphasize-lines: 1
 
@@ -293,7 +295,7 @@ because I do not have a definition for ``src`` in this file_.
 * I add :ref:`AttributeError<what causes AttributeError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 16
     :emphasize-lines: 4
     :emphasize-text: AttributeError
@@ -308,7 +310,7 @@ because I do not have a definition for ``src`` in this file_.
 * I delete all the text in the file_ then add a :ref:`function<what is a function?>` named ``withdraw`` to ``src/atm/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -328,7 +330,7 @@ because I do not have a definition for ``src`` in this file_.
 * I add :ref:`TypeError<what causes TypeError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``tests/test_atm.py``
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 16
     :emphasize-lines: 5
     :emphasize-text: TypeError
@@ -342,7 +344,7 @@ because I do not have a definition for ``src`` in this file_.
 * I add ``right_pin`` to the :ref:`function definition<how to make a function that takes input>` in ``src/atm/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 1
 
@@ -362,7 +364,7 @@ because I do not have a definition for ``src`` in this file_.
 * I add ``enough_cash`` to the :ref:`function signature<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 1
 
@@ -381,7 +383,7 @@ because I do not have a definition for ``src`` in this file_.
 * I change :ref:`the return statement` to give me ``'CASH'``
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 2
 
@@ -428,7 +430,7 @@ test_right_pin_not_enough_cash
   ==================  ======================= =================
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 13
     :emphasize-lines: 3-9
 
@@ -465,7 +467,7 @@ test_right_pin_not_enough_cash
 I add an :ref:`if statement<if statements>` to ``src/atm/__init__.py``
 
 .. code-block:: python
-  :caption:
+  :caption: atm/src/atm/__init__.py
   :linenos:
   :emphasize-lines: 2-3
 
@@ -487,21 +489,22 @@ the test passes.
 * I use :ref:`the bool built-in function<how to test if something is grouped as True>`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 2-3
 
     def withdraw(right_pin, enough_cash):
         # if enough_cash == False:
         if bool(enough_cash) == False:
-            return 'DENIED'        return 'CASH'
+            return 'DENIED'
+        return 'CASH'
 
   the test is still green.
 
 * I use :ref:`Logical Negation (NOT)<test_logical_negation>` to write the :ref:`if statement<if statements>` in terms of :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 3-4
 
@@ -517,7 +520,7 @@ the test passes.
 * I remove ``== True``
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 4-5
 
@@ -534,7 +537,7 @@ the test passes.
 * I remove :ref:`bool<how to test if something is grouped as True>`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 5-6
 
@@ -552,7 +555,7 @@ the test passes.
 * I remove the commented lines from the ``withdraw`` :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
 
     def withdraw(right_pin, enough_cash):
@@ -603,7 +606,7 @@ test_wrong_pin_enough_cash
   ==================  ======================= =================
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 21
     :emphasize-lines: 3-9
 
@@ -640,7 +643,7 @@ test_wrong_pin_enough_cash
 I add an :ref:`if statement<if statements>` for this case to ``src/atm/__init__.py``
 
 .. code-block:: python
-  :caption:
+  :caption: atm/src/atm/__init__.py
   :linenos:
   :emphasize-lines: 2-3
 
@@ -664,7 +667,7 @@ the test passes.
 * I add :ref:`the bool built-in function<how to test if something is grouped as True>`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 2-3
 
@@ -681,7 +684,7 @@ the test passes.
 * I use :ref:`Logical Negation (NOT)<test_logical_negation>` to write the :ref:`if statement<if statements>` in terms of :ref:`True<test_what_is_true>`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 3-4
 
@@ -699,7 +702,7 @@ the test passes.
 * I remove ``== True``
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 4-5
 
@@ -718,7 +721,7 @@ the test passes.
 * I remove :ref:`bool<how to test if something is grouped as True>`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 5-6
 
@@ -738,7 +741,7 @@ the test passes.
 * I remove the commented lines from the ``withdraw`` :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
 
     def withdraw(right_pin, enough_cash):
@@ -793,7 +796,7 @@ test_wrong_pin_not_enough_cash
   ==================  ======================= =================
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 29
     :emphasize-lines: 3-9
 
@@ -828,7 +831,7 @@ test_wrong_pin_not_enough_cash
 * I change :green:`'CASH'` to :red:`'DENIED'` in :ref:`test_wrong_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 31
     :emphasize-lines: 2
 
@@ -932,7 +935,7 @@ extract denied variable
 * I add a :ref:`global variable<what is a variable?>` to remove repetition of :red:`'DENIED'` from the tests because three of them use it, in ``tests/test_atm.py``
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :linenos:
     :emphasize-lines: 5
 
@@ -948,7 +951,7 @@ extract denied variable
 * I use the new :ref:`global variable<what is a variable?>` for ``my_expectation`` in :ref:`test_right_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 18
     :emphasize-lines: 2, 7-8
 
@@ -968,7 +971,7 @@ extract denied variable
 * I remove the commented lines from :ref:`test_right_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 18
 
         def test_right_pin_not_enough_cash(self):
@@ -983,7 +986,7 @@ extract denied variable
 * I use the new :ref:`global variable<what is a variable?>` for ``my_expectation`` in :ref:`test_wrong_pin_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 25
     :emphasize-lines: 2, 7-8
 
@@ -1003,7 +1006,7 @@ extract denied variable
 * I remove the commented lines from :ref:`test_wrong_pin_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 25
 
         def test_wrong_pin_enough_cash(self):
@@ -1018,7 +1021,7 @@ extract denied variable
 * I use the :ref:`global variable<what is a variable?>` for ``my_expectation`` in :ref:`test_wrong_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 32
     :emphasize-lines: 2, 7-8
 
@@ -1039,7 +1042,7 @@ extract denied variable
 * I remove the commented lines from :ref:`test_wrong_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 32
 
         def test_wrong_pin_not_enough_cash(self):
@@ -1111,7 +1114,7 @@ PIN                 cash                    daily limit             withdrawal
   ==================  ======================= ======================  ==================
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 10
     :emphasize-lines: 9-15
 
@@ -1154,7 +1157,7 @@ PIN                 cash                    daily limit             withdrawal
 * I add ``above_daily_limit`` to the :ref:`function<what is a function?>` in ``src/atm/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 1-4
 
@@ -1199,7 +1202,7 @@ PIN                 cash                    daily limit             withdrawal
 * I add a :ref:`default value<test_optional_arguments>` for the ``above_daily_limit`` parameter to make it a choice
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 3
 
@@ -1220,7 +1223,7 @@ PIN                 cash                    daily limit             withdrawal
 * I add an :ref:`if statement<if statements>` for this case
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 5-6
 
@@ -1249,7 +1252,7 @@ PIN                 cash                    daily limit             withdrawal
 * I remove ``== True``
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 5-6
 
@@ -1266,7 +1269,7 @@ PIN                 cash                    daily limit             withdrawal
 * I add a :ref:`variable<what is a variable?>` for ``'DENIED'``
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 5
 
@@ -1280,7 +1283,7 @@ PIN                 cash                    daily limit             withdrawal
 * I use the :ref:`variable<what is a variable?>` to remove repetition of ``'DENIED'``
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 8-9, 11-12, 14-15
 
@@ -1306,7 +1309,7 @@ PIN                 cash                    daily limit             withdrawal
 * I remove the commented lines from the ``withdraw`` :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
 
     def withdraw(
@@ -1394,7 +1397,7 @@ PIN                 cash                    daily limit             withdrawal
 * I change the name of the test from :ref:`test_right_pin_enough_cash` to :ref:`test_below_limit_right_pin_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 8
     :emphasize-lines: 3
 
@@ -1462,7 +1465,7 @@ PIN                 cash                    daily limit             withdrawal
   ==================  ======================= ======================  ==================
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 26
     :emphasize-lines: 5
 
@@ -1481,7 +1484,7 @@ PIN                 cash                    daily limit             withdrawal
 * I change the name of the test from :ref:`test_right_pin_not_enough_cash` to :ref:`test_above_limit_right_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 24
     :emphasize-lines: 3
 
@@ -1562,7 +1565,7 @@ PIN                 cash                    daily limit             withdrawal
   ==================  ======================= ======================  ==================
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 32
     :emphasize-lines: 3-8
 
@@ -1595,7 +1598,7 @@ PIN                 cash                    daily limit             withdrawal
 * I change my expectation to match reality in :ref:`test_below_limit_right_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 34
     :emphasize-lines: 6
 
@@ -1689,7 +1692,7 @@ PIN                 cash                    daily limit             withdrawal
   ==================  ======================= ======================  ==================
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 41
     :emphasize-lines: 5
 
@@ -1708,7 +1711,7 @@ PIN                 cash                    daily limit             withdrawal
 * I change the name of :ref:`test_wrong_pin_enough_cash` to :ref:`test_above_limit_wrong_pin_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 39
     :emphasize-lines: 3
 
@@ -1777,7 +1780,7 @@ PIN                 cash                    daily limit             withdrawal
   ==================  ======================= ======================  ==================
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 47
     :emphasize-lines: 3-8
 
@@ -1810,7 +1813,7 @@ PIN                 cash                    daily limit             withdrawal
 * I change :green:`'CASH'` to :red:`DENIED` in :ref:`test_below_limit_wrong_pin_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 49
     :emphasize-lines: 6
 
@@ -1896,7 +1899,7 @@ PIN                 cash                    daily limit             withdrawal
   ==================  ======================= ======================  ==================
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 56
     :emphasize-lines: 5
 
@@ -1916,7 +1919,7 @@ PIN                 cash                    daily limit             withdrawal
 * I change the name of the test from :ref:`test_wrong_pin_not_enough_cash` to :ref:`test_above_limit_wrong_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 54
     :emphasize-lines: 3
 
@@ -1994,7 +1997,7 @@ PIN                 cash                    daily limit             withdrawal
   ==================  ======================= ======================  ==================
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 62
     :emphasize-lines: 3-8
 
@@ -2028,7 +2031,7 @@ PIN                 cash                    daily limit             withdrawal
 * I change :green:`'CASH'` to :red:`DENIED` in :ref:`test_below_limit_wrong_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 64
     :emphasize-lines: 6
 
@@ -2278,7 +2281,7 @@ I can :ref:`call<how to call a function with input>` the ``withdraw`` :ref:`func
 * I :ref:`call<how to call a function with input>` ``src.atm.withdraw`` directly in the :ref:`assertion<what is an assertion?>` of :ref:`test_below_limit_wrong_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 64
     :emphasize-lines: 2-13
 
@@ -2304,7 +2307,7 @@ I can :ref:`call<how to call a function with input>` the ``withdraw`` :ref:`func
 * I remove the commented lines from :ref:`test_below_limit_wrong_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 64
 
         def test_below_limit_wrong_pin_not_enough_cash(self):
@@ -2322,7 +2325,7 @@ I can :ref:`call<how to call a function with input>` the ``withdraw`` :ref:`func
 * I :ref:`call<how to call a function with input>` ``src.atm.withdraw`` directly in the :ref:`assertion<what is an assertion?>` of :ref:`test_above_limit_wrong_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 56
     :emphasize-lines: 2-15
 
@@ -2349,7 +2352,7 @@ I can :ref:`call<how to call a function with input>` the ``withdraw`` :ref:`func
 * I remove the commented lines from :ref:`test_above_limit_wrong_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 56
 
         def test_above_limit_wrong_pin_not_enough_cash(self):
@@ -2367,7 +2370,7 @@ I can :ref:`call<how to call a function with input>` the ``withdraw`` :ref:`func
 * I :ref:`call<how to call a function with input>` ``src.atm.withdraw`` directly in the :ref:`assertion<what is an assertion?>` of :ref:`test_below_limit_wrong_pin_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 49
     :emphasize-lines: 2-13
 
@@ -2392,7 +2395,7 @@ I can :ref:`call<how to call a function with input>` the ``withdraw`` :ref:`func
 * I remove the commented lines from :ref:`test_below_limit_wrong_pin_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 49
 
         def test_below_limit_wrong_pin_enough_cash(self):
@@ -2409,7 +2412,7 @@ I can :ref:`call<how to call a function with input>` the ``withdraw`` :ref:`func
 * I :ref:`call<how to call a function with input>` ``src.atm.withdraw`` directly in the :ref:`assertion<what is an assertion?>` of :ref:`test_above_limit_wrong_pin_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 41
     :emphasize-lines: 2-15
 
@@ -2436,7 +2439,7 @@ I can :ref:`call<how to call a function with input>` the ``withdraw`` :ref:`func
 * I remove the commented lines from :ref:`test_above_limit_wrong_pin_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 41
 
         def test_above_limit_wrong_pin_enough_cash(self):
@@ -2454,7 +2457,7 @@ I can :ref:`call<how to call a function with input>` the ``withdraw`` :ref:`func
 * I :ref:`call<how to call a function with input>` ``src.atm.withdraw`` directly in the :ref:`assertion<what is an assertion?>` of :ref:`test_below_limit_right_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 34
     :emphasize-lines: 2-13
 
@@ -2479,7 +2482,7 @@ I can :ref:`call<how to call a function with input>` the ``withdraw`` :ref:`func
 * I remove the commented lines from :ref:`test_below_limit_right_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 34
 
         def test_below_limit_right_pin_not_enough_cash(self):
@@ -2496,7 +2499,7 @@ I can :ref:`call<how to call a function with input>` the ``withdraw`` :ref:`func
 * I :ref:`call<how to call a function with input>` ``src.atm.withdraw`` directly in the :ref:`assertion<what is an assertion?>` of :ref:`test_above_limit_right_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 26
     :emphasize-lines: 2-15
 
@@ -2523,7 +2526,7 @@ I can :ref:`call<how to call a function with input>` the ``withdraw`` :ref:`func
 * I remove the commented lines from :ref:`test_above_limit_right_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 26
 
         def test_above_limit_right_pin_not_enough_cash(self):
@@ -2541,7 +2544,7 @@ I can :ref:`call<how to call a function with input>` the ``withdraw`` :ref:`func
 * I :ref:`call<how to call a function with input>` ``src.atm.withdraw`` directly in the :ref:`assertion<what is an assertion?>` of :ref:`test_above_limit_right_pin_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 18
     :emphasize-lines: 2-15
 
@@ -2568,7 +2571,7 @@ I can :ref:`call<how to call a function with input>` the ``withdraw`` :ref:`func
 * I remove the commented lines from :ref:`test_above_limit_right_pin_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 18
 
         def test_above_limit_right_pin_enough_cash(self):
@@ -2586,7 +2589,7 @@ I can :ref:`call<how to call a function with input>` the ``withdraw`` :ref:`func
 * I :ref:`call<how to call a function with input>` ``src.atm.withdraw`` directly and use :green:`'CASH'` for ``my_expectation`` in the :ref:`assertion<what is an assertion?>` of :ref:`test_below_limit_right_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 10
     :emphasize-lines: 2-13
 
@@ -2611,7 +2614,7 @@ I can :ref:`call<how to call a function with input>` the ``withdraw`` :ref:`func
 * I remove the commented lines from :ref:`test_below_limit_right_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 10
 
         def test_below_limit_right_pin_enough_cash(self):
@@ -2694,7 +2697,7 @@ PIN                 cash                  daily limit             card expired  
   ==================  ===================== ======================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 10
     :emphasize-lines: 6
 
@@ -2731,7 +2734,7 @@ PIN                 cash                  daily limit             card expired  
 * I add ``card_expired`` to the :ref:`function signature<what is a function?>` in ``src/atm/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 3
 
@@ -2753,7 +2756,7 @@ PIN                 cash                  daily limit             card expired  
 * I add SyntaxError_ to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``tests/test_atm.py``
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 88
     :emphasize-lines: 6
     :emphasize-text: SyntaxError
@@ -2768,7 +2771,7 @@ PIN                 cash                  daily limit             card expired  
 * I add a :ref:`default value<test_optional_arguments>` for ``card_expired`` in ``src/atm/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 3
 
@@ -2797,7 +2800,7 @@ PIN                 cash                  daily limit             card expired  
 * I add the value for the ``above_daily_limit`` parameter to :ref:`test_below_limit_right_pin_enough_cash` to make the :ref:`assertion<what is an assertion?>` clearer, in ``tests/test_atm.py``
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 10
     :emphasize-lines: 6
 
@@ -2825,7 +2828,7 @@ PIN                 cash                  daily limit             card expired  
   ==================  ===================== ======================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 10
     :emphasize-lines: 11-19
 
@@ -2863,7 +2866,7 @@ PIN                 cash                  daily limit             card expired  
 * I add an :ref:`if statement<if statements>` to the ``withdraw`` :ref:`function<what is a function?>` in ``src/atm/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 6-7
 
@@ -2893,7 +2896,7 @@ PIN                 cash                  daily limit             card expired  
 * I remove ``== True``
 
   .. code-block:: python
-    :caption:
+    :caption: atm/src/atm/__init__.py
     :linenos:
     :emphasize-lines: 6
 
@@ -2917,7 +2920,7 @@ PIN                 cash                  daily limit             card expired  
 * I change the name of the test from :ref:`test_below_limit_right_pin_enough_cash` to :ref:`test_card_w_below_limit_right_pin_enough_cash` in ``tests/test_atm.py``
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 8
     :emphasize-lines: 3
 
@@ -2982,7 +2985,7 @@ PIN                 cash                  daily limit             card expired  
   ==================  ===================== ======================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 30
     :emphasize-lines: 7
 
@@ -3017,7 +3020,7 @@ PIN                 cash                  daily limit             card expired  
   ==================  ===================== ======================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 30
     :emphasize-lines: 11-19
 
@@ -3061,7 +3064,7 @@ PIN                 cash                  daily limit             card expired  
 * I change :green:`'CASH'` to :red:`DENIED` in :ref:`test_above_limit_right_pin_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 41
     :emphasize-lines: 8
 
@@ -3101,7 +3104,7 @@ PIN                 cash                  daily limit             card expired  
 * I change the name of the test from :ref:`test_above_limit_right_pin_enough_cash` to :ref:`test_card_w_above_limit_right_pin_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 20
     :emphasize-lines: 11
 
@@ -3169,7 +3172,7 @@ PIN                 cash                    daily limit             card expired
 
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 50
     :emphasize-lines: 7
 
@@ -3204,7 +3207,7 @@ PIN                 cash                    daily limit             card expired
   ==================  ======================= ======================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 50
     :emphasize-lines: 11-19
 
@@ -3248,7 +3251,7 @@ PIN                 cash                    daily limit             card expired
 I change my expectation to match reality in :ref:`test_above_limit_right_pin_not_enough_cash`
 
 .. code-block:: python
-  :caption:
+  :caption: atm/tests/test_atm.py
   :lineno-start: 60
   :emphasize-lines: 8
 
@@ -3288,7 +3291,7 @@ the test passes.
 * I change the name of the test from :ref:`test_above_limit_right_pin_not_enough_cash` to :ref:`test_card_w_above_limit_right_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 40
     :emphasize-lines: 11
 
@@ -3355,7 +3358,7 @@ PIN                 cash                    daily limit             card expired
   ==================  ======================= ======================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 70
     :emphasize-lines: 6-7
 
@@ -3390,7 +3393,7 @@ PIN                 cash                    daily limit             card expired
   ==================  ======================= ======================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 70
     :emphasize-lines: 11-19
 
@@ -3434,7 +3437,7 @@ PIN                 cash                    daily limit             card expired
 I change :green:`'CASH'` to :red:`DENIED` in :ref:`test_below_limit_right_pin_not_enough_cash`
 
 .. code-block:: python
-  :caption:
+  :caption: atm/tests/test_atm.py
   :lineno-start: 80
   :emphasize-lines: 8
 
@@ -3474,7 +3477,7 @@ the test passes.
 * I change the name of the test from :ref:`test_below_limit_right_pin_not_enough_cash` to :ref:`test_card_w_below_limit_right_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 60
     :emphasize-lines: 11
 
@@ -3541,7 +3544,7 @@ PIN                 cash                    daily limit             card expired
   ==================  ======================= ======================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 90
     :emphasize-lines: 7
 
@@ -3576,7 +3579,7 @@ PIN                 cash                    daily limit             card expired
   ==================  ======================= ======================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 90
     :emphasize-lines: 11-19
 
@@ -3620,7 +3623,7 @@ PIN                 cash                    daily limit             card expired
 I change my expectation to match reality in the second :ref:`assertion<what is an assertion?>` in :ref:`test_above_limit_wrong_pin_enough_cash`
 
 .. code-block:: python
-  :caption:
+  :caption: atm/tests/test_atm.py
   :lineno-start: 100
   :emphasize-lines: 8
 
@@ -3660,7 +3663,7 @@ the test passes.
 * I change the name from :ref:`test_above_limit_wrong_pin_enough_cash` to :ref:`test_card_w_above_limit_wrong_pin_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 80
     :emphasize-lines: 11
 
@@ -3726,7 +3729,7 @@ PIN                 cash                    daily limit             card expired
   ==================  ======================= ======================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 110
     :emphasize-lines: 6-7
 
@@ -3761,7 +3764,7 @@ PIN                 cash                    daily limit             card expired
   ==================  ======================= ======================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 110
     :emphasize-lines: 11-19
 
@@ -3805,7 +3808,7 @@ PIN                 cash                    daily limit             card expired
 I change :green:`'CASH'` to :red:`DENIED` in :ref:`test_below_limit_wrong_pin_enough_cash`
 
 .. code-block:: python
-  :caption:
+  :caption: atm/tests/test_atm.py
   :lineno-start: 120
   :emphasize-lines: 8
 
@@ -3845,7 +3848,7 @@ the test passes.
 * I change the name of :ref:`test_below_limit_wrong_pin_enough_cash` to :ref:`test_card_w_below_limit_wrong_pin_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 100
     :emphasize-lines: 11
 
@@ -3912,7 +3915,7 @@ PIN                 cash                    daily limit             card expired
   ==================  ======================= ======================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 130
     :emphasize-lines: 7
 
@@ -3947,7 +3950,7 @@ PIN                 cash                    daily limit             card expired
   ==================  ======================= ======================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 130
     :emphasize-lines: 11-19
 
@@ -3991,7 +3994,7 @@ PIN                 cash                    daily limit             card expired
 I change :green:`'CASH'` to :red:`DENIED` in the second :ref:`assertion<what is an assertion?>` of :ref:`test_above_limit_wrong_pin_not_enough_cash`
 
 .. code-block:: python
-  :caption:
+  :caption: atm/tests/test_atm.py
   :lineno-start: 140
   :emphasize-lines: 8
 
@@ -4031,7 +4034,7 @@ the test passes.
 * I change the name of :ref:`test_above_limit_wrong_pin_not_enough_cash` to :ref:`test_card_w_above_limit_wrong_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 120
     :emphasize-lines: 11
 
@@ -4099,7 +4102,7 @@ PIN                 cash                    daily limit             card expired
   ==================  ======================= ======================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 150
     :emphasize-lines: 6-7
 
@@ -4135,7 +4138,7 @@ PIN                 cash                    daily limit             card expired
   ==================  ======================= ======================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 150
     :emphasize-lines: 11-19
 
@@ -4180,7 +4183,7 @@ PIN                 cash                    daily limit             card expired
 I change my expectation to match reality in :ref:`test_below_limit_wrong_pin_not_enough_cash`
 
 .. code-block:: python
-  :caption:
+  :caption: atm/tests/test_atm.py
   :lineno-start: 160
   :emphasize-lines: 8
 
@@ -4226,7 +4229,7 @@ the test passes.
 * I change the name from :ref:`test_below_limit_wrong_pin_not_enough_cash` to :ref:`test_card_w_below_limit_wrong_pin_not_enough_cash`
 
   .. code-block:: python
-    :caption:
+    :caption: atm/tests/test_atm.py
     :lineno-start: 140
     :emphasize-lines: 11
 

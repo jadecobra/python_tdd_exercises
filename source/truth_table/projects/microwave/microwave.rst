@@ -1,6 +1,6 @@
 .. meta::
-  :description: Build a microwave heater with Python TDD (Red-Green-Refactor): translate a four-input truth table (closed door, set timer, pressed start, too hot failsafe) into ``src.microwave.microwave`` that returns True only when every condition is met. Beginners use uv, unittest, and pytest-watcher; hit NameError, AttributeError, TypeError (unexpected keywords), SyntaxError (parameter without a default; invalid syntax while factoring not/and/or), and AssertionError; learn default parameters, keyword calls, nested if / Logical Negation (NOT) / Logical Disjunction (OR) / Logical Conjunction (AND), and assertTrue/assertFalse until only closed AND set AND NOT too hot AND pressed heats food.
-  :keywords: Jacob Itegboje, Python microwave project, TDD Red Green Refactor, truth table to code, unittest assertTrue assertFalse, uv package manager, pytest-watcher, closed door, set timer, pressed start, too hot failsafe, default parameters, keyword arguments, SyntaxError parameter without a default, SyntaxError invalid syntax, TypeError unexpected keyword argument, NameError src not defined, AttributeError, Logical Negation NOT, Logical Disjunction OR, Logical Conjunction AND, if statements, De Morgan factoring, pumping python
+  :description: Build a microwave heater with Python TDD (Red-Green-Refactor): translate a four-input truth table (closed door, set timer, pressed start, too hot failsafe) into src.microwave.microwave that returns True only when every condition is met. Beginners use uv, unittest, and pytest-watcher; hit NameError, AttributeError, TypeError (unexpected keywords), SyntaxError (parameter without a default; invalid syntax while factoring not/and/or), and AssertionError; learn default parameters, keyword calls, early-return if statements / Logical Negation (NOT) / Logical Disjunction (OR) / Logical Conjunction (AND), and assertTrue/assertFalse until only closed AND set AND NOT too hot AND pressed heats food.
+  :keywords: Jacob Itegboje, Python microwave project, TDD Red Green Refactor, truth table to code, unittest assertTrue assertFalse, uv package manager, pytest-watcher, closed door, set timer, pressed start, too hot failsafe, default parameters, keyword arguments, SyntaxError parameter without a default, SyntaxError invalid syntax, TypeError unexpected keyword argument, NameError src not defined, AttributeError, Logical Negation NOT, Logical Disjunction OR, Logical Conjunction AND, if statements, early return, De Morgan factoring, pumping python
 
 .. include:: ../../../links.rst
 
@@ -84,7 +84,8 @@ start the project
 
       * I change the name of the project to ``microwave`` in ``makePythonTdd.sh``
 
-        .. literalinclude:: ../../code/microwave/make_tdd/makePythonTddMicrowave.sh
+        .. literalinclude:: ../../../code/microwave/make_tdd/makePythonTddMicrowave.sh
+          :caption: makePythonTdd.sh
           :language: python
           :linenos:
           :emphasize-lines: 2-3, 10, 18
@@ -92,7 +93,7 @@ start the project
       * I run ``makePythonTdd.sh`` in the terminal_ to make the ``microwave`` project
 
         .. code-block:: python
-          :caption:
+          :caption: terminal
           :emphasize-lines: 1
 
           ./makePythonTdd.sh
@@ -104,7 +105,8 @@ start the project
 
       * I change the name of the project to ``microwave`` in ``makePythonTdd.ps1``
 
-        .. literalinclude:: ../../code/microwave/make_tdd/makePythonTddMicrowave.ps1
+        .. literalinclude:: ../../../code/microwave/make_tdd/makePythonTddMicrowave.ps1
+          :caption: makePythonTdd.ps1
           :language: Powershell
           :linenos:
           :emphasize-lines: 1-2, 9, 17
@@ -112,7 +114,7 @@ start the project
       * I run ``makePythonTdd.ps1`` in the terminal_ to make the ``microwave`` project
 
         .. code-block:: python
-          :caption:
+          :caption: terminal
           :emphasize-lines: 1
 
           .\makePythonTdd.ps1
@@ -141,7 +143,7 @@ start the project
 * I change :green:`True` to :red:`False` in ``tests/test_microwave.py``
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 4
     :emphasize-lines: 4-5
 
@@ -215,7 +217,7 @@ test_pressed_start
   ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 4
     :emphasize-lines: 3-8
 
@@ -244,7 +246,7 @@ test_pressed_start
 * I add :ref:`NameError<test_catching_name_error>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 14
     :emphasize-lines: 3
     :emphasize-text: NameError
@@ -264,7 +266,7 @@ test_pressed_start
 * I add an `import statement`_ at the top of the file_
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :linenos:
     :emphasize-lines: 1
 
@@ -287,7 +289,7 @@ test_pressed_start
 * I add :ref:`AttributeError<what causes AttributeError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 15
     :emphasize-lines: 4
     :emphasize-text: AttributeError
@@ -303,7 +305,7 @@ test_pressed_start
 * I add a :ref:`function<what is a function?>` named ``microwave`` to ``src/microwave/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/src/microwave/__init__.py
     :linenos:
     :emphasize-lines: 1-2
 
@@ -323,7 +325,7 @@ test_pressed_start
 * I add :ref:`TypeError<what causes TypeError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``tests/test_microwave.py``
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 15
     :emphasize-lines: 5
     :emphasize-text: TypeError
@@ -337,7 +339,7 @@ test_pressed_start
 * I add ``pressed_start`` to the :ref:`function definition<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/src/microwave/__init__.py
     :linenos:
     :emphasize-lines: 1
 
@@ -356,7 +358,7 @@ test_pressed_start
 * I change :ref:`the return statement` to give the test what it wants
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/src/microwave/__init__.py
     :linenos:
     :emphasize-lines: 2
 
@@ -399,7 +401,7 @@ test_not_pressed_start
   ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 7
     :emphasize-lines: 8-13
 
@@ -440,7 +442,7 @@ test_not_pressed_start
 * I make the :ref:`function<what is a function?>` return its input
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/src/microwave/__init__.py
     :linenos:
     :emphasize-lines: 2
 
@@ -504,7 +506,7 @@ test_open_door_not_pressed_start
   =============== ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 14
     :emphasize-lines: 8-14
 
@@ -547,7 +549,7 @@ test_open_door_not_pressed_start
 * I add ``closed_door`` to the :ref:`function signature<how to make a function that takes input>` in ``src/microwave/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/src/microwave/__init__.py
     :linenos:
     :emphasize-lines: 1
 
@@ -569,7 +571,7 @@ test_open_door_not_pressed_start
 * I add a :ref:`default value<test_optional_arguments>` for ``closed_door``
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/src/microwave/__init__.py
     :linenos:
     :emphasize-lines: 1
 
@@ -587,7 +589,7 @@ test_open_door_not_pressed_start
 * I add SyntaxError_ to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen, in ``tests/test_microwave.py``
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 30
     :emphasize-lines: 6
     :emphasize-text: SyntaxError
@@ -602,7 +604,7 @@ test_open_door_not_pressed_start
 * I add a :ref:`default value<test_optional_arguments>` for ``pressed_start``, in ``src/microwave/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/src/microwave/__init__.py
     :linenos:
     :emphasize-lines: 1
 
@@ -645,7 +647,7 @@ test_open_door_pressed_start
   =============== ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 14
     :emphasize-lines: 8-14
 
@@ -684,7 +686,7 @@ test_open_door_pressed_start
 * I add an :ref:`if statement<if statements>` for ``closed_door`` to the ``microwave`` :ref:`function<what is a function?>` in ``src/microwave/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/src/microwave/__init__.py
     :linenos:
     :emphasize-lines: 2-3
 
@@ -724,7 +726,7 @@ test_closed_door_not_pressed_start
   =============== ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 14
     :emphasize-lines: 4
 
@@ -749,7 +751,7 @@ test_closed_door_not_pressed_start
 * I change the name of the test from :ref:`test_not_pressed_start` to :ref:`test_closed_door_not_pressed_start`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 7
     :emphasize-lines: 8
 
@@ -792,7 +794,7 @@ test_closed_door_pressed_start
   =============== ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 7
     :emphasize-lines: 4
 
@@ -818,7 +820,7 @@ test_closed_door_pressed_start
 * I change the name of the test from :ref:`test_pressed_start` to :ref:`test_closed_door_pressed_start`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 5
     :emphasize-lines: 3
 
@@ -937,7 +939,7 @@ test_timer_set_closed_door_pressed_start
   =============== ==============  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 7
     :emphasize-lines: 5
 
@@ -973,7 +975,7 @@ test_timer_set_closed_door_pressed_start
 I add ``timer_set`` to the :ref:`function signature<how to make a function that takes input>` in ``src/microwave/__init__.py``
 
 .. code-block:: python
-  :caption:
+  :caption: microwave/src/microwave/__init__.py
   :linenos:
   :emphasize-lines: 1-4
 
@@ -1005,7 +1007,7 @@ the test passes.
 * I change the name of the test from :ref:`test_closed_door_pressed_start` to :ref:`test_timer_set_closed_door_pressed_start`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 5
     :emphasize-lines: 3
 
@@ -1045,7 +1047,7 @@ test_timer_set_closed_door_not_pressed_start
   =============== ==============  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 16
     :emphasize-lines: 5
 
@@ -1076,7 +1078,7 @@ test_timer_set_closed_door_not_pressed_start
 * I change the name of the test from :ref:`test_closed_door_not_pressed_start` to :ref:`test_timer_set_closed_door_not_pressed_start`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 7
     :emphasize-lines: 10
 
@@ -1129,7 +1131,7 @@ test_not_timer_set_closed_door_pressed_start
   =============== ==============  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 16
     :emphasize-lines: 10-17
 
@@ -1171,7 +1173,7 @@ test_not_timer_set_closed_door_pressed_start
 * I add an :ref:`if statement<if statements>` for ``timer_set`` to the :ref:`function<what is a function?>` in ``src/microwave/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/src/microwave/__init__.py
     :linenos:
     :emphasize-lines: 7-8
 
@@ -1233,7 +1235,7 @@ test_not_timer_set_closed_door_not_pressed_start
   =============== ==============  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 25
     :emphasize-lines: 10-17
 
@@ -1275,7 +1277,7 @@ test_not_timer_set_closed_door_not_pressed_start
 * I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_not_timer_set_closed_door_not_pressed_start`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 34
     :emphasize-lines: 2
 
@@ -1342,7 +1344,7 @@ test_timer_set_open_door_pressed_start
   =============== ==============  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 43
     :emphasize-lines: 5
 
@@ -1369,7 +1371,7 @@ test_timer_set_open_door_pressed_start
 * I change the name of the test from :ref:`test_open_door_pressed_start` to :ref:`test_timer_set_open_door_pressed_start`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 34
     :emphasize-lines: 10
 
@@ -1418,7 +1420,7 @@ test_timer_set_open_door_not_pressed_start
   =============== ==============  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 52
     :emphasize-lines: 5
 
@@ -1450,7 +1452,7 @@ test_timer_set_open_door_not_pressed_start
 * I change the name of the test from :ref:`test_open_door_not_pressed_start` to :ref:`test_timer_set_open_door_not_pressed_start`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 43
     :emphasize-lines: 10
 
@@ -1503,7 +1505,7 @@ test_not_timer_set_open_door_pressed_start
   =============== ==============  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 52
     :emphasize-lines: 10-17
 
@@ -1546,7 +1548,7 @@ test_not_timer_set_open_door_pressed_start
 * I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_not_timer_set_open_door_pressed_start`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 61
     :emphasize-lines: 2
 
@@ -1610,7 +1612,7 @@ test_not_timer_set_open_door_not_pressed_start
   =============== ==============  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 61
     :emphasize-lines: 10-17
 
@@ -1653,7 +1655,7 @@ test_not_timer_set_open_door_not_pressed_start
 * I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_not_timer_set_open_door_not_pressed_start`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 70
     :emphasize-lines: 2
 
@@ -1913,7 +1915,7 @@ door            timer           start button        too hot             output
   =============== ==============  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 70
     :emphasize-lines: 7
 
@@ -1951,7 +1953,7 @@ door            timer           start button        too hot             output
 * I add ``too_hot`` to the ``microwave`` :ref:`function definition<how to make a function that takes input>` in ``src/microwave/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/src/microwave/__init__.py
     :linenos:
     :emphasize-lines: 3
 
@@ -1986,7 +1988,7 @@ door            timer           start button        too hot             output
   =============== ==============  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 70
     :emphasize-lines: 2-9
 
@@ -2026,7 +2028,7 @@ door            timer           start button        too hot             output
 * I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_not_timer_set_open_door_not_pressed_start`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 70
     :emphasize-lines: 2
 
@@ -2056,7 +2058,7 @@ door            timer           start button        too hot             output
 * I change the name of the test from :ref:`test_not_timer_set_open_door_not_pressed_start` to :ref:`test_too_hot_w_not_timer_set_open_door_not_pressed_start`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 61
     :emphasize-lines: 10
 
@@ -2121,7 +2123,7 @@ door            timer           start button        too hot             output
   =============== ==============  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 61
     :emphasize-lines: 7
 
@@ -2163,7 +2165,7 @@ door            timer           start button        too hot             output
   =============== ==============  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 61
     :emphasize-lines: 2-9
 
@@ -2205,8 +2207,8 @@ door            timer           start button        too hot             output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_not_timer_set_open_door_pressed_start`
 
 .. code-block:: python
-  :caption:
-  :lineno-start: 70
+  :caption: microwave/tests/test_microwave.py
+  :lineno-start: 61
   :emphasize-lines: 2
 
       def test_not_timer_set_open_door_pressed_start(self):
@@ -2251,7 +2253,7 @@ the test passes.
 * I change the name of the test from :ref:`test_not_timer_set_open_door_pressed_start` to :ref:`test_too_hot_w_not_timer_set_open_door_pressed_start`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 52
     :emphasize-lines: 10
 
@@ -2316,7 +2318,7 @@ door            timer           start button        too hot             output
   =============== ==============  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 52
     :emphasize-lines: 7
 
@@ -2350,7 +2352,7 @@ door            timer           start button        too hot             output
   =============== ==============  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 52
     :emphasize-lines: 2-9
 
@@ -2392,7 +2394,7 @@ door            timer           start button        too hot             output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_timer_set_open_door_not_pressed_start`
 
 .. code-block:: python
-  :caption:
+  :caption: microwave/tests/test_microwave.py
   :lineno-start: 52
   :emphasize-lines: 2
 
@@ -2430,7 +2432,7 @@ the test passes.
 * I change the name of the test from :ref:`test_timer_set_open_door_not_pressed_start` to :ref:`test_too_hot_w_timer_set_open_door_not_pressed_start`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 43
     :emphasize-lines: 10
 
@@ -2495,7 +2497,7 @@ door            timer           start button        too hot             output
   =============== ==============  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 43
     :emphasize-lines: 7
 
@@ -2537,7 +2539,7 @@ door            timer           start button        too hot             output
   =============== ==============  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 43
     :emphasize-lines: 2-9
 
@@ -2579,7 +2581,7 @@ door            timer           start button        too hot             output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_timer_set_open_door_pressed_start`
 
 .. code-block:: python
-  :caption:
+  :caption: microwave/tests/test_microwave.py
   :lineno-start: 43
   :emphasize-lines: 2
 
@@ -2625,11 +2627,11 @@ the test passes.
 * I change the name of the test from :ref:`test_timer_set_open_door_pressed_start` to :ref:`test_too_hot_w_timer_set_open_door_pressed_start`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 34
     :emphasize-lines: 10
 
-        def test_timer_set_closed_door_not_pressed_start(self):
+        def test_not_timer_set_closed_door_not_pressed_start(self):
             self.assertFalse(
                 src.microwave.microwave(
                     closed_door=True,
@@ -2690,7 +2692,7 @@ door            timer           start button        too hot             output
   =============== ==============  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 34
     :emphasize-lines: 7
 
@@ -2724,7 +2726,7 @@ door            timer           start button        too hot             output
   =============== ==============  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 34
     :emphasize-lines: 2-9
 
@@ -2766,7 +2768,7 @@ door            timer           start button        too hot             output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_not_timer_set_closed_door_not_pressed_start`
 
 .. code-block:: python
-  :caption:
+  :caption: microwave/tests/test_microwave.py
   :lineno-start: 34
   :emphasize-lines: 2
 
@@ -2804,7 +2806,7 @@ the test passes.
 * I change the name of the test from :ref:`test_not_timer_set_closed_door_not_pressed_start` to :ref:`test_too_hot_w_not_timer_set_closed_door_not_pressed_start`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 25
     :emphasize-lines: 10
 
@@ -2869,7 +2871,7 @@ door            timer           start button        too hot             output
   =============== ==============  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 25
     :emphasize-lines: 7
 
@@ -2911,7 +2913,7 @@ door            timer           start button        too hot             output
   =============== ==============  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 25
     :emphasize-lines: 2-9
 
@@ -2953,7 +2955,7 @@ door            timer           start button        too hot             output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_not_timer_set_closed_door_pressed_start`
 
 .. code-block:: python
-  :caption:
+  :caption: microwave/tests/test_microwave.py
   :lineno-start: 25
   :emphasize-lines: 2
 
@@ -2999,7 +3001,7 @@ the test passes.
 * I change the name of the test from :ref:`test_not_timer_set_closed_door_pressed_start` to :ref:`test_too_hot_w_not_timer_set_closed_door_pressed_start`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 16
     :emphasize-lines: 10
 
@@ -3064,7 +3066,7 @@ door            timer           start button        too hot             output
   =============== ==============  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 16
     :emphasize-lines: 7
 
@@ -3098,7 +3100,7 @@ door            timer           start button        too hot             output
   =============== ==============  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 16
     :emphasize-lines: 2-9
 
@@ -3140,7 +3142,7 @@ door            timer           start button        too hot             output
 I change :ref:`assertTrue<another way to test if something is grouped as True>` to :ref:`assertFalse<another way to test if something is grouped as False>` in :ref:`test_timer_set_closed_door_not_pressed_start`
 
 .. code-block:: python
-  :caption:
+  :caption: microwave/tests/test_microwave.py
   :lineno-start: 16
   :emphasize-lines: 2
 
@@ -3178,7 +3180,7 @@ the test passes.
 * I change the name of the test from :ref:`test_timer_set_closed_door_not_pressed_start` to :ref:`test_too_hot_w_timer_set_closed_door_not_pressed_start`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 7
     :emphasize-lines: 10
 
@@ -3243,7 +3245,7 @@ door            timer           start button        too hot             output
   =============== ==============  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 7
     :emphasize-lines: 7
 
@@ -3285,7 +3287,7 @@ door            timer           start button        too hot             output
   =============== ==============  ==================  ==================  =============
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 7
     :emphasize-lines: 2-9
 
@@ -3327,7 +3329,7 @@ door            timer           start button        too hot             output
 * I add an :ref:`if statement<if statements>` for the ``too_hot`` parameter in ``src/microwave/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/src/microwave/__init__.py
     :linenos:
     :emphasize-lines: 9-10
 
@@ -3375,7 +3377,7 @@ door            timer           start button        too hot             output
 * I change the name of the test from :ref:`test_timer_set_closed_door_pressed_start` to :ref:`test_too_hot_w_timer_set_closed_door_pressed_start`, in ``tests/test_microwave.py``
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/tests/test_microwave.py
     :lineno-start: 5
     :emphasize-lines: 3
 
@@ -3736,7 +3738,7 @@ refactor microwave function
 * I add an :ref:`if statement<if statements>` for the ``pressed_start`` parameter to make it clearer, in ``src/microwave/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/src/microwave/__init__.py
     :linenos:
     :emphasize-lines: 11-13
 
@@ -3759,7 +3761,7 @@ refactor microwave function
 * I use :ref:`Logical Disjunction (OR)<test_logical_disjunction>` to put the :ref:`if statements` together since they all return :red:`False`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/src/microwave/__init__.py
     :lineno-start: 5
     :emphasize-lines: 1-14
 
@@ -3785,7 +3787,7 @@ refactor microwave function
 * I write the new statement in terms of :ref:`not<test_logical_negation>` since it happens three times
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/src/microwave/__init__.py
     :lineno-start: 13
     :emphasize-lines: 1-12
 
@@ -3814,7 +3816,7 @@ refactor microwave function
 * I "factor" out the :ref:`nots<test_logical_negation>`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/src/microwave/__init__.py
     :lineno-start: 19
     :emphasize-lines: 1-12
 
@@ -3838,7 +3840,7 @@ refactor microwave function
 * I add an :ref:`else clause<if statements>` to make it clearer
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/src/microwave/__init__.py
     :lineno-start: 25
     :emphasize-lines: 8-9
 
@@ -3857,7 +3859,7 @@ refactor microwave function
 * I use :ref:`Logical Negation (NOT)<test_logical_negation>` to write the :ref:`else clause<if statements>` in relation to the :ref:`if statement<if statements>`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/src/microwave/__init__.py
     :lineno-start: 32
     :emphasize-lines: 1-7
 
@@ -3875,9 +3877,9 @@ refactor microwave function
 * I cancel out the :ref:`nots<test_logical_negation>`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/src/microwave/__init__.py
     :lineno-start: 32
-    :emphasize-lines: 2
+    :emphasize-lines: 2-3
 
         # else:
         # if not not (
@@ -3891,10 +3893,10 @@ refactor microwave function
 
   green.
 
-* I add a :ref:`conditional expression<conditional expressions>`
+* I add a :ref:`boolean expression<conditional expressions>`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/src/microwave/__init__.py
     :linenos:
     :emphasize-lines: 5-10
 
@@ -3915,7 +3917,7 @@ refactor microwave function
 * I remove the commented lines from the ``microwave`` :ref:`function<what is a function?>`
 
   .. code-block:: python
-    :caption:
+    :caption: microwave/src/microwave/__init__.py
     :linenos:
 
     def microwave(
