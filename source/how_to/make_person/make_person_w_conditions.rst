@@ -2263,7 +2263,7 @@ what is next?
   :titlesonly:
   :maxdepth: 1
 
-  ../../basic_objects/booleans/index
+  ../../basic_objects/booleans/booleans
   ../../make_tdd/make_tdd_automatically
   ../../truth_table/index
   ../../truth_table/projects/index

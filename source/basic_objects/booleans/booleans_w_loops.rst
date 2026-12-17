@@ -173,7 +173,7 @@ the test passes.
 
 ----
 
-* I remove the repeated :ref:`assertions<what are assertions>` from :ref:`test_what_is_false`
+* I remove the repeated :ref:`assertions<what is an assertion?>` from :ref:`test_what_is_false`
 
   .. code-block:: python
     :caption: booleans/tests/test_booleans.py
@@ -185,7 +185,7 @@ the test passes.
 
         def test_what_is_true(self):
 
-* I remove the repeated :ref:`assertions<what are assertions>` from :ref:`test_what_is_true`
+* I remove the repeated :ref:`assertions<what is an assertion?>` from :ref:`test_what_is_true`
 
   .. code-block:: python
     :caption: booleans/tests/test_booleans.py
@@ -282,7 +282,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
 ----
 
-* I remove the other :ref:`assertions<what are assertions?>` because they are now covered by the :ref:`for loop<what is a for loop?>`
+* I remove the other :ref:`assertions<what is an assertion?>` because they are now covered by the :ref:`for loop<what is a for loop?>`
 
   .. code-block:: python
     :caption: booleans/tests/test_booleans.py
@@ -727,7 +727,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
   .. code-block:: python
     :caption: booleans/tests/test_booleans.py
-    :lineno-start: 74
+    :lineno-start: 79
 
         def test_is_a_float_falsy_or_truthy(self):
             self.assertEqual(0.0, False)
