@@ -614,7 +614,7 @@ I can make one :ref:`function<what is a function?>` with a :ref:`for loop<what i
                 ('joe', 'blow', 'M', 1996),
                 ('mary', 'public', 'F', 2000),
                 ('john', 'smith', 'M', 1980),
-                ('first_name', 'last_name', 'F', 'a_string')
+                ('first_name', 'last_name', 'F', 'a string')
             )
             for a_person in people:
                 self.assert_person_factory_works(
@@ -733,7 +733,7 @@ I can make one :ref:`function<what is a function?>` with a :ref:`for loop<what i
                 ('joe', 'blow', 'M', 1996),
                 ('mary', 'public', 'F', 2000),
                 ('john', 'smith', 'M', 1980),
-                ('first_name', 'last_name', 'F', 'a_string')
+                ('first_name', 'last_name', 'F', 'a string')
             )
             for a_person in people:
                 first_name = a_person[0]
@@ -917,7 +917,7 @@ I add a test for the :ref:`say_hello function<test say_hello function>`
                 ('joe', 'blow', 'M', 1996),
                 ('mary', 'public', 'F', 2000),
                 ('john', 'smith', 'M', 1980),
-                ('first_name', 'last_name', 'F', 'a_string')
+                ('first_name', 'last_name', 'F', 'a string')
             )
             for a_person in people:
                 first_name = a_person[0]
@@ -942,11 +942,11 @@ the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 because
 
 - the :ref:`say_hello function<test say_hello function>` :ref:`calls<how to call a function with input>` the :ref:`calculate_age function<add calculate_age function>`
-- the :ref:`calculate_age function<add calculate_age function>` raises :ref:`TypeError<what causes TypeError?>` when ``year_of_birth`` is not an integer_. ``year_of_birth`` is a string_ in the last tuple_ in the ``people`` tuple_ (``('first_name', 'last_name', 'F', 'a_string')``)
+- the :ref:`calculate_age function<add calculate_age function>` raises :ref:`TypeError<what causes TypeError?>` when ``year_of_birth`` is not an integer_. ``year_of_birth`` is a string_ in the last tuple_ in the ``people`` tuple_ (``('first_name', 'last_name', 'F', 'a string')``)
 
   .. code-block:: shell
 
-        for person in (
+        for a_person in (
         │   ('jane', 'doe', 'F', 1991),
         │   ('joe', 'blow', 'M', 1996),
         │   ('mary', 'public', 'F', 2000),
@@ -964,7 +964,7 @@ because
             )
             └── def assert_say_hello_works(
                     self, first_name, last_name,
-                    sex, year_of_birth
+                    year_of_birth
                 ):
                 └── self.assertEqual(
                 ┌────── src.person.say_hello(
@@ -1385,7 +1385,7 @@ because
                 ('joe', 'blow', 'M', 1996),
                 ('mary', 'public', 'F', 2000),
                 ('john', 'smith', 'M', 1980),
-                ('first_name', 'last_name', 'F', 'a_string')
+                ('first_name', 'last_name', 'F', 'a string')
             )
             for a_person in people:
                 first_name = a_person[0]
@@ -1491,7 +1491,7 @@ because
                 ('joe', 'blow', 'M', 1996),
                 ('mary', 'public', 'F', 2000),
                 ('john', 'smith', 'M', 1980),
-                ('first_name', 'last_name', 'F', 'a_string')
+                ('first_name', 'last_name', 'F', 'a string')
             )
             for a_person in people:
                 first_name = a_person[0]
@@ -1641,16 +1641,16 @@ For each person in the ``people`` tuple_, this test :ref:`calls the say_hello fu
 
     .. code-block:: shell
 
-              for a_person in (
+              for (
+                  first_name, last_name,
+                  _, year_of_birth,
+              ) in (
               │   ('jane', 'doe', 'F', 1991),
               │   ('joe', 'blow', 'M', 1996),
               │   ('mary', 'public', 'F', 2000),
               │   ('john', 'smith', 'M', 1980),
           ┌───┴── ('first_name', 'last_name', 'F', 'a string'),
           │   ):
-          ├────── first_name = a_person[0]    # 'first_name'
-          ├────── last_name = a_person[1]     # 'last_name'
-          ├────── year_of_birth = a_person[3] # 'a string'
           └────── try:
                       reality = src.person.say_hello(
                           first_name=first_name,
@@ -1661,9 +1661,9 @@ For each person in the ``people`` tuple_, this test :ref:`calls the say_hello fu
                             └── def say_hello(
                                     first_name, last_name, year_of_birth,
                                 ):
-                                ├── first_name    = 'first_name'  # a_person[0]
-                                ├── last_name     = 'last_name'   # a_person[1]
-                                ├── year_of_birth = 'a string'    # a_person[3]
+                                ├── first_name    = 'first_name'
+                                ├── last_name     = 'last_name'
+                                ├── year_of_birth = 'a string'
                                 └── return (
                                     ├── f'Hello, my name is {first_name}'
                                     ├── f' {last_name} and I am'
@@ -1690,16 +1690,16 @@ For each person in the ``people`` tuple_, this test :ref:`calls the say_hello fu
 
   .. code-block:: shell
 
-          for person in (
+          for (
+                first_name, last_name,
+                _, year_of_birth,
+          ) in (
           │   ('jane', 'doe', 'F', 1991),
           │   ('joe', 'blow', 'M', 1996),
           │   ('mary', 'public', 'F', 2000),
       ┌───┴── ('john', 'smith', 'M', 1980),
       │       ('first_name', 'last_name', 'F', 'a string'),
       │   ):
-      ├────── first_name = a_person[0]    # 'john'
-      ├────── last_name = a_person[1]     # 'smith'
-      ├────── year_of_birth = a_person[3] # 1980
       └───┬── try:
           │       reality = src.person.say_hello(
           │           first_name=first_name,
@@ -1710,16 +1710,16 @@ For each person in the ``people`` tuple_, this test :ref:`calls the say_hello fu
           │             └── def say_hello(
           │                     first_name, last_name, year_of_birth,
           │                 ):
-          │                 ├── first_name    = 'john'  # a_person[0]
-          │                 ├── last_name     = 'smith' # a_person[1]
-          │                 ├── year_of_birth = 1980    # a_person[3]
+          │                 ├── first_name    = 'john'
+          │                 ├── last_name     = 'smith'
+          │                 ├── year_of_birth = 1980
           │                 └── return (
           │                     ├── f'Hello, my name is {first_name}'
           │                     ├── f' {last_name} and I am'
           │                     └── f' {calculate_age(year_of_birth)}.'
           │                     )   │
           │                         └── def calculate_age(year_of_birth):
-          │                             ├── year_of_birth = 1980 # a_person[3]
+          │                             ├── year_of_birth = 1980
           │                             ├── ...
           │                             └── return age
           │   except TypeError as error:
@@ -1805,7 +1805,7 @@ I add a test for the :ref:`say_hello method<add say_hello method>` of the :ref:`
                 ('joe', 'blow', 'M', 1996),
                 ('mary', 'public', 'F', 2000),
                 ('john', 'smith', 'M', 1980),
-                ('first_name', 'last_name', 'F', 'a_string')
+                ('first_name', 'last_name', 'F', 'a string')
             )
             for a_person in people:
                 first_name = a_person[0]
@@ -1827,7 +1827,7 @@ the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 .. code-block:: python
   :caption: terminal
 
-  E           TypeError: 'a_string' is not an integer
+  E           TypeError: 'a string' is not an integer
 
 this is the correct :ref:`Exception<how to test that an Exception is raised>` for when the ``year_of_birth`` is not an integer. I need :ref:`a way to know which item in the people tuple raised the Exception<the subTest method>`.
 
@@ -2626,7 +2626,7 @@ extract people object attribute
             ('joe', 'blow', 'M', 1996),
             ('mary', 'public', 'F', 2000),
             ('john', 'smith', 'M', 1980),
-            ('first_name', 'last_name', 'F', 'a_string')
+            ('first_name', 'last_name', 'F', ' a string')
         )
 
         def calculate_age(self, year_of_birth):
@@ -3467,7 +3467,7 @@ The ``truth_table`` tuple_ was used in both :ref:`test_person_can_vote_method<ex
             ('joe', 'blow', 'M', 1996),
             ('mary', 'public', 'F', 2000),
             ('john', 'smith', 'M', 1980),
-            ('first_name', 'last_name', 'F', 'a_string')
+            ('first_name', 'last_name', 'F', ' a string')
         )
         truth_table = (
             (this_year-17, True, False),
@@ -3782,7 +3782,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
                 False,
             ),
             (
-                'first_name', 'last_name', 'F', 'a_string',
+                'first_name', 'last_name', 'F', ' a string',
                 False,
             )
         )
@@ -3945,7 +3945,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
                 False, False,
             ),
             (
-                'first_name', 'last_name', 'F', 'a_string',
+                'first_name', 'last_name', 'F', ' a string',
                 False, False,
             )
         )
@@ -4137,7 +4137,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
             False, False,
         ),
         (
-            'first_name', 'last_name', 'F', 'a_string',
+            'first_name', 'last_name', 'F', ' a string',
             False, False,
         )
     )
@@ -4250,7 +4250,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
                 False, False, False,
             ),
             (
-                'first_name', 'last_name', 'F', 'a_string',
+                'first_name', 'last_name', 'F', ' a string',
                 False, False, False,
             )
         )
@@ -4583,7 +4583,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
     :lineno-start: 50
 
             (
-                'first_name', 'last_name', 'F', 'a_string',
+                'first_name', 'last_name', 'F', ' a string',
                 False, False, False, False,
             )
         )

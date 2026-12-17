@@ -1437,7 +1437,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
     :caption: terminal
 
     AttributeError: module 'src.type_error'
-                    has no attribute 'a_string'
+                    has no attribute ' a string'
 
 * I add ``a_string`` and point it to ``'a string'`` in ``src/type_error/__init__.py``
 
