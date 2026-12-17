@@ -142,7 +142,7 @@ I add a test with :ref:`for loops<what is a for loop?>` for all the cases
                               )
                               self.assertEqual(result, 'BOOM!!!')
 
-      def test_above_weight_doors_closed_number_pushed(self):
+      def test_emergency_w_above_weight_doors_closed_number_pushed(self):
 
 the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
@@ -249,7 +249,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
                                 )
                                 self.assertFalse(result)
 
-        def test_above_weight_doors_closed_number_pushed(self):
+        def test_emergency_w_above_weight_doors_closed_number_pushed(self):
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
@@ -279,7 +279,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
                               except AssertionError:
                                   self.assertTrue(result)
 
-      def test_above_weight_doors_closed_number_pushed(self):
+      def test_emergency_w_above_weight_doors_closed_number_pushed(self):
 
   the test passes.
 
@@ -337,7 +337,7 @@ close the project
 review
 *************************************************************************************
 
-I also used four nested :ref:`for loops<what is a for loop?>` to make one test for all sixteen cases. :ref:`There has to be a better way<test elevator with list comprehensions>` that looks better.
+I also used four nested :ref:`for loops<what is a for loop?>` to make one test for all sixteen cases. :ref:`There has to be a better way<test elevator with generators>` that looks better.
 
 ----
 

@@ -142,7 +142,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
 ----
 
-I change :ref:`assertIsNotNone<another way to test if something is NOT None>` to :ref:`assertIsNone<another to test if something is None>`
+I change :ref:`assertIsNotNone<another way to test if something is NOT None>` to :ref:`assertIsNone<another way to test if something is None>`
 
 .. code-block:: python
   :caption: functions/tests/test_functions.py
@@ -627,7 +627,7 @@ I change the expectation of the :ref:`assertion<what is an assertion?>` in :ref:
                       (first, second)
                   )
 
-  the test passes.
+the test passes.
 
 ----
 
@@ -637,7 +637,7 @@ I change the expectation of the :ref:`assertion<what is an assertion?>` in :ref:
 
 ----
 
-* I add a :ref:`for loop<what is a for loop?>` with  :ref:`calls<how to call a function with input>` to the :ref:`positional_arguments<test_positional_arguments>`, :ref:`keyword_arguments<test_keyword_arguments>`, :ref:`args_and_kwargs<test_args_and_kwargs>` and :ref:`optional_arguments functions<test_optional_arguments>`
+* I add a :ref:`for loop<what is a for loop?>` with :ref:`calls<how to call a function with input>` to the :ref:`positional_arguments<test_positional_arguments>`, :ref:`keyword_arguments<test_keyword_arguments>`, :ref:`args_and_kwargs<test_args_and_kwargs>` and :ref:`optional_arguments functions<test_optional_arguments>`
 
   .. code-block:: python
     :caption: functions/tests/test_functions.py
@@ -884,7 +884,7 @@ the test passes.
                     Did you mean 'last_input'?
 
 * I open ``__init__.py`` from the :ref:`functions folder<what is a function?>` in the ``src`` folder_
-* I change ``argument`` to ``first_input`` in the :ref:`definition<how to make a function that can take input>` and the return of the :ref:`args_and_kwargs function<test_args_and_kwargs>`, in ``src/functions/__init__.py``
+* I change ``argument`` to ``first_input`` in the :ref:`definition<how to make a function that takes input>` and the return of the :ref:`args_and_kwargs function<test_args_and_kwargs>`, in ``src/functions/__init__.py``
 
   .. code-block:: python
     :caption: functions/src/functions/__init__.py

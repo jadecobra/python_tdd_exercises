@@ -120,27 +120,27 @@ I add a test with :ref:`for loops<what is a for loop?>` for all the cases
           booleans = (False, True)
           for start_is_pressed in booleans:
               for key_is_close in booleans:
-                for brake_is_pressed in booleans:
-                    for in_park in booleans:
-                        with self.subTest(
-                            start_is_pressed=start_is_pressed,
-                            key_is_close=key_is_close,
-                            brake_is_pressed=brake_is_pressed,
-                            in_park=in_park,
-                        ):
+                  for brake_is_pressed in booleans:
+                      for in_park in booleans:
+                          with self.subTest(
+                              start_is_pressed=start_is_pressed,
+                              key_is_close=key_is_close,
+                              brake_is_pressed=brake_is_pressed,
+                              in_park=in_park,
+                          ):
 
 .. code-block:: python
   :caption: car/tests/test_car.py
   :lineno-start: 19
   :emphasize-lines: 1-7
 
-                            result = src.car.ignition(
-                                start_is_pressed=start_is_pressed,
-                                key_is_close=key_is_close,
-                                brake_is_pressed=brake_is_pressed,
-                                in_park=in_park,
-                            )
-                            self.assertEqual(result, 'BOOM!!!')
+                              result = src.car.ignition(
+                                  start_is_pressed=start_is_pressed,
+                                  key_is_close=key_is_close,
+                                  brake_is_pressed=brake_is_pressed,
+                                  in_park=in_park,
+                              )
+                              self.assertEqual(result, 'BOOM!!!')
 
       def test_park_w_brake_pressed_key_close_start_pressed(self):
 
@@ -339,7 +339,7 @@ review
 
 Once again, I used four nested :ref:`for loops<what is a for loop?>` (ugly) to put all the tests together which leaves me with less lines of code and something that is harder to understand.
 
-:ref:`There has to be a better way<test car with list comprehensions>` that does not write this many loops.
+:ref:`There has to be a better way<test car with generators>` that does not write this many loops.
 
 ----
 
