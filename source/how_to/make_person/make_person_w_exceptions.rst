@@ -135,7 +135,7 @@ add exception handler to test_when_person_is_older_than_120
                 first_name='first_name',
                 last_name='last_name',
                 sex='M',
-                year_of_birth=self.this_year-121
+                year_of_birth=self.this_year-121,
             )
 
         @unittest.skip('fails because age < 0')
@@ -190,7 +190,7 @@ add exception handler to test_when_person_is_older_than_120
                     first_name='first_name',
                     last_name='last_name',
                     sex='M',
-                    year_of_birth=self.this_year-121
+                    year_of_birth=self.this_year-121,
                 )
             ) == Exception:
                 pass
@@ -214,7 +214,7 @@ add exception handler to test_when_person_is_older_than_120
                     first_name='first_name',
                     last_name='last_name',
                     sex='M',
-                    year_of_birth=self.this_year-121
+                    year_of_birth=self.this_year-121,
                 )
             except:
                 pass
@@ -243,7 +243,7 @@ add exception handler to test_when_person_is_older_than_120
                     first_name='first_name',
                     last_name='last_name',
                     sex='M',
-                    year_of_birth=self.this_year-121
+                    year_of_birth=self.this_year-121,
                 )
             except:
                 pass
@@ -758,7 +758,7 @@ add exception handler to test_when_year_of_birth_is_not_an_integer
 
   the test passes.
 
-* I remove the commented line from the :ref:`calculate_age function<add calculate_age function>`  in ``src/person/__init__.py``
+* I remove the commented line from the :ref:`calculate_age function<add calculate_age function>` in ``src/person/__init__.py``
 
   .. code-block:: python
     :caption: person/src/person/__init__.py
@@ -906,7 +906,7 @@ the test passes because the :ref:`try statement<how to handle Exceptions>` now o
 
 ----
 
-* I change the :ref:`except clause<how to handle Exceptions>` in :ref:`test_when_year_of_birth_is_not_an_integer` for when ``year_of_birth`` is a string_  to show that it :ref:`catches Exception<how to test that an Exception is raised>`, in ``tests/test_person.py``
+* I change the :ref:`except clause<how to handle Exceptions>` in :ref:`test_when_year_of_birth_is_not_an_integer` for when ``year_of_birth`` is a string_ to show that it :ref:`catches Exception<how to test that an Exception is raised>`, in ``tests/test_person.py``
 
   .. code-block:: python
     :caption: person/tests/test_person.py
@@ -970,7 +970,7 @@ the test passes because the :ref:`try statement<how to handle Exceptions>` now o
 
   the test passes.
 
-* I change the :ref:`except clause<how to handle Exceptions>` in :ref:`test_when_year_of_birth_is_not_an_integer` for when ``year_of_birth`` is a float_  to show that it :ref:`catches Exception<how to test that an Exception is raised>`
+* I change the :ref:`except clause<how to handle Exceptions>` in :ref:`test_when_year_of_birth_is_not_an_integer` for when ``year_of_birth`` is a float_ to show that it :ref:`catches Exception<how to test that an Exception is raised>`
 
   .. code-block:: python
     :caption: person/tests/test_person.py
@@ -1253,7 +1253,7 @@ the test passes.
                     first_name='first_name',
                     last_name='last_name',
                     sex='M',
-                    year_of_birth=self.this_year-121
+                    year_of_birth=self.this_year-121,
                 )
             except Exception:
                 pass
@@ -1273,7 +1273,7 @@ the test passes.
                     first_name='first_name',
                     last_name='last_name',
                     sex='M',
-                    year_of_birth=self.this_year-121
+                    year_of_birth=self.this_year-121,
                 )
             except TypeError:
                 pass
@@ -1298,7 +1298,7 @@ the test passes.
                     first_name='first_name',
                     last_name='last_name',
                     sex='M',
-                    year_of_birth=self.this_year-121
+                    year_of_birth=self.this_year-121,
                 )
             except ValueError:
                 pass
