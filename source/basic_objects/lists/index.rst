@@ -3828,7 +3828,7 @@ I am close, but not quite.
                 'reverse', 'sort',
             ))
 
-  the terminal_ does not feel like my friend, it shows :ref:`AssertionError<what causes AssertionError?>`. The details show what I added as missing and as extra. How can it be both? It looks like the problem is the position of the extra items.
+  the terminal_ does not feel like my friend, it shows :ref:`AssertionError<what causes AssertionError?>`. The details show what I added as missing and as "extra", How can it be both? It looks like the problem is the position of the extra items.
 
 * I add a :ref:`call to the sort method<test_sort_a_list>`
 

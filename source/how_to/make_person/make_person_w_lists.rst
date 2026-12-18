@@ -100,7 +100,7 @@ open the project
 add people list to test_person_object
 *********************************************************************************
 
-The ``people`` :ref:`object attribute<what is an object attribute?>` is a tuple_ with some repetition and :ref:`conditions<if statements?>`.
+The ``people`` :ref:`object attribute<what is an object attribute?>` is a tuple_ with some repetition and :ref:`conditions<if statements>`.
 
 .. code-block:: python
 
@@ -153,7 +153,7 @@ The ``year_of_birth`` values are repeated for each combination of :ref:`booleans
 
 ----
 
-I add a :ref:`list<what is a list?>` with an :ref:`assertion<what is an assertion?>` to :ref:`test_person_object`
+I add a :ref:`list<what is a list?>` with an :ref:`assertion<what is an assertion?>` to :ref:`test_person_object<extract test_person_object>`
 
 .. code-block:: python
   :caption: person/tests/test_person.py
@@ -419,7 +419,7 @@ the test passes.
 
   each ``year_of_birth`` now has the sixteen combinations of ``is_citizen``, ``passed_test``, ``can_vote`` and  ``can_get_license``. It removes repetition of ``year_of_birth`` and is better than the ``people`` :ref:`object attribute<what is an object attribute?>` because it covers more cases.
 
-* I remove the :ref:`assertion<what is an assertion?>` for the ``people`` :ref:`variable<what is a variable?>` then try the :ref:`variable` in place of ``self.people``
+* I remove the :ref:`assertion<what is an assertion?>` for the ``people`` :ref:`variable<what is a variable?>` then try the :ref:`variable<what is a variable?>` in place of ``self.people``
 
   .. code-block:: python
     :caption: person/tests/test_person.py
@@ -570,7 +570,7 @@ the test passes.
 
   the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twelve sub tests. I got twelve to pass.
 
-* I remove the :ref:`for loops<what is a for loop?>` for ``can_vote`` and ``can_get_license`` since their values are based on ``is_citizen`` and ``passed_test``, a lot of the tuples_ are now repetitions
+* I remove the :ref:`for loops<what is a for loop?>` for ``can_vote`` and ``can_get_license`` since their values are based on ``is_citizen`` and ``passed_test``. Some of the tuples_ are now repetitions
 
   .. code-block:: python
     :caption: person/tests/test_person.py
@@ -628,7 +628,7 @@ the test passes.
 
   the test passes.
 
-* I use a :ref:`boolean expression<conditional expression>` with a :ref:`variable<what is a variable?>` to remove duplication of the tuple_
+* I use a :ref:`boolean expression<conditional expressions>` with a :ref:`variable<what is a variable?>` to remove duplication of the tuple_
 
   .. code-block:: python
     :caption: person/tests/test_person.py
@@ -1100,7 +1100,7 @@ with a note about the difference
 test_dir_person_instance with extend and sort
 *********************************************************************************
 
-The :ref:`attributes and methods of an instance of the Person object<test_dir_person_instance>` are the :ref:`attributes and methods of the Person object<test_dir_person_object>` with extra. Since they are both :ref:`lists<what is a list?>` I can make the :ref:`attributes and methods of an instance of the Person object<test_dir_person_instance>` by adding the "extra" to the :ref:`attributes and methods of the Person object<test_dir_person_object>`.
+The :ref:`attributes and methods of an instance of the Person object<test_dir_person_instance>` are the :ref:`attributes and methods of the Person object<test_dir_person_object>` with extra things. Since they are both :ref:`lists<what is a list?>` I can make the :ref:`attributes and methods of an instance of the Person object<test_dir_person_instance>` by adding the "extra" to the :ref:`attributes and methods of the Person object<test_dir_person_object>`.
 
 ----
 
@@ -1307,7 +1307,7 @@ close the project
 review
 *************************************************************************************
 
-* I can use :ref:`lists<what is a list?>` with :ref:`append<test_append_adds_item_to_end_of_a_list>` :ref:`extend<test_extend_adds_items_from_an_iterable_to_end_of_a_list>` and :ref:`sort<test_sort_a_list>` to remove repetition.
+* I can use :ref:`lists<what is a list?>` with :ref:`append<test_append_adds_item_to_end_of_a_list>`, :ref:`extend<test_extend_adds_items_from_an_iterable_to_end_of_a_list>` and :ref:`sort<test_sort_a_list>` to remove repetition.
 * :ref:`All objects inherit attributes and methods from 'object'<test_making_an_object_w_class>`.
 
 ----
