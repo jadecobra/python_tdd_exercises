@@ -28,7 +28,6 @@ phase       parallel          cross             timer           parallel        
 'cross'     :red:`RED`        :red:`RED`        :green:`done`   :red:`RED`          :green:`GREEN`
 ==========  ================  ================  =============== =================== =================
 
-
 ==========  ================  ================  =============== =================== =================
 red         current           current                           next                next
 phase       parallel          cross             timer           parallel            cross
@@ -40,6 +39,11 @@ phase       parallel          cross             timer           parallel        
 'parallel'  :red:`RED`        :red:`RED`        :red:`NOT done` safety :red:`RED`   safety :red:`RED`
 'parallel'  :red:`RED`        :red:`RED`        :green:`done`   :green:`GREEN`      :red:`RED`
 ==========  ================  ================  =============== =================== =================
+
+Where
+
+- ``'parallel'`` is traffic that is moving in the same direction as me
+- ``'cross'`` is traffic that is crossing the street
 
 It also makes sure that there is never a case where the lights allow cars to move through the intersection at the same time (to try to avoid accidents).
 
@@ -275,6 +279,163 @@ the test passes.
                     )
 
         def test_traffic_light_failsafe(self):
+
+* I change the :ref:`for loop<what is a for loop?>` in :ref:`test_traffic_light_control` to use names instead of :ref:`indexes<test_index_returns_the_first_position_of_a_given_item>`
+
+  .. code-block:: python
+    :caption: traffic_light/tests/test_traffic_light.py
+    :lineno-start: 10
+    :emphasize-lines: 2-6
+
+        def test_traffic_light_control(self):
+            for (
+                red_phase, current_parallel,
+                current_cross, timer_done,
+                expectation,
+            ) in (
+                ('cross', GREEN, RED, False, (GREEN, RED)),
+                ('cross', GREEN, RED, True, (YELLOW, RED)),
+                ('cross', YELLOW, RED, False, (YELLOW, RED)),
+                ('cross', YELLOW, RED, True, (RED, RED)),
+                ('cross', RED, RED, False, (RED, RED)),
+                ('cross', RED, RED, True, (RED, GREEN)),
+                ('parallel', RED, GREEN, False, (RED, GREEN)),
+                ('parallel', RED, GREEN, True, (RED, YELLOW)),
+                ('parallel', RED, YELLOW, False, (RED, YELLOW)),
+                ('parallel', RED, YELLOW, True, (RED, RED)),
+                ('parallel', RED, RED, False, (RED, RED)),
+                ('parallel', RED, RED, True, (GREEN, RED)),
+            ):
+                red_phase = row[0]
+                current_parallel = row[1]
+                current_cross = row[2]
+                timer_done = row[3]
+
+  the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
+
+  .. code-block:: python
+    :caption: terminal
+
+    NameError: name 'row' is not defined
+
+* I remove the :ref:`variables<what is a variable?>` that point to ``row`` because they are no longer needed
+
+  .. code-block:: python
+    :caption: traffic_light/tests/test_traffic_light.py
+    :lineno-start: 26
+    :emphasize-lines: 17
+
+                ('parallel', RED, RED, False, (RED, RED)),
+                ('parallel', RED, RED, True, (GREEN, RED)),
+            ):
+                with self.subTest(
+                    red_phase=red_phase,
+                    current_parallel=current_parallel,
+                    current_cross=current_cross,
+                    timer_done=timer_done,
+                ):
+                    self.assertEqual(
+                        src.traffic_light.control(
+                            red_phase=red_phase,
+                            current_parallel=current_parallel,
+                            current_cross=current_cross,
+                            timer_done=timer_done,
+                        ),
+                        expectation
+                    )
+
+        def test_parallel_green_cross_red_timer_not_done(self):
+
+  the test is green again.
+
+* Each tuple_ of the different states of the **Traffic Light** repeats the values of ``red_phase``
+
+  .. code-block:: python
+
+    (
+        'cross', current_parallel,
+        current_cross, timer_done,
+        expectation
+    ),
+    ...
+    (
+        'parallel', current_parallel,
+        current_cross, timer_done,
+        expectation
+    ),
+
+  I want to remove the repetition so there is one tuple for the ``red_phase`` and it contains tuples_ for the other values
+
+  .. code-block:: python
+
+    (
+        'cross', (
+            current_parallel, current_cross,
+            timer_done, expectation
+        ),
+        'parallel', (
+            current_parallel, current_cross,
+            timer_done, expectation
+        )
+    )
+
+  I change the tuple_ to the new design
+
+  .. code-block:: python
+    :caption: traffic_light/tests/test_traffic_light.py
+    :lineno-start: 10
+    :emphasize-lines: 17
+
+        def test_traffic_light_control(self):
+            for (
+                red_phase, current_parallel,
+                current_cross, timer_done,
+                expectation,
+            ) in (
+                (
+                    'cross',
+                    (
+                        (GREEN, RED, False, (GREEN, RED)),
+                        (GREEN, RED, True, (YELLOW, RED)),
+                        (YELLOW, RED, False, (YELLOW, RED)),
+                        (YELLOW, RED, True, (RED, RED)),
+                        (RED, RED, False, (RED, RED)),
+                        (RED, RED, True, (RED, GREEN)),
+                    ),
+                ),
+
+  .. code-block:: python
+    :caption: traffic_light/tests/test_traffic_light.py
+    :lineno-start: 27
+    :emphasize-lines: 1-7
+
+                (
+                    'parallel',
+                    (
+                        (RED, GREEN, False, (RED, GREEN)),
+                        (RED, GREEN, True, (RED, YELLOW)),
+                        (RED, YELLOW, False, (RED, YELLOW)),
+                        (RED, YELLOW, True, (RED, RED)),
+                        (RED, RED, False, (RED, RED)),
+                        (RED, RED, True, (GREEN, RED)),
+                    ),
+                ),
+            ):
+                with self.subTest(
+                    red_phase=red_phase,
+                    current_parallel=current_parallel,
+                    current_cross=current_cross,
+                    timer_done=timer_done,
+                ):
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+
+  .. code-block:: python
+    :caption: terminal
+
+
+
+  complicated.
 
 * I add a git_ commit message
 

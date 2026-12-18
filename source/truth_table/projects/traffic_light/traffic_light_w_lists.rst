@@ -12,36 +12,9 @@ test traffic_light with lists
 
 ----
 
-I want to use :ref:`for loops<what is a for loop?>` in the :ref:`Traffic Light` project. It has tests for a **Traffic Light** that changes color based on what :red:`RED` phase the traffic is in (``'cross'`` or ``'parallel'``) AND if a timer is :green:`done` or :red:`NOT done`
+I want to use :ref:`lists<what is a list?>` in the :ref:`Traffic Light` project.
 
-The outputs are the next lights for Parallel and Cross Traffic which gave me this :ref:`truth table`
-
-==========  ================  ================  =============== =================== =================
-red         current           current                           next                next
-phase       parallel          cross             timer           parallel            cross
-==========  ================  ================  =============== =================== =================
-'cross'     :green:`GREEN`    :red:`RED`        :red:`NOT done` :green:`GREEN`      :red:`RED`
-'cross'     :green:`GREEN`    :red:`RED`        :green:`done`   :yellow:`YELLOW`    :red:`RED`
-'cross'     :yellow:`YELLOW`  :red:`RED`        :red:`NOT done` :yellow:`YELLOW`    :red:`RED`
-'cross'     :yellow:`YELLOW`  :red:`RED`        :green:`done`   safety :red:`RED`   safety :red:`RED`
-'cross'     :red:`RED`        :red:`RED`        :red:`NOT done` safety :red:`RED`   safety :red:`RED`
-'cross'     :red:`RED`        :red:`RED`        :green:`done`   :red:`RED`          :green:`GREEN`
-==========  ================  ================  =============== =================== =================
-
-
-==========  ================  ================  =============== =================== =================
-red         current           current                           next                next
-phase       parallel          cross             timer           parallel            cross
-==========  ================  ================  =============== =================== =================
-'parallel'  :red:`RED`        :green:`GREEN`    :red:`NOT done` :red:`RED`          :green:`GREEN`
-'parallel'  :red:`RED`        :green:`GREEN`    :green:`done`   :red:`RED`          :yellow:`YELLOW`
-'parallel'  :red:`RED`        :yellow:`YELLOW`  :red:`NOT done` :red:`RED`          :yellow:`YELLOW`
-'parallel'  :red:`RED`        :yellow:`YELLOW`  :green:`done`   safety :red:`RED`   safety :red:`RED`
-'parallel'  :red:`RED`        :red:`RED`        :red:`NOT done` safety :red:`RED`   safety :red:`RED`
-'parallel'  :red:`RED`        :red:`RED`        :green:`done`   :green:`GREEN`      :red:`RED`
-==========  ================  ================  =============== =================== =================
-
-It also makes sure that there is never a case where the lights allow cars to move through the intersection at the same time (to try to avoid accidents).
+----
 
 *********************************************************************************
 preview
@@ -49,19 +22,19 @@ preview
 
 These are the tests I have at the end of the chapter
 
-.. literalinclude:: ../../../code/traffic_light/tests/test_traffic_light_w_loops.py
+.. literalinclude:: ../../../code/traffic_light/tests/test_traffic_light_w_lists.py
   :caption: traffic_light/tests/test_traffic_light.py
   :language: python
   :linenos:
   :lines: 1-6
 
-.. literalinclude:: ../../../code/traffic_light/tests/test_traffic_light_w_loops.py
+.. literalinclude:: ../../../code/traffic_light/tests/test_traffic_light_w_lists.py
   :caption: traffic_light/tests/test_traffic_light.py
   :language: python
   :lineno-start: 9
   :lines: 9-45
 
-.. literalinclude:: ../../../code/traffic_light/tests/test_traffic_light_w_loops.py
+.. literalinclude:: ../../../code/traffic_light/tests/test_traffic_light_w_lists.py
   :caption: traffic_light/tests/test_traffic_light.py
   :language: python
   :lineno-start: 47

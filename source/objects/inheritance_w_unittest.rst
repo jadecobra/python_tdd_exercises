@@ -305,6 +305,7 @@ test_making_an_object_w_pass with unittest
 * I remove :ref:`test_failure`
 
 * I move :ref:`test_making_an_object_w_pass` to make it a :ref:`method<what is a method?>` of the :ref:`TestObjects class<add TestObjects class>`
+
   .. code-block:: python
     :caption: objects/tests/test_objects.py
     :lineno-start: 13
