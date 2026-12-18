@@ -351,7 +351,7 @@ the test passes. I can make an empty list_ with ``list()`` or ``[]``
 what is an iterable?
 *********************************************************************************
 
-An :ref:`iterable<what is an iterable?>` is an :ref:`object<what is an object?>` that can return what it has, one at a time. In order words, I can :ref:`loop<what is a for loop?>` over it. strings_, tuples_, lists_, sets_ and :ref:`dictionaries<what is a dictionary?>` are :ref:`iterable<what is an iterable?>`.
+An :ref:`iterable<what is an iterable?>` is an :ref:`object<what is an object?>` that can return what it has, one at a time. In other words, I can :ref:`loop<what is a for loop?>` over it. strings_, tuples_, lists_, sets_ and :ref:`dictionaries<what is a dictionary?>` are :ref:`iterable<what is an iterable?>`.
 
 * I change the input to a tuple_
 
@@ -478,60 +478,60 @@ there is also a note on how to see the full difference between ``dir(list)`` and
     :emphasize-lines: 5-54
 
         def test_dir_list(self):
-                self.maxDiff = None
-                self.assertEqual(
-                    dir(list),
-                    [
-                        '__add__',
-                        '__class__',
-                        '__class_getitem__',
-                        '__contains__',
-                        '__delattr__',
-                        '__delitem__',
-                        '__dir__',
-                        '__doc__',
-                        '__eq__',
-                        '__format__',
-                        '__ge__',
-                        '__getattribute__',
-                        '__getitem__',
-                        '__getstate__',
-                        '__gt__',
-                        '__hash__',
-                        '__iadd__',
-                        '__imul__',
-                        '__init__',
-                        '__init_subclass__',
-                        '__iter__',
-                        '__le__',
-                        '__len__',
-                        '__lt__',
-                        '__mul__',
-                        '__ne__',
-                        '__new__',
-                        '__reduce__',
-                        '__reduce_ex__',
-                        '__repr__',
-                        '__reversed__',
-                        '__rmul__',
-                        '__setattr__',
-                        '__setitem__',
-                        '__sizeof__',
-                        '__str__',
-                        '__subclasshook__',
-                        'append',
-                        'clear',
-                        'copy',
-                        'count',
-                        'extend',
-                        'index',
-                        'insert',
-                        'pop',
-                        'remove',
-                        'reverse',
-                        'sort'
-                    ]
-                )
+            self.maxDiff = None
+            self.assertEqual(
+                dir(list),
+                [
+                    '__add__',
+                    '__class__',
+                    '__class_getitem__',
+                    '__contains__',
+                    '__delattr__',
+                    '__delitem__',
+                    '__dir__',
+                    '__doc__',
+                    '__eq__',
+                    '__format__',
+                    '__ge__',
+                    '__getattribute__',
+                    '__getitem__',
+                    '__getstate__',
+                    '__gt__',
+                    '__hash__',
+                    '__iadd__',
+                    '__imul__',
+                    '__init__',
+                    '__init_subclass__',
+                    '__iter__',
+                    '__le__',
+                    '__len__',
+                    '__lt__',
+                    '__mul__',
+                    '__ne__',
+                    '__new__',
+                    '__reduce__',
+                    '__reduce_ex__',
+                    '__repr__',
+                    '__reversed__',
+                    '__rmul__',
+                    '__setattr__',
+                    '__setitem__',
+                    '__sizeof__',
+                    '__str__',
+                    '__subclasshook__',
+                    'append',
+                    'clear',
+                    'copy',
+                    'count',
+                    'extend',
+                    'index',
+                    'insert',
+                    'pop',
+                    'remove',
+                    'reverse',
+                    'sort'
+                ]
+            )
 
   the test passes. This looks like the :ref:`attributes and methods of objects<test_dir_object>` with more stuff.
 
@@ -988,7 +988,7 @@ the :ref:`method<what is a method?>` returns a copy of the list_.
     :caption: lists/tests/test_lists.py
     :lineno-start: 78
 
-            self.assertIsNone(a_list.copy(), [0, 1, 2, 'n'])
+            self.assertEqual(a_list.copy(), [0, 1, 2, 'n'])
 
 
     'count',
@@ -2005,7 +2005,7 @@ the test passes.
 
   .. code-block:: python
     :caption: lists/tests/test_lists.py
-    :lineno-start: 105
+    :lineno-start: 107
     :emphasize-lines: 4-5
 
         def test_insert(self):
@@ -2124,7 +2124,7 @@ I add the expectation
 
 .. code-block:: python
   :caption: lists/tests/test_lists.py
-  :lineno-start: 111
+  :lineno-start: 116
   :emphasize-lines: 1
 
           self.assertIsNone(a_list.pop(), 'n')
@@ -2420,7 +2420,7 @@ the test is green again. The `remove method`_ returns :ref:`None<what is None?>`
 
   .. code-block:: python
     :caption: lists/tests/test_lists.py
-    :lineno-start: 119
+    :lineno-start: 124
     :emphasize-lines: 1
 
             self.assertEqual(a_list, [1, 0, 2, 0, 'n'])
@@ -2431,7 +2431,7 @@ the test is green again. The `remove method`_ returns :ref:`None<what is None?>`
 
   .. code-block:: python
     :caption: lists/tests/test_lists.py
-    :lineno-start: 119
+    :lineno-start: 121
     :emphasize-lines: 5
 
         def test_remove(self):
@@ -2857,7 +2857,7 @@ the test passes.
 test_getting_items_of_a_list
 *********************************************************************************
 
-When I want an item that is in a list_, I can give its :ref:`index<test_index_returns_the_first_position_of_a_given_item>` in square brackets(``[]``) to get it.
+When I want an item that is in a list_, I can give its :ref:`index<test_index_returns_the_first_position_of_a_given_item>` in square brackets (``[]``) to get it.
 
 ----
 
@@ -3315,7 +3315,7 @@ I change the expectation to match
 
 the test passes.
 
-I give two values in square brackets(``[]``), separated by a ``:``
+I give two values in square brackets (``[]``), separated by a ``:``
 
 * the first value is the :ref:`index<test_index_returns_the_first_position_of_a_given_item>` of the item I want to start from
 * the second value is the :ref:`index<test_index_returns_the_first_position_of_a_given_item>` of the item I want to stop at, plus ``1`` because Python_ uses `zero-based indexing`_
