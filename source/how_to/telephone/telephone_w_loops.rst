@@ -8,7 +8,7 @@
 test telephone with loops
 #################################################################################
 
-I want to use the :ref:`for loops<what is a for loop?>` in the :ref:`telephone` project.
+I want to use :ref:`for loops<what is a for loop?>` in the :ref:`telephone` project.
 
 ----
 
