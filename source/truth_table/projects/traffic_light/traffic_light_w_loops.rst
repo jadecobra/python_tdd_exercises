@@ -344,7 +344,7 @@ the test passes.
                         expectation
                     )
 
-        def test_parallel_green_cross_red_timer_not_done(self):
+        def test_traffic_light_failsafe(self):
 
   the test is green again.
 
@@ -384,7 +384,7 @@ the test passes.
   .. code-block:: python
     :caption: traffic_light/tests/test_traffic_light.py
     :lineno-start: 10
-    :emphasize-lines: 17
+    :emphasize-lines: 7-17
 
         def test_traffic_light_control(self):
             for (
@@ -407,7 +407,7 @@ the test passes.
   .. code-block:: python
     :caption: traffic_light/tests/test_traffic_light.py
     :lineno-start: 27
-    :emphasize-lines: 1-7
+    :emphasize-lines: 1-11
 
                 (
                     'parallel',
@@ -428,14 +428,91 @@ the test passes.
                     timer_done=timer_done,
                 ):
 
-  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+        def test_traffic_light_failsafe(self):
+
+  the terminal_ is my friend, and shows ValueError_
 
   .. code-block:: python
     :caption: terminal
 
+    ValueError: not enough values to unpack (expected 5, got 2)
 
+* I change the :ref:`variable<what is a variable?>` assignment of the :ref:`for loop<what is a for loop?>`
 
-  complicated.
+  .. code-block:: python
+    :caption: traffic_light/tests/test_traffic_light.py
+    :lineno-start: 10
+    :emphasize-lines: 2
+
+        def test_traffic_light_control(self):
+            for (red_phase, inputs_and_output) in (
+                (
+                    'cross',
+                    (
+                        (GREEN, RED, False, (GREEN, RED)),
+                        (GREEN, RED, True, (YELLOW, RED)),
+                        (YELLOW, RED, False, (YELLOW, RED)),
+                        (YELLOW, RED, True, (RED, RED)),
+                        (RED, RED, False, (RED, RED)),
+                        (RED, RED, True, (RED, GREEN)),
+                    ),
+                ),
+
+  the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
+
+  .. code-block:: python
+    :caption: terminal
+
+    NameError: name 'current_parallel' is not defined
+
+* I add another :ref:`for loop<what is a for loop?>` for the second tuple
+
+  .. code-block:: python
+    :caption: traffic_light/tests/test_traffic_light.py
+    :lineno-start: 23
+    :emphasize-lines: 13-22
+
+                (
+                    'parallel',
+                    (
+                        (RED, GREEN, False, (RED, GREEN)),
+                        (RED, GREEN, True, (RED, YELLOW)),
+                        (RED, YELLOW, False, (RED, YELLOW)),
+                        (RED, YELLOW, True, (RED, RED)),
+                        (RED, RED, False, (RED, RED)),
+                        (RED, RED, True, (GREEN, RED)),
+                    ),
+                ),
+            ):
+                for (
+                    current_parallel, current_cross,
+                    timer_done, expectation,
+                ) in inputs_and_output:
+                    with self.subTest(
+                        red_phase=red_phase,
+                        current_parallel=current_parallel,
+                        current_cross=current_cross,
+                        timer_done=timer_done,
+                    ):
+
+  .. code-block:: python
+    :caption: traffic_light/tests/test_traffic_light.py
+    :lineno-start: 45
+    :emphasize-lines: 1-9
+
+                        self.assertEqual(
+                            src.traffic_light.control(
+                                red_phase=red_phase,
+                                current_parallel=current_parallel,
+                                current_cross=current_cross,
+                                timer_done=timer_done,
+                            ),
+                            expectation
+                        )
+
+        def test_traffic_light_failsafe(self):
+
+  the test passes, this is complicated.
 
 * I add a git_ commit message
 
@@ -462,11 +539,12 @@ I add :ref:`for loops<what is a for loop?>` to :ref:`test_traffic_light_failsafe
 
 .. code-block:: python
   :caption: traffic_light/tests/test_traffic_light.py
-  :lineno-start: 46
-  :emphasize-lines: 2-12
+  :lineno-start: 55
+  :emphasize-lines: 2, 4-13
 
       def test_traffic_light_failsafe(self):
           inputs = (GREEN, YELLOW, 'bad input')
+
           for red_phase in ('cross', 'parallel', 'bad input'):
               for current_parallel in inputs:
                   for current_cross in inputs:
@@ -480,7 +558,7 @@ I add :ref:`for loops<what is a for loop?>` to :ref:`test_traffic_light_failsafe
 
 .. code-block:: python
   :caption: traffic_light/tests/test_traffic_light.py
-  :lineno-start: 58
+  :lineno-start: 68
   :emphasize-lines: 1-9
 
                               self.assertEqual(
@@ -517,7 +595,7 @@ I change the expectation of the new :ref:`assertion<what is an assertion?>` in :
 
 .. code-block:: python
   :caption: traffic_light/tests/test_traffic_light.py
-  :lineno-start: 58
+  :lineno-start: 68
   :emphasize-lines: 8
 
                               self.assertEqual(
@@ -554,7 +632,7 @@ the test passes.
 
   .. code-block:: python
     :caption: traffic_light/tests/test_traffic_light.py
-    :lineno-start: 58
+    :lineno-start: 68
 
                                 self.assertEqual(
                                     src.traffic_light.control(
@@ -615,7 +693,10 @@ phase       parallel            cross               timer            parallel   
 'parallel'  :red:`RED`          :red:`RED`          :green:`done`    :green:`GREEN`      :red:`RED`          :green:`WALK`
 ==========  ==================  ==================  ===============  ==================  ==================  ==================
 
-The :ref:`Traffic Light` only shows :green:`WALK` if the :red:`RED` phase is ``'parallel'`` AND the current cross is :red:`RED` AND the timer is :green:`done` AND the next cross will stay :red:`RED` OR if the :red:`RED` phase is ``'cross'`` AND the current parallel is :green:`GREEN` AND the timer is :red:`NOT done` AND the next cross will stay :red:`RED`, which means there will be no car moving across the road the person is crossing.
+The :ref:`Traffic Light` only shows :green:`WALK`
+
+- if the :red:`RED` phase is ``'parallel'`` AND the current cross is :red:`RED` AND the timer is :green:`done` AND the next cross will stay :red:`RED` OR
+- if the :red:`RED` phase is ``'cross'`` AND the current parallel is :green:`GREEN` AND the timer is :red:`NOT done` AND the next cross will stay :red:`RED`, which means there will be no car moving across the road the person is crossing.
 
 ----
 
@@ -642,29 +723,102 @@ The :ref:`Traffic Light` only shows :green:`WALK` if the :red:`RED` phase is ``'
 
     class TestTrafficLight(unittest.TestCase):
 
+        def test_traffic_light_control(self):
+
 * I add :green:`WALK` and :red:`NOT_WALK` to the expectations of :ref:`test_traffic_light_control`
 
   .. code-block:: python
     :caption: traffic_light/tests/test_traffic_light.py
     :lineno-start: 11
-    :emphasize-lines: 3-14
-    :emphasize-text: WALK NOT_WALK
+    :emphasize-lines: 6-17
+    :emphasize-text: NOT_WALK
 
         def test_traffic_light_control(self):
-            for row in (
-                ('cross', GREEN, RED, False, (GREEN, RED, WALK)),
-                ('cross', GREEN, RED, True, (YELLOW, RED, NOT_WALK)),
-                ('cross', YELLOW, RED, False, (YELLOW, RED, NOT_WALK)),
-                ('cross', YELLOW, RED, True, (RED, RED, NOT_WALK)),
-                ('cross', RED, RED, False, (RED, RED, NOT_WALK)),
-                ('cross', RED, RED, True, (RED, GREEN, NOT_WALK)),
-                ('parallel', RED, GREEN, False, (RED, GREEN, NOT_WALK)),
-                ('parallel', RED, GREEN, True, (RED, YELLOW, NOT_WALK)),
-                ('parallel', RED, YELLOW, False, (RED, YELLOW, NOT_WALK)),
-                ('parallel', RED, YELLOW, True, (RED, RED, NOT_WALK)),
-                ('parallel', RED, RED, False, (RED, RED, NOT_WALK)),
-                ('parallel', RED, RED, True, (GREEN, RED, WALK)),
+            for (red_phase, inputs_and_output) in (
+                (
+                    'cross',
+                    (
+                        (
+                            GREEN, RED, False,
+                            (GREEN, RED, WALK)
+                        ),
+                        (
+                            GREEN, RED, True,
+                            (YELLOW, RED, NOT_WALK)
+                        ),
+                        (
+                            YELLOW, RED, False,
+                            (YELLOW, RED, NOT_WALK)
+                        ),
+
+  .. code-block:: python
+    :caption: traffic_light/tests/test_traffic_light.py
+    :lineno-start: 28
+    :emphasize-lines: 1-12
+    :emphasize-text: NOT_WALK
+
+                        (
+                            YELLOW, RED, True,
+                            (RED, RED, NOT_WALK)
+                        ),
+                        (
+                            RED, RED, False,
+                            (RED, RED, NOT_WALK)
+                        ),
+                        (
+                            RED, RED, True,
+                            (RED, GREEN, NOT_WALK)
+                        ),
+                    ),
+                ),
+
+  .. code-block:: python
+    :caption: traffic_light/tests/test_traffic_light.py
+    :lineno-start: 42
+    :emphasize-lines: 3-15
+    :emphasize-text: NOT_WALK
+
+                (
+                    'parallel',
+                    (
+                        (
+                            RED, GREEN, False,
+                            (RED, GREEN, NOT_WALK)
+                        ),
+                        (
+                            RED, GREEN, True,
+                            (RED, YELLOW, NOT_WALK)
+                        ),
+                        (
+                            RED, YELLOW, False,
+                            (RED, YELLOW, NOT_WALK)
+                        ),
+
+  .. code-block:: python
+    :caption: traffic_light/tests/test_traffic_light.py
+    :lineno-start: 57
+    :emphasize-lines: 1-12
+    :emphasize-text: NOT_WALK
+
+                        (
+                            RED, YELLOW, True,
+                            (RED, RED, NOT_WALK)
+                        ),
+                        (
+                            RED, RED, False,
+                            (RED, RED, NOT_WALK)
+                        ),
+                        (
+                            RED, RED, True,
+                            (GREEN, RED, WALK)
+                        ),
+                    ),
+                ),
             ):
+                for (
+                    current_parallel, current_cross,
+                    timer_done, expectation,
+                ) in inputs_and_output:
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
@@ -852,7 +1006,7 @@ The :ref:`Traffic Light` only shows :green:`WALK` if the :red:`RED` phase is ``'
 
   .. code-block:: python
     :caption: traffic_light/tests/test_traffic_light.py
-    :lineno-start: 59
+    :lineno-start: 105
     :emphasize-lines: 8
 
                                 self.assertEqual(
@@ -990,9 +1144,9 @@ close the project
 review
 *************************************************************************************
 
-* I used :ref:`for loops<what is a for loop?>` to make less tests which is simpler and at the same time more complex
-* I used a tuple_ to represent all the states of the :ref:`Traffic Light` and its outputs in :ref:`test_traffic_light_control`, which is not as easy to read, :ref:`there has to be a better way<test traffic_light with generators>`
-* I used nested :ref:`for loops<what is a for loop?>` in :ref:`test_traffic_light_failsafe`, :ref:`there has to be a better way<test traffic_light with generators>`
+* I used :ref:`for loops<what is a for loop?>` to make less tests which is simpler and at the same time more complex.
+* I used a tuple_ to represent all the states of the :ref:`Traffic Light` and its outputs in :ref:`test_traffic_light_control`, which is not as easy to read, :ref:`there has to be a better way<test traffic_light with generators>`.
+* I used nested :ref:`for loops<what is a for loop?>` in :ref:`test_traffic_light_failsafe`, :ref:`there has to be a better way<test traffic_light with generators>`.
 
 ----
 
