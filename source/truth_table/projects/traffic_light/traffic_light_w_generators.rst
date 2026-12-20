@@ -1,5 +1,5 @@
 .. meta::
-  :description: Beginner Python TDD tutorial (Jacob Itegboje, Pumping Python): test traffic_light with generators in the traffic_light project. Continues the Traffic Light truth table (test_traffic_light_control and test_traffic_light_failsafe). Open existing project with cd traffic_light and uv run pytest-watcher . --now. Refactor test_traffic_light_control to unpack (red_phase, current_parallel, current_cross, timer_done, expectation) in the for loop instead of indexing row[0]..row[4] (NameError: name 'row' is not defined), and commit 'use names with test_traffic_light_control'. Refactor four nested for loops in test_traffic_light_failsafe into a generator expression using (_, _, _, _) over ('cross', 'parallel', 'bad input'), inputs, inputs, and (False, True). RED: add raise Exception inside with self.subTest to verify all 54 subtests fail. GREEN: remove raise Exception to make tests pass. REFACTOR: replace the generator expression with itertools.product(('cross', 'parallel', 'bad input'), inputs, inputs, (False, True)). Terminal shows NameError: name 'itertools' is not defined. Did you forget to import 'itertools'? Add import itertools at the top of tests/test_traffic_light.py, remove commented lines, and fix indentation. Git commit 'test_traffic_light_failsafe with generators'.
+  :description: Beginner Python TDD tutorial (Jacob Itegboje, Pumping Python): test traffic_light with generators in the traffic_light project. Continues the Traffic Light truth table (test_traffic_light_control and test_traffic_light_failsafe). Open existing project with cd traffic_light and uv run pytest-watcher . --now. Refactor test_traffic_light_control to unpack (red_phase, current_parallel, current_cross, timer_done, expectation) in the for loop instead of indexing row[0]..row[4] (NameError: name 'row' is not defined), and commit 'use names with test_traffic_light_control'. Refactor four nested for loops in test_traffic_light_failsafe into a generator expression using (a, b, c, d) over ('cross', 'parallel', 'bad input'), inputs, inputs, and (False, True). RED: add raise Exception inside with self.subTest to verify all 54 subtests fail. GREEN: remove raise Exception to make tests pass. REFACTOR: replace the generator expression with itertools.product(('cross', 'parallel', 'bad input'), inputs, inputs, (False, True)). Terminal shows NameError: name 'itertools' is not defined. Did you forget to import 'itertools'? Add import itertools at the top of tests/test_traffic_light.py, remove commented lines, and fix indentation. Git commit 'test_traffic_light_failsafe with generators'.
   :keywords: Jacob Itegboje, Pumping Python, test traffic_light with generators, Traffic Light project, test_traffic_light_control, test_traffic_light_failsafe, generator expressions, itertools.product, nested for loops, tuple unpacking, subTest, 54 subtests, NameError name row is not defined, NameError name itertools is not defined, raise Exception, uv run pytest-watcher, pytest-watcher, python tdd generator, src.traffic_light.control, truth table, red green refactor
 
 .. include:: ../../../links.rst
@@ -218,7 +218,7 @@ I add a :ref:`generator expression<generator expressions>` for the :ref:`for loo
               red_phase, current_parallel,
               current_cross, timer_done
           ) in (
-              (_, _, _, _)
+              (a, b, c, d)
               for _ in ('cross', 'parallel', 'bad input')
               for _ in inputs
               for _ in inputs
@@ -302,7 +302,7 @@ the test is green again.
             #     red_phase, current_parallel,
             #     current_cross, timer_done
             # ) in (
-            #     (_, _, _, _)
+            #     (a, b, c, d)
             #     for _ in ('cross', 'parallel', 'bad input')
             #     for _ in inputs
             #     for _ in inputs

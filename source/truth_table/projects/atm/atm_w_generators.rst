@@ -1,5 +1,5 @@
 .. meta::
-  :description: Beginner Python TDD tutorial (Jacob Itegboje, Pumping Python): test atm with generators in the atm project. Continues the Automated Teller Machine truth table. Open existing project with uv run pytest-watcher . --now. Refactor nested for loops over booleans (right_pin, enough_cash, above_daily_limit, card_expired) into a generator expression using placeholder variable _ to unpack tuples. RED: add raise Exception inside with self.subTest to verify all 16 subtests fail. GREEN: remove raise Exception to make tests pass. REFACTOR: replace the generator expression with itertools.product(booleans, repeat=4). Terminal shows NameError: name 'itertools' is not defined (Did you forget to import 'itertools'?). Add import itertools. Simplify by passing (False, True) directly into itertools.product((False, True), repeat=4) and removing the booleans variable. Git commit 'test_atm with generators'.
+  :description: Beginner Python TDD tutorial (Jacob Itegboje, Pumping Python): test atm with generators in the atm project. Continues the Automated Teller Machine truth table. Open existing project with uv run pytest-watcher . --now. Refactor nested for loops over booleans (right_pin, enough_cash, above_daily_limit, card_expired) into a generator expression using placeholder variables a, b, c, d to unpack tuples. RED: add raise Exception inside with self.subTest to verify all 16 subtests fail. GREEN: remove raise Exception to make tests pass. REFACTOR: replace the generator expression with itertools.product(booleans, repeat=4). Terminal shows NameError: name 'itertools' is not defined (Did you forget to import 'itertools'?). Add import itertools. Simplify by passing (False, True) directly into itertools.product((False, True), repeat=4) and removing the booleans variable. Git commit 'test_atm with generators'.
   :keywords: Jacob Itegboje, Pumping Python, test atm with generators, Automated Teller Machine, ATM project, generator expressions, itertools.product, repeat parameter, nested for loops, subTest, 16 subtests, NameError name itertools is not defined, raise Exception, uv run pytest-watcher, pytest-watcher, python tdd generator, withdraw, truth table, red green refactor
 
 .. include:: ../../../links.rst
@@ -80,11 +80,11 @@ I add a :ref:`generator expression<generator expressions>` for the :ref:`for loo
               right_pin, enough_cash,
               above_daily_limit, card_expired,
           ) in (
-              (_, _, _, _)
-              for _ in booleans
-              for _ in booleans
-              for _ in booleans
-              for _ in booleans
+              (a, b, c, d)
+              for a in booleans
+              for b in booleans
+              for c in booleans
+              for d in booleans
           ):
 
 .. code-block:: python
@@ -137,7 +137,7 @@ I remove the :ref:`Exception<how to raise an Exception>`
 
 the test is green again.
 
-``_`` is a placeholder like pass_. I can use it as the name for a :ref:`variable<what is a variable?>` when I do not need the name. If I did not use ``_`` in this case I would have to repeat the names
+``_`` is a placeholder like pass_. I can use it as the name for a :ref:`variable<what is a variable?>` when I do not need the name.
 
 .. code-block:: python
 
@@ -180,11 +180,11 @@ the test is green again.
             #     right_pin, enough_cash,
             #     above_daily_limit, card_expired,
             # ) in (
-            #     (_, _, _, _)
-            #     for _ in booleans
-            #     for _ in booleans
-            #     for _ in booleans
-            #     for _ in booleans
+            #     (a, b, c, d)
+            #     for a in booleans
+            #     for b in booleans
+            #     for c in booleans
+            #     for d in booleans
             # ):
 
   .. code-block:: python

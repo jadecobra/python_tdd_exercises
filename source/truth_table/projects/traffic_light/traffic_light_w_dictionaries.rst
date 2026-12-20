@@ -218,7 +218,7 @@ I add a :ref:`generator expression<generator expressions>` for the :ref:`for loo
               red_phase, current_parallel,
               current_cross, timer_done
           ) in (
-              (_, _, _, _)
+              (a, b, c, d)
               for _ in ('cross', 'parallel', 'bad input')
               for _ in inputs
               for _ in inputs
@@ -302,7 +302,7 @@ the test is green again.
             #     red_phase, current_parallel,
             #     current_cross, timer_done
             # ) in (
-            #     (_, _, _, _)
+            #     (a, b, c, d)
             #     for _ in ('cross', 'parallel', 'bad input')
             #     for _ in inputs
             #     for _ in inputs

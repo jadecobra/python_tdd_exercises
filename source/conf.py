@@ -53,7 +53,7 @@ html_sidebars = {
 pygments_style = "default"
 pygments_style_dark = "monokai"
 
-html_extra_path = ['robots.txt', 'llms.txt']
+html_extra_path = ['robots.txt']
 html_baseurl = 'https://www.pumpingpython.com/'
 html_favicon = '_static/dry_favicon_16x16.png'
 html_title = 'pumping python: how I solve problems with Test Driven Development'

@@ -54,6 +54,12 @@ open the project
 test_args_and_kwargs with generators
 *********************************************************************************
 
+=================================================================================
+:red:`RED`: make it fail
+=================================================================================
+
+----
+
 I add a :ref:`generator expression<generator expressions>` for the nested :ref:`for loops<what is a for loop?>` in :ref:`test_args_and_kwargs`
 
 .. code-block:: python
@@ -263,7 +269,7 @@ the test is green again.
 close the project
 *********************************************************************************
 
-* I close ``tests/test_functions.py`` and ``src/functions/__init__.py``
+* I close ``tests/test_functions.py``
 * I click in the terminal_ where the tests are running
 * I use :kbd:`q` on the keyboard to leave the tests
 * I `change directory`_ to the parent of ``functions``
