@@ -3985,7 +3985,6 @@ what is next?
   :maxdepth: 1
 
   ../../how_to/make_person/make_person_w_lists
-  ../../truth_table/projects/traffic_light/traffic_light_w_lists
 
 :ref:`Would you like to refactor the attributes of the person object and instance with lists?<test person with lists>`
 

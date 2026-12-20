@@ -73,38 +73,3 @@ The code in ``list_comprehensions/src/list_comprehensions/__init__.py`` from :re
   :language: python
   :lineno-start: 24
   :lines: 24-41
-
-
-----
-
-*********************************************************************************
-how to make a calculator 6: tests
-*********************************************************************************
-
-The code in ``calculator/tests/test_calculator.py`` from :ref:`how to make a calculator 6`
-
-.. literalinclude:: calculator/tests/test_calculator_6.py
-  :language: python
-  :linenos:
-
-*********************************************************************************
-how to make a calculator 6: solutions
-*********************************************************************************
-
-the solutions in ``calculator/src/calculator.py`` from :ref:`how to make a calculator 6`
-
-.. literalinclude:: calculator/src/calculator_6.py
-  :language: python
-  :linenos:
-
-----
-
-*********************************************************************************
-booleans 3: tests
-*********************************************************************************
-
-the tests in ``booleans/tests/test_booleans.py`` from :ref:`booleans 3: values of True and False`
-
-.. literalinclude:: booleans/test_booleans_list_comprehensions.py
-  :language: python
-  :linenos:

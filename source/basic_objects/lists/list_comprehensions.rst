@@ -214,7 +214,7 @@ I can make a :ref:`list<what is a list?>` with the :ref:`list constructor<test_m
 I change :ref:`test_failure` to :ref:`test_making_a_list_w_a_for_loop` to show what happens when I use the :ref:`append method<test_append_adds_item_to_end_of_a_list>` with more than one item
 
 .. code-block:: python
-  :caption:
+  :caption: list_comprehensions/tests/test_list_comprehensions.py
   :lineno-start: 4
   :emphasize-lines: 4-15
 
@@ -257,7 +257,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 I change the expectation to match
 
 .. code-block:: python
-  :caption:
+  :caption: list_comprehensions/tests/test_list_comprehensions.py
   :lineno-start: 16
   :emphasize-lines: 3-6
 
@@ -492,7 +492,7 @@ A `for loop`_ is a way to repeat the same command over an :ref:`iterable<what is
 * I add an `import statement`_ at the top of the file
 
   .. code-block:: python
-    :caption:
+    :caption: list_comprehensions/tests/test_list_comprehensions.py
     :linenos:
     :emphasize-lines: 1
 
@@ -510,7 +510,7 @@ A `for loop`_ is a way to repeat the same command over an :ref:`iterable<what is
 * I add :ref:`AttributeError<what causes AttributeError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
   .. code-block:: python
-    :caption:
+    :caption: list_comprehensions/tests/test_list_comprehensions.py
     :lineno-start: 25
     :emphasize-lines: 4
 
@@ -555,7 +555,7 @@ A `for loop`_ is a way to repeat the same command over an :ref:`iterable<what is
 * I add a name for the argument in ``src/list_comprehensions/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: list_comprehensions/src/list_comprehensions/__init__.py
     :linenos:
     :emphasize-lines: 1
 
@@ -572,7 +572,7 @@ A `for loop`_ is a way to repeat the same command over an :ref:`iterable<what is
 * I change :ref:`the return statement` to match
 
   .. code-block:: python
-    :caption:
+    :caption: list_comprehensions/src/list_comprehensions/__init__.py
     :linenos:
     :emphasize-lines: 2
 
@@ -623,8 +623,8 @@ I can do that with the `random module`_ from `The Python Standard Library`_ whic
     AssertionError: Lists differ: [0, 1, 2, 3, ...]
                                != [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 
-  - ``random.randint(2, 1000)`` gives me a random integer_ between the first number in parentheses and the second number minus ``1``, in this case the number can be anything from ``2`` to ``999``
-  - this :ref:`range object<the range object>` now goes from ``0`` to anywhere between ``1`` and ``999`` because it goes from ``0`` to the given number minus ``1``, and the given number in this case is a random integer_ that can be anything from ``2`` to ``999``
+  - ``random.randint(2, 1000)`` gives me a random integer_ between the first number in parentheses and the second number (both included), in this case the number can be anything from ``2`` to ``1000``
+  - this :ref:`range object<the range object>` now goes from ``0`` to anywhere between ``1`` and ``999`` because it goes from ``0`` to the given number minus ``1``, and the given number in this case is a random integer_ that can be anything from ``2`` to ``1000``
 
 * I hit :kbd:`ctrl+s` a few times on the keyboard to run the tests and the values change every time the test runs
 
@@ -689,7 +689,7 @@ I can do that with the `random module`_ from `The Python Standard Library`_ whic
 * I change the :ref:`function<what is a function?>` in ``src/list_comprehensions/__init__.py``
 
   .. code-block:: python
-    :caption:
+    :caption: list_comprehensions/src/list_comprehensions/__init__.py
     :linenos:
     :emphasize-lines: 2-5
 
@@ -734,7 +734,7 @@ I can also use the :ref:`extend method<test_extend_adds_items_from_an_iterable_t
 I add a test for making a :ref:`list<what is a list?>` with the :ref:`extend method<test_extend_adds_items_from_an_iterable_to_end_of_a_list>`
 
 .. code-block:: python
-  :caption:
+  :caption: list_comprehensions/tests/test_list_comprehensions.py
   :lineno-start: 16
   :emphasize-lines: 6-9
 
@@ -770,7 +770,7 @@ the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 I add the :ref:`iterable<what is an iterable?>`
 
 .. code-block:: python
-  :caption:
+  :caption: list_comprehensions/tests/test_list_comprehensions.py
   :lineno-start: 24
   :emphasize-lines: 1
 
@@ -1109,7 +1109,7 @@ I can use a `list comprehension`_ to make a :ref:`list<what is a list?>` from an
 I add a failing test
 
 .. code-block:: python
-  :caption:
+  :caption: list_comprehensions/tests/test_list_comprehensions.py
   :lineno-start: 24
   :emphasize-lines: 3-7
 
@@ -1142,10 +1142,9 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 I add a `list comprehension`_ as the expectation
 
 .. code-block:: python
-  :caption:
+  :caption: list_comprehensions/tests/test_list_comprehensions.py
   :lineno-start: 26
   :emphasize-lines: 4
-
 
       def test_making_a_list_w_a_list_comprehension(self):
           self.assertEqual(
@@ -1191,8 +1190,6 @@ the test passes.
 
     a_list = [a_list.append(item) for item in iterable]
 
-  because that would be saying ``a_list`` two times.
-
 ----
 
 =================================================================================
@@ -1235,9 +1232,9 @@ the test passes.
     :linenos:
     :emphasize-lines: 8-9
 
-    def a_for_loop(a_container):
+    def a_for_loop(an_iterable):
         result = []
-        for stuff in a_container:
+        for stuff in an_iterable:
             result.append(stuff)
         return result
 
@@ -1261,7 +1258,7 @@ I made 2 :ref:`functions<what is a function?>` that do the same thing - one uses
 .. code-block:: python
 
     result = []
-    for stuff in a_container:
+    for stuff in an_iterable:
         result.append(stuff)
 
 and
@@ -1896,7 +1893,7 @@ another way to make a list based on a condition
 There is a `Python Built-in Function`_ I can use to do the same thing as this `list comprehension`_, it is called filter_, which is a way to say "make a list based on a condition" or "give me only the things that meet this condition".
 
 
-* I add a :ref:`call<how to call a function with input>` to the `filter built-in function`_ it in the ``get_even_numbers`` :ref:`function<what is a function?>`
+* I add a :ref:`call<how to call a function with input>` to the `filter built-in function`_ in the ``get_even_numbers`` :ref:`function<what is a function?>`
 
   .. code-block:: python
     :caption: list_comprehensions/src/list_comprehensions/__init__.py
@@ -2330,7 +2327,7 @@ I can use both :ref:`processes<test_making_a_list_w_processes>` and :ref:`condit
 I add a failing test
 
 .. code-block:: python
-  :caption:
+  :caption: list_comprehensions/tests/test_list_comprehensions.py
   :lineno-start: 97
   :emphasize-lines: 6-12, 14-17
 

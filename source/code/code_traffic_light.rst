@@ -150,13 +150,13 @@ The code in ``traffic_light/tests/test_traffic_light.py`` from :ref:`test traffi
   :caption: traffic_light/tests/test_traffic_light.py
   :language: python
   :lineno-start: 9
-  :lines: 9-45
+  :lines: 9-90
 
 .. literalinclude:: traffic_light/tests/test_traffic_light_w_loops.py
   :caption: traffic_light/tests/test_traffic_light.py
   :language: python
-  :lineno-start: 47
-  :lines: 47-
+  :lineno-start: 92
+  :lines: 92-120
 
 ----
 

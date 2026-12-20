@@ -60,7 +60,7 @@ class TestListComprehensions(unittest.TestCase):
         )
         self.assertEqual(
             src.list_comprehensions.get_even_numbers(
-                self.an_iterable,
+                self.an_iterable
             ),
             [
                 item for item in self.an_iterable

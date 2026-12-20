@@ -63,13 +63,13 @@ These are the tests I have at the end of the chapter
   :caption: traffic_light/tests/test_traffic_light.py
   :language: python
   :lineno-start: 9
-  :lines: 9-45
+  :lines: 9-90
 
 .. literalinclude:: ../../../code/traffic_light/tests/test_traffic_light_w_loops.py
   :caption: traffic_light/tests/test_traffic_light.py
   :language: python
-  :lineno-start: 47
-  :lines: 47-
+  :lineno-start: 92
+  :lines: 92-120
 
 ----
 
@@ -581,7 +581,7 @@ I add :ref:`for loops<what is a for loop?>` to :ref:`test_traffic_light_failsafe
               (RED, RED)
           )
 
-the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for fifty four sub tests.
+the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for fifty-four subtests.
 
 ----
 
@@ -946,7 +946,7 @@ The :ref:`Traffic Light` only shows :green:`WALK`
             current_parallel=RED, current_cross=RED,
         ):
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for six sub tests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for six subtests.
 
 * I add :red:`NOT_WALK` to the :ref:`if statement<if statements>` for if the timer is :red:`NOT done`, in the ``control`` :ref:`function<what is a function?>`
 
@@ -1022,7 +1022,7 @@ The :ref:`Traffic Light` only shows :green:`WALK`
 
     # Exceptions seen
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for fifty four sub tests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for fifty-four subtests.
 
 * I add :red:`NOT_WALK` to ``if triggers_failsafe(current_parallel, current_cross):`` in the ``control`` :ref:`function<what is a function?>` in ``src/traffic_light/__init__.py``
 
@@ -1144,7 +1144,7 @@ close the project
 review
 *************************************************************************************
 
-* I used :ref:`for loops<what is a for loop?>` to make less tests which is simpler and at the same time more complex.
+* I used :ref:`for loops<what is a for loop?>` to make fewer tests, which is simpler and at the same time more complex.
 * I used a tuple_ to represent all the states of the :ref:`Traffic Light` and its outputs in :ref:`test_traffic_light_control`, which is not as easy to read, :ref:`there has to be a better way<test traffic_light with generators>`.
 * I used nested :ref:`for loops<what is a for loop?>` in :ref:`test_traffic_light_failsafe`, :ref:`there has to be a better way<test traffic_light with generators>`.
 
