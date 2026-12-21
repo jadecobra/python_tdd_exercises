@@ -348,7 +348,7 @@ I want to add buttons for the numbers and operations.
             self.assertEqual(tester.button('<-').label, '<-')
             self.assertEqual(tester.button('7').label, '7')
 
-  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for 18 sub tests
+  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for 18 subtests
 
   .. code-block:: python
 
@@ -1608,7 +1608,7 @@ the test passes.
 
             for key in ('<-', '7', '4', '1', '+/-'):
 
-  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for 20 sub tests
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for 20 subtests
 
   .. code-block:: python
 
@@ -2273,7 +2273,7 @@ I want the calculator to show the number when I press a button
 
     def add_buttons_to_column_1(column_1, display):
 
-  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for 27 sub tests and the terminal_ for the streamlit_ application shows :ref:`TypeError<what causes TypeError?>`
+  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for 27 subtests and the terminal_ for the streamlit_ application shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: python
     :caption: terminal
@@ -2362,7 +2362,7 @@ I want the calculator to show the number when I press a button
             on_click=show, args=[display, '0'],
         )
 
-  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for 20 sub tests and the terminal_ for the application shows :ref:`NameError<test_catching_name_error>`
+  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for 20 subtests and the terminal_ for the application shows :ref:`NameError<test_catching_name_error>`
 
 * I add ``display`` to the :ref:`function<what is a function?>` signature of the ``add_buttons_to_column_2`` :ref:`function<what is a function?>`
 
@@ -2373,7 +2373,7 @@ I want the calculator to show the number when I press a button
 
     def add_buttons_to_column_2(column_2, display):
 
-  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for 22 sub tests and the terminal_ for the application shows :ref:`TypeError<what causes TypeError?>`
+  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for 22 subtests and the terminal_ for the application shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: python
     :caption: terminal
@@ -2428,7 +2428,7 @@ I want the calculator to show the number when I press a button
             on_click=show, args=[display, '.'],
         )
 
-  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for 14 sub tests
+  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for 14 subtests
 
   .. code-block:: python
 

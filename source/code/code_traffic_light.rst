@@ -195,8 +195,10 @@ The code in ``traffic_light/src/traffic_light/__init__.py`` from :ref:`test traf
 ----
 
 *********************************************************************************
-test traffic_light with generators: tests
+test traffic_light with generators: test
 *********************************************************************************
+
+The code in :ref:`test_traffic_light_failsafe` after :ref:`test traffic_light with generators`
 
 .. literalinclude:: traffic_light/tests/test_traffic_light_w_generators.py
   :caption: traffic_light/tests/test_traffic_light.py
@@ -207,11 +209,5 @@ test traffic_light with generators: tests
 .. literalinclude:: traffic_light/tests/test_traffic_light_w_generators.py
   :caption: traffic_light/tests/test_traffic_light.py
   :language: python
-  :lineno-start: 10
-  :lines: 10-44
-
-.. literalinclude:: traffic_light/tests/test_traffic_light_w_generators.py
-  :caption: traffic_light/tests/test_traffic_light.py
-  :language: python
-  :lineno-start: 46
-  :lines: 46-
+  :lineno-start: 93
+  :lines: 93-

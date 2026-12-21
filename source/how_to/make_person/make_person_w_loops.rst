@@ -1837,7 +1837,7 @@ this is the correct :ref:`Exception<how to test that an Exception is raised>` fo
 the subTest method
 *********************************************************************************
 
-:ref:`unittest.TestCase<test_dir_unittest_testcase>` has a :ref:`method<what is a method?>` that I can use to show what items in a :ref:`loop<what is a for loop?>` cause a failure in a test. It gives me a way to name each sub test in each loop.
+:ref:`unittest.TestCase<test_dir_unittest_testcase>` has a :ref:`method<what is a method?>` that I can use to show what items in a :ref:`loop<what is a for loop?>` cause a failure in a test. It gives me a way to name each subtest in each loop.
 
 * I add a :ref:`call<how to call a function with input>` to the `unittest.TestCase.subTest method`_ in :ref:`test_say_hello_method<extract test_say_hello_method>`
 
@@ -1870,7 +1870,7 @@ the subTest method
     SUBFAILED(first_name='first_name') ...test_say_hello_method -
         TypeError: 'a string' is not an integer
 
-  better. ``SUBFAILED(first_name='first_name')`` shows the value I gave in ``with self.subTest(first_name=first_name)`` as the label for the sub test. I can use any name and values I want.
+  better. ``SUBFAILED(first_name='first_name')`` shows the value I gave in ``with self.subTest(first_name=first_name)`` as the label for the subtest. I can use any name and values I want.
 
 * I add ``year_of_birth`` to the :ref:`call<how to call a function with input>` to the `subTest method`_
 

@@ -138,7 +138,7 @@ test_atm with dictionaries
 
     # Exceptions seen
 
-  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for sixteen sub tests.
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for sixteen subtests.
 
 ----
 

@@ -451,7 +451,7 @@ It would be better if I separate the tests into two so I am only testing one thi
 
         def test_say_hello_function(self):
 
-  the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>` for sixteen sub tests.
+  the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>` for sixteen subtests.
 
   .. code-block:: python
     :caption: terminal
@@ -541,7 +541,7 @@ the test passes.
 
         def test_say_hello_function(self):
 
-  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for sixteen sub tests
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for sixteen subtests
 
   .. code-block:: python
     :caption: terminal

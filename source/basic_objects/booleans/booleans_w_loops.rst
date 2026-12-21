@@ -235,7 +235,7 @@ I add a :ref:`for loop<what is a for loop?>` to the :ref:`assert_is_not_the_same
 
           self.assertNotEqual(an_object, False)
 
-the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for twenty eight sub tests.
+the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for twenty eight subtests.
 
 ----
 
@@ -258,7 +258,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
                     self.assertNotEqual(an_object, boolean)
                     self.assertIs(an_object, boolean)
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twenty eight sub tests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twenty eight subtests.
 
 * I change :ref:`assertIs<test_assertIs>` to :ref:`assertIsNot<test_assertIsNot>`
 

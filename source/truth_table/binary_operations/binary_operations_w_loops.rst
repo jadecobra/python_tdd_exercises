@@ -1,6 +1,6 @@
 .. meta::
   :description: Pumping Python chapter "truth table: test binary operations with loops" by Jacob Itegboje. Continues the truth_table project in tests/test_binary.py using unittest and pytest-watcher. Consolidates sixteen individual binary operation tests (contradiction, logical_conjunction, project_second, converse_non_implication, negate_first, logical_nand, tautology, logical_disjunction, exclusive_disjunction, material_non_implication, project_first, converse_implication, negate_second, logical_nor, logical_equality, material_implication) into a single test_binary_operations method. First refactors with a loop over operations and four asserts (*FF, *FT, *TF, *TT) using unittest subTest, failing with AssertionError on 'BOOM!!!', 'BAP!!!', 'POW!!!', and 'TING!!!'. Replaces globals TT, TF, FT, FF with nested loops over booleans (False, True). A second refactor loops over first and second booleans with sixty-four subtests, replacing literal outputs with boolean expressions: False, (first, second) == (True, True), second, (first, second) == (False, True), not first, (first, second) != (True, True), True, (first, second) != (False, False), first != second, (first, second) == (True, False), first, (first, second) != (False, True), not second, (first, second) == (False, False), first == second, and (first, second) != (True, False). Demonstrates test simplification, subtest counts decrementing by 4 from 64 to 0, uv run pytest-watcher . --now, and git commit. Preview test_binary_w_loops.py. Requires Binary Operations 1-4.
-  :keywords: Jacob Itegboje, Pumping Python, truth table test binary operations with loops, test_binary_operations, unittest subTest, for loop, nested for loops, truth_table, test_binary.py, test_binary_w_loops.py, contradiction, logical_conjunction, project_second, converse_non_implication, negate_first, logical_nand, tautology, logical_disjunction, exclusive_disjunction, material_non_implication, project_first, converse_implication, negate_second, logical_nor, logical_equality, material_implication, AssertionError, sixty four sub tests, pytest-watcher, uv, git commit extract test_binary_operations, refactor test_binary_operations
+  :keywords: Jacob Itegboje, Pumping Python, truth table test binary operations with loops, test_binary_operations, unittest subTest, for loop, nested for loops, truth_table, test_binary.py, test_binary_w_loops.py, contradiction, logical_conjunction, project_second, converse_non_implication, negate_first, logical_nand, tautology, logical_disjunction, exclusive_disjunction, material_non_implication, project_first, converse_implication, negate_second, logical_nor, logical_equality, material_implication, AssertionError, sixty-four subtests, pytest-watcher, uv, git commit extract test_binary_operations, refactor test_binary_operations
 
 .. include:: ../../links.rst
 
@@ -324,7 +324,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
     # Exceptions seen
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty four sub tests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty-four subtests.
 
 * I change the expectation of ``self.assertEqual(operation(*inputs), 'BOOM!!!')``
 
@@ -450,7 +450,7 @@ I rewrite the test a different way without listing four :ref:`booleans<what are 
 
   # Exceptions seen
 
-the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty four sub tests. Can you make the tests pass without looking at how I solve it below? You can come back to compare solutions when you are done or if you get stuck.
+the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty-four subtests. Can you make the tests pass without looking at how I solve it below? You can come back to compare solutions when you are done or if you get stuck.
 
 ----
 
@@ -471,7 +471,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         (src.truth_table.contradiction, False),
                         (src.truth_table.logical_conjunction, 'BAP!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty sub tests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty subtests.
 
 * I change the value of ``expectation`` for :ref:`logical_conjunction<test_logical_conjunction>`
 
@@ -488,7 +488,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         ),
                         (src.truth_table.project_second, 'POW!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for fifty six sub tests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for fifty six subtests.
 
 * I change the value of ``expectation`` for :ref:`project_second<test_project_second>`
 
@@ -504,7 +504,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         (src.truth_table.project_second, second),
                         (src.truth_table.converse_non_implication, 'BOOM!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for fifty two sub tests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for fifty two subtests.
 
 * I change the value of ``expectation`` for :ref:`converse_non_implication<test_converse_non_implication>`
 
@@ -520,7 +520,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         ),
                         (src.truth_table.negate_first, 'BAP!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for forty eight sub tests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for forty eight subtests.
 
 * I change the value of ``expectation`` for :ref:`negate_first<test_negate_first>`
 
@@ -536,7 +536,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         (src.truth_table.negate_first, not first),
                         (src.truth_table.logical_nand, 'POW!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for forty four sub tests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for forty four subtests.
 
 * I change the value of ``expectation`` for :ref:`logical_nand<test_logical_nand>`
 
@@ -552,7 +552,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         ),
                         (src.truth_table.tautology, 'BOOM!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for forty sub tests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for forty subtests.
 
 * I change the value of ``expectation`` for :ref:`tautology<test_tautology>`
 
@@ -568,7 +568,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         (src.truth_table.tautology, True),
                         (src.truth_table.logical_disjunction, 'BAP!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for thirty six sub tests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for thirty six subtests.
 
 * I change the value of ``expectation`` for :ref:`logical_disjunction<test_logical_disjunction>`
 
@@ -584,7 +584,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         ),
                         (src.truth_table.exclusive_disjunction, 'POW!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for thirty two sub tests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for thirty two subtests.
 
 * I change the value of ``expectation`` for :ref:`exclusive_disjunction<test_exclusive_disjunction>`
 
@@ -603,7 +603,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         ),
                         (src.truth_table.material_non_implication, 'BOOM!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twenty eight sub tests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twenty eight subtests.
 
 * I change the value of ``expectation`` for :ref:`material_non_implication<test_material_non_implication>`
 
@@ -622,7 +622,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         ),
                         (src.truth_table.project_first, 'BAP!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twenty four sub tests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twenty four subtests.
 
 * I change the value of ``expectation`` for :ref:`project_first<test_project_first>`
 
@@ -638,7 +638,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         (src.truth_table.project_first, first),
                         (src.truth_table.converse_implication, 'POW!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twenty sub tests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twenty subtests.
 
 * I change the value of ``expectation`` for :ref:`converse_implication<test_converse_implication>`
 
@@ -654,7 +654,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         ),
                         (src.truth_table.negate_second, 'BOOM!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixteen sub tests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixteen subtests.
 
 * I change the value of ``expectation`` for :ref:`negate_second<test_negate_second>`
 
@@ -670,7 +670,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         (src.truth_table.negate_second, not second),
                         (src.truth_table.logical_nor, 'BOOM!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twelve sub tests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twelve subtests.
 
 * I change the value of ``expectation`` for :ref:`logical_nor<test_logical_nor>`
 
@@ -686,7 +686,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         ),
                         (src.truth_table.logical_equality, 'BAP!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for eight sub tests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for eight subtests.
 
 * I change the value of ``expectation`` for :ref:`logical_equality<test_logical_equality>`
 
@@ -705,7 +705,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         ),
                         (src.truth_table.material_implication, 'BOOM!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for four sub tests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for four subtests.
 
 * I change the value of ``expectation`` for :ref:`material_implication<test_material_implication>`
 

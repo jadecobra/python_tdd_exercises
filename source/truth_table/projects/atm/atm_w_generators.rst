@@ -106,7 +106,7 @@ I add a :ref:`generator expression<generator expressions>` for the :ref:`for loo
                                   card_expired=card_expired,
                               )
 
-the terminal_ is my friend, and shows :ref:`Exception<how to raise an Exception>` for sixteen sub tests.
+the terminal_ is my friend, and shows :ref:`Exception<how to raise an Exception>` for sixteen subtests.
 
 ----
 

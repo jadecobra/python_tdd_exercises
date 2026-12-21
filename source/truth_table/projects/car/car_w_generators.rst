@@ -105,7 +105,7 @@ I add a :ref:`generator expression<generator expressions>` for the :ref:`for loo
                                 in_park=in_park,
                             )
 
-the terminal_ shows :ref:`Exception<how to raise an Exception>` for sixteen sub tests.
+the terminal_ shows :ref:`Exception<how to raise an Exception>` for sixteen subtests.
 
 ----
 

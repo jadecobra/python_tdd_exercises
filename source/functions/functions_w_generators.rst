@@ -112,7 +112,7 @@ I add a :ref:`generator expression<generator expressions>` for the nested :ref:`
                           (first, second)
                       )
 
-the terminal_ is my friend, and shows :ref:`Exception<how to raise an Exception>` for twenty sub tests.
+the terminal_ is my friend, and shows :ref:`Exception<how to raise an Exception>` for twenty subtests.
 
 ----
 

@@ -480,7 +480,7 @@ Python_ has an :ref:`iterable<what is an iterable?>` I can use to make a sequenc
 
             for a_number in range(1000):
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for one thousand sub tests and my tests run slower than before. What would happen if I changed the number to one million?
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for one thousand subtests and my tests run slower than before. What would happen if I changed the number to one million?
 
 * I change :ref:`assertNotEqual<test_assertNotEqual>` to :ref:`assertEqual<test_assertEqual>`
 
@@ -676,7 +676,7 @@ the test passes.
                 src.functions.positional_arguments
             )
 
-  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for twenty sub tests.
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for twenty subtests.
 
 * I change the expectation of the :ref:`assertion<what is an assertion?>` in :ref:`test_positional_arguments`
 
@@ -786,7 +786,7 @@ I add a :ref:`for loop<what is a for loop?>` for each one of the arguments and t
               src.functions.keyword_arguments
           )
 
-the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for fifteen sub tests.
+the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for fifteen subtests.
 
 ----
 
@@ -1022,7 +1022,7 @@ I add the :ref:`for loops<what is a for loop?>` for each one of the arguments an
               (self.first, self.last)
           )
 
-the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for twenty sub tests.
+the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for twenty subtests.
 
 ----
 
@@ -1054,7 +1054,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
                             (first, second)
                         )
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twenty sub tests for the :ref:`assertion<what is an assertion?>` for :ref:`keyword arguments<test_keyword_arguments>`.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twenty subtests for the :ref:`assertion<what is an assertion?>` for :ref:`keyword arguments<test_keyword_arguments>`.
 
 * I change the expectation of the :ref:`assertion<what is an assertion?>` for :ref:`keyword arguments<test_keyword_arguments>`
 
@@ -1077,7 +1077,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
                             (second, first)
                         )
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twenty sub tests for the first :ref:`assertion<what is an assertion?>` for :ref:`positional and keyword arguments<test_args_and_kwargs>`.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twenty subtests for the first :ref:`assertion<what is an assertion?>` for :ref:`positional and keyword arguments<test_args_and_kwargs>`.
 
 * I change the expectation of the first :ref:`assertion<what is an assertion?>` for :ref:`positional and keyword arguments<test_args_and_kwargs>`
 
@@ -1099,7 +1099,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
                             (first, second)
                         )
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twenty sub tests for the second :ref:`assertion<what is an assertion?>` for :ref:`positional and keyword arguments<test_args_and_kwargs>`.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twenty subtests for the second :ref:`assertion<what is an assertion?>` for :ref:`positional and keyword arguments<test_args_and_kwargs>`.
 
 * I change the expectation of the second :ref:`assertion<what is an assertion?>` for :ref:`positional and keyword arguments<test_args_and_kwargs>`
 

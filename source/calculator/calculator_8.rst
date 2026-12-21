@@ -778,7 +778,7 @@ the test passes because the :ref:`add function<test_addition>` is an :ref:`attri
                         bad_input=bad_input,
                     ):
 
-  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for all 52 sub tests
+  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for all 52 subtests
 
 * I use the ``__getattribute__`` :ref:`method<what is a method?>` in the :ref:`assertion<what is an assertion?>`
 
@@ -849,7 +849,7 @@ the test passes because the :ref:`add function<test_addition>` is an :ref:`attri
 
         def test_calculator_sends_message_when_input_is_not_a_number(self):
 
-  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for all 4 sub tests
+  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for all 4 subtests
 
 * I use the ``__getattribute__`` :ref:`method<what is a method?>` in the :ref:`assertion<what is an assertion?>`
 
@@ -921,7 +921,7 @@ the test passes because the :ref:`add function<test_addition>` is an :ref:`attri
                         self.arithmetic_tests[operation]['expectation']
                     )
 
-  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for the 4 sub tests
+  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for the 4 subtests
 
 * I use ``self.calculator_tests`` in the expectation of the :ref:`assertion<what is an assertion?>`
 
@@ -1017,7 +1017,7 @@ the test passes because the :ref:`add function<test_addition>` is an :ref:`attri
           for operation in self.calculator_tests:
               with self.subTest(operation=operation):
 
-  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for the 4 sub tests
+  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for the 4 subtests
 
 * I use the ``__getattribute__`` :ref:`method<what is a method?>` in the :ref:`assertion<what is an assertion?>`
 
@@ -1034,7 +1034,7 @@ the test passes because the :ref:`add function<test_addition>` is an :ref:`attri
                         self.arithmetic_tests[operation]['expectation']
                     )
 
-  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for the sub tests
+  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for the subtests
 
 * I use ``self.calculator_tests`` in the expectation of the :ref:`assertion<what is an assertion?>`
 

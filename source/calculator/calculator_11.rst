@@ -1487,7 +1487,7 @@ how to change a bytes object to a string
 
         result = calculator.add(first_input, second_input)
 
-  the test still shows :ref:`AssertionError<what causes AssertionError?>` for the 3 sub tests
+  the test still shows :ref:`AssertionError<what causes AssertionError?>` for the 3 subtests
 
 * I add a :ref:`dictionary<what is a dictionary?>` for the operations
 
@@ -2405,7 +2405,7 @@ time to fix the problem with the second input in :ref:`test_calculator_sends_mes
 
     TypeError: unsupported operand type(s) for /: 'float' and 'dict
 
-  for the 52 sub tests where the first input is a number and the second input is not a number
+  for the 52 subtests where the first input is a number and the second input is not a number
 
 ----
 

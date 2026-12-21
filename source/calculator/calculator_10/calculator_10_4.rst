@@ -610,7 +610,7 @@ I forgot that I used ``r'\+'`` as the :ref:`key<test_keys_of_a_dictionary>` for 
 
     def add_buttons_to_column_4(column_4, display):
 
-  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for more sub tests
+  the terminal_ is my friend, and shows :ref:`KeyError<test_key_error>` for more subtests
 
 * I add ``display`` to the call to the ``add_buttons_to_column_4`` :ref:`function<what is a function?>` from the ``main`` :ref:`function<what is a function?>`
 

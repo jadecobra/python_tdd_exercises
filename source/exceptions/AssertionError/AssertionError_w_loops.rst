@@ -1558,7 +1558,7 @@ the test passes.
 
         def test_assert_keyword(self):
 
-  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for eighty four sub tests
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for eighty four subtests
 
   .. code-block:: python
 
@@ -1690,7 +1690,7 @@ the test passes.
                         except AssertionError:
                             self.assertIs(first, second)
 
-  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for ninety sub tests
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for ninety subtests
 
   .. code-block:: python
     :caption: terminal
@@ -1809,7 +1809,7 @@ close the project
 review
 *********************************************************************************
 
-I can use :ref:`for loops<what is a for loop?>`, :ref:`object attributes<what is an object attribute?>` and :ref:`functions<what is a function?>` to remove repetition. In this case I used them to make a test that has one hundred sub tests which would not have been fun to write one at a time, yet there is a problem. Can you tell just by looking at the code, that all :ref:`test_assertion_error` is doing is :ref:`asserting<what is an assertion?>` that
+I can use :ref:`for loops<what is a for loop?>`, :ref:`object attributes<what is an object attribute?>` and :ref:`functions<what is a function?>` to remove repetition. In this case I used them to make a test that has one hundred subtests which would not have been fun to write one at a time, yet there is a problem. Can you tell just by looking at the code, that all :ref:`test_assertion_error` is doing is :ref:`asserting<what is an assertion?>` that
 
 * an item is the same :ref:`object<what is an object?>` as another, if this is :ref:`False<test_what_is_false>` then :ref:`assert<what is an assertion?>` that they are NOT the same :ref:`objects<what is an object?>`
 * an item is NOT the same :ref:`object<what is an object?>` as another, if this is :ref:`False<test_what_is_false>` then :ref:`assert<what is an assertion?>` that they are the same :ref:`objects<what is an object?>`

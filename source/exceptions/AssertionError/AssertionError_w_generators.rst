@@ -97,7 +97,7 @@ I add a :ref:`generator expression<generator expressions>` for the :ref:`for loo
                       except AssertionError:
                           assert first is not second
 
-the terminal_ shows :ref:`Exception<how to test that an Exception is raised>` for one hundred sub tests.
+the terminal_ shows :ref:`Exception<how to test that an Exception is raised>` for one hundred subtests.
 
 ----
 
@@ -236,7 +236,7 @@ I can also make a :ref:`generator<generator expressions>` with the `product meth
                     except AssertionError:
                         self.assertIs(first, second)
 
-  the terminal_ shows :ref:`Exception<how to test that an Exception is raised>` for one hundred sub tests.
+  the terminal_ shows :ref:`Exception<how to test that an Exception is raised>` for one hundred subtests.
 
 * I remove the comments and the :ref:`Exception<how to test that an Exception is raised>` from :ref:`test_assertion_error`
 

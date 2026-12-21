@@ -540,7 +540,7 @@ the test passes.
 
         def test_say_hello_function(self):
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twenty four sub tests because the values for ``can_vote`` from the ``people`` :ref:`variable<what is a variable?>` do not match the expectation of the test. For example
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twenty four subtests because the values for ``can_vote`` from the ``people`` :ref:`variable<what is a variable?>` do not match the expectation of the test. For example
 
   * since a person that is younger than ``18`` cannot vote or get a license even if they are a citizen and pass the test
 
@@ -568,7 +568,7 @@ the test passes.
                                 ))
                 people.append((year_of_birth, row))
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twelve sub tests. I got twelve to pass.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twelve subtests. I got twelve to pass.
 
 * I remove the :ref:`for loops<what is a for loop?>` for ``can_vote`` and ``can_get_license`` since their values are based on ``is_citizen`` and ``passed_test``. Some of the tuples_ are now repetitions
 
@@ -586,7 +586,7 @@ the test passes.
                         ))
                 people.append((year_of_birth, row))
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for three sub tests
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for three subtests
 
   .. code-block:: python
     :caption: terminal

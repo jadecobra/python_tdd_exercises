@@ -128,7 +128,7 @@ the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
                     timer_done=timer_done,
                 ):
 
-  the terminal_ still shows :ref:`NameError<test_catching_name_error>`, this time for twelve sub tests.
+  the terminal_ still shows :ref:`NameError<test_catching_name_error>`, this time for twelve subtests.
 
 * I change ``row[4]`` to ``expectation`` to use the name instead
 
@@ -247,7 +247,7 @@ I add a :ref:`generator expression<generator expressions>` for the :ref:`for loo
                                   (RED, RED, NOT_WALK)
                               )
 
-the terminal_ is my friend, and shows :ref:`Exception<how to raise an Exception>` for fifty four sub tests.
+the terminal_ is my friend, and shows :ref:`Exception<how to raise an Exception>` for fifty four subtests.
 
 ----
 

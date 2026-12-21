@@ -36,7 +36,7 @@
 what is a dictionary?
 #################################################################################
 
-A dictionary_ also known as a Mapping is a way to keep :ref:`key-value pairs<test_items_returns_iterable_of_key_value_pairs_of_a_dictionary>`. The :ref:`values<test_values_of_a_dictionary>` can be any :ref:`Python object<what is an object?>`. I add tests to see which of :ref:`the Python basic data types<basic objects>` I can use as :ref:`keys<test_keys_of_a_dictionary>` .
+A dictionary_ also known as a Mapping is a way to keep :ref:`key-value pairs<test_items_returns_iterable_of_key_value_pairs_of_a_dictionary>`. The :ref:`values<test_values_of_a_dictionary>` can be any :ref:`Python object<what is an object?>`. I add tests to see which of :ref:`the Python basic data types<basic objects>` I can use as :ref:`keys<test_keys_of_a_dictionary>`.
 
 I think this is the most important :ref:`data structure<basic objects>` because it can hold all the others, same as with :ref:`lists<what is a list?>` and tuples_. In programming I have had to work with JSON_ which I can read and write as dictionaries_.
 
@@ -852,6 +852,8 @@ the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   TypeError: cannot use 'list' as a dict key
              (unhashable type: 'list')
+
+.. caution:: Your error message may be different because of your Python version.
 
 ----
 
@@ -2084,7 +2086,7 @@ the test passes.
 
 ----
 
-* the `get method`_ also expected at least one argument, I add another :ref:`assertion<what is an assertion?>` with :ref:`None<what is None?>` as the second input to the :ref:`call<how to call a function with input>` to the `get method`_
+* The `get method`_ also expected at least one argument, I add another :ref:`assertion<what is an assertion?>` with :ref:`None<what is None?>` as the second input, in the :ref:`call<how to call a function with input>` to the `get method`_
 
   .. code-block:: python
     :caption: dictionaries/tests/test_dictionaries.py
@@ -2953,7 +2955,7 @@ this `pop method`_ is different from the :ref:`pop method of lists<test_pop_remo
     TypeError: pop expected at least 1 argument,
                got 0
 
-  I add another :ref:`assertion<what is an assertion?>` to see what happens when I :ref:`call<how to call a function with input>` the `pop method_` with two arguments
+  I add another :ref:`assertion<what is an assertion?>` to see what happens when I :ref:`call<how to call a function with input>` the `pop method`_ with two arguments
 
   .. code-block:: python
     :caption: dictionaries/tests/test_dictionaries.py
@@ -4157,7 +4159,7 @@ the test passes.
 
   the test passes.
 
-* I add a :ref:`for loop<what is a for loop?>` for the repeated :ref:`calls<how to call a function with input>` to the `update method`
+* I add a :ref:`for loop<what is a for loop?>` for the repeated :ref:`calls<how to call a function with input>` to the `update method`_
 
   .. code-block:: python
     :caption: dictionaries/tests/test_dictionaries.py
@@ -5023,4 +5025,4 @@ If this has been a 7 star experience for you, please `CLICK HERE to leave a 5 st
   <div class="trustpilot-widget" data-locale="en-US" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="69141d0f0902d6a2a1b2436b" data-style-height="52px" data-style-width="100%" data-token="5db17dde-bcdc-460f-81f3-d8ab689b6e4d">
     <a href="https://www.trustpilot.com/review/pumpingpython.com" target="_blank" rel="noopener">CLICK HERE to leave a 5 star review of pumping python, if this has been a 7 star experience for you</a>
   </div>
-  <!-- End TrustBox widget -->`
+  <!-- End TrustBox widget -->

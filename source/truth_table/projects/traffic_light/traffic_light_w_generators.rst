@@ -1,6 +1,6 @@
 .. meta::
-  :description: Beginner Python TDD tutorial (Jacob Itegboje, Pumping Python): test traffic_light with generators in the traffic_light project. Continues the Traffic Light truth table (test_traffic_light_control and test_traffic_light_failsafe). Open existing project with cd traffic_light and uv run pytest-watcher . --now. Refactor test_traffic_light_control to unpack (red_phase, current_parallel, current_cross, timer_done, expectation) in the for loop instead of indexing row[0]..row[4] (NameError: name 'row' is not defined), and commit 'use names with test_traffic_light_control'. Refactor four nested for loops in test_traffic_light_failsafe into a generator expression using (a, b, c, d) over ('cross', 'parallel', 'bad input'), inputs, inputs, and (False, True). RED: add raise Exception inside with self.subTest to verify all 54 subtests fail. GREEN: remove raise Exception to make tests pass. REFACTOR: replace the generator expression with itertools.product(('cross', 'parallel', 'bad input'), inputs, inputs, (False, True)). Terminal shows NameError: name 'itertools' is not defined. Did you forget to import 'itertools'? Add import itertools at the top of tests/test_traffic_light.py, remove commented lines, and fix indentation. Git commit 'test_traffic_light_failsafe with generators'.
-  :keywords: Jacob Itegboje, Pumping Python, test traffic_light with generators, Traffic Light project, test_traffic_light_control, test_traffic_light_failsafe, generator expressions, itertools.product, nested for loops, tuple unpacking, subTest, 54 subtests, NameError name row is not defined, NameError name itertools is not defined, raise Exception, uv run pytest-watcher, pytest-watcher, python tdd generator, src.traffic_light.control, truth table, red green refactor
+  :description: Beginner Python TDD tutorial (Jacob Itegboje, Pumping Python): test traffic_light with generators in the traffic_light project. Continues the Traffic Light truth table project (test_traffic_light_failsafe). Open the existing project with cd traffic_light and run uv run pytest-watcher . --now. Refactor four nested for loops in test_traffic_light_failsafe into a generator expression using (a, b, c, d) over ('cross', 'parallel', 'bad input'), inputs, inputs, and (False, True). RED: add raise Exception inside with self.subTest to verify all 54 subtests fail. GREEN: remove raise Exception to make tests pass. REFACTOR: replace the generator expression with itertools.product(('cross', 'parallel', 'bad input'), inputs, inputs, (False, True)). Terminal shows NameError: name 'itertools' is not defined. Did you forget to import 'itertools'? Add import itertools at the top of tests/test_traffic_light.py, remove commented lines, and fix indentation. Git commit 'test_traffic_light_failsafe with generators'.
+  :keywords: Jacob Itegboje, Pumping Python, test traffic_light with generators, Traffic Light project, test_traffic_light_failsafe, generator expressions, itertools.product, nested for loops, subTest, 54 subtests, NameError name itertools is not defined, raise Exception, uv run pytest-watcher, pytest-watcher, python tdd generator, src.traffic_light.control, truth table, red green refactor
 
 .. include:: ../../../links.rst
 
@@ -18,7 +18,7 @@ I want to use a :ref:`generator<generator expressions>` in the :ref:`traffic_lig
 preview
 *********************************************************************************
 
-These are the tests I have at the end of the chapter
+I change :ref:`test_traffic_light_failsafe` to this by the end of the chapter
 
 .. literalinclude:: ../../../code/traffic_light/tests/test_traffic_light_w_generators.py
   :caption: traffic_light/tests/test_traffic_light.py
@@ -29,14 +29,8 @@ These are the tests I have at the end of the chapter
 .. literalinclude:: ../../../code/traffic_light/tests/test_traffic_light_w_generators.py
   :caption: traffic_light/tests/test_traffic_light.py
   :language: python
-  :lineno-start: 10
-  :lines: 10-44
-
-.. literalinclude:: ../../../code/traffic_light/tests/test_traffic_light_w_generators.py
-  :caption: traffic_light/tests/test_traffic_light.py
-  :language: python
-  :lineno-start: 46
-  :lines: 46-
+  :lineno-start: 93
+  :lines: 93-
 
 ----
 
@@ -65,133 +59,6 @@ open the project
 ----
 
 *********************************************************************************
-refactor test_traffic_light_control
-*********************************************************************************
-
-=================================================================================
-:red:`RED`: make it fail
-=================================================================================
-
-----
-
-I change the :ref:`for loop<what is a for loop?>` in :ref:`test_traffic_light_control` to use names instead of :ref:`list indexes<test_index_returns_the_first_position_of_a_given_item>`
-
-.. code-block:: python
-  :caption: traffic_light/tests/test_traffic_light.py
-  :lineno-start: 11
-  :emphasize-lines: 2-5
-
-      def test_traffic_light_control(self):
-          for (
-              red_phase, current_parallel,
-              current_cross, timer_done, expectation
-          ) in (
-              ('cross', GREEN, RED, False, (GREEN, RED, WALK)),
-              ('cross', GREEN, RED, True, (YELLOW, RED, NOT_WALK)),
-              ('cross', YELLOW, RED, False, (YELLOW, RED, NOT_WALK)),
-
-the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
-
-.. code-block:: python
-  :caption: terminal
-
-  NameError: name 'row' is not defined
-
-----
-
-=================================================================================
-:green:`GREEN`: make it pass
-=================================================================================
-
-----
-
-* I comment out the :ref:`variables<what is a variable?>` that use :ref:`list indexes<test_index_returns_the_first_position_of_a_given_item>`
-
-  .. code-block:: python
-    :caption: traffic_light/tests/test_traffic_light.py
-    :lineno-start: 26
-    :emphasize-lines: 5-8
-
-                ('parallel', RED, YELLOW, True, (RED, RED, NOT_WALK)),
-                ('parallel', RED, RED, False, (RED, RED, NOT_WALK)),
-                ('parallel', RED, RED, True, (GREEN, RED, WALK)),
-            ):
-                # red_phase = row[0]
-                # current_parallel = row[1]
-                # current_cross = row[2]
-                # timer_done = row[3]
-
-                with self.subTest(
-                    red_phase=red_phase,
-                    current_parallel=current_parallel,
-                    current_cross=current_cross,
-                    timer_done=timer_done,
-                ):
-
-  the terminal_ still shows :ref:`NameError<test_catching_name_error>`, this time for twelve sub tests.
-
-* I change ``row[4]`` to ``expectation`` to use the name instead
-
-  .. code-block:: python
-    :caption: traffic_light/tests/test_traffic_light.py
-    :lineno-start: 35
-    :emphasize-lines: 14
-
-                with self.subTest(
-                    red_phase=red_phase,
-                    current_parallel=current_parallel,
-                    current_cross=current_cross,
-                    timer_done=timer_done,
-                ):
-                    self.assertEqual(
-                        src.traffic_light.control(
-                            red_phase=red_phase,
-                            current_parallel=current_parallel,
-                            current_cross=current_cross,
-                            timer_done=timer_done,
-                        ),
-                        expectation
-                    )
-
-        def test_traffic_light_failsafe(self):
-
-  the test is green again.
-
-----
-
-=================================================================================
-:yellow:`REFACTOR`: make it better
-=================================================================================
-
-* I remove the commented lines
-
-  .. code-block:: python
-    :caption: traffic_light/tests/test_traffic_light.py
-    :lineno-start: 26
-
-            ('parallel', RED, YELLOW, True, (RED, RED, NOT_WALK)),
-            ('parallel', RED, RED, False, (RED, RED, NOT_WALK)),
-            ('parallel', RED, RED, True, (GREEN, RED, WALK)),
-        ):
-            with self.subTest(
-                red_phase=red_phase,
-                current_parallel=current_parallel,
-                current_cross=current_cross,
-                timer_done=timer_done,
-            ):
-
-* I add a git_ commit message
-
-  .. code-block:: python
-    :caption: terminal
-    :emphasize-lines: 1-2
-
-    git commit -am \
-    'use names with test_traffic_light_control'
-
-----
-
-*********************************************************************************
 test_traffic_light_failsafe with generators
 *********************************************************************************
 
@@ -205,11 +72,12 @@ I add a :ref:`generator expression<generator expressions>` for the :ref:`for loo
 
 .. code-block:: python
   :caption: traffic_light/tests/test_traffic_light.py
-  :lineno-start: 45
-  :emphasize-lines: 3-16
+  :lineno-start: 92
+  :emphasize-lines: 4-17
 
       def test_traffic_light_failsafe(self):
           inputs = (GREEN, YELLOW, 'bad input')
+
           # for red_phase in ('cross', 'parallel', 'bad input'):
           #     for current_parallel in inputs:
           #         for current_cross in inputs:
@@ -219,15 +87,15 @@ I add a :ref:`generator expression<generator expressions>` for the :ref:`for loo
               current_cross, timer_done
           ) in (
               (a, b, c, d)
-              for _ in ('cross', 'parallel', 'bad input')
-              for _ in inputs
-              for _ in inputs
-              for timer_done in (False, True)
+              for a in ('cross', 'parallel', 'bad input')
+              for b in inputs
+              for c in inputs
+              for d in (False, True)
           ):
 
 .. code-block:: python
   :caption: traffic_light/tests/test_traffic_light.py
-  :lineno-start: 61
+  :lineno-start: 109
   :emphasize-lines: 7
 
                           with self.subTest(
@@ -247,7 +115,10 @@ I add a :ref:`generator expression<generator expressions>` for the :ref:`for loo
                                   (RED, RED, NOT_WALK)
                               )
 
-the terminal_ is my friend, and shows :ref:`Exception<how to raise an Exception>` for fifty four sub tests.
+
+  # Exceptions seen
+
+the terminal_ is my friend, and shows :ref:`Exception<how to raise an Exception>` for fifty four subtests.
 
 ----
 
@@ -259,7 +130,7 @@ I remove the :ref:`Exception<how to raise an Exception>`
 
 .. code-block:: python
   :caption: traffic_light/tests/test_traffic_light.py
-  :lineno-start: 61
+  :lineno-start: 109
 
                           with self.subTest(
                               red_phase=red_phase,
@@ -289,11 +160,12 @@ the test is green again.
 
   .. code-block:: python
     :caption: traffic_light/tests/test_traffic_light.py
-    :lineno-start: 45
-    :emphasize-lines: 7-16
+    :lineno-start: 92
+    :emphasize-lines: 8-17
 
         def test_traffic_light_failsafe(self):
             inputs = (GREEN, YELLOW, 'bad input')
+
             # for red_phase in ('cross', 'parallel', 'bad input'):
             #     for current_parallel in inputs:
             #         for current_cross in inputs:
@@ -303,15 +175,15 @@ the test is green again.
             #     current_cross, timer_done
             # ) in (
             #     (a, b, c, d)
-            #     for _ in ('cross', 'parallel', 'bad input')
-            #     for _ in inputs
-            #     for _ in inputs
-            #     for timer_done in (False, True)
+            #     for a in ('cross', 'parallel', 'bad input')
+            #     for b in inputs
+            #     for c in inputs
+            #     for d in (False, True)
             # ):
 
   .. code-block:: python
     :caption: traffic_light/tests/test_traffic_light.py
-    :lineno-start: 61
+    :lineno-start: 109
     :emphasize-lines: 1-7
 
             for (
@@ -391,7 +263,7 @@ I can use a :ref:`generator expression<generator expressions>` or `itertools.pro
 code from the chapter
 *************************************************************************************
 
-:ref:`Do you want to see all the CODE I typed in this chapter?<test traffic_light with generators: tests>`
+:ref:`Do you want to see all the CODE I typed in this chapter?<test traffic_light with generators: test>`
 
 ----
 
