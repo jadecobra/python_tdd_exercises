@@ -8,14 +8,21 @@ class TestATM(unittest.TestCase):
     def test_atm(self):
         denials = {
             'card_expired': 'DENIED: Card Expired',
-            'above_daily_limit': 'DENIED: Exceeded daily withdrawal limit',
-            'not_right_pin': 'DENIED: Wrong PIN. Try again...',
-            'not_enough_cash': 'DENIED: Not enough CASH in Account',
+            'above_daily_limit': (
+                'DENIED: Exceeded daily'
+                ' withdrawal limit'
+            ),
+            'not_right_pin': (
+                'DENIED: Wrong PIN. Try again...'
+            ),
+            'not_enough_cash': (
+                'DENIED: Not enough CASH in Account'
+            ),
         }
 
         for (
             right_pin, enough_cash,
-            above_daily_limit, card_expired
+            above_daily_limit, card_expired,
         ) in itertools.product((False, True), repeat=4):
               with self.subTest(
                   right_pin=right_pin,
@@ -30,23 +37,17 @@ class TestATM(unittest.TestCase):
                       card_expired=card_expired,
                   )
                   if card_expired:
-                      self.assertEqual(
-                          result, denials['card_expired']
-                      )
+                      expectation = denials['card_expired']
                   elif above_daily_limit:
-                      self.assertEqual(
-                          result, denials['above_daily_limit']
-                      )
+                      expectation = denials['above_daily_limit']
                   elif not right_pin:
-                      self.assertEqual(
-                          result, denials['not_right_pin']
-                      )
+                      expectation = denials['not_right_pin']
                   elif not enough_cash:
-                      self.assertEqual(
-                          result, denials['not_enough_cash']
-                      )
+                      expectation = denials['not_enough_cash']
                   else:
-                      self.assertEqual(result, 'CASH')
+                      expectation = 'CASH'
+
+                  self.assertEqual(result, expectation)
 
 
 # Exceptions seen

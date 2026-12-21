@@ -57,116 +57,106 @@ open the project
 test_atm with dictionaries
 *********************************************************************************
 
-=================================================================================
-:red:`RED`: make it fail
-=================================================================================
-
-----
-
 * I add a :ref:`dictionary<what is a dictionary?>` for the denials to :ref:`test_atm<extract test_atm>`
 
   .. code-block:: python
     :caption: atm/tests/test_atm.py
-    :lineno-start: 8
-    :emphasize-lines: 2-7
+    :lineno-start: 6
+    :emphasize-lines: 4-16
+    :emphasize-text: { }
+
+    class TestATM(unittest.TestCase):
 
         def test_atm(self):
             denials = {
                 'card_expired': 'DENIED: Card Expired',
-                'above_daily_limit': 'DENIED: Exceeded daily withdrawal limit',
-                'not_right_pin': 'DENIED: Wrong PIN. Try again...',
-                'not_enough_cash': 'DENIED: Not enough CASH in Account',
+                'above_daily_limit': (
+                    'DENIED: Exceeded daily'
+                    ' withdrawal limit'
+                ),
+                'not_right_pin': (
+                    'DENIED: Wrong PIN. Try again...'
+                ),
+                'not_enough_cash': (
+                    'DENIED: Not enough CASH in Account'
+                ),
             }
 
             for (
                 right_pin, enough_cash,
-                above_daily_limit, card_expired
+                above_daily_limit, card_expired,
             ) in itertools.product((False, True), repeat=4):
 
-* I add :ref:`assertions<what is an assertion?>` for the :ref:`values<test_values_of_a_dictionary>` of the ``denials`` :ref:`dictionary<what is a dictionary?>`
+* I change the expectation in the :ref:`assertion<what is an assertion?>` for when the card has :green:`expired` to a :ref:`value<test_values_of_a_dictionary>` from the ``denials`` :ref:`dictionary<what is a dictionary?>`
 
   .. code-block:: python
     :caption: atm/tests/test_atm.py
-    :lineno-start: 32
-    :emphasize-lines: 2, 8
+    :lineno-start: 39
+    :emphasize-lines: 4
 
                       if card_expired:
-                          expectation = denials['card_expired']
                           self.assertEqual(
                               result,
-                              'DENIED: Card Expired'
+                              denials['card_expired']
                           )
                       elif above_daily_limit:
-                          expectation = denials['above_daily_limit']
-                          self.assertEqual(
-                              result,
-                              'DENIED: Exceeded daily withdrawal limit'
-                          )
+
+  the test is still green.
+
+* I change the expectation in the :ref:`assertion<what is an assertion?>` for when the account is :green:`above limit` for daily withdrawals, to a :ref:`value<test_values_of_a_dictionary>` from the ``denials`` :ref:`dictionary<what is a dictionary?>`
 
   .. code-block:: python
     :caption: atm/tests/test_atm.py
     :lineno-start: 44
-    :emphasize-lines: 2, 8
+    :emphasize-lines: 4
 
+                      elif above_daily_limit:
+                          self.assertEqual(
+                              result,
+                              denials['above_daily_limit']
+                          )
                       elif not right_pin:
-                          expectation = denials['not_right_pin']
-                          self.assertEqual(
-                              result,
-                              'DENIED: Wrong PIN. Try again...'
-                          )
-                      elif not enough_cash:
-                          expectation = denials['not_enough_cash']
-                          self.assertEqual(
-                              result,
-                              'DENIED: '
-                              'Not enough CASH in Account'
-                          )
+
+  still green.
+
+* I change the expectation in the :ref:`assertion<what is an assertion?>` for when the :red:`wrong PIN` is entered, to a :ref:`value<test_values_of_a_dictionary>` from the ``denials`` :ref:`dictionary<what is a dictionary?>`
 
   .. code-block:: python
-    :lineno-start: 57
     :caption: atm/tests/test_atm.py
-    :emphasize-lines: 2, 7
+    :lineno-start: 49
+    :emphasize-lines: 4
 
+                      elif not right_pin:
+                          self.assertEqual(
+                              result,
+                              denials['not_right_pin']
+                          )
+                      elif not enough_cash:
+
+  green.
+
+* I change the expectation in the :ref:`assertion<what is an assertion?>` for when there is :red:`NOT enough cash` in the account, to a :ref:`value<test_values_of_a_dictionary>` from the ``denials`` :ref:`dictionary<what is a dictionary?>`
+
+  .. code-block:: python
+    :caption: atm/tests/test_atm.py
+    :lineno-start: 54
+    :emphasize-lines: 4
+
+                      elif not enough_cash:
+                          self.assertEqual(
+                              result,
+                              denials['not_enough_cash']
+                          )
                       else:
-                          expectation = 'CASH'
                           self.assertEqual(
                               result,
                               'CASH'
                           )
-                      self.assertEqual(result, 'BOOM!!!')
 
 
     # Exceptions seen
 
-  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for sixteen subtests.
-
-----
-
-=================================================================================
-:green:`GREEN`: make it pass
-=================================================================================
-
-----
-
-I change the expectation of the new :ref:`assertion<what is an assertion?>` to the new :ref:`variable<what is a variable?>`
-
-.. code-block:: python
-  :caption: atm/tests/test_atm.py
-  :lineno-start: 57
-  :emphasize-lines: 7
-
-                    else:
-                        expectation = 'CASH'
-                        self.assertEqual(
-                            result,
-                            'CASH'
-                        )
-                    self.assertEqual(result, expectation)
-
-
-  # Exceptions seen
-
-the test passes.
+  still green.
 
 ----
 
@@ -176,11 +166,12 @@ the test passes.
 
 ----
 
-* I remove the other :ref:`assertions<what is an assertion?>` because they are now covered by the new :ref:`variable<what is a variable?>`
+* I use a :ref:`variable<what is a variable?>` for the values of the expectations, then remove the other :ref:`assertions<what is an assertion?>` to use only one
 
   .. code-block:: python
     :caption: atm/tests/test_atm.py
-    :lineno-start: 32
+    :lineno-start: 39
+    :emphasize-lines: 2, 4, 6, 8, 10
 
                       if card_expired:
                           expectation = denials['card_expired']
@@ -198,7 +189,7 @@ the test passes.
 
     # Exceptions seen
 
-  the test passes and is slower than when I did not have a :ref:`dictionary<what is a dictionary?>` to check for the values of the denial message.
+  the test is still green, and slower than when I did not have a :ref:`dictionary<what is a dictionary?>` to check for the values of the denial message.
 
 * I add a git_ commit message
 
