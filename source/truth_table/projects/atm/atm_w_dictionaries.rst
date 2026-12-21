@@ -1,6 +1,6 @@
 .. meta::
-  :description: Beginner Python TDD tutorial (Jacob Itegboje, Pumping Python): test atm with dictionaries in the atm project. Continues the Automated Teller Machine truth table from test atm with generators. Open existing project with uv run pytest-watcher . --now. Add a denials dictionary mapping card_expired, above_daily_limit, not_right_pin, and not_enough_cash to their denial messages in test_atm. RED: set expectation from denials[...] or 'CASH' in each if/elif/else branch and add self.assertEqual(result, 'BOOM!!!'); terminal shows AssertionError for all 16 subtests. GREEN: change 'BOOM!!!' to expectation so the test passes. REFACTOR: remove the per-branch self.assertEqual calls so one self.assertEqual(result, expectation) covers all 16 cases; observe the test is slower due to dictionary lookup. Git commit 'test_atm with dictionaries'.
-  :keywords: Jacob Itegboje, Pumping Python, test atm with dictionaries, Automated Teller Machine, ATM project, Python dictionary, dict lookup, denials dictionary, expectation variable, itertools.product, subTest, 16 subtests, AssertionError, unittest assertEqual, uv run pytest-watcher, pytest-watcher, withdraw, truth table, red green refactor
+  :description: Beginner Python TDD tutorial (Jacob Itegboje, Pumping Python): test atm with dictionaries in the atm project. Continues the Automated Teller Machine truth table from test atm with generators. Open existing project with uv run pytest-watcher . --now. Add a denials dictionary mapping card_expired, above_daily_limit, not_right_pin, and not_enough_cash to their denial messages in test_atm, and replace each branch's expected string with denials[...] while keeping tests green. Assign the expected message to an expectation variable in each if/elif/else branch and collapse the five self.assertEqual calls into one self.assertEqual(result, expectation); observe the test is slower due to dictionary lookup. Git commit 'test_atm with dictionaries'.
+  :keywords: Jacob Itegboje, Pumping Python, test atm with dictionaries, Automated Teller Machine, ATM project, Python dictionary, dict lookup, denials dictionary, expectation variable, itertools.product, subTest, unittest assertEqual, uv run pytest-watcher, pytest-watcher, withdraw, truth table
 
 .. include:: ../../../links.rst
 
@@ -25,7 +25,6 @@ This is the test I have at the end of the chapter
   :caption: atm/tests/test_atm.py
   :language: python
   :linenos:
-  :lines: 1-51
 
 ----
 
@@ -157,14 +156,6 @@ test_atm with dictionaries
     # Exceptions seen
 
   still green.
-
-----
-
-=================================================================================
-:yellow:`REFACTOR`: make it better
-=================================================================================
-
-----
 
 * I use a :ref:`variable<what is a variable?>` for the values of the expectations, then remove the other :ref:`assertions<what is an assertion?>` to use only one
 

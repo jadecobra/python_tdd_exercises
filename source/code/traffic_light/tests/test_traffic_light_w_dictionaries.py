@@ -12,21 +12,57 @@ class TestTrafficLight(unittest.TestCase):
     def test_traffic_light_control(self):
         states = {
             'cross': (
-                (GREEN, RED, False, (GREEN, RED, WALK)),
-                (GREEN, RED, True, (YELLOW, RED, NOT_WALK)),
-                (YELLOW, RED, False, (YELLOW, RED, NOT_WALK)),
-                (YELLOW, RED, True, (RED, RED, NOT_WALK)),
-                (RED, RED, False, (RED, RED, NOT_WALK)),
-                (RED, RED, True, (RED, GREEN, NOT_WALK)),
+                (
+                    GREEN, RED, False,
+                    (GREEN, RED, WALK)
+                ),
+                (
+                    GREEN, RED, True,
+                    (YELLOW, RED, NOT_WALK)
+                ),
+                (
+                    YELLOW, RED, False,
+                    (YELLOW, RED, NOT_WALK)
+                ),
+                (
+                    YELLOW, RED, True,
+                    (RED, RED, NOT_WALK)
+                ),
+                (
+                    RED, RED, False,
+                    (RED, RED, NOT_WALK)
+                ),
+                (
+                    RED, RED, True,
+                    (RED, GREEN, NOT_WALK)
+                ),
             ),
             'parallel': (
-                (RED, GREEN, False, (RED, GREEN, NOT_WALK)),
-                (RED, GREEN, True, (RED, YELLOW, NOT_WALK)),
-                (RED, YELLOW, False, (RED, YELLOW, NOT_WALK)),
-                (RED, YELLOW, True, (RED, RED, NOT_WALK)),
-                (RED, RED, False, (RED, RED, NOT_WALK)),
-                (RED, RED, True, (GREEN, RED, WALK)),
-            )
+                (
+                    RED, GREEN, False,
+                    (RED, GREEN, NOT_WALK)
+                ),
+                (
+                    RED, GREEN, True,
+                    (RED, YELLOW, NOT_WALK)
+                ),
+                (
+                    RED, YELLOW, False,
+                    (RED, YELLOW, NOT_WALK)
+                ),
+                (
+                    RED, YELLOW, True,
+                    (RED, RED, NOT_WALK)
+                ),
+                (
+                    RED, RED, False,
+                    (RED, RED, NOT_WALK)
+                ),
+                (
+                    RED, RED, True,
+                    (GREEN, RED, WALK)
+                ),
+            ),
         }
         for red_phase in states:
             for (

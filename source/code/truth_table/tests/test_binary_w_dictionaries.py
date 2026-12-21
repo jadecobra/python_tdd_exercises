@@ -10,50 +10,47 @@ class TestBinaryOperations(unittest.TestCase):
             (False, True), repeat=2
         ):
             for operation, expectation in {
-                src.truth_table.contradiction: False,
-                src.truth_table.logical_conjunction: (
+                'contradiction': False,
+                'logical_conjunction': (
                     (first, second) == (True, True)
                 ),
-                src.truth_table.project_second: second,
-                src.truth_table.converse_non_implication: (
+                'project_second': second,
+                'converse_non_implication': (
                     (first, second) == (False, True)
                 ),
-                src.truth_table.negate_first: not first,
-                src.truth_table.logical_nand: (
+                'negate_first': not first,
+                'logical_nand': (
                     (first, second) != (True, True)
                 ),
-                src.truth_table.tautology: True,
-                src.truth_table.logical_disjunction: (
+                'tautology': True,
+                'logical_disjunction': (
                     (first, second) != (False, False)
                 ),
-                src.truth_table.exclusive_disjunction: (
-                    first != second
-                ),
-                src.truth_table.material_non_implication: (
+                'exclusive_disjunction': first != second,
+                'material_non_implication': (
                     (first, second) == (True, False)
                 ),
-                src.truth_table.project_first: first,
-                src.truth_table.converse_implication: (
+                'project_first': first,
+                'converse_implication': (
                     (first, second) != (False, True)
                 ),
-                src.truth_table.negate_second: not second,
-                src.truth_table.logical_nor: (
+                'negate_second': not second,
+                'logical_nor': (
                     (first, second) == (False, False)
                 ),
-                src.truth_table.logical_equality: (
-                    first == second
-                ),
-                src.truth_table.material_implication: (
+                'logical_equality': first == second,
+                'material_implication': (
                     (first, second) != (True, False)
                 ),
             }:
                 with self.subTest(
-                    operation.__name__,
-                    first=first,
-                    second=second
+                    operation,
+                    first=first, second=second
                 ):
                     self.assertEqual(
-                        operation(first, second),
+                        src.truth_table.__getattribute__(
+                            operation
+                        )(first, second),
                         expectation
                     )
 
