@@ -26,7 +26,9 @@ class TestBinaryOperations(unittest.TestCase):
                 'logical_disjunction': (
                     (first, second) != (False, False)
                 ),
-                'exclusive_disjunction': first != second,
+                'exclusive_disjunction': (
+                    first != second
+                ),
                 'material_non_implication': (
                     (first, second) == (True, False)
                 ),
@@ -42,7 +44,7 @@ class TestBinaryOperations(unittest.TestCase):
                 'material_implication': (
                     (first, second) != (True, False)
                 ),
-            }:
+            }.items():
                 with self.subTest(
                     operation,
                     first=first, second=second

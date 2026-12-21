@@ -1,10 +1,8 @@
 .. meta::
-  :description: Beginner Python TDD tutorial (Jacob Itegboje, Pumping Python): truth table: test binary operations with dictionaries. Continues the truth_table project in tests/test_binary.py using unittest and uv run pytest-watcher . --now. Replaces nested for loops in test_binary_operations with a generator expression, raising Exception across sixty-four subtests (16 binary operations over (False, True)), then refactors to itertools.product((False, True), repeat=2), hitting NameError: name 'itertools' is not defined (Did you forget to import 'itertools'?) before adding import itertools and removing booleans and commented lines. Second refactor uses src.truth_table.__getattribute__(operation)(first, second) to remove src.truth_table repetition, hitting TypeError: attribute name must be string, not 'function' and AttributeError: 'str' object has no attribute '__name__'. Did you mean: '__ne__'? before switching operation tuples to string names and updating self.subTest. Preview test_binary_w_dictionaries.py.
-  :keywords: Jacob Itegboje, Pumping Python, truth table test binary operations with dictionaries, test_binary_operations, test_binary.py, test_binary_w_dictionaries.py, generator expression, itertools.product, repeat parameter, __getattribute__, unittest subTest, sixty-four subtests, NameError name itertools is not defined, TypeError attribute name must be string not function, AttributeError str object has no attribute __name__, raise Exception, uv run pytest-watcher, pytest-watcher, truth_table, red green refactor
+  :description: Beginner Python TDD tutorial (Jacob Itegboje, Pumping Python): truth table: test binary operations with dictionaries. Continues the truth_table project in tests/test_binary.py using unittest and uv run pytest-watcher . --now. RED: changes the tuple of 16 binary operations in test_binary_operations to a dictionary mapping operation names to expected boolean values; terminal shows ValueError: too many values to unpack (expected 2). GREEN: adds .items() to iterate over key-value pairs and make all subtests pass. Git commit 'test_binary_operations with dictionaries'. Preview test_binary_w_dictionaries.py.
+  :keywords: Jacob Itegboje, Pumping Python, truth table test binary operations with dictionaries, test_binary_operations, test_binary.py, test_binary_w_dictionaries.py, Python dictionary, dict items method, ValueError too many values to unpack, expected 2, unittest subTest, itertools.product, __getattribute__, uv run pytest-watcher, pytest-watcher, truth_table, red green refactor
 
 .. include:: ../../links.rst
-
-.. _getattribute method: https://docs.python.org/3/reference/datamodel.html#object.__getattribute__
 
 .. _binary_operations_dictionaries:
 
@@ -12,7 +10,7 @@
 truth table: test binary operations with dictionaries
 #################################################################################
 
-I want to use a :ref:`generator<generator expressions>` in the :ref:`truth table` project for :ref:`binary operations<truth table: Binary Operations>`
+I want to use a :ref:`dictionary<what is a dictionary?>` in the :ref:`truth table` project for :ref:`binary operations<truth table: Binary Operations>`
 
 *********************************************************************************
 preview
@@ -24,7 +22,7 @@ This is the test I have at the end of the chapter
   :caption: truth_table/tests/test_binary.py
   :language: python
   :linenos:
-  :lines: 1-76
+  :lines: 1-64
 
 ----
 
@@ -62,246 +60,74 @@ test_binary_operations with dictionaries
 
 ----
 
-I change the nested :ref:`for loops<what is a for loop?>` in :ref:`test_binary_operations` to a :ref:`generator expression<generator expressions>`
+I change tuple_ in :ref:`test_binary_operations` to a :ref:`dictionary<what is a dictionary?>`
 
 .. code-block:: python
   :caption: truth_table/tests/test_binary.py
-  :lineno-start: 7
-  :emphasize-lines: 3-18
+  :lineno-start: 8
+  :emphasize-lines: 5-7, 10-11
 
       def test_binary_operations(self):
-          booleans = (False, True)
-          for first, second, operation, expectation in (
-              (first, second, operation, expectation)
-              for first in booleans
-              for second in booleans
-              for operation, expectation in (
-                  (src.truth_table.contradiction, False),
-                  (
-                      src.truth_table.logical_conjunction,
+          for first, second in itertools.product(
+              (False, True), repeat=2
+          ):
+              for operation, expectation in {
+                  'contradiction': False,
+                  'logical_conjunction': (
                       (first, second) == (True, True)
                   ),
-                  (src.truth_table.project_second, second),
-                  (
-                      src.truth_table.converse_non_implication,
+                  'project_second': second,
+                  'converse_non_implication': (
                       (first, second) == (False, True)
                   ),
-                  (src.truth_table.negate_first, not first),
 
 .. code-block:: python
   :caption: truth_table/tests/test_binary.py
-  :lineno-start: 25
-  :emphasize-lines: 1-18
+  :lineno-start: 21
+  :emphasize-lines: 1-2, 5-6
 
-                  (
-                      src.truth_table.logical_nand,
+                  'negate_first': not first,
+                  'logical_nand': (
                       (first, second) != (True, True)
                   ),
-                  (src.truth_table.tautology, True),
-                  (
-                      src.truth_table.logical_disjunction,
+                  'tautology': True,
+                  'logical_disjunction': (
                       (first, second) != (False, False)
                   ),
-                  (
-                      src.truth_table.exclusive_disjunction,
+
+.. code-block:: python
+  :caption: truth_table/tests/test_binary.py
+  :lineno-start: 29
+  :emphasize-lines: 1, 4, 7-8
+
+                  'exclusive_disjunction': (
                       first != second
                   ),
-                  (
-                      src.truth_table.material_non_implication,
+                  'material_non_implication': (
                       (first, second) == (True, False)
                   ),
-                  (src.truth_table.project_first, first),
-
-.. code-block:: python
-  :caption: truth_table/tests/test_binary.py
-  :lineno-start: 43
-  :emphasize-lines: 1-13
-
-                  (
-                      src.truth_table.converse_implication,
+                  'project_first': first,
+                  'converse_implication': (
                       (first, second) != (False, True)
                   ),
-                  (src.truth_table.negate_second, not second),
-                  (
-                      src.truth_table.logical_nor,
+
+.. code-block:: python
+  :caption: truth_table/tests/test_binary.py
+  :lineno-start: 39
+  :emphasize-lines: 1-2, 5-6, 9
+
+                  'negate_second': not second,
+                  'logical_nor': (
                       (first, second) == (False, False)
                   ),
-                  (
-                      src.truth_table.logical_equality,
-                      first == second
-                  ),
-
-.. code-block:: python
-  :caption: truth_table/tests/test_binary.py
-  :lineno-start: 56
-  :emphasize-lines: 1-16
-  :emphasize-text: raise Exception
-
-                  (
-                      src.truth_table.material_implication,
+                  'logical_equality': first == second,
+                  'material_implication': (
                       (first, second) != (True, False)
                   ),
-              )
-          ):
-              with self.subTest(
-                  operation.__name__,
-                  first=first,
-                  second=second
-              ):
-                  raise Exception
-                  self.assertEqual(
-                      operation(first, second),
-                      expectation
-                  )
-
-
-  # Exceptions seen
-
-the terminal_ is my friend, and shows :ref:`Exception<how to raise an Exception>` for sixty-four subtests.
-
-----
-
-=================================================================================
-:green:`GREEN`: make it pass
-=================================================================================
-
-----
-
-I remove the :ref:`Exception<how to raise an Exception>`
-
-.. code-block:: python
-  :caption: truth_table/tests/test_binary.py
-  :lineno-start: 62
-
-              with self.subTest(
-                  operation.__name__,
-                  first=first,
-                  second=second
-              ):
-                  self.assertEqual(
-                      operation(first, second),
-                      expectation
-                  )
-
-
-  # Exceptions seen
-
-the test is green again.
-
-----
-
-=================================================================================
-:yellow:`REFACTOR`: make it better
-=================================================================================
-
-----
-
-* I use :ref:`itertools.product<another way to make a generator for nested loops>` to make the statement simpler
-
-  .. code-block:: python
-    :caption: truth_table/tests/test_binary.py
-    :lineno-start: 7
-    :emphasize-lines: 2-10
-
-        def test_binary_operations(self):
-            # booleans = (False, True)
-            # for first, second, operation, expectation in (
-            #     (first, second, operation, expectation)
-            #     for first in booleans
-            #     for second in booleans
-            for first, second in itertools.product(
-                (False, True), repeat=2
-            ):
-                for operation, expectation in (
-                    (src.truth_table.contradiction, False),
-                    (
-                        src.truth_table.logical_conjunction,
-                        (first, second) == (True, True)
-                    ),
-
-  .. code-block:: python
-    :caption: truth_table/tests/test_binary.py
-    :lineno-start: 59
-    :emphasize-lines: 6-14
-
-                    (
-                        src.truth_table.material_implication,
-                        (first, second) != (True, False)
-                    ),
-                ):
-                    with self.subTest(
-                        operation.__name__,
-                        first=first,
-                        second=second
-                    ):
-                        self.assertEqual(
-                            operation(first, second),
-                            expectation
-                        )
-
-
-    # Exceptions seen
-
-  the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
-
-  .. code-block:: shell
-    :caption: terminal
-
-     NameError: name 'itertools' is not defined.
-                Did you forget to import 'itertools'?
-
-* I add an `import statement`_ for the `itertools library`_
-
-  .. code-block:: python
-    :caption: truth_table/tests/test_binary.py
-    :linenos:
-    :emphasize-lines: 1
-
-    import itertools
-    import src.truth_table
-    import unittest
-
-
-  the test is green again.
-
-* I remove the commented lines
-
-* I add a git_ commit message
-
-  .. code-block:: python
-    :caption: terminal
-    :emphasize-lines: 1
-
-    git commit -am 'test_binary_operations with dictionaries'
-
-
-----
-
-*********************************************************************************
-refactor with __getattribute__
-*********************************************************************************
-
-I use the full path for each of the :ref:`binary operations<truth table: binary operations>`. :ref:`Python objects<what is an object?>` have a :ref:`method<what is an object attribute?>` I can use to remove the repetition of ``src.truth_table`` by passing the name of the :ref:`attribute<what is an object attribute?>` or :ref:`method<what is a method?>`.
-
-----
-
-=================================================================================
-:red:`RED`: make it fail
-=================================================================================
-
-----
-
-I add a :ref:`call<how to call a function with input>` to the `getattribute method`_
-
-.. code-block:: python
-  :caption: truth_table/tests/test_binary.py
-  :lineno-start: 60
-  :emphasize-lines: 7-9
-
+              }:
                   with self.subTest(
-                      operation.__name__,
-                      first=first,
-                      second=second
+                      operation,
+                      first=first, second=second
                   ):
                       self.assertEqual(
                           src.truth_table.__getattribute__(
@@ -313,12 +139,12 @@ I add a :ref:`call<how to call a function with input>` to the `getattribute meth
 
   # Exceptions seen
 
-the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
+the terminal_ is my friend, and shows ValueError_
 
 .. code-block:: python
   :caption: terminal
 
-  TypeError: attribute name must be string, not 'function'
+  ValueError: too many values to unpack (expected 2)
 
 ----
 
@@ -328,116 +154,26 @@ the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
 ----
 
-* I change the :ref:`functions<what is a function?>` to just the names as strings_
+* I add a :ref:`call<how to call a function with input>` to the :ref:`items method<test_items_returns_iterable_of_key_value_pairs_of_a_dictionary>` of the :ref:`dictionary<what is a dictionary?>`
 
   .. code-block:: python
     :caption: truth_table/tests/test_binary.py
-    :lineno-start: 8
-    :emphasize-lines: 6, 8, 11, 13
+    :lineno-start: 39
+    :emphasize-lines: 9
 
-        def test_binary_operations(self):
-            for first, second in itertools.product(
-                (False, True), repeat=2
-            ):
-                for operation, expectation in (
-                    ('contradiction', False),
-                    (
-                        'logical_conjunction',
-                        (first, second) == (True, True)
-                    ),
-                    ('project_second', second),
-                    (
-                        'converse_non_implication',
-                        (first, second) == (False, True)
-                    ),
-
-  .. code-block:: python
-    :caption: truth_table/tests/test_binary.py
-    :lineno-start: 23
-    :emphasize-lines: 1, 3, 6, 8
-
-                    ('negate_first', not first),
-                    (
-                        'logical_nand',
-                        (first, second) != (True, True)
-                    ),
-                    ('tautology', True),
-                    (
-                        'logical_disjunction',
-                        (first, second) != (False, False)
-                    ),
-
-  .. code-block:: python
-    :caption: truth_table/tests/test_binary.py
-    :lineno-start: 33
-    :emphasize-lines: 2, 6, 9, 11
-
-                    (
-                        'exclusive_disjunction',
-                        first != second
-                    ),
-                    (
-                        'material_non_implication',
-                        (first, second) == (True, False)
-                    ),
-                    ('project_first', first),
-                    (
-                        'converse_implication',
-                        (first, second) != (False, True)
-                    ),
-
-  .. code-block:: python
-    :caption: truth_table/tests/test_binary.py
-    :lineno-start: 46
-    :emphasize-lines: 1, 3, 7, 11
-
-                    ('negate_second', not second),
-                    (
-                        'logical_nor',
-                        (first, second) == (False, False)
-                    ),
-                    (
-                        'logical_equality',
-                        first == second
-                    ),
-                    (
-                        'material_implication',
-                        (first, second) != (True, False)
-                    ),
+                'negate_second': not second,
+                'logical_nor': (
+                    (first, second) == (False, False)
+                ),
+                'logical_equality': first == second,
+                'material_implication': (
+                    (first, second) != (True, False)
+                ),
+            }.items():
+                with self.subTest(
+                    operation,
+                    first=first, second=second
                 ):
-                    with self.subTest(
-                        operation.__name__,
-                        first=first,
-                        second=second
-                    ):
-
-  the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
-
-  .. code-block:: python
-    :caption: terminal
-
-    AttributeError: 'str' object has no attribute '__name__'. Did you mean: '__ne__'?
-
-* I change ``operation.__name__`` because I changed the operations from the :ref:`functions<what is a function?>` to their names which are strings_
-
-  .. code-block:: python
-    :caption: truth_table/tests/test_binary.py
-    :lineno-start: 60
-    :emphasize-lines: 2-3
-
-                    with self.subTest(
-                        operation,
-                        first=first, second=second
-                    ):
-                        self.assertEqual(
-                            src.truth_table.__getattribute__(
-                                operation
-                            )(first, second),
-                            expectation
-                        )
-
-
-    # Exceptions seen
 
   the test is green again.
 
@@ -448,7 +184,7 @@ the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
     :emphasize-lines: 1-2
 
     git commit -am \
-    'refactor with __getattribute__'
+    'test_binary_operations with dictionaries'
 
 ----
 
@@ -473,7 +209,7 @@ close the project
 review
 *************************************************************************************
 
-I can use a :ref:`generator expression<generator expressions>` or `itertools.product`_ for nested :ref:`for loops<what is a for loop?>`.
+I can use a :ref:`dictionary<what is a dictionary?>` and its :ref:`items method<test_items_returns_iterable_of_key_value_pairs_of_a_dictionary>` to group test cases by :ref:`key<test_keys_of_a_dictionary>`.
 
 ----
 
@@ -518,6 +254,8 @@ what is next?
 * :ref:`I know how to use lists<what is a list?>`.
 * :ref:`I know how to use list comprehensions<what is a list comprehension?>`.
 * :ref:`I know how to use dictionaries<what is a dictionary?>`.
+
+:ref:`Would you like to test an Infinite Learning Model?<can we measure learning?>`
 
 ----
 

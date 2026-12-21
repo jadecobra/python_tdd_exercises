@@ -1314,7 +1314,7 @@ green again.
 
   .. code-block:: python
     :caption: functions/tests/test_functions.py
-    :lineno-start: 58
+    :lineno-start: 64
     :emphasize-lines: 2, 4, 6, 8
 
             assert_equal(add_x(2), 5)
@@ -1328,7 +1328,7 @@ green again.
 
   .. code-block:: python
     :caption: functions/tests/test_functions.py
-    :lineno-start: 66
+    :lineno-start: 72
     :emphasize-lines: 2, 4, 6, 8
 
             assert_equal(add_x(6), 9)

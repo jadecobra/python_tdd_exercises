@@ -369,3 +369,16 @@ The code in ``truth_table/tests/test_binary.py`` from :ref:`truth table: test bi
   :caption: truth_table/tests/test_binary.py
   :language: python
   :linenos:
+
+----
+
+*********************************************************************************
+Binary Operations with dictionaries: test
+*********************************************************************************
+
+The code in ``truth_table/tests/test_binary.py`` from :ref:`truth table: test binary operations with dictionaries`
+
+.. literalinclude:: truth_table/tests/test_binary_w_dictionaries.py
+  :caption: truth_table/tests/test_binary.py
+  :language: python
+  :linenos:

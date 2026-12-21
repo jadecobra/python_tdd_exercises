@@ -9,8 +9,6 @@
 pumping python: how I solve problems with test driven development
 #################################################################################
 
-
-
 ----
 
 Welcome to `Pumping Python`_. My name is Jacob Itegboje and these are `Test Driven Development`_ exercises that helped me use the Python_ programming language for more than a decade.
@@ -51,6 +49,7 @@ table of contents
   basic_objects/lists/index
   basic_objects/lists/list_comprehensions
   basic_objects/dictionaries
+  learning_models
   questions the book answers<review>
   make TDD manually<make_tdd/make_tdd_manually>
 

@@ -192,7 +192,7 @@ the terminal_ is my friend, and shows ValueError_
                     timer_done, expectation,
                 ) in inputs_and_output:
 
-  the test passes.
+  the test is green again.
 
 * I add a git_ commit message
 
