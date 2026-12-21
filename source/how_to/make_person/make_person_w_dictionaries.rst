@@ -620,7 +620,7 @@ test_person_object_when_year_of_birth_is_an_integer
                 ]
                 for year_of_birth in (
                     self.not_younger_than_18,
-                    self.younger_than_18
+                    self.younger_than_18,
                 )
             }
 
@@ -724,7 +724,7 @@ I remove the :ref:`raise statement<how to raise an Exception>`
 
 .. code-block:: python
   :caption: person/tests/test_person.py
-  :lineno-start: 61
+  :lineno-start: 60
 
                   with self.subTest(
                       a_person=(

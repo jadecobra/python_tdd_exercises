@@ -10,7 +10,7 @@ WALK, NOT_WALK = 'WALK', 'DO NOT WALK'
 class TestTrafficLight(unittest.TestCase):
 
     def test_traffic_light_control(self):
-        states = {
+        for (red_phase, inputs_and_output) in {
             'cross': (
                 (
                     GREEN, RED, False,
@@ -63,12 +63,11 @@ class TestTrafficLight(unittest.TestCase):
                     (GREEN, RED, WALK)
                 ),
             ),
-        }
-        for red_phase in states:
+        }.items():
             for (
-                current_parallel,
-                current_cross, timer_done, result
-            ) in states[red_phase]:
+                current_parallel, current_cross,
+                timer_done, expectation,
+            ) in inputs_and_output:
                 with self.subTest(
                     red_phase=red_phase,
                     current_parallel=current_parallel,
@@ -82,17 +81,18 @@ class TestTrafficLight(unittest.TestCase):
                             current_cross=current_cross,
                             timer_done=timer_done,
                         ),
-                        result
+                        expectation
                     )
 
     def test_traffic_light_failsafe(self):
         inputs = (GREEN, YELLOW, 'bad input')
+
         for (
             red_phase, current_parallel,
             current_cross, timer_done
         ) in itertools.product(
             ('cross', 'parallel', 'bad input'),
-            inputs, inputs, (False, True)
+            inputs, inputs, (False, True),
         ):
             with self.subTest(
                 red_phase=red_phase,

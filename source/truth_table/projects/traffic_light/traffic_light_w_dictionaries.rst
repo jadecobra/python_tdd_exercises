@@ -1,6 +1,6 @@
 .. meta::
-  :description:
-  :keywords:
+  :description: Beginner Python TDD tutorial (Jacob Itegboje, Pumping Python): test traffic_light with dictionaries in the traffic_light project. Continues the Traffic Light truth table project (test_traffic_light_control). Open the existing project with cd traffic_light and run uv run pytest-watcher . --now. RED: change the outer tuple in test_traffic_light_control to a dictionary mapping 'cross' and 'parallel' phases to their test cases; terminal shows ValueError: too many values to unpack (expected 2). GREEN: add .items() to iterate key-value pairs and make tests pass. Git commit 'test_traffic_light_control with dictionaries'.
+  :keywords: Jacob Itegboje, Pumping Python, test traffic_light with dictionaries, Traffic Light project, test_traffic_light_control, Python dictionary, dict items method, ValueError too many values to unpack, expected 2, uv run pytest-watcher, pytest-watcher, src.traffic_light.control, truth table, red green refactor
 
 .. include:: ../../../links.rst
 
@@ -12,31 +12,19 @@ test traffic_light with dictionaries
 
 ----
 
-I want to use a :ref:`generator<generator expressions>` in the :ref:`traffic_light` project.
+I want to use a :ref:`dictionary<what is a dictionary?>` in the :ref:`traffic_light` project.
 
 *********************************************************************************
 preview
 *********************************************************************************
 
-These are the tests I have at the end of the chapter
+This is the code in :ref:`test_traffic_light_control` by the end of the chapter
 
 .. literalinclude:: ../../../code/traffic_light/tests/test_traffic_light_w_dictionaries.py
   :caption: traffic_light/tests/test_traffic_light.py
   :language: python
-  :linenos:
-  :lines: 1-7
-
-.. literalinclude:: ../../../code/traffic_light/tests/test_traffic_light_w_dictionaries.py
-  :caption: traffic_light/tests/test_traffic_light.py
-  :language: python
-  :lineno-start: 10
-  :lines: 10-44
-
-.. literalinclude:: ../../../code/traffic_light/tests/test_traffic_light_w_dictionaries.py
-  :caption: traffic_light/tests/test_traffic_light.py
-  :language: python
-  :lineno-start: 46
-  :lines: 46-
+  :lineno-start: 12
+  :lines: 12-85
 
 ----
 
@@ -65,7 +53,7 @@ open the project
 ----
 
 *********************************************************************************
-refactor test_traffic_light_control
+test_traffic_light_control with dictionaries
 *********************************************************************************
 
 =================================================================================
@@ -74,28 +62,101 @@ refactor test_traffic_light_control
 
 ----
 
-I change the :ref:`for loop<what is a for loop?>` in :ref:`test_traffic_light_control` to use names instead of :ref:`list indexes<test_index_returns_the_first_position_of_a_given_item>`
+I change the tuple_ in :ref:`test_traffic_light_control` to a :ref:`dictionary<what is a dictionary?>`
 
 .. code-block:: python
   :caption: traffic_light/tests/test_traffic_light.py
-  :lineno-start: 11
-  :emphasize-lines: 2-5
+  :lineno-start: 10
+  :emphasize-lines: 4-17
+  :emphasize-text: {
+
+  class TestTrafficLight(unittest.TestCase):
 
       def test_traffic_light_control(self):
-          for (
-              red_phase, current_parallel,
-              current_cross, timer_done, expectation
-          ) in (
-              ('cross', GREEN, RED, False, (GREEN, RED, WALK)),
-              ('cross', GREEN, RED, True, (YELLOW, RED, NOT_WALK)),
-              ('cross', YELLOW, RED, False, (YELLOW, RED, NOT_WALK)),
+          for (red_phase, inputs_and_output) in {
+              'cross': (
+                  (
+                      GREEN, RED, False,
+                      (GREEN, RED, WALK)
+                  ),
+                  (
+                      GREEN, RED, True,
+                      (YELLOW, RED, NOT_WALK)
+                  ),
+                  (
+                      YELLOW, RED, False,
+                      (YELLOW, RED, NOT_WALK)
+                  ),
 
-the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
+.. code-block:: python
+  :caption: traffic_light/tests/test_traffic_light.py
+  :lineno-start: 27
+  :emphasize-lines: 1-13
+
+                  (
+                      YELLOW, RED, True,
+                      (RED, RED, NOT_WALK)
+                  ),
+                  (
+                      RED, RED, False,
+                      (RED, RED, NOT_WALK)
+                  ),
+                  (
+                      RED, RED, True,
+                      (RED, GREEN, NOT_WALK)
+                  ),
+              ),
+
+.. code-block:: python
+  :caption: traffic_light/tests/test_traffic_light.py
+  :lineno-start: 40
+  :emphasize-lines: 1-13
+
+              'parallel': (
+                  (
+                      RED, GREEN, False,
+                      (RED, GREEN, NOT_WALK)
+                  ),
+                  (
+                      RED, GREEN, True,
+                      (RED, YELLOW, NOT_WALK)
+                  ),
+                  (
+                      RED, YELLOW, False,
+                      (RED, YELLOW, NOT_WALK)
+                  ),
+
+.. code-block:: python
+  :caption: traffic_light/tests/test_traffic_light.py
+  :lineno-start: 53
+  :emphasize-lines: 1-14
+  :emphasize-text: }
+
+                  (
+                      RED, YELLOW, True,
+                      (RED, RED, NOT_WALK)
+                  ),
+                  (
+                      RED, RED, False,
+                      (RED, RED, NOT_WALK)
+                  ),
+                  (
+                      RED, RED, True,
+                      (GREEN, RED, WALK)
+                  ),
+              ),
+          }:
+              for (
+                  current_parallel, current_cross,
+                  timer_done, expectation,
+              ) in inputs_and_output:
+
+the terminal_ is my friend, and shows ValueError_
 
 .. code-block:: python
   :caption: terminal
 
-  NameError: name 'row' is not defined
+  ValueError: too many values to unpack (expected 2)
 
 ----
 
@@ -105,80 +166,33 @@ the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 
 ----
 
-* I comment out the :ref:`variables<what is a variable?>` that use :ref:`list indexes<test_index_returns_the_first_position_of_a_given_item>`
+* I add a :ref:`call<how to call a function with input>` to the :ref:`items method<test_items_returns_iterable_of_key_value_pairs_of_a_dictionary>` of the :ref:`dictionary<what is a dictionary?>`
 
   .. code-block:: python
     :caption: traffic_light/tests/test_traffic_light.py
-    :lineno-start: 26
-    :emphasize-lines: 5-8
-
-                ('parallel', RED, YELLOW, True, (RED, RED, NOT_WALK)),
-                ('parallel', RED, RED, False, (RED, RED, NOT_WALK)),
-                ('parallel', RED, RED, True, (GREEN, RED, WALK)),
-            ):
-                # red_phase = row[0]
-                # current_parallel = row[1]
-                # current_cross = row[2]
-                # timer_done = row[3]
-
-                with self.subTest(
-                    red_phase=red_phase,
-                    current_parallel=current_parallel,
-                    current_cross=current_cross,
-                    timer_done=timer_done,
-                ):
-
-  the terminal_ still shows :ref:`NameError<test_catching_name_error>`, this time for twelve subtests.
-
-* I change ``row[4]`` to ``expectation`` to use the name instead
-
-  .. code-block:: python
-    :caption: traffic_light/tests/test_traffic_light.py
-    :lineno-start: 35
+    :lineno-start: 53
     :emphasize-lines: 14
 
-                with self.subTest(
-                    red_phase=red_phase,
-                    current_parallel=current_parallel,
-                    current_cross=current_cross,
-                    timer_done=timer_done,
-                ):
-                    self.assertEqual(
-                        src.traffic_light.control(
-                            red_phase=red_phase,
-                            current_parallel=current_parallel,
-                            current_cross=current_cross,
-                            timer_done=timer_done,
-                        ),
-                        expectation
-                    )
+                    (
+                        RED, YELLOW, True,
+                        (RED, RED, NOT_WALK)
+                    ),
+                    (
+                        RED, RED, False,
+                        (RED, RED, NOT_WALK)
+                    ),
+                    (
+                        RED, RED, True,
+                        (GREEN, RED, WALK)
+                    ),
+                ),
+            }.items():
+                for (
+                    current_parallel, current_cross,
+                    timer_done, expectation,
+                ) in inputs_and_output:
 
-        def test_traffic_light_failsafe(self):
-
-  the test is green again.
-
-----
-
-=================================================================================
-:yellow:`REFACTOR`: make it better
-=================================================================================
-
-* I remove the commented lines
-
-  .. code-block:: python
-    :caption: traffic_light/tests/test_traffic_light.py
-    :lineno-start: 26
-
-            ('parallel', RED, YELLOW, True, (RED, RED, NOT_WALK)),
-            ('parallel', RED, RED, False, (RED, RED, NOT_WALK)),
-            ('parallel', RED, RED, True, (GREEN, RED, WALK)),
-        ):
-            with self.subTest(
-                red_phase=red_phase,
-                current_parallel=current_parallel,
-                current_cross=current_cross,
-                timer_done=timer_done,
-            ):
+  the test passes.
 
 * I add a git_ commit message
 
@@ -187,178 +201,7 @@ the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
     :emphasize-lines: 1-2
 
     git commit -am \
-    'use names with test_traffic_light_control'
-
-----
-
-*********************************************************************************
-test_traffic_light_failsafe with dictionaries
-*********************************************************************************
-
-=================================================================================
-:red:`RED`: make it fail
-=================================================================================
-
-----
-
-I add a :ref:`generator expression<generator expressions>` for the :ref:`for loops<what is a for loop?>` in :ref:`test_traffic_light_failsafe`
-
-.. code-block:: python
-  :caption: traffic_light/tests/test_traffic_light.py
-  :lineno-start: 45
-  :emphasize-lines: 3-16
-
-      def test_traffic_light_failsafe(self):
-          inputs = (GREEN, YELLOW, 'bad input')
-          # for red_phase in ('cross', 'parallel', 'bad input'):
-          #     for current_parallel in inputs:
-          #         for current_cross in inputs:
-          #             for timer_done in (False, True):
-          for (
-              red_phase, current_parallel,
-              current_cross, timer_done
-          ) in (
-              (a, b, c, d)
-              for _ in ('cross', 'parallel', 'bad input')
-              for _ in inputs
-              for _ in inputs
-              for timer_done in (False, True)
-          ):
-
-.. code-block:: python
-  :caption: traffic_light/tests/test_traffic_light.py
-  :lineno-start: 61
-  :emphasize-lines: 7
-
-                          with self.subTest(
-                              red_phase=red_phase,
-                              current_parallel=current_parallel,
-                              current_cross=current_cross,
-                              timer_done=timer_done,
-                          ):
-                              raise Exception
-                              self.assertEqual(
-                                  src.traffic_light.control(
-                                      red_phase=red_phase,
-                                      current_parallel=current_parallel,
-                                      current_cross=current_cross,
-                                      timer_done=timer_done,
-                                  ),
-                                  (RED, RED, NOT_WALK)
-                              )
-
-the terminal_ is my friend, and shows :ref:`Exception<how to raise an Exception>` for fifty four subtests.
-
-----
-
-=================================================================================
-:green:`GREEN`: make it pass
-=================================================================================
-
-I remove the :ref:`Exception<how to raise an Exception>`
-
-.. code-block:: python
-  :caption: traffic_light/tests/test_traffic_light.py
-  :lineno-start: 61
-
-                          with self.subTest(
-                              red_phase=red_phase,
-                              current_parallel=current_parallel,
-                              current_cross=current_cross,
-                              timer_done=timer_done,
-                          ):
-                              self.assertEqual(
-                                  src.traffic_light.control(
-                                      red_phase=red_phase,
-                                      current_parallel=current_parallel,
-                                      current_cross=current_cross,
-                                      timer_done=timer_done,
-                                  ),
-                                  (RED, RED, NOT_WALK)
-                              )
-
-the test is green again.
-
-----
-
-=================================================================================
-:yellow:`REFACTOR`: make it better
-=================================================================================
-
-* I use :ref:`itertools.product<another way to make a generator for nested loops>` for the :ref:`generator expression<generator expressions>`
-
-  .. code-block:: python
-    :caption: traffic_light/tests/test_traffic_light.py
-    :lineno-start: 45
-    :emphasize-lines: 7-16
-
-        def test_traffic_light_failsafe(self):
-            inputs = (GREEN, YELLOW, 'bad input')
-            # for red_phase in ('cross', 'parallel', 'bad input'):
-            #     for current_parallel in inputs:
-            #         for current_cross in inputs:
-            #             for timer_done in (False, True):
-            # for (
-            #     red_phase, current_parallel,
-            #     current_cross, timer_done
-            # ) in (
-            #     (a, b, c, d)
-            #     for _ in ('cross', 'parallel', 'bad input')
-            #     for _ in inputs
-            #     for _ in inputs
-            #     for timer_done in (False, True)
-            # ):
-
-  .. code-block:: python
-    :caption: traffic_light/tests/test_traffic_light.py
-    :lineno-start: 61
-    :emphasize-lines: 1-7
-
-            for (
-                red_phase, current_parallel,
-                current_cross, timer_done
-            ) in itertools.product(
-                ('cross', 'parallel', 'bad input'),
-                inputs, inputs, (False, True),
-            ):
-                            with self.subTest(
-                                red_phase=red_phase,
-                                current_parallel=current_parallel,
-                                current_cross=current_cross,
-                                timer_done=timer_done,
-                            ):
-
-  the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
-
-  .. code-block:: shell
-    :caption: terminal
-
-    NameError: name 'itertools' is not defined.
-               Did you forget to import 'itertools'?
-
-* I add an `import statement`_ for the `itertools library`_
-
-  .. code-block:: python
-    :caption: traffic_light/tests/test_traffic_light.py
-    :linenos:
-    :emphasize-lines: 1
-
-    import itertools
-    import src.traffic_light
-    import unittest
-
-  the test is green again.
-
-* I remove the commented lines, then fix indentation in :ref:`test_traffic_light_failsafe`
-
-* I add a git_ commit message
-
-  .. code-block:: python
-    :caption: terminal
-    :emphasize-lines: 1-2
-
-    git commit -am \
-    'test_traffic_light_failsafe with dictionaries'
+    'test_traffic_light_control with dictionaries'
 
 ----
 
@@ -383,7 +226,7 @@ close the project
 review
 *************************************************************************************
 
-I can use a :ref:`generator expression<generator expressions>` or `itertools.product`_ for nested :ref:`for loops<what is a for loop?>`.
+I can use a :ref:`dictionary<what is a dictionary?>` and its :ref:`items method<test_items_returns_iterable_of_key_value_pairs_of_a_dictionary>` to group test cases by :ref:`key<test_keys_of_a_dictionary>`.
 
 ----
 
@@ -391,7 +234,7 @@ I can use a :ref:`generator expression<generator expressions>` or `itertools.pro
 code from the chapter
 *************************************************************************************
 
-:ref:`Do you want to see all the CODE I typed in this chapter?<test traffic_light with dictionaries: tests>`
+:ref:`Do you want to see all the CODE I typed in this chapter?<test traffic_light with dictionaries: test>`
 
 ----
 

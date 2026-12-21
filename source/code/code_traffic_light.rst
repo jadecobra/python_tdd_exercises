@@ -211,3 +211,17 @@ The code in :ref:`test_traffic_light_failsafe` after :ref:`test traffic_light wi
   :language: python
   :lineno-start: 93
   :lines: 93-
+
+----
+
+*********************************************************************************
+test traffic_light with dictionaries: test
+*********************************************************************************
+
+The code in :ref:`test_traffic_light_control` after :ref:`test traffic_light with dictionaries`
+
+.. literalinclude:: traffic_light/tests/test_traffic_light_w_dictionaries.py
+  :caption: traffic_light/tests/test_traffic_light.py
+  :language: python
+  :lineno-start: 12
+  :lines: 12-85
