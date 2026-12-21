@@ -2624,12 +2624,12 @@ green again.
     :emphasize-lines: 9-15
 
             last_name = 'smith'
-            assert (
+            assert_equal(
                 optional_arguments(
                     last_input=last_name,
                     first_input=first_name,
-                )
-            == (first_name, last_name)
+                ),
+                (first_name, last_name)
             )
             self.assertNotEqual(
                 optional_arguments(
