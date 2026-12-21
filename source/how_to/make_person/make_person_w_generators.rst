@@ -11,14 +11,13 @@ test person with generators
 
 ----
 
-I used nested :ref:`for loops<what is a for loop?>` in :ref:`test_person_object<extract test_person_object>` to make a :ref:`list<what is a list?>` with :ref:`conditions<if statements>`, which means I can use a :ref:`list comprehension<what is a list comprehension?>` because
+I used nested :ref:`for loops<what is a for loop?>` in :ref:`test_person_object<extract test_person_object>` to make a :ref:`list<what is a list?>`, which means I can use a :ref:`list comprehension<what is a list comprehension?>` because
 
 .. code-block:: python
 
   a_list = []
   for item in collection:
-      if condition/not condition:
-          a_list.append(process(item))
+      a_list.append(process(item))
 
 can be done with
 
@@ -27,7 +26,6 @@ can be done with
   [
       process(item)
       for item in iterable
-      if condition/not condition
   ]
 
 ----
@@ -143,8 +141,8 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
           ]
       )
   ] != [
-      (2008, [()]),
-      (2009, [()]),
+      (XXXX, [()]),
+      (YYYY, [()]),
       (None, [()]),
       (2027.0,[35 chars]()])
   ]
@@ -375,7 +373,7 @@ close the project
 review
 *************************************************************************************
 
-* I can use :ref:`list comprehensions<what is a list comprehension?>` to :ref:`make a list with conditions<test_making_a_list_w_conditions>`.
+* I can use :ref:`list comprehensions<what is a list comprehension?>` to :ref:`transform a list<test_making_a_list_w_processes>`.
 * I can use a :ref:`generator expression<generator expressions>` or `itertools.product`_ for nested :ref:`for loops<what is a for loop?>`.
 
 ----
