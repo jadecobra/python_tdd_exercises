@@ -2390,27 +2390,6 @@ the test is green again.
 
   the test passes.
 
-* I add :ref:`variables<what is a variable?>` for the :ref:`call<how to call a function with input>` to ``src.functions.args_and_kwargs`` and my expectation
-
-  .. code-block:: python
-    :caption: functions/tests/test_functions.py
-    :lineno-start: 155
-    :emphasize-lines: 5-8
-
-            assert_equal(
-                src.functions.args_and_kwargs(
-                    first, last_input=last
-                ),
-                (first, last)
-            )
-            # self.assertNotEqual(
-            self.assertEqual(
-                src.functions.args_and_kwargs(
-                    first, last_input=last
-                ),
-                (first, last)
-            )
-
 * I remove the commented lines and the :ref:`call<how to call a function with input>` to my :ref:`assert_equal function<extract assert_equal function>` from :ref:`test_args_and_kwargs`
 
   .. code-block:: python
@@ -2626,11 +2605,11 @@ green again.
     :emphasize-lines: 8-13
 
             first_name = 'john'
-            assert (
+            assert_equal(
                 optional_arguments(
                     first_input=first_name
-                )
-            == (first_name, last_name)
+                ),
+                (first_name, last_name)
             )
             self.assertNotEqual(
                 optional_arguments(
