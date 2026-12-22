@@ -1,7 +1,7 @@
 :orphan:
 
 .. meta::
-  :description: Bonus beginner git tutorial for Pumping Python — install git on Linux/WSL, Windows without WSL, and Mac (Xcode Command Line Tools if git is missing); git help; git init a GitHub repo named PROJECT_NAME; git add, commit, status, diff, log, push to origin main; .gitignore so DirectoryNotToBeShared and FileNotToBeShared stay private; branches (git branch, checkout, checkout -b, --move, --delete); merge and merge --no-ff; annotated tags and git push --tags. First git commit --all fails until README.md is added. Companion script learnGit.sh. Part of Jacob Itegboje's Pumping Python series.
+  :description: Bonus beginner git tutorial for Pumping Python — install git on Linux/WSL, Windows without WSL, and Mac (Xcode Command Line Tools if git is missing); git help; git init a GitHub repo named PROJECT_NAME; git add, commit, status, diff, log, push to origin main; .gitignore so private_directory and private_file stay private; branches (git branch, checkout, checkout -b, --move, --delete); merge and merge --no-ff; annotated tags and git push --tags. First git commit --all fails until README.md is added. Companion script learnGit.sh. Part of Jacob Itegboje's Pumping Python series.
   :keywords: Jacob Itegboje, Pumping Python, learn git, git init, git add, git commit, git status, git diff, git log, git push, git branch, git checkout, git merge, git tag, git remote, .gitignore, GitHub origin, git help, how to install git, WSL git, Windows git, Mac git, git commit --amend, annotated tag, learnGit.sh
 
 .. include:: ../links.rst
@@ -180,12 +180,182 @@ how to use Git
 ----
 
 ********************************************************************************************
+how to setup remote access
+********************************************************************************************
+
+You only need to do this the first time you want to setup a connection from the computer to your remote git host account
+
+* Create a :ref:`variable<what is a variable?>` for your email address
+
+  .. tab-set::
+    :sync-group: os
+
+    .. tab-item:: WSL/Linux/Mac
+      :sync: unix
+
+      .. code-block:: python
+        :caption: terminal
+        :emphasize-lines: 1
+
+        EMAIL_ADDRESS="your_email@domain.com"
+
+    .. tab-item:: no WSL
+      :sync: no_wsl
+
+      .. code-block:: python
+        :caption: terminal
+        :emphasize-lines: 1
+
+        $EMAIL_ADDRESS="your_email@domain.com"
+
+  where ``your_email@domain.com`` is whatever email address you want to use
+
+* make a :ref:`variable<what is a variable?>` for your username
+
+  .. tab-set::
+    :sync-group: os
+
+    .. tab-item:: WSL/Linux/Mac
+      :sync: unix
+
+      .. code-block:: python
+        :caption: terminal
+        :emphasize-lines: 1
+
+        USERNAME="your_username"
+
+    .. tab-item:: no WSL
+      :sync: no_wsl
+
+      .. code-block:: python
+        :caption: terminal
+        :emphasize-lines: 1
+
+        $GIT_USERNAME="your_username"
+
+  where ``your_username`` is whatever you want or use with the remote host
+
+* Create an SSH Key to use to authenticate your connection
+
+  .. code-block:: shell
+    :caption: terminal
+    :emphasize-lines: 1
+
+    ssh-keygen -t rsa -C $EMAIL_ADDRESS
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    Enter file in which to save the key (.../.ssh/id_rsa):
+
+  enter a path if you want something different or hit :kbd:`Enter` on the keyboard to accept the default, the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    Enter passphrase for ".../.ssh/id_rsa" (empty for no passphrase):
+
+  hit :kbd:`Enter` on the keyboard to accept the default, the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    Enter same passphrase again:
+
+  hit :kbd:`Enter` on the keyboard to accept the default, the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    The key fingerprint is:
+    SHA256:... $EMAIL_ADDRESS
+    The key's randomart image is:
+    +---[RSA 3072]----+
+    |       ...       |
+    +----[SHA256]-----+
+
+* show the contents of the public Key
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    cat .../.ssh/id_rsa.pub
+
+  .. note:: the filepath will be different, use the one given from the sshkeygen step above
+
+* copy the contents of the public key from ``ssh-rsa`` to your email address
+* in a web browser, go to
+
+  - https://github.com or
+  - https://gitlab.com or
+  - https://bitbucket.com or any git based repository host
+
+* create/login to Account
+* go to Profile
+  - Settings
+  - Security/Authentication
+  - SSH and GPG Keys
+* create New SSH key
+* give a title for the key
+* paste the public key you copied from the earlier step
+* click Add the key
+
+* go back to the terminal to test the key authenticates the connection
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    ssh -T git@github.com
+
+  if the terminal_ shows
+
+  .. code-block:: none
+    :caption: terminal
+
+    Hi $GIT_USERNAME You've successfully authenticated,
+    but GitHub does not provide shell access.
+
+  you have successfully set up SSH authentication with your remote host.
+
+* view your current git_ configuration
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    cat ~/.gitconfig
+
+* update the global git_ configuration with your information
+
+  .. code-block:: shell
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    git config --global user.name $GIT_USERNAME
+    git config --global user.email $EMAIL_ADDRESS
+    git config --global color.ui true
+
+* view your current git_ configuration again, to see what changed
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    cat ~/.gitconfig
+
+----
+
+********************************************************************************************
 how to create a new repository
 ********************************************************************************************
 
-``project_name`` is the name of the project you can use any name you want
+``project_name`` is the name of the project in this example, you can use any name you want
 
-* In a browser, go to
+* in a web browser, go to
 
   - https://github.com or
   - https://gitlab.com or
@@ -215,13 +385,40 @@ how to create a new repository
 
         $PROJECT_NAME=project_name
 
-* make a directory_ for the project
+* use git_ to initialize a directory_ for the project
 
   .. code-block:: shell
     :caption: terminal
     :emphasize-lines: 1
 
-    mkdir $PROJECT_NAME && cd $PROJECT_NAME
+    git init --object-format=sha256 $PROJECT_NAME
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    Initialized empty Git repository in
+    .../project_name/.git/
+
+  it ran ``mkdir $PROJECT_NAME`` amongst other things
+
+* `change directory`_ to the project to work in it
+
+  .. code-block:: shell
+    :caption: terminal
+    :emphasize-lines: 1
+
+    cd $PROJECT_NAME
+
+* see what is in the directory_
+
+  .. code-block:: shell
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    ls
+    ls -a
 
 * create a ``README.md`` file_ which usually contains a description of the project. This is the first thing anyone sees when they read the repository in a browser
 
@@ -229,17 +426,7 @@ how to create a new repository
     :caption: terminal
     :emphasize-lines: 1
 
-    echo "# $PROJECT_NAME" >> README.md
-
-* initialize the project
-
-  .. code-block:: shell
-    :caption: terminal
-    :emphasize-lines: 1
-
-    git init
-
-  this runs ``mkdir .git`` and adds important files_
+    echo "# $PROJECT_NAME" > README.md
 
 * check the current status of the project
 
@@ -253,7 +440,7 @@ how to create a new repository
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 3
+    :emphasize-lines: 3, 6
 
     On branch main
 
@@ -263,7 +450,8 @@ how to create a new repository
       (use "git add <file>..." to include in what will be committed)
             README.md
 
-    nothing added to commit but untracked files present (use "git add" to track)
+    nothing added to commit but untracked files present
+    (use "git add" to track)
 
 ----
 
@@ -271,7 +459,7 @@ how to create a new repository
 how to commit
 ********************************************************************************************
 
-A commit message is a note you add to git_ as a comment on the recorded change
+A commit message is a note you add about the recorded change(s)
 
 * type these commands in the terminal_
 
@@ -302,7 +490,8 @@ A commit message is a note you add to git_ as a comment on the recorded change
   .. code-block:: shell
     :caption: terminal
 
-    fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+    fatal: ambiguous argument 'HEAD':
+    unknown revision or path not in the working tree.
     Use '--' to separate paths from revisions, like this:
     'git <command> [<revision>...] -- [<file>...]'
 
@@ -329,7 +518,8 @@ A commit message is a note you add to git_ as a comment on the recorded change
       (use "git add <file>..." to include in what will be committed)
             README.md
 
-    nothing added to commit but untracked files present (use "git add" to track)
+    nothing added to commit but untracked files present
+    (use "git add" to track)
 
 * type these commands to see what git_ has logged so far
 
@@ -379,7 +569,7 @@ A commit message is a note you add to git_ as a comment on the recorded change
     cd .git
     tree
 
-* look at what is in the ``description`` file_ in git_
+* look at what is in the ``description`` file_ in the ``.git`` folder_
 
   .. code-block:: python
     :caption: terminal
@@ -401,7 +591,7 @@ A commit message is a note you add to git_ as a comment on the recorded change
     :caption: terminal
     :emphasize-lines: 1
 
-    echo "$PROJECT_NAME; a Git Repository" > description
+    echo "$PROJECT_NAME; a git repository" > description
 
   then check its contents again
 
@@ -422,22 +612,26 @@ A commit message is a note you add to git_ as a comment on the recorded change
 
 * add the remote repository so git_ knows where you want to store your changes remotely
 
-  .. code-block:: python
+  .. code-block:: shell
     :caption: terminal
-    :emphasize-lines: 1-2
+    :emphasize-lines: 1-3
 
-    git remote add origin git@github.com:$GITHUB_USERNAME/$PROJECT_NAME.git
+    git remote add origin\
+    git@github.com:$GIT_USERNAME/$PROJECT_NAME.git
     git remote --verbose
 
   the terminal_ shows
 
-  .. code-block:: python
+  .. code-block:: shell
     :caption: terminal
 
-    origin  git@github.com:$GITHUB_USERNAME/$PROJECT_NAME (fetch)
-    origin  git@github.com:$GITHUB_USERNAME/$PROJECT_NAME (push)
+    origin  git@github.com:$GIT_USERNAME/$PROJECT_NAME (fetch)
+    origin  git@github.com:$GIT_USERNAME/$PROJECT_NAME (push)
 
-  where ``$GITHUB_USERNAME`` is your git_ username
+  where
+
+  - ``$GIT_USERNAME`` is your git_ username
+  - ``github.com`` is your remote host address
 
 * push the changes to the remote repository
 
@@ -446,90 +640,238 @@ A commit message is a note you add to git_ as a comment on the recorded change
     :emphasize-lines: 1-2
 
     git push --set-upstream origin main
-    clear
+
+  the terminal_ shows
+
+  .. code-block:: shell
+    :caption: terminal
+
+    Enumerating objects: 3, done.
+    Counting objects: 100% (3/3), done.
+    Writing objects: 100% (3/3), ABC bytes | DEF.00 KiB/s, done.
+    Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+    To github.com:$GIT_USERNAME/$PROJECT_NAME.git
+     * [new branch]      main -> main
+    branch 'main' set up to track 'origin/main'.
 
 ----
 
 ********************************************************************************************
-how to keep files And folders private
+how to keep files And folders away from git
 ********************************************************************************************
 
-.. code-block:: python
+* show the contents of the ``.gitignore`` file
 
-  cat .gitignore
-  ls -a
-  ls
-  mkdir DirectoryNotToBeShared
-  ls
-  echo "DirectoryNotToBeShared/" >> .gitignore
-  cat .gitignore
-  ls -a
-  touch FileNotToBeShared.extension
-  echo "FileNotToBeShared.extension" >> .gitignore
-  cat .gitignore
-  ls
-  ls -a
-  git status
-  git add .gitignore
-  git diff
-  git diff --cached
-  git diff HEAD
-  git commit --all --message "created files and directories for git to not track"
-  git log
-  git log --oneline
-  git log --merges
-  git log --graph
-  git status
-  git add DirectoryNotToBeShared/
-  git add FileNotToBeShared.extension
-  git status
-  git push
-  git status
-  git log
-  git log --oneline
-  git log --merges
-  git log --graph
-  clear
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
 
-  # Managing Files and Directories
-  touch File{1,2,3,N}InThisDirectory.extension
-  ls
-  tree
-  mkdir Directory{1,2,3,N}
-  ls
+    clear
+    cat .gitignore
 
-  tree
-  touch Directory{1,2,3,N}/File{1,2,3,N}InThisDirectory.extension
-  ls
-  tree
-  touch Directory2/python_file.py
-  touch Directory2/java_file.java
-  touch Directory2/java_file.war
-  touch Directory3/html_file.html
-  touch Directory3/javscriptFile.js
-  touch DirectoryN/compressed_file.zip
-  touch DirectoryN/compressed_file.bz2
-  touch DirectoryN/compressed_file.xz
-  touch DirectoryN/tape_archive_file.tar
-  tree
-  cd Directory3
-  pwd
-  mkdir ChildOfDirectory3
-  cd ChildOfDirectory3
-  mkdir ChildOfChildOfDirectory3
-  cd ChildOfChildOfDirectory3
-  pwd
-  touch textfile{1,2,3,N}.txt
-  ls
-  tree
-  cd ../..
-  pwd
-  ls
-  tree
-  cd ..
-  ls
-  tree
-  clear
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    cat: .gitignore: No such file or directory
+
+* show the contents of the directory_
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    ls -a
+    ls
+
+* make a directory_ you want to keep out of git_ tracking
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-8
+
+    mkdir private_directory
+    ls
+    echo "private_directory/" > .gitignore
+    cat .gitignore
+    ls -a
+    touch private_file.extension
+    echo "private_file.extension" >> .gitignore
+    cat .gitignore
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    private_directory/
+    private_file.extension
+
+* check git_ status
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    ls
+    ls -a
+    git status
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 6, 8
+
+    On branch main
+    Your branch is up to date with 'origin/main'.
+
+    Untracked files:
+      (use "git add <file>..." to include in what will be committed)
+            .gitignore
+
+    nothing added to commit but untracked files present
+    (use "git add" to track)
+
+* add ``.gitignore`` to git_ tracking
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 6
+
+    git add .gitignore
+
+* check what has changed since the last git commit
+
+  .. code-block:: python
+    :caption: terminal
+
+    git diff
+    git diff --cached
+    git diff HEAD
+
+* commit the new changes
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git commit --all --message \
+    "add .gitignore to not track given files/folders"
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 4, 6, 8-9
+
+    On branch main
+    Your branch is up to date with 'origin/main'.
+
+    Untracked files:
+      (use "git add <file>..." to include in what will be committed)
+            .gitignore
+
+    nothing added to commit but untracked files present
+    (use "git add" to track)
+
+* check git_ logs
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 4, 6, 8-9
+
+    git log
+
+  the terminal_ shows
+
+  .. code-block:: shell
+    :caption: editor
+
+    commit ... (HEAD -> main, origin/main, origin/HEAD)
+    Author: $GIT_USERNAME <$EMAIL_ADDRESS>
+    Date:   DAY_OF_WEEK MONTH DATE HH:MM:SS YEAR +0000
+
+        make my first commit
+
+  hit :kbd:`q` on the keyboard to exit.
+
+* try the short form
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git log --oneline
+
+  the terminal_ shows
+
+  .. code-block:: shell
+
+    ... (HEAD -> main, origin/main, origin/HEAD) make my first commit
+
+  there are more options with git_ log
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    git log --merges
+    git log --graph
+    git status
+
+* try to add the new directory_ and file_ listed in ``
+    git add private_directory/
+    git add private_file.extension
+    git status
+    git push
+    git status
+    git log
+    git log --oneline
+    git log --merges
+    git log --graph
+    clear
+
+    # Managing Files and Directories
+    touch File{1,2,3,N}InThisDirectory.extension
+    ls
+    tree
+    mkdir Directory{1,2,3,N}
+    ls
+
+    tree
+    touch Directory{1,2,3,N}/File{1,2,3,N}InThisDirectory.extension
+    ls
+    tree
+    touch Directory2/python_file.py
+    touch Directory2/java_file.java
+    touch Directory2/java_file.war
+    touch Directory3/html_file.html
+    touch Directory3/javscriptFile.js
+    touch DirectoryN/compressed_file.zip
+    touch DirectoryN/compressed_file.bz2
+    touch DirectoryN/compressed_file.xz
+    touch DirectoryN/tape_archive_file.tar
+    tree
+    cd Directory3
+    pwd
+    mkdir ChildOfDirectory3
+    cd ChildOfDirectory3
+    mkdir ChildOfChildOfDirectory3
+    cd ChildOfChildOfDirectory3
+    pwd
+    touch textfile{1,2,3,N}.txt
+    ls
+    tree
+    cd ../..
+    pwd
+    ls
+    tree
+    cd ..
+    ls
+    tree
+    clear
 
 ----
 
