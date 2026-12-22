@@ -95,7 +95,9 @@ I would love to see your solutions, please send them to `jacobitegboje@gmail.com
 
 ----
 
-"And thus concludes, my concerto"... This is the end of the coding portion of the book. The rest is review. Thank you for taking the time to go through the book and trusting me to be your guide. I hope you had fun.
+"And thus concludes, my concerto..." This is the end of the coding part of the book. The rest is :ref:`review<pumping python review>` of everything I showed.
+
+Thank you for taking the time to go through the book and trusting me to be your guide. I hope you had fun.
 
 :ref:`Would you like to see all the questions the book answers?<pumping python review>`
 
