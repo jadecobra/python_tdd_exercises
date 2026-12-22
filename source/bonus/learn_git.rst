@@ -1,7 +1,7 @@
 :orphan:
 
 .. meta::
-  :description: Bonus beginner git tutorial for Pumping Python — install git on Linux/WSL, Windows without WSL, and Mac (Xcode Command Line Tools if git is missing); git help; git init a GitHub repo named PROJECTNAME; git add, commit, status, diff, log, push to origin main; .gitignore so DirectoryNotToBeShared and FileNotToBeShared stay private; branches (git branch, checkout, checkout -b, --move, --delete); merge and merge --no-ff; annotated tags and git push --tags. First git commit --all fails until README.md is added. Companion script learnGit.sh. Part of Jacob Itegboje's Pumping Python series.
+  :description: Bonus beginner git tutorial for Pumping Python — install git on Linux/WSL, Windows without WSL, and Mac (Xcode Command Line Tools if git is missing); git help; git init a GitHub repo named PROJECT_NAME; git add, commit, status, diff, log, push to origin main; .gitignore so DirectoryNotToBeShared and FileNotToBeShared stay private; branches (git branch, checkout, checkout -b, --move, --delete); merge and merge --no-ff; annotated tags and git push --tags. First git commit --all fails until README.md is added. Companion script learnGit.sh. Part of Jacob Itegboje's Pumping Python series.
   :keywords: Jacob Itegboje, Pumping Python, learn git, git init, git add, git commit, git status, git diff, git log, git push, git branch, git checkout, git merge, git tag, git remote, .gitignore, GitHub origin, git help, how to install git, WSL git, Windows git, Mac git, git commit --amend, annotated tag, learnGit.sh
 
 .. include:: ../links.rst
@@ -12,6 +12,8 @@
 .. _change directories: cd_
 .. _Get-ChildItem: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem?view=powershell-7.6
 .. _Xcode Command Line Tools: https://developer.apple.com/xcode/resources/
+.. _clear program: https://man7.org/linux/man-pages/man1/clear.1.html
+.. _nano: https://linux.die.net/man/1/nano
 
 
 #################################################################################
@@ -34,31 +36,31 @@ requirements
 
     git
 
-* If it is not installed on the computer, the terminal_ is my friend, and shows
+  * If it is not installed on the computer, the terminal_ is my friend, and shows
 
-  .. tab-set::
-    :sync-group: os
+    .. tab-set::
+      :sync-group: os
 
-    .. tab-item:: WSL/Linux/Mac
-      :sync: unix
+      .. tab-item:: WSL/Linux/Mac
+        :sync: unix
 
-      .. code-block:: python
+        .. code-block:: python
 
-        git: command not found
+          git: command not found
 
-    .. tab-item:: no WSL
-      :sync: no_wsl
+      .. tab-item:: no WSL
+        :sync: no_wsl
 
-      .. code-block:: python
+        .. code-block:: python
 
-        git: The term 'git' is not recognized as a name of a cmdlet,
-        function, script file, or executable program.
-        Check the spelling of the name, or if a path was included,
-        verify that the path is correct and try again.
+          git: The term 'git' is not recognized as a name of a cmdlet,
+          function, script file, or executable program.
+          Check the spelling of the name, or if a path was included,
+          verify that the path is correct and try again.
 
-  see :ref:`how to install git` to install git_
+    see :ref:`how to install git` to install git_
 
-* If it is installed on the computer, the terminal_ is my friend, and shows the manual for git_ so I know how to use it
+  * If it is installed on the computer, the terminal_ shows the manual for git_ so I know how to use it
 
 ----
 
@@ -66,78 +68,49 @@ requirements
 how to install git
 ********************************************************************************************
 
-* :ref:`how to install git on Linux/Windows Subsystem for Linux`
-* :ref:`how to install git on Windows without Windows Subsystem for Linux`
-* :ref:`how to install git on Mac OS`
+.. tab-set::
+  :sync-group: os
 
-----
+  .. tab-item:: WSL/Linux
+    :sync: unix
 
----------------------------------------------------------------------------------
-how to install git on Linux/Windows Subsystem for Linux
----------------------------------------------------------------------------------
+    .. attention:: Do this only if you are using Linux_ or `Windows Subsystem for Linux`_ and git_ is not installed.
 
-----
+    * update the `linux package manager`_
 
-.. attention:: Do this only if you are using Linux_ or `Windows Subsystem for Linux`_ and git_ is not installed.
+      .. code-block:: python
+        :caption: terminal
+        :emphasize-lines: 1
 
-  :ref:`Click here if you have MacOS<how to install git on Mac OS>`
+        sudo apt update
 
-.. code-block:: python
-  :caption: terminal
-  :emphasize-lines: 1
+    * I always do a full upgrade (you do not have to)
 
-  sudo apt update
+      .. code-block:: python
+        :caption: terminal
+        :emphasize-lines: 1
 
-I always do a full upgrade (you do not have to)
+        sudo apt full-upgrade --yes
 
-.. code-block:: python
-  :caption: terminal
-  :emphasize-lines: 1
+    * type this in the terminal_ to install git_
 
-  sudo apt full-upgrade --yes
+      .. code-block:: python
+        :caption: terminal
+        :emphasize-lines: 1
 
-type this in the terminal_ to install git_
+        sudo apt install git
 
-.. code-block:: python
-  :caption: terminal
-  :emphasize-lines: 1
+  .. tab-item:: Mac
+    :sync: unix
 
-  sudo apt install git
+    .. attention:: git_ is often already on MacOS_ after `Xcode Command Line Tools`_. If ``git`` is not found, install those tools, then type ``git`` again.
 
-:ref:`Click here to see what directory I am in<how to see what directory I am in>`
+  .. tab-item:: no WSL
+    :sync: no_wsl
 
-----
+    .. attention:: Do this only if you are using Windows_ and could not install `Windows Subsystem for Linux`_
 
----------------------------------------------------------------------------------
-how to install git on Windows without Windows Subsystem for Linux
----------------------------------------------------------------------------------
-
-----
-
-.. attention:: Do this only if you are using Windows_ and could not install `Windows Subsystem for Linux`_
-
-  :ref:`Click here if you have MacOS<how to install git on Mac OS>`
-
-`download and install git`_
-
-Click on the tab that says ``no WSL`` to see the commands or results if you have Windows_ without `Windows Subsystem for Linux`_
-
-:ref:`Click here to see what directory I am in<how to see what directory I am in>`
-
-----
-
----------------------------------------------------------------------------------
-how to install git on Mac OS
----------------------------------------------------------------------------------
-
-----
-
-.. attention:: git_ is often already on MacOS_ after `Xcode Command Line Tools`_. If ``git`` is not found, install those tools, then type ``git`` again.
-
-  If you have Windows_
-
-  * :ref:`click here for how to install git on Linux/Windows SubSystem for Linux<how to install git on Linux/Windows Subsystem for Linux>` or
-  * :ref:`click here for how to install git on Windows without Windows SubSystem Linux<how to install git on Windows without Windows Subsystem for Linux>`
+    `download and install git`_
 
 :ref:`Click here to see what directory I am in<how to see what directory I am in>`
 
@@ -147,44 +120,62 @@ how to install git on Mac OS
 how to use Git
 ********************************************************************************************
 
-.. code-block:: python
+* type the following commands in a terminal_ reading the output from each one
 
-  git help
-  git help --all
-  q
-  git help --guides
-  git help attributes
-  q
-  git help everyday
-  q
-  git help glossary
-  q
-  git help ignore
-  q
-  git help modules
-  q
-  git help revisions
-  q
-  git help tutorial
-  q
-  git help workflows
-  q
-  git help init
-  q
-  git init --help
-  q
-  git help add
-  q
-  git add --help
-  q
-  git help commit
-  q
-  git commit --help
-  q
-  git help status
-  q
-  git status --help
-  clear
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git help
+    git help --all
+
+  this shows a long help menu for every thing you can do with git_. Scroll through until the end or hit :kbd:`q` on your keyboard at any time to exit.
+
+* type this to see the git_ concept guides which help you learn more
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git help --guides
+
+* type the following to see help on specific git_ command, you can scroll through the manual page to read more, and use :kbd:`q` to exit it at any time
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-9
+
+    git help attributes
+    git help everyday
+    git help glossary
+    git help ignore
+    git help modules
+    git help revisions
+    git help tutorial
+    git help workflows
+
+* here is another way to get help on a command, use :kbd:`q` to exit it at any time
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-8
+
+    git help init
+    git init --help
+    git help add
+    git add --help
+    git help commit
+    git commit --help
+    git help status
+    git status --help
+
+* use the `clear program`_ or :kbd:`ctrl+l` on the keyboard, to clear the terminal_ screen anytime you want
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    clear
 
 ----
 
@@ -192,49 +183,270 @@ how to use Git
 how to create a new repository
 ********************************************************************************************
 
-``PROJECTNAME`` is the name of the project you can use any name you want
+``project_name`` is the name of the project you can use any name you want
 
-* go to https://github.com > Start A Project > $PROJECTNAME
-* Click Create repository
+* In a browser, go to
 
-go back to the terminal_
+  - https://github.com or
+  - https://gitlab.com or
+  - https://bitbucket.com or any git based repository host
 
-.. code-block:: shell
+* Start A Project/Create a repository named ``project_name``
+* go back to the terminal_, and make a :ref:`variable<what is a variable?>` for the name of the project
 
-  PROJECTNAME=project_name
-  mkdir $PROJECTNAME && cd $PROJECTNAME
-  echo "# $PROJECTNAME" >> README.md
+  .. tab-set::
+    :sync-group: os
 
-  git init                # mkdir .git and add important files
-  git status
-  git diff
-  git diff --cached
-  git diff HEAD
-  git commit --all --message "I cannot commit since I have not told git to track anything yet"
-  git log
-  git log --oneline
-  git log --merges
-  git log --graph
+    .. tab-item:: WSL/Linux/Mac
+      :sync: unix
 
-  git add README.md
-  git commit --all --message "made my first commit"
-  ls
-  cd .git
-  tree
-  cat description
-  nano description
-  $PROJECTNAME; a Git Repository
-  # hit ctrl+x on the keyboard
-  Y
-  cat description
-  cd ..
-  clear
+      .. code-block:: python
+        :caption: terminal
+        :emphasize-lines: 1
 
-  git remote add origin git@github.com:$GITHUB_USERNAME/$PROJECTNAME.git
+        PROJECT_NAME=project_name
 
-  git remote --verbose
-  git push --set-upstream origin main
-  clear
+    .. tab-item:: no WSL
+      :sync: no_wsl
+
+      .. code-block:: shell
+        :caption: terminal
+        :emphasize-lines: 1
+
+        $PROJECT_NAME=project_name
+
+* make a directory_ for the project
+
+  .. code-block:: shell
+    :caption: terminal
+    :emphasize-lines: 1
+
+    mkdir $PROJECT_NAME && cd $PROJECT_NAME
+
+* create a ``README.md`` file_ which usually contains a description of the project. This is the first thing anyone sees when they read the repository in a browser
+
+  .. code-block:: shell
+    :caption: terminal
+    :emphasize-lines: 1
+
+    echo "# $PROJECT_NAME" >> README.md
+
+* initialize the project
+
+  .. code-block:: shell
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git init
+
+  this runs ``mkdir .git`` and adds important files_
+
+* check the current status of the project
+
+  .. code-block:: shell
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git status
+
+  the terminal shows
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 3
+
+    On branch main
+
+    No commits yet
+
+    Untracked files:
+      (use "git add <file>..." to include in what will be committed)
+            README.md
+
+    nothing added to commit but untracked files present (use "git add" to track)
+
+----
+
+********************************************************************************************
+how to commit
+********************************************************************************************
+
+A commit message is a note you add to git_ as a comment on the recorded change
+
+* type these commands in the terminal_
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git diff
+
+  it shows nothing, because there are no changes yet. Hit :kbd:`q` on the keyboard to exit
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git diff --cached
+
+  it shows nothing, because there are no changes yet. Hit :kbd:`q` on the keyboard to exit
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git diff HEAD
+
+  the terminal_ shows
+
+  .. code-block:: shell
+    :caption: terminal
+
+    fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+    Use '--' to separate paths from revisions, like this:
+    'git <command> [<revision>...] -- [<file>...]'
+
+* add a commit message
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git commit --all --message \
+    "I cannot commit since I have not told git to track anything yet"
+
+  the terminal_ shows
+
+  .. code-block:: shell
+    :caption: terminal
+    :emphasize-lines: 3
+
+    On branch main
+
+    Initial commit
+
+    Untracked files:
+      (use "git add <file>..." to include in what will be committed)
+            README.md
+
+    nothing added to commit but untracked files present (use "git add" to track)
+
+* type these commands to see what git_ has logged so far
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-4
+
+    git log
+    git log --oneline
+    git log --merges
+    git log --graph
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    fatal: your current branch 'main'
+           does not have any commits yet
+
+* add ``README.md`` to git_ for tracking, then try a commit message again
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git add README.md
+    git commit --all --message "make my first commit"
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    [main (root-commit) 01234a5] make my first commit
+     1 file changed, 1 insertion(+)
+     create mode 100644 README.md
+
+* take a look at what is in the directory
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-4
+
+    ls
+    ls -a
+    cd .git
+    tree
+
+* look at what is in the ``description`` file_ in git_
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    cat description
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    Unnamed repository;
+    edit this file 'description' to name the repository
+
+* change the contents of the file_
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    echo "$PROJECT_NAME; a Git Repository" > description
+
+  then check its contents again
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    cat description
+
+* go back to the parent directory_
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    cd ..
+    clear
+
+* add the remote repository so git_ knows where you want to store your changes remotely
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git remote add origin git@github.com:$GITHUB_USERNAME/$PROJECT_NAME.git
+    git remote --verbose
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    origin  git@github.com:$GITHUB_USERNAME/$PROJECT_NAME (fetch)
+    origin  git@github.com:$GITHUB_USERNAME/$PROJECT_NAME (push)
+
+  where ``$GITHUB_USERNAME`` is your git_ username
+
+* push the changes to the remote repository
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git push --set-upstream origin main
+    clear
 
 ----
 
@@ -330,12 +542,12 @@ how to add files and folders for git to track
   tree
   git status
   nano File1InThisDirectory.extension
-  I am modifying File1InThisDirectory.extension in $PROJECTNAME
+  I am modifying File1InThisDirectory.extension in $PROJECT_NAME
   # hit ctrl+x on the keyboard
   y
   git add File1InThisDirectory.extension
   git status
-  git commit --all --message "I modified File1InThisDirectory.extension in $PROJECTNAME"
+  git commit --all --message "I modified File1InThisDirectory.extension in $PROJECT_NAME"
   git push
   git status
 
@@ -398,7 +610,7 @@ how to add files and folders for git to track
   git log --oneline
   git log --graph
   q
-  git commit --amend --message "I Added new Files and Directories in $PROJECTNAME for git to track"
+  git commit --amend --message "I Added new Files and Directories in $PROJECT_NAME for git to track"
   git log
   q
   git log --oneline
