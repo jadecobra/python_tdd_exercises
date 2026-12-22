@@ -1,3 +1,7 @@
+.. meta::
+  :description: Can we measure learning? Open-ended closing TDD exercise in Jacob Itegboje's Pumping Python series (project learning via makePythonTdd). Starts from the generated AssertionError (True is not false at tests/test_learning.py:7), switches to False to pass, then replaces tests/test_learning.py with three unittest methods using setUp, random.randint, and assertGreater: test_expectations_less_than_reality, test_expectations_equal_reality, and test_expectations_greater_than_reality. Hits AttributeError: module 'src.learning' has no attribute 'model' and leaves the GREEN implementation of src.learning.model(expectations, reality) for the reader before the review questions.
+  :keywords: Jacob Itegboje, Pumping Python, learning model, measure learning, open-ended TDD exercise, makePythonTdd, test_learning.py, src.learning.model, TestLearning, unittest.TestCase, setUp, random.randint, assertGreater, expectations, reality, test_expectations_less_than_reality, test_expectations_equal_reality, test_expectations_greater_than_reality, AssertionError, True is not false, AttributeError, module src.learning has no attribute model, red green refactor
+
 .. include:: /links.rst
 
 #################################################################################
@@ -18,21 +22,28 @@ An Infinite Learning Model
 
 * I open a terminal_ to run :ref:`makePythonTdd` with ``learning`` as the name of the project
 
-  .. code-block:: shell
-    :caption: terminal
-    :emphasize-lines: 1
+  .. tab-set::
+    :sync-group: os
 
-    ./makePythonTdd.sh learning
+    .. tab-item:: WSL/Linux/Mac
+      :sync: unix
 
-  .. note::
+      .. code-block:: python
+        :caption: terminal
+        :emphasize-lines: 1
 
-    on Windows_ without `Windows Subsystem for Linux`_ use :ref:`makePythonTdd` instead of :ref:`makePythonTdd`
+        ./makePythonTdd.sh learning
 
-    .. code-block:: shell
+    .. tab-item:: no WSL
+      :sync: no_wsl
 
-      .\makePythonTdd.ps1 learning
+      .. code-block:: python
+        :caption: terminal
+        :emphasize-lines: 1
 
-  it makes the folders_ and files_ that are needed, installs packages_, runs the first test, and the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+        .\makePythonTdd.ps1 learning
+
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
     :caption: terminal
@@ -43,12 +54,12 @@ An Infinite Learning Model
 
     tests/test_learning.py:7: AssertionError
 
-* I hold :kbd:`ctrl` (Windows_/Linux_) or :kbd:`option/command` (MacOS_) on the keyboard and use the mouse to click on ``tests/test_learning.py:7`` to put the cursor on line 7
+* I open ``test_learning.py`` from the ``tests`` folder_
 
 * I change :ref:`True<test_what_is_true>` to :ref:`False<test_what_is_false>` in the :ref:`assertion<what is an assertion?>`
 
   .. code-block:: python
-    :caption:
+    :caption: learning/tests/test_learning.py
     :lineno-start: 7
     :emphasize-lines: 1
 
@@ -56,17 +67,19 @@ An Infinite Learning Model
 
   the test passes.
 
-* I change the text in ``test_learning.py`` with
+* I change the text in ``test_learning.py`` to
 
-  .. literalinclude:: code/tests/test_learning_models.py
+  .. literalinclude:: code/tests/test_learning.py
+    :caption: learning/tests/test_learning.py
+    :linenos:
 
 * the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
   .. code-block:: shell
     :caption: terminal
 
-    AttributeError: module 'src.learning' has no attribute 'model'
-
+    AttributeError: module 'src.learning'
+                    has no attribute 'model'
 
 ----
 
@@ -79,6 +92,12 @@ An Infinite Learning Model
 If you've gone through any of the other exercises in this book, then you have what you need to solve these problems
 
 I would love to see your solutions, please send them to `jacobitegboje@gmail.com <jacobitegboje@gmail.com>`_
+
+----
+
+"And thus concludes, my concerto"... This is the end of the coding portion of the book. The rest is review. Thank you for taking the time to go through the book and trusting me to be your guide. I hope you had fun.
+
+:ref:`Would you like to see all the questions the book answers?<pumping python review>`
 
 ----
 

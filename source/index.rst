@@ -51,7 +51,6 @@ table of contents
   basic_objects/dictionaries
   learning_models
   questions the book answers<review>
-  make TDD manually<make_tdd/make_tdd_manually>
 
   connect the dots<dot_notation>
   all the projects<projects>
@@ -60,7 +59,6 @@ table of contents
   how to<how_to/index>
   catalog of tests<catalog_of_tests>
   all the code in this book<catalog_of_code>
-  learning_models
   what do people think of this?<reviews>
 
 ----
