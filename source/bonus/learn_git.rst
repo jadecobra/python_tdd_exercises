@@ -657,7 +657,7 @@ A commit message is a note you add about the recorded change(s)
 ----
 
 ********************************************************************************************
-how to keep files And folders away from git
+how to keep files and folders away from git
 ********************************************************************************************
 
 * show the contents of the ``.gitignore`` file
@@ -821,151 +821,705 @@ how to keep files And folders away from git
     git log --graph
     git status
 
-* try to add the new directory_ and file_ listed in ``
+* try to add the new directory_ and file_ listed in ``.gitignore``
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
     git add private_directory/
     git add private_file.extension
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    The following paths are ignored by one of your .gitignore files:
+    private_directory
+    hint: Use -f if you really want to add them.
+    hint: Disable this message with "git config set advice.addIgnoredfile false"
+
+  git_ cannot add them the way it did ``README.md``, because they are in the ``.gitignore`` file_. git_ cannot track them.
+
+* try to push changes to the remote
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
     git status
     git push
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    Everything up-to-date
+
+  because there are no recorded changes in the local repository that are not in the remote, even though the local has a file_ and directory_ that are not in the remote
+
+* check git_ log
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-5
+
     git status
     git log
     git log --oneline
     git log --merges
     git log --graph
-    clear
 
-    # Managing Files and Directories
-    touch File{1,2,3,N}InThisDirectory.extension
-    ls
-    tree
-    mkdir Directory{1,2,3,N}
+* show the contents of the project
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
     ls
 
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    private_directory  private_file.extension
+    README.md
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
     tree
-    touch Directory{1,2,3,N}/File{1,2,3,N}InThisDirectory.extension
-    ls
-    tree
-    touch Directory2/python_file.py
-    touch Directory2/java_file.java
-    touch Directory2/java_file.war
-    touch Directory3/html_file.html
-    touch Directory3/javscriptFile.js
-    touch DirectoryN/compressed_file.zip
-    touch DirectoryN/compressed_file.bz2
-    touch DirectoryN/compressed_file.xz
-    touch DirectoryN/tape_archive_file.tar
-    tree
-    cd Directory3
-    pwd
-    mkdir ChildOfDirectory3
-    cd ChildOfDirectory3
-    mkdir ChildOfChildOfDirectory3
-    cd ChildOfChildOfDirectory3
-    pwd
-    touch textfile{1,2,3,N}.txt
-    ls
-    tree
-    cd ../..
-    pwd
-    ls
-    tree
-    cd ..
-    ls
-    tree
-    clear
+
+  the terminal_ shows
+
+  .. code-block:: shell
+    :caption: terminal
+
+    .
+    ├── private_directory
+    ├── private_file.extension
+    └── README.md
+
+* show the hidden files_ and folders_
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    ls -a
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    .           private_directory
+    ..          private_file.extension
+    .git        README.md
+    .gitignore
+
+* add ``.gitignore`` for git_ to track, then commit
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git add .gitignore
+    git commit --all --message "add .gitignore"
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    [main ...] add .gitignore
+     1 file changed, 2 insertions(+)
+     create mode 100644 .gitignore
+
+* push the changes to the remote repository
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git push
+
+  the terminal_ shows
+
+  .. code-block:: pytshellhon
+    :caption: terminal
+
+    Enumerating objects: 4, done.
+    Counting objects: 100% (4/4), done.
+    Delta compression using up to 7 threads
+    Compressing objects: 100% (2/2), done.
+    Writing objects: 100% (3/3), ABC bytes | DEF.00 KiB/s, done.
+    Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+    To github.com:$GIT_USERNAME/$PROJECT_NAME.git
+       a1bcd23..45e6781  main -> main
 
 ----
 
 ********************************************************************************************
-how to add files and folders for git to track
+more with files and folders
 ********************************************************************************************
 
-.. code-block:: shell
+* add folders_
 
-  tree
-  git status
-  nano File1InThisDirectory.extension
-  I am modifying File1InThisDirectory.extension in $PROJECT_NAME
-  # hit ctrl+x on the keyboard
-  y
-  git add File1InThisDirectory.extension
-  git status
-  git commit --all --message "I modified File1InThisDirectory.extension in $PROJECT_NAME"
-  git push
-  git status
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+    :emphasize-text: { }
 
-  nano Directory1/File1InThisDirectory.extension
-  I am modifying File1InThisDirectory.extension in Directory1
-  # hit ctrl+x on the keyboard
-  y
-  git add Directory1/File1InThisDirectory.extension
-  git add Directory1/FileNInThisDirectory.extension
-  git commit --all --message "I modified File1InThisDirectory.extension in Directory1"
-  git status
-  git push
-  git status
+    clear
+    mkdir -p doe/{jane/mary,john/lil,}
 
-  git add Directory2/File2InThisDirectory.extension
-  nano Directory2/File2InThisDirectory.extension
-  What happens if I modify a file after adding it to tracking?
-  # hit ctrl+x on the keyboard
-  y
-  git commit --all --message "I modified File2InThisDirectory.extension in Directory2"
-  git status
-  git add Directory2/File2InThisDirectory.extension
-  git status
-  git commit -am "I Modified File2InThisDirectory.extension in Directory2"
-  git status
-  git push
-  git status
+  .. code-block:: shell
+    :caption: terminal
+    :emphasize-lines: 1
 
-  nano Directory3/File3InThisDirectory.extension
-  I Always add after modifying a file and commit
-  # hit ctrl+x on the keyboard
-  y
-  git add Directory3/File3InThisDirectory.extension
-  git commit --all --message "I modified File3InThisDirectory.extension in Directory3"
-  git push
-  git status
-  git add Directory3/
+    tree
 
-  git status
-  nano DirectoryN/FileNInThisDirectory.extension
-  I will ALWAYS BE COMMITTING
-  # hit ctrl+x on the keyboard
-  y
-  git add DirectoryN/FileNInThisDirectory.extension
-  git commit --all --message "I modified FileNInThisDirectory.extension in DirectoryN"
-  git push
+  the terminal_ shows
 
-  git status
-  git add .
-  git status
-  tree
-  git diff
-  git diff --cached
-  q
-  git diff HEAD
-  q
-  git commit -am "I added new Ffives to be tracked by git"
-  git log
-  q
-  git log --oneline
-  git log --graph
-  q
-  git commit --amend --message "I Added new Files and Directories in $PROJECT_NAME for git to track"
-  git log
-  q
-  git log --oneline
-  git log --merges
-  git log --graph
-  q
-  git push
-  git log --oneline
-  git log --merges
-  git log --graph
-  git diff
-  git status
-  clear
+  .. code-block:: shell
+    :caption: terminal
+
+    .
+    ├── doe
+    │   ├── jane
+    │   │   └── mary
+    │   └── john
+    │       └── lil
+    ├── private_directory
+    ├── private_file.extension
+    └── README.md
+
+* add a hidden folder_ and file_
+
+  .. code-block:: python
+    :caption: terminal
+
+    cd doe
+    mkdir .a_hidden_folder_in_doe
+    touch .a_hidden_file_in_doe
+
+* add a file_ with text
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-5
+
+    echo "aka_grandparent_of_lil
+    aka_grandparent_of_mary
+    aka_parent_of_jane
+    aka_parent_of_john
+    " > a_file_in_doe
+
+* add the folder_ to git_ for tracking
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    cd ..
+    git add doe
+    git status
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 6-7
+
+    On branch main
+    Your branch is up to date with 'origin/main'.
+
+    Changes to be committed:
+      (use "git restore --staged <file>..." to unstage)
+            new file:   doe/.a_hidden_file_in_doe
+            new file:   doe/a_file_in_doe
+
+* add a commit message
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git commit --all --message "add doe"
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 3-4
+
+    [main ...] add doe
+     2 files changed, 5 insertions(+)
+     create mode 100644 doe/.a_hidden_file_in_doe
+     create mode 100644 doe/a_file_in_doe
+
+  how come ``.a_hidden_folder_in_doe`` does not show in what git_ is tracking?
+
+* push to remote
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git push
+
+  the terminal_ shows
+
+  .. code-block:: shell
+    :caption: terminal
+
+    Enumerating objects: 6, done.
+    Counting objects: 100% (6/6), done.
+    Delta compression using up to 7 threads
+    Compressing objects: 100% (4/4), done.
+    Writing objects: 100% (5/5), ABC bytes | DEF.00 KiB/s, done.
+    Total 5 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+    To github.com:$GIT_USERNAME/$PROJECT_NAME.git
+       23e4567..812f3ab  main -> main
+
+* check git_ status
+
+  .. code-block:: python
+    :caption: terminal
+
+    On branch main
+    Your branch is up to date with 'origin/main'.
+
+    nothing to commit, working tree clean
+
+----
+
+* add a hidden folder_ and file_ in ``jane``
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    cd doe/jane
+    mkdir .a_hidden_folder_in_jane
+    touch .a_hidden_file_in_jane
+
+* add a file_ with text in ``jane``
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-7
+
+    echo "aka_aunt_of_lil
+    aka_jane_doe
+    aka_parent_of_mary
+    aka_sibling_of_john
+    child_of_doe
+    " > a_file_in_jane
+
+* add the folder_ to git_ for tracking
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    cd ..
+    git status
+    git add jane
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    Changes to be committed:
+      (use "git restore --staged <file>..." to unstage)
+            new file:   jane/.a_hidden_file_in_jane
+            new file:   jane/a_file_in_jane
+
+* add a commit message
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git commit --all --message "add jane"
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    [main ...] add jane
+     2 files changed, 6 insertions(+)
+     create mode 100644 doe/jane/.a_hidden_file_in_jane
+     create mode 100644 doe/jane/a_file_in_jane
+
+* push to remote
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git push
+
+* check git_ status
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git status
+
+* check git_ log
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    git log
+    git log --oneline
+    git log --graph
+
+----
+
+* add a hidden folder_ and file_ in ``mary``
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    cd jane/mary
+    mkdir .a_hidden_folder_in_mary
+    touch .a_hidden_file_in_mary
+
+* add a file_ with text in ``mary``
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-7
+
+    echo "aka_mary_jane_doe
+    child_of_jane
+    child_of_sibling_of_john
+    cousin_of_lil
+    grandchild_of_doe
+    " > a_file_in_mary
+
+* add the folder_ to git_ for tracking
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    cd ../../..
+    git add doe
+    git status
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    Changes to be committed:
+      (use "git restore --staged <file>..." to unstage)
+            new file:   doe/jane/mary/.a_hidden_file_in_mary
+            new file:   doe/jane/mary/a_file_in_mary
+
+* add a commit message
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git commit --all --message "add mary"
+
+* push to remote
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git push
+
+* check git_ status
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git status
+
+* check git_ log
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    git log
+    git log --oneline
+    git log --graph
+
+----
+
+********************************************************************************************
+what happens when I make a mistake in a commit?
+********************************************************************************************
+
+* add a hidden folder_ and file_ in ``john``
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    cd doe/john
+    mkdir .a_hidden_folder_in_john
+    touch .a_hidden_file_in_john
+
+* add a file_ with text in ``john``
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-7
+
+    echo "aka_john_doe
+    aka_parent_of_lil
+    aka_sibling_of_jane
+    aka_uncle_of_mary
+    child_of_doe
+    " > a_file_in_john
+
+* add the folder_ to git_ for tracking
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    cd ..
+    git status
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 3
+
+    Untracked files:
+      (use "git add <file>..." to include in what will be committed)
+            john/
+
+    nothing added to commit but untracked files present
+    (use "git add" to track)
+
+* add the folder_ and its contents for git_ to track
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git add .
+    git status
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    Changes to be committed:
+      (use "git restore --staged <file>..." to unstage)
+            new file:   john/.a_hidden_file_in_john
+            new file:   john/a_file_in_john
+
+* add a commit message
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git commit --all --message "add joe"
+
+* check git_ status
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git status
+
+* check git_ log
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    git log
+    git log --oneline
+    git log --graph
+
+* change the commit message
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git commit --amend -m "add john"
+
+* check git_ status
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git status
+
+* check git_ log
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    git log
+    git log --oneline
+    git log --graph
+
+* push to remote
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git push
+
+----
+
+* add a hidden folder_ and file_ in ``lil``
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    cd john/lil
+    mkdir .a_hidden_folder_in_lil
+    touch .a_hidden_file_in_lil
+
+* add a file_ with text in ``lil``
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-7
+
+    echo "aka_lil_john_doe
+    child_of_john
+    child_of_sibling_of_jane
+    cousin_of_mary
+    grandchild_of_doe
+    " > a_file_in_lil
+
+* check git_ status
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    git status
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 3
+
+    Untracked files:
+      (use "git add <file>..." to include in what will be committed)
+            ./
+
+    nothing added to commit but untracked files present
+    (use "git add" to track)
+
+* add the folder_ and its contents for git_ to track
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git add .
+    git status
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    Changes to be committed:
+      (use "git restore --staged <file>..." to unstage)
+            new file:   .a_hidden_file_in_lil
+            new file:   a_file_in_lil
+
+* add a commit message
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git commit --all --message "add smith"
+
+* check git_ status
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git status
+
+* check git_ log
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    git log
+    git log --oneline
+    git log --graph
+
+* change the commit message
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git commit --amend -m "add lil"
+
+* push to remote
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git push
+
+* check git_ status
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git status
+
+* check git_ log
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    git log
+    git log --graph
+    git log --oneline
+    clear
 
 ----
 
@@ -1047,10 +1601,10 @@ how to merge changes
   git checkout a_branch
   touch file_from_a_branch.extension
   mkdir new_directory_from_a_branch
-  touch new_directory_from_a_branch/File{1,2,3,N}InThisDirectory.extension
+  touch new_directory_from_a_branch/file{1,2,3,n}_in_this_directory.extension
   git status
   git add .
-  git commit --all --message "I added a new File and Directory in a_branch"
+  git commit --all --message "I added a new file and directory in a_branch"
   git diff origin/a_branch
   git push origin a_branch
   git diff
@@ -1070,7 +1624,7 @@ how to merge changes
   git branch --all
   git diff main
   git merge main
-  nano File1InThisDirectory.extension
+  nano file1_in_this_directory.extension
   I had a Genius Idea and tested it in new_feature
   # hit ctrl+x on the keyboard
   y
