@@ -1,5 +1,3 @@
-:orphan:
-
 .. meta::
   :description: Bonus beginner git tutorial for Pumping Python — install git on Linux/WSL, Windows without WSL, and Mac (Xcode Command Line Tools if git is missing); git help; git init a GitHub repo named PROJECT_NAME; git add, commit, status, diff, log, push to origin main; .gitignore so private_directory and private_file stay private; branches (git branch, checkout, checkout -b, --move, --delete); merge and merge --no-ff; annotated tags and git push --tags. First git commit --all fails until README.md is added. Companion script learnGit.sh. Part of Jacob Itegboje's Pumping Python series.
   :keywords: Jacob Itegboje, Pumping Python, learn git, git init, git add, git commit, git status, git diff, git log, git push, git branch, git checkout, git merge, git tag, git remote, .gitignore, GitHub origin, git help, how to install git, WSL git, Windows git, Mac git, git commit --amend, annotated tag, learnGit.sh
@@ -129,7 +127,7 @@ how to use Git
     git help
     git help --all
 
-  this shows a long help menu for every thing you can do with git_. Scroll through until the end or hit :kbd:`q` on your keyboard at any time to exit.
+  this shows a long help menu for every thing you can do with git_. Scroll through until the end or use :kbd:`q` on your keyboard at any time to exit.
 
 * type this to see the git_ concept guides which help you learn more
 
@@ -250,23 +248,23 @@ You only need to do this the first time you want to setup a connection from the 
 
     Enter file in which to save the key (.../.ssh/id_rsa):
 
-  enter a path if you want something different or hit :kbd:`Enter` on the keyboard to accept the default, the terminal_ shows
+  enter a path if you want something different or use :kbd:`Enter` on the keyboard to accept the default, the terminal_ shows
 
   .. code-block:: python
     :caption: terminal
 
     Enter passphrase for ".../.ssh/id_rsa" (empty for no passphrase):
 
-  hit :kbd:`Enter` on the keyboard to accept the default, the terminal_ shows
+  use :kbd:`Enter` on the keyboard to accept the default, the terminal_ shows
 
   .. code-block:: python
     :caption: terminal
 
     Enter same passphrase again:
 
-  hit :kbd:`Enter` on the keyboard to accept the default, the terminal_ shows
+  use :kbd:`Enter` on the keyboard to accept the default, the terminal_ shows
 
-  .. code-block:: python
+  .. code-block:: shell
     :caption: terminal
 
     The key fingerprint is:
@@ -469,7 +467,7 @@ A commit message is a note you add about the recorded change(s)
 
     git diff
 
-  it shows nothing, because there are no changes yet. Hit :kbd:`q` on the keyboard to exit
+  it shows nothing, because there are no changes yet. use :kbd:`q` on the keyboard to exit
 
   .. code-block:: python
     :caption: terminal
@@ -477,7 +475,7 @@ A commit message is a note you add about the recorded change(s)
 
     git diff --cached
 
-  it shows nothing, because there are no changes yet. Hit :kbd:`q` on the keyboard to exit
+  it shows nothing, because there are no changes yet. use :kbd:`q` on the keyboard to exit
 
   .. code-block:: python
     :caption: terminal
@@ -738,7 +736,7 @@ how to keep files and folders away from git
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 6
+    :emphasize-lines: 1
 
     git add .gitignore
 
@@ -746,6 +744,7 @@ how to keep files and folders away from git
 
   .. code-block:: python
     :caption: terminal
+    :emphasize-lines: 1-3
 
     git diff
     git diff --cached
@@ -780,7 +779,7 @@ how to keep files and folders away from git
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 4, 6, 8-9
+    :emphasize-lines: 1
 
     git log
 
@@ -788,6 +787,7 @@ how to keep files and folders away from git
 
   .. code-block:: shell
     :caption: editor
+    :emphasize-lines: 5
 
     commit ... (HEAD -> main, origin/main, origin/HEAD)
     Author: $GIT_USERNAME <$EMAIL_ADDRESS>
@@ -795,9 +795,9 @@ how to keep files and folders away from git
 
         make my first commit
 
-  hit :kbd:`q` on the keyboard to exit.
+  use :kbd:`q` on the keyboard to exit.
 
-* try the short form
+* show one line for each log item
 
   .. code-block:: python
     :caption: terminal
@@ -1115,7 +1115,7 @@ more with files and folders
     :caption: terminal
     :emphasize-lines: 1-7
 
-    echo "aka_aunt_of_lil
+    echo "aka_uncle_of_lil
     aka_jane_doe
     aka_parent_of_mary
     aka_sibling_of_john
@@ -1290,7 +1290,7 @@ what happens when I make a mistake in a commit?
     echo "aka_john_doe
     aka_parent_of_lil
     aka_sibling_of_jane
-    aka_uncle_of_mary
+    aka_aunt_of_mary
     child_of_doe
     " > a_file_in_john
 
@@ -1454,6 +1454,7 @@ what happens when I make a mistake in a commit?
 
   .. code-block:: python
     :caption: terminal
+    :emphasize-lines: 3-4
 
     Changes to be committed:
       (use "git restore --staged <file>..." to unstage)
@@ -1514,7 +1515,7 @@ what happens when I make a mistake in a commit?
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1-3
+    :emphasize-lines: 1-4
 
     git log
     git log --graph
@@ -1524,71 +1525,299 @@ what happens when I make a mistake in a commit?
 ----
 
 ********************************************************************************************
-how to manage branches
+branching
 ********************************************************************************************
 
-.. code-block:: python
+A branch can be thought of as a copy of the repo where I can test ideas safely without the fear of destroying the original, at least until I merge the changes in the branch into the original
 
-  git status
-  git branch
-  git branch --all
-  git branch --verbose
-  git branch -vv
-  git branch a_new_branch
-  git branch
-  git branch --delete a_new_branch
-  git branch
-  git branch an_old_branch_name
-  git branch --all
-  git branch --move an_old_branch_name a_new_branch_name
-  git branch --all
-  git branch --verbose
-  git branch -vv
+* `change directory`_ back to the root of the project
 
-  git branch a_branch
-  git branch --all
-  git checkout a_branch
-  git branch --all
-  git status
-  git checkout main
-  git status
-  git branch --all
-  git checkout a_new_branch_name
-  git branch --all
-  git status
-  git checkout -b a_new_branch
-  git branch --all
-  git status
-  git checkout main
-  git checkout -b a_dead_branch
-  git branch --all
-  git status
-  git checkout main
-  git branch --delete --force a_dead_branch
-  git branch --all
-  git status
-  ls
-  tree
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
 
-  git branch --all
-  git branch branch1
-  git branch branch2
-  git branch branch3
-  git branch branchN
-  git branch --all
+    cd ../../..
+    git status
 
-  git push origin a_branch
-  git branch --all
-  git push origin a_new_branch
-  git branch --all
-  git push origin branch1
-  git branch --all
-  git push origin branch2
-  git branch --all
-  git push origin branch3
-  git branch --all
-  git push origin branchN
-  git branch --all
+* show all the branches of the project
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git branch
+    git branch --all
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: editor
+    :emphasize-lines: 1
+
+    * main
+      remotes/origin/HEAD -> origin/main
+      remotes/origin/main
+
+  currently on ``main`` branch. Use :kbd:`q` on the keyboard to go back to the terminal_
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git branch --verbose
+    git branch -vv
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: editor
+
+    * main cf4d837 [origin/main] add lil
+
+* make a new branch
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git branch a_new_branch
+    git branch
+
+  .. code-block:: python
+    :caption: editor
+
+      a_new_branch
+    * main
+
+  currently on ``main`` branch. Use :kbd:`q` on the keyboard to go back to the terminal_
+
+* delete ``a_new_branch``
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git branch --delete a_new_branch
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    Deleted branch a_new_branch (was cd1e234)
+
+* make another branch
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-7
+
+    git branch
+    git branch an_old_branch_name
+    git branch --all
+    git branch --move an_old_branch_name a_new_branch_name
+    git branch --all
+    git branch --verbose
+    git branch -vv
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: editor
+
+      a_new_branch_name cf4d837 add lil
+    * main              cf4d837 [origin/main] add lil
+
+  there is no difference between the original (``main``) and the branch (``a_new_branch_name``) except their names
+
+* make another branch
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git branch a_branch
+    git branch --all
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 3
+
+      a_branch
+      a_new_branch_name
+    * main
+      remotes/origin/HEAD -> origin/main
+      remotes/origin/main
+
+  still in ``main`` branch.
+
+* switch to a branch
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git checkout a_branch
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    Switched to branch 'a_branch'
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git branch --all
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    * a_branch
+      a_new_branch_name
+      main
+      remotes/origin/HEAD -> origin/main
+      remotes/origin/main
+
+  no longer in ``main`` now in ``a_branch``.
+
+* check git_ status
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git status
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-text: a_branch
+
+    On branch a_branch
+    nothing to commit, working tree clean
+
+* switch back to ``main``
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    git checkout main
+    git status
+    git branch --all
+
+* switch to another branch
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    git checkout a_new_branch_name
+    git branch --all
+    git status
+
+* make a new branch and switch to it with one command
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git checkout -b a_new_branch
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    Switched to a new branch 'a_new_branch'
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git branch --all
+    git status
+
+* switch back to ``main`` then make and switch to ``a_dead_branch``
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-5
+
+    git checkout main
+    git checkout -b a_dead_branch
+    git branch --all
+    git status
+    git checkout main
+
+* delete ``a_dead_branch``
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git branch --delete --force a_dead_branch
+    git branch --all
+
+  ``a_dead_branch`` is no longer in the list of branches.
+
+* make more branches
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-7
+
+    git status
+    git branch --all
+    git branch branch_1
+    git branch branch_2
+    git branch branch_3
+    git branch branch_n
+    git branch --all
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: editor
+    :emphasize-lines: 4-7
+
+      a_branch
+      a_new_branch
+      a_new_branch_name
+      branch_1
+      branch_2
+      branch_3
+      branch_n
+    * main
+      remotes/origin/HEAD -> origin/main
+      remotes/origin/main
+
+  use :kbd:`q` on the keyboard to go back to the terminal_
+
+* push the local branches to the remote host
+
+  .. code-block:: python
+    :caption: terminal
+
+    git push origin a_branch
+    git branch --all
+    git push origin a_new_branch
+    git branch --all
+    git push origin branch_1
+    git branch --all
+    git push origin branch_2
+    git branch --all
+    git push origin branch_3
+    git branch --all
+    git push origin branch_n
+    git branch --all
 
 ----
 
@@ -1596,100 +1825,375 @@ how to manage branches
 how to merge changes
 ********************************************************************************************
 
-.. code-block:: python
+* switch to a branch then make changes in it
 
-  git checkout a_branch
-  touch file_from_a_branch.extension
-  mkdir new_directory_from_a_branch
-  touch new_directory_from_a_branch/file{1,2,3,n}_in_this_directory.extension
-  git status
-  git add .
-  git commit --all --message "I added a new file and directory in a_branch"
-  git diff origin/a_branch
-  git push origin a_branch
-  git diff
-  git diff main
-  git checkout main
-  git diff origin/main
-  git diff a_branch
-  git merge a_branch
-  git diff
-  git diff a_branch
-  git diff origin/main
-  git status
-  git push origin main
-  git status
+  .. code-block:: python
+    :caption: terminal_
+    :emphasize-lines: 1
 
-  git checkout -b new_feature
-  git branch --all
-  git diff main
-  git merge main
-  nano file1_in_this_directory.extension
-  I had a Genius Idea and tested it in new_feature
-  # hit ctrl+x on the keyboard
-  y
-  git status
-  git add .
-  git commit -am "I had a Genius Idea and tested it in new_feature"
-  git diff main
-  git diff remotes/origin/new_feature
-  git push origin new_feature
-  git checkout main
-  git merge --no-ff new_feature
-  I Had a Genius idea, tested it in new_feature and merged it into main
-  # save and exit
-  git diff
-  git diff new_feature
-  git diff remotes/origin/main
-  git status
-  git push origin main
-  git log
-  git log --oneline
-  git log --merges
-  git log --graph
-  git branch --delete --force new_feature
-  clear
+    git checkout -b a_branch
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal_
+
+    fatal: a branch named 'a_branch' already exists
+
+  .. code-block:: python
+    :caption: terminal_
+    :emphasize-lines: 1
+
+    git checkout a_branch
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    Switched to branch 'a_branch'
+
+* change text in ``a_file_in_jane``
+
+  .. code-block:: python
+    :caption: terminal_
+    :emphasize-lines: 1-7
+
+    cd doe/jane
+    echo "aka_aunt_of_lil
+    aka_jane_doe
+    aka_parent_of_mary
+    aka_sibling_of_john
+    child_of_doe
+    " > a_file_in_jane
+
+* change text in ``a_file_in_john``
+
+  .. code-block:: python
+    :caption: terminal_
+    :emphasize-lines: 1-7
+
+    cd ../john
+    echo "aka_john_doe
+    aka_parent_of_lil
+    aka_sibling_of_jane
+    aka_uncle_of_mary
+    child_of_doe
+    " > a_file_in_john
+
+* check git status
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git status
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 4-5
+
+    Changes not staged for commit:
+      (use "git add <file>..." to update what will be committed)
+      (use "git restore <file>..." to discard changes in working directory)
+            modified:   ../jane/a_file_in_jane
+            modified:   a_file_in_john
+
+* commit the changes
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git commit --all --message \
+    "update jane and john"
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    [a_branch ...] update jane and john
+     2 files changed, 2 insertions(+), 2 deletions(-)
+
+* use git_ diff to see the changes
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git diff origin/a_branch
+    git diff origin a_branch
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: editor
+    :emphasize-lines: 6-7
+
+    diff --git a/doe/jane/a_file_in_jane b/doe/jane/a_file_in_jane
+    index ... 100644
+    --- a/doe/jane/a_file_in_jane
+    +++ b/doe/jane/a_file_in_jane
+    @@ -2,5 +2,5 @@
+    -aka_uncle_of_lil
+    +aka_aunt_of_lil
+     aka_jane_doe
+     aka_parent_of_mary
+     aka_sibling_of_john
+     child_of_doe
+
+  .. code-block:: python
+    :caption: editor
+    :emphasize-lines: 9-10
+
+    diff --git a/doe/john/a_file_in_john b/doe/john/a_file_in_john
+    index ... 100644
+    --- a/doe/john/a_file_in_john
+    +++ b/doe/john/a_file_in_john
+    @@ -2,5 +2,5 @@
+     aka_john_doe
+     aka_parent_of_lil
+     aka_sibling_of_jane
+    -aka_aunt_of_mary
+    +aka_uncle_of_mary
+     child_of_doe
+
+  use :kbd:`q` on the keyboard to go back to the terminal_
+
+* push the changes of ``a_branch`` to the remote host
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git push origin a_branch
+
+* use git_ diff to see the changes
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: -5
+
+    git diff
+    git diff main
+    git checkout main
+    git diff origin/main
+    git diff a_branch
+
+* merge ``a_branch`` into ``main`` so it gets the changes I was testing
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git merge a_branch
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+    Updating ...
+    Fast-forward
+     doe/jane/a_file_in_jane | 2 +-
+     doe/john/a_file_in_john | 2 +-
+     2 files changed, 2 insertions(+), 2 deletions(-)
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    git diff
+    git diff a_branch
+    git diff origin/main
+
+  local ``main`` is now different from remote ``main``
+
+* push changes to the remote host
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    git status
+    git push origin main
+    git status
+    git diff
+    git diff a_branch
+
+  there is no difference between ``a_branch`` and ``main`` after the merge.
+
+* make a new branch and switch to it
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-11
+
+    cd ../..
+    git checkout -b new_feature
+    git branch --all
+    git diff main
+    git merge main
+    echo "I had a genius idea \
+    and tested it in new_feature" > new_feature.extension
+    git status
+    git add .
+    git commit -am "test genius idea"
+    git diff main
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: editor
+
+    diff --git a/new_feature.extension b/new_feature.extension
+    new file mode 100644
+    index 0000000..a1b2c34
+    --- /dev/null
+    +++ b/new_feature.extension
+    @@ -0,0 +1 @@
+    +I had a genius idea and tested it in new_feature
+
+  use :kbd:`q` to go back to the terminal_
+
+* push the changes to the remote host
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git diff remotes/origin/new_feature
+    git push origin new_feature
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
+
+     * [new branch]      new_feature -> new_feature
+
+* switch to ``main`` branch then merge ``new_feature`` branch into it
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-10
+
+    git checkout main
+    git merge --no-ff new_feature
+
+  the editor opens
+
+  .. code-block:: python
+    :caption: editor
+
+    Merge branch 'new_feature'
+    # Please enter a commit message
+    # to explain why this merge is necessary,
+    # especially if it merges an updated upstream into a topic branch.
+    #
+    # Lines starting with '#' will be ignored,
+    # and an empty message aborts the commit.
+
+* change the text
+
+  .. code-block:: python
+    :caption: editor
+    :emphasize-lines: 1
+
+    test genius idea
+    # Please enter a commit message to explain why this merge is necessary,
+
+  save the file_ and exit, or use :kbd:`:+w+q` if the editor is vim
+
+* use git_ diff
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    git diff
+    git diff new_feature
+    git diff remotes/origin/main
+
+  the changes are on the local machine, not the remote host
+
+* push the changes to the remote host
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git status
+    git push
+
+* look at the logs
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git log
+    git log --oneline
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: editor
+
+    ....... (HEAD -> main, origin/main, origin/HEAD) test genius idea
+    ....... (origin/new_feature, new_feature) test genius idea
+    ....... (origin/a_branch, a_branch) update jane and john
+    ....... (origin/branch_n,
+             origin/branch_3,
+             origin/branch_2,
+             origin/branch_1,
+             origin/a_new_branch,
+             branch_n, branch_3,
+             branch_2, branch_1,
+             a_new_branch_name,
+             a_new_branch) add lil
+    ....... add john
+    ....... add mary
+    ....... add jane
+    ....... add doe
+    ....... add .gitignore
+    ....... make my first commit
+
+  use :kbd:`q` on the keyboard to go back to the terminal_
+
+* see logs about merges
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git log --merges
+
+  use :kbd:`q` on the keyboard to go back to the terminal_
+
+* see changes as a diagram that shows branching and merging
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git log --graph
+
+  use :kbd:`q` on the keyboard to go back to the terminal_
+
+* delete ``new_feature`` branch
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-2
+
+    git branch --delete --force new_feature
+    clear
 
 ----
-
-********************************************************************************************
-how to use tags
-********************************************************************************************
-
-.. code-block:: python
-
-  git tag
-  git tag --annotate v0.1 -m "Beta Test version 1"
-  git tag
-  git tag --annotate v0.1 -m "Beta Test version 1"
-  git tag
-  git tag --annotate v1.1 -m "Version 1.0 revision 1"
-  git tag
-  git tag v2.0 --message "Version 2.0"
-  git tag
-  git tag vN.M --message "Version N revision M"
-  git tag
-  git tag any_tag --message "Description/Comment for the Tag"
-  git status
-  clear
-
-  git show
-  git show v0.1
-  git show v1.1
-  git show v2.0
-  git show vN.M
-  git show any_tag
-  git show non_existent_tag
-  clear
-
-  git push origin v0.1
-  git push origin vN.M
-  git push origin --tags
-
-  git log
-  git log --oneline
-  git log --merges
-  git log --graph
 
 *************************************************************************************
 review
@@ -1697,8 +2201,9 @@ review
 
 I ran these commands to keep track of changes in a project
 
-* git_ to start a repository, add files_, commit, push, branch, merge, and tag
+* git_ to start a repository, add files_, commit, push, branch, merge, see logs and status
 * mkdir_ to `make directories`_
+* cd_ to `change directories`_
 * touch_ to make empty files_
 * tree_ to show the relationships between directories_
 
@@ -1728,7 +2233,7 @@ I know
 * :ref:`how to merge changes`
 * :ref:`how to use tags`
 
-:ref:`Click Here to see me make a Python Test Driven Development Environment<how to make a Python Test Driven Development environment manually>`
+:ref:`Would you like to see the conventions in the book?<conventions>`
 
 ----
 

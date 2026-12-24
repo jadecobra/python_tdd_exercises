@@ -461,7 +461,6 @@ requires-dist = [
     { name = "sphinxawesome-theme", specifier = ">=6.0.0" },
     { name = "sphinxawesome-theme", marker = "extra == 'dev'", specifier = ">=6.0.6" },
     { name = "sphinxawesome-theme", marker = "extra == 'docs'", specifier = ">=6.0.0" },
-    { name = "watchdog", marker = "extra == 'dev'", specifier = "==6.0.0" },
     { name = "watchdog", marker = "extra == 'dev'", specifier = ">=6.0.0" },
 ]
 provides-extras = ["docs", "dev"]

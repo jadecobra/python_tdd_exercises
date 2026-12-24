@@ -199,7 +199,7 @@ start the project
 
   .. tip::
 
-    The ``\`` + :kbd:`enter/return` allows me to write one long line on multiple lines in the terminal_. Without it I have to write everything as one line because the terminal_ runs whatever line I have written when I hit :kbd:`enter/return` on the keyboard.
+    The ``\`` + :kbd:`enter/return` allows me to write one long line on multiple lines in the terminal_. Without it I have to write everything as one line because the terminal_ runs whatever line I have written when I use :kbd:`enter/return` on the keyboard.
 
 * I try to run the test again
 

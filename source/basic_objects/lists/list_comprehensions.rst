@@ -626,7 +626,7 @@ I can do that with the `random module`_ from `The Python Standard Library`_ whic
   - ``random.randint(2, 1000)`` gives me a random integer_ between the first number in parentheses and the second number (both included), in this case the number can be anything from ``2`` to ``1000``
   - this :ref:`range object<the range object>` now goes from ``0`` to anywhere between ``1`` and ``999`` because it goes from ``0`` to the given number minus ``1``, and the given number in this case is a random integer_ that can be anything from ``2`` to ``1000``
 
-* I hit :kbd:`ctrl+s` a few times on the keyboard to run the tests and the values change every time the test runs
+* I use :kbd:`ctrl+s` a few times on the keyboard to run the tests and the values change every time the test runs
 
 * I change the expectation in the first :ref:`assertion<what is an assertion?>`
 
