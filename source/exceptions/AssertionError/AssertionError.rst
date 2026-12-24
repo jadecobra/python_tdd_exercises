@@ -3824,6 +3824,7 @@ test_assertion_error_w_equality
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     =================== 1 passed in L.MNs ====================
 
@@ -3849,6 +3850,7 @@ test_assertion_error_w_equality
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     =================== 2 passed in O.PQs ====================
 
@@ -3951,6 +3953,7 @@ test_assertion_error_w_true
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     =================== 2 passed in R.STs ====================
 
@@ -3976,6 +3979,7 @@ test_assertion_error_w_true
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     =================== 3 passed in U.VWs ====================
 
@@ -4079,6 +4083,7 @@ test_assertion_error_w_false
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     =================== 3 passed in X.YZs ====================
 
@@ -4104,6 +4109,7 @@ test_assertion_error_w_false
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     =================== 4 passed in A.BCs ====================
 
@@ -4206,6 +4212,7 @@ test_assertion_error_w_none
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     =================== 4 passed in D.EFs ====================
 
@@ -4231,6 +4238,7 @@ test_assertion_error_w_none
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     =================== 5 passed in G.HIs ====================
 
@@ -4313,6 +4321,7 @@ test_assert_keyword
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     =================== 5 passed in J.KLs ====================
 
@@ -4340,6 +4349,7 @@ test_assert_keyword
   the terminal_ shows
 
   .. code-block:: python
+    :caption: terminal
 
     =================== 6 passed in M.NOs ====================
 
@@ -4406,6 +4416,7 @@ pytest only calls the function if the name starts with test
   the terminal_ still shows
 
   .. code-block:: python
+    :caption: terminal
 
     =================== 6 passed in P.QRs ====================
 

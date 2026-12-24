@@ -1,6 +1,6 @@
 .. meta::
-  :description: Bonus beginner git tutorial for Pumping Python — install git on Linux/WSL, Windows without WSL, and Mac (Xcode Command Line Tools if git is missing); git help; git init a GitHub repo named PROJECT_NAME; git add, commit, status, diff, log, push to origin main; .gitignore so private_directory and private_file stay private; branches (git branch, checkout, checkout -b, --move, --delete); merge and merge --no-ff; annotated tags and git push --tags. First git commit --all fails until README.md is added. Companion script learnGit.sh. Part of Jacob Itegboje's Pumping Python series.
-  :keywords: Jacob Itegboje, Pumping Python, learn git, git init, git add, git commit, git status, git diff, git log, git push, git branch, git checkout, git merge, git tag, git remote, .gitignore, GitHub origin, git help, how to install git, WSL git, Windows git, Mac git, git commit --amend, annotated tag, learnGit.sh
+  :description: Bonus beginner git tutorial for Pumping Python — install git on Linux/WSL, Windows without WSL, and Mac (Xcode Command Line Tools if git is missing); git help; SSH key setup with ssh-keygen and git config; git init --object-format=sha256 a repo named project_name; git add, commit, status, diff, log, push to origin main; .gitignore so private_directory and private_file.extension stay private; git commit --amend; branches (git branch, checkout, checkout -b, --move, --delete); merge and merge --no-ff. Companion script learnGit.sh. Part of Jacob Itegboje's Pumping Python series.
+  :keywords: Jacob Itegboje, Pumping Python, learn git, git init, git add, git commit, git status, git diff, git log, git push, git branch, git checkout, git merge, git remote, .gitignore, GitHub origin, ssh-keygen, git config, git help, how to install git, WSL git, Windows git, Mac git, git commit --amend, learnGit.sh
 
 .. include:: ../links.rst
 
@@ -12,7 +12,6 @@
 .. _Xcode Command Line Tools: https://developer.apple.com/xcode/resources/
 .. _clear program: https://man7.org/linux/man-pages/man1/clear.1.html
 .. _nano: https://linux.die.net/man/1/nano
-
 
 #################################################################################
 BONUS: learn git
@@ -127,7 +126,7 @@ how to use Git
     git help
     git help --all
 
-  this shows a long help menu for every thing you can do with git_. Scroll through until the end or use :kbd:`q` on your keyboard at any time to exit.
+  this shows a long help menu for everything you can do with git_. Scroll through until the end or use :kbd:`q` on your keyboard at any time to exit.
 
 * type this to see the git_ concept guides which help you learn more
 
@@ -141,7 +140,7 @@ how to use Git
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1-9
+    :emphasize-lines: 1-8
 
     git help attributes
     git help everyday
@@ -282,7 +281,7 @@ You only need to do this the first time you want to setup a connection from the 
 
     cat .../.ssh/id_rsa.pub
 
-  .. note:: the filepath will be different, use the one given from the sshkeygen step above
+  .. note:: the filepath will be different, use the one given from the ssh-keygen step above
 
 * copy the contents of the public key from ``ssh-rsa`` to your email address
 * in a web browser, go to
@@ -614,7 +613,7 @@ A commit message is a note you add about the recorded change(s)
     :caption: terminal
     :emphasize-lines: 1-3
 
-    git remote add origin\
+    git remote add origin \
     git@github.com:$GIT_USERNAME/$PROJECT_NAME.git
     git remote --verbose
 
@@ -623,8 +622,8 @@ A commit message is a note you add about the recorded change(s)
   .. code-block:: shell
     :caption: terminal
 
-    origin  git@github.com:$GIT_USERNAME/$PROJECT_NAME (fetch)
-    origin  git@github.com:$GIT_USERNAME/$PROJECT_NAME (push)
+    origin  git@github.com:$GIT_USERNAME/$PROJECT_NAME.git (fetch)
+    origin  git@github.com:$GIT_USERNAME/$PROJECT_NAME.git (push)
 
   where
 
@@ -635,7 +634,7 @@ A commit message is a note you add about the recorded change(s)
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1-2
+    :emphasize-lines: 1
 
     git push --set-upstream origin main
 
@@ -651,6 +650,52 @@ A commit message is a note you add about the recorded change(s)
     To github.com:$GIT_USERNAME/$PROJECT_NAME.git
      * [new branch]      main -> main
     branch 'main' set up to track 'origin/main'.
+
+* check git_ logs
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git log
+
+  the terminal_ shows
+
+  .. code-block:: shell
+    :caption: editor
+    :emphasize-lines: 5
+
+    commit ... (HEAD -> main, origin/main, origin/HEAD)
+    Author: $GIT_USERNAME <$EMAIL_ADDRESS>
+    Date:   DAY_OF_WEEK MONTH DATE HH:MM:SS YEAR +0000
+
+        make my first commit
+
+  use :kbd:`q` on the keyboard to exit.
+
+* show one line for each log item
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1
+
+    git log --oneline
+
+  the terminal_ shows
+
+  .. code-block:: shell
+
+    ... (HEAD -> main, origin/main, origin/HEAD) make my first commit
+
+  there are more options with git_ log
+
+  .. code-block:: python
+    :caption: terminal
+    :emphasize-lines: 1-3
+
+    git log --merges
+    git log --graph
+    git status
 
 ----
 
@@ -759,64 +804,14 @@ how to keep files and folders away from git
     git commit --all --message \
     "add .gitignore to not track given files/folders"
 
-  the terminal_ shows
-
-  .. code-block:: python
-    :caption: terminal
-    :emphasize-lines: 4, 6, 8-9
-
-    On branch main
-    Your branch is up to date with 'origin/main'.
-
-    Untracked files:
-      (use "git add <file>..." to include in what will be committed)
-            .gitignore
-
-    nothing added to commit but untracked files present
-    (use "git add" to track)
-
 * check git_ logs
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1
+    :emphasize-lines: 1-5
 
     git log
-
-  the terminal_ shows
-
-  .. code-block:: shell
-    :caption: editor
-    :emphasize-lines: 5
-
-    commit ... (HEAD -> main, origin/main, origin/HEAD)
-    Author: $GIT_USERNAME <$EMAIL_ADDRESS>
-    Date:   DAY_OF_WEEK MONTH DATE HH:MM:SS YEAR +0000
-
-        make my first commit
-
-  use :kbd:`q` on the keyboard to exit.
-
-* show one line for each log item
-
-  .. code-block:: python
-    :caption: terminal
-    :emphasize-lines: 1
-
     git log --oneline
-
-  the terminal_ shows
-
-  .. code-block:: shell
-
-    ... (HEAD -> main, origin/main, origin/HEAD) make my first commit
-
-  there are more options with git_ log
-
-  .. code-block:: python
-    :caption: terminal
-    :emphasize-lines: 1-3
-
     git log --merges
     git log --graph
     git status
@@ -825,7 +820,7 @@ how to keep files and folders away from git
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1-3
+    :emphasize-lines: 1-2
 
     git add private_directory/
     git add private_file.extension
@@ -835,10 +830,12 @@ how to keep files and folders away from git
   .. code-block:: python
     :caption: terminal
 
-    The following paths are ignored by one of your .gitignore files:
+    The following paths are ignored
+      by one of your .gitignore files:
     private_directory
     hint: Use -f if you really want to add them.
-    hint: Disable this message with "git config set advice.addIgnoredfile false"
+    hint: Disable this message with
+          "git config set advice.addIgnoredFile false"
 
   git_ cannot add them the way it did ``README.md``, because they are in the ``.gitignore`` file_. git_ cannot track them.
 
@@ -950,7 +947,7 @@ how to keep files and folders away from git
 
   the terminal_ shows
 
-  .. code-block:: pytshellhon
+  .. code-block:: shell
     :caption: terminal
 
     Enumerating objects: 4, done.
@@ -965,7 +962,7 @@ how to keep files and folders away from git
 ----
 
 ********************************************************************************************
-more with files and folders
+how to add files and folders for git to track
 ********************************************************************************************
 
 * add folders_
@@ -1048,7 +1045,7 @@ more with files and folders
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1-2
+    :emphasize-lines: 1
 
     git commit --all --message "add doe"
 
@@ -1091,6 +1088,14 @@ more with files and folders
 
   .. code-block:: python
     :caption: terminal
+    :emphasize-lines: 1
+
+    git status
+
+  the terminal_ shows
+
+  .. code-block:: python
+    :caption: terminal
 
     On branch main
     Your branch is up to date with 'origin/main'.
@@ -1113,7 +1118,7 @@ more with files and folders
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1-7
+    :emphasize-lines: 1-6
 
     echo "aka_uncle_of_lil
     aka_jane_doe
@@ -1126,7 +1131,7 @@ more with files and folders
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1-3
+    :emphasize-lines: 1-2
 
     cd ..
     git status
@@ -1202,7 +1207,7 @@ more with files and folders
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1-7
+    :emphasize-lines: 1-6
 
     echo "aka_mary_jane_doe
     child_of_jane
@@ -1285,7 +1290,7 @@ what happens when I make a mistake in a commit?
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1-7
+    :emphasize-lines: 1-6
 
     echo "aka_john_doe
     aka_parent_of_lil
@@ -1298,7 +1303,7 @@ what happens when I make a mistake in a commit?
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1-3
+    :emphasize-lines: 1-2
 
     cd ..
     git status
@@ -1411,7 +1416,7 @@ what happens when I make a mistake in a commit?
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1-7
+    :emphasize-lines: 1-6
 
     echo "aka_lil_john_doe
     child_of_john
@@ -1424,7 +1429,7 @@ what happens when I make a mistake in a commit?
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1-3
+    :emphasize-lines: 1
 
     git status
 
@@ -1525,7 +1530,7 @@ what happens when I make a mistake in a commit?
 ----
 
 ********************************************************************************************
-branching
+how to manage branches
 ********************************************************************************************
 
 A branch can be thought of as a copy of the repo where I can test ideas safely without the fear of destroying the original, at least until I merge the changes in the branch into the original
@@ -1595,7 +1600,7 @@ A branch can be thought of as a copy of the repo where I can test ideas safely w
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1-2
+    :emphasize-lines: 1
 
     git branch --delete a_new_branch
 
@@ -1655,7 +1660,7 @@ A branch can be thought of as a copy of the repo where I can test ideas safely w
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1-2
+    :emphasize-lines: 1
 
     git checkout a_branch
 
@@ -1828,7 +1833,7 @@ how to merge changes
 * switch to a branch then make changes in it
 
   .. code-block:: python
-    :caption: terminal_
+    :caption: terminal
     :emphasize-lines: 1
 
     git checkout -b a_branch
@@ -1836,12 +1841,12 @@ how to merge changes
   the terminal_ shows
 
   .. code-block:: python
-    :caption: terminal_
+    :caption: terminal
 
     fatal: a branch named 'a_branch' already exists
 
   .. code-block:: python
-    :caption: terminal_
+    :caption: terminal
     :emphasize-lines: 1
 
     git checkout a_branch
@@ -1856,7 +1861,7 @@ how to merge changes
 * change text in ``a_file_in_jane``
 
   .. code-block:: python
-    :caption: terminal_
+    :caption: terminal
     :emphasize-lines: 1-7
 
     cd doe/jane
@@ -1870,7 +1875,7 @@ how to merge changes
 * change text in ``a_file_in_john``
 
   .. code-block:: python
-    :caption: terminal_
+    :caption: terminal
     :emphasize-lines: 1-7
 
     cd ../john
@@ -1975,7 +1980,7 @@ how to merge changes
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: -5
+    :emphasize-lines: 1-5
 
     git diff
     git diff main
@@ -2079,7 +2084,7 @@ how to merge changes
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1-10
+    :emphasize-lines: 1-2
 
     git checkout main
     git merge --no-ff new_feature
@@ -2227,11 +2232,10 @@ I know
 * :ref:`how to install git`
 * :ref:`how to use Git`
 * :ref:`how to create a new repository`
-* :ref:`how to keep files And folders private`
+* :ref:`how to keep files and folders away from git`
 * :ref:`how to add files and folders for git to track`
 * :ref:`how to manage branches`
 * :ref:`how to merge changes`
-* :ref:`how to use tags`
 
 :ref:`Would you like to see the conventions in the book?<conventions>`
 

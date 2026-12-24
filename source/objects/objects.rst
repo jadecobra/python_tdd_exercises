@@ -2688,7 +2688,7 @@ I want each test to get new random values every time they run and the :ref:`unit
 
   the test passes.
 
-The `unittest.TestCase.setUp method`_ runs before every test, in this case it sets these :ref:`object attributes (variables)<test_attribute_error_w_object_attributes>` to new values before every test
+The `unittest.TestCase.setUp method`_ runs before every test, in this case it sets these :ref:`object attributes (variables)<what is an object attribute?>` to new values before every test
 
 - ``self.random_first_name`` to the result of calling the ``get_random_name`` :ref:`function<what is a function?>`, which returns a random name
 - ``self.random_last_name`` to the result of calling the ``get_random_name`` :ref:`function<what is a function?>`, which returns a random name

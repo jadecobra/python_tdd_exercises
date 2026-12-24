@@ -279,7 +279,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
     File ".../pumping_python/module_not_found_error/tests/test_module_not_found_error.py",
       line 1, in <module>
       assert False is True
-              ^^^^^^^^^^^^^
+             ^^^^^^^^^^^^^
   AssertionError
 
 
@@ -425,7 +425,7 @@ test_module_not_found_error
 
 
     ----------------------------------------------------------------------
-    Ran 1 test in X.YZAs
+    Ran 1 test in X.YZs
 
     FAILED (errors=1)
 
@@ -449,7 +449,16 @@ test_module_not_found_error
 what causes ModuleNotFoundError?
 *********************************************************************************
 
-ModuleNotFoundError_ is raised when Python_ cannot find a module_ (a file_ that ends in ``.py``) with the name given in an `import statement`_.
+ModuleNotFoundError_ is raised when Python_ cannot find a module_ (a file_ that ends in ``.py``, or a folder_) with the name given in an `import statement`_. For example, given
+
+.. code-block:: python
+
+  import module
+
+Python_ looks for
+
+* ``module.py``
+* ``module/``
 
 ----
 
@@ -1172,8 +1181,8 @@ ModuleNotFoundError_ is raised when Python_ cannot find a module_ (a file_ that 
     .. code-block:: shell
 
       src.doe
-      └── src
-          └── doe
+      └── src/
+          └── doe/
 
   - this worked even though I did not add an ``__init__.py`` file_ to the folder_.
 
@@ -1520,7 +1529,7 @@ ModuleNotFoundError_ is raised when Python_ cannot find a module_ (a file_ that 
 
   the terminal_ shows a summary of the changes then goes back to the command line.
 
-ModuleNotFoundError_ is raised when Python_ cannot find a module_ (a file_ that ends in ``.py``) with the name given in an `import statement`_.
+ModuleNotFoundError_ is raised when Python_ cannot find a module_ (a file_ that ends in ``.py``, or a folder_) with the name given in an `import statement`_.
 
 ----
 

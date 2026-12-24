@@ -374,7 +374,7 @@ test_streamlit_calculator_title
 
     AssertionError: Title(tag='h1') != 'Calculator'
 
-* I use the ``value`` :ref:`attribute<test_attribute_error_w_object_attributes>` of the ``Title`` :ref:`object<what is an object?>`
+* I use the ``value`` :ref:`attribute<what is an object attribute?>` of the ``Title`` :ref:`object<what is an object?>`
 
   .. code-block:: python
     :caption:
@@ -509,7 +509,7 @@ I see that the ``children`` :ref:`object<what is an object?>` is a :ref:`diction
 
 -----
 
-* I add an expectation with the ``children`` :ref:`attribute<test_attribute_error_w_object_attributes>`
+* I add an expectation with the ``children`` :ref:`attribute<what is an object attribute?>`
 
   .. code-block:: python
     :caption:
@@ -659,7 +659,7 @@ I see that the ``children`` :ref:`object<what is an object?>` is a :ref:`diction
        type='flex_container'
     )
 
-* I use the ``__dict__`` :ref:`attribute<test_attribute_error_w_object_attributes>` to get the `streamlit Block object`_ as a :ref:`dictionary<what is a dictionary?>`
+* I use the ``__dict__`` :ref:`attribute<what is an object attribute?>` to get the `streamlit Block object`_ as a :ref:`dictionary<what is a dictionary?>`
 
   .. code-block:: python
     :caption:
@@ -773,7 +773,7 @@ I see that the ``children`` :ref:`object<what is an object?>` is a :ref:`diction
     # AssertionError
     # SyntaxError
 
-* I change the :ref:`assertion<what is an assertion?>` to use the ``proto`` :ref:`attribute<test_attribute_error_w_object_attributes>` since it looks like a :ref:`dictionary<what is a dictionary?>`
+* I change the :ref:`assertion<what is an assertion?>` to use the ``proto`` :ref:`attribute<what is an object attribute?>` since it looks like a :ref:`dictionary<what is a dictionary?>`
 
   .. code-block:: python
     :caption:
@@ -796,7 +796,7 @@ I see that the ``children`` :ref:`object<what is an object?>` is a :ref:`diction
     E       }
     E        != {}
 
-* I use the ``flex_container`` :ref:`attribute<test_attribute_error_w_object_attributes>` instead
+* I use the ``flex_container`` :ref:`attribute<what is an object attribute?>` instead
 
   .. code-block:: python
     :caption:
@@ -819,7 +819,7 @@ I see that the ``children`` :ref:`object<what is an object?>` is a :ref:`diction
     E       directio[49 chars]TART
     E        != {}
 
-* I use the ``gap_size`` :ref:`attribute<test_attribute_error_w_object_attributes>` directly
+* I use the ``gap_size`` :ref:`attribute<what is an object attribute?>` directly
 
   .. code-block:: python
     :caption:
@@ -930,7 +930,7 @@ I see that the ``children`` :ref:`object<what is an object?>` is a :ref:`diction
 
             self.assertEqual(display.gap_config.gap_size, 1)
 
-* I add an :ref:`assertion<what is an assertion?>` for the next :ref:`attribute<test_attribute_error_w_object_attributes>` of the ``flex_container`` :ref:`object<what is an object?>`
+* I add an :ref:`assertion<what is an assertion?>` for the next :ref:`attribute<what is an object attribute?>` of the ``flex_container`` :ref:`object<what is an object?>`
 
   .. code-block:: python
     :caption:
@@ -958,7 +958,7 @@ I see that the ``children`` :ref:`object<what is an object?>` is a :ref:`diction
 
   the test passes.
 
-* I add an :ref:`assertion<what is an assertion?>` for the next :ref:`attribute<test_attribute_error_w_object_attributes>` of the ``flex_container`` :ref:`object<what is an object?>`
+* I add an :ref:`assertion<what is an assertion?>` for the next :ref:`attribute<what is an object attribute?>` of the ``flex_container`` :ref:`object<what is an object?>`
 
   .. code-block:: python
     :caption:
@@ -987,7 +987,7 @@ I see that the ``children`` :ref:`object<what is an object?>` is a :ref:`diction
 
   the test passes.
 
-* I add the last :ref:`attribute<test_attribute_error_w_object_attributes>` of the ``flex_container`` :ref:`object<what is an object?>`
+* I add the last :ref:`attribute<what is an object attribute?>` of the ``flex_container`` :ref:`object<what is an object?>`
 
   .. code-block:: python
     :caption:

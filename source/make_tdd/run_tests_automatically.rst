@@ -59,8 +59,8 @@ This is one way to automatically run tests in a :ref:`Python Test Driven Develop
       tree
       cat
       uv run pytest-watcher
-      .venv/scripts/activate.ps1
-      .venv/scripts/activate.bat
+      .venv/Scripts/activate.ps1
+      .venv/Scripts/activate.bat
       deactivate
       history
 
@@ -536,6 +536,7 @@ how to run tests automatically with uv and pytest-watcher
   .. code-block:: python
     :caption: person/tests/test_person.py
     :emphasize-lines: 2-3
+    :linenos:
 
     # False is True
     assert False is True

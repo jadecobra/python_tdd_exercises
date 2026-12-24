@@ -4,54 +4,68 @@
 
 git help
 git help --all
-q
+# press q to exit
 git help --guides
 git help attributes
-q
 git help everyday
-q
 git help glossary
-q
 git help ignore
-q
 git help modules
-q
 git help revisions
-q
 git help tutorial
-q
 git help workflows
-q
 git help init
-q
 git init --help
-q
 git help add
-q
 git add --help
-q
 git help commit
-q
 git commit --help
-q
 git help status
-q
 git status --help
 clear
 
-PROJECTNAME=project_name
+###############################################################
+#                  How to setup remote access                 #
+###############################################################
+
+EMAIL_ADDRESS="your_email@domain.com"
+GIT_USERNAME="your_username"
+# PowerShell (no WSL):
+# $EMAIL_ADDRESS="your_email@domain.com"
+# $GIT_USERNAME="your_username"
+
+ssh-keygen -t rsa -C $EMAIL_ADDRESS
+cat ~/.ssh/id_rsa.pub
+# Add the public key to GitHub/GitLab/Bitbucket SSH keys
+ssh -T git@github.com
+
+cat ~/.gitconfig
+git config --global user.name $GIT_USERNAME
+git config --global user.email $EMAIL_ADDRESS
+git config --global color.ui true
+cat ~/.gitconfig
 
 ###############################################################
-#                  Create A New Repository                    #
-# go to https://github.com > Start A Project > $PROJECTNAME   #
+#                  How to create a new repository             #
+# go to https://github.com > Start A Project > project_name   #
 # Click Create repository                                     #
 ###############################################################
 
-mkdir $PROJECTNAME && cd $PROJECTNAME
-echo "# $PROJECTNAME" >> README.md
+PROJECT_NAME=project_name
+# PowerShell (no WSL):
+# $PROJECT_NAME=project_name
 
-git init                # mkdir .git and add important files
+git init --object-format=sha256 $PROJECT_NAME
+cd $PROJECT_NAME
+ls
+ls -a
+echo "# $PROJECT_NAME" > README.md
 git status
+
+###############################################################
+#                  How to commit                              #
+###############################################################
+
 git diff
 git diff --cached
 git diff HEAD
@@ -62,39 +76,41 @@ git log --merges
 git log --graph
 
 git add README.md
-git commit --all --message "made my first commit"
+git commit --all --message "make my first commit"
 ls
+ls -a
 cd .git
 tree
 cat description
-nano description
-$PROJECTNAME; a Git Repository
-# hit ctrl+x on the keyboard
-Y
+echo "$PROJECT_NAME; a git repository" > description
 cat description
 cd ..
 clear
 
-git remote add origin git@github.com:$GITHUB_USERNAME/$PROJECTNAME.git
-
+git remote add origin git@github.com:$GIT_USERNAME/$PROJECT_NAME.git
 git remote --verbose
 git push --set-upstream origin main
+git log
+git log --oneline
+git log --merges
+git log --graph
+git status
+
+###############################################################
+#          How to keep files and folders away from git        #
+###############################################################
+
 clear
-
-###############################################################
-#          Keeping Files And Directories Private              #
-###############################################################
-
 cat .gitignore
 ls -a
 ls
-mkdir DirectoryNotToBeShared
+mkdir private_directory
 ls
-echo "DirectoryNotToBeShared/" >> .gitignore
+echo "private_directory/" > .gitignore
 cat .gitignore
 ls -a
-touch FileNotToBeShared.extension
-echo "FileNotToBeShared.extension" >> .gitignore
+touch private_file.extension
+echo "private_file.extension" >> .gitignore
 cat .gitignore
 ls
 ls -a
@@ -103,14 +119,14 @@ git add .gitignore
 git diff
 git diff --cached
 git diff HEAD
-git commit --all --message "created files and directories for git to not track"
+git commit --all --message "add .gitignore to not track given files/folders"
 git log
 git log --oneline
 git log --merges
 git log --graph
 git status
-git add DirectoryNotToBeShared/
-git add FileNotToBeShared.extension
+git add private_directory/
+git add private_file.extension
 git status
 git push
 git status
@@ -118,157 +134,133 @@ git log
 git log --oneline
 git log --merges
 git log --graph
+ls
+tree
+ls -a
+git add .gitignore
+git commit --all --message "add .gitignore"
+git push
+
+###############################################################
+#          How to add files and folders for git to track      #
+###############################################################
+
 clear
+mkdir -p doe/{jane/mary,john/lil,}
+tree
 
-# Managing Files and Directories
-touch File{1,2,3,N}InThisDirectory.extension
-ls
-tree
-mkdir Directory{1,2,3,N}
-ls
-
-###############################################################
-#                                                             #
-#   Are you on using MacOS?                                   #
-#   - install brew                                            #
-#      /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"   #
-#   - install tree                                            #
-#      brew install tree                                      #
-#                                                             #
-#   Are you on a Linux Machine or using WSL?                  #
-#      sudo apt update                                        #
-#      sudo apt install tree -y                               #
-#                                                             #
-###############################################################
-
-
-tree
-touch Directory{1,2,3,N}/File{1,2,3,N}InThisDirectory.extension
-ls
-tree
-touch Directory2/python_file.py
-touch Directory2/java_file.java
-touch Directory2/java_file.war
-touch Directory3/html_file.html
-touch Directory3/javscriptFile.js
-touch DirectoryN/compressed_file.zip
-touch DirectoryN/compressed_file.bz2
-touch DirectoryN/compressed_file.xz
-touch DirectoryN/tape_archive_file.tar
-tree
-cd Directory3
-pwd
-mkdir ChildOfDirectory3
-cd ChildOfDirectory3
-mkdir ChildOfChildOfDirectory3
-cd ChildOfChildOfDirectory3
-pwd
-touch textfile{1,2,3,N}.txt
-ls
-tree
-cd ../..
-pwd
-ls
-tree
+cd doe
+mkdir .a_hidden_folder_in_doe
+touch .a_hidden_file_in_doe
+echo "aka_grandparent_of_lil
+aka_grandparent_of_mary
+aka_parent_of_jane
+aka_parent_of_john
+" > a_file_in_doe
 cd ..
-ls
-tree
-clear
+git add doe
+git status
+git commit --all --message "add doe"
+git push
+git status
+
+cd doe/jane
+mkdir .a_hidden_folder_in_jane
+touch .a_hidden_file_in_jane
+echo "aka_uncle_of_lil
+aka_jane_doe
+aka_parent_of_mary
+aka_sibling_of_john
+child_of_doe
+" > a_file_in_jane
+cd ..
+git status
+git add jane
+git commit --all --message "add jane"
+git push
+git status
+git log
+git log --oneline
+git log --graph
+
+cd jane/mary
+mkdir .a_hidden_folder_in_mary
+touch .a_hidden_file_in_mary
+echo "aka_mary_jane_doe
+child_of_jane
+child_of_sibling_of_john
+cousin_of_lil
+grandchild_of_doe
+" > a_file_in_mary
+cd ../../..
+git add doe
+git status
+git commit --all --message "add mary"
+git push
+git status
+git log
+git log --oneline
+git log --graph
 
 ###############################################################
-#    How to add Files and Directories for Git to Track        #
+#       What happens when I make a mistake in a commit?       #
 ###############################################################
 
-tree
-git status
-nano File1InThisDirectory.extension
-I am modifying File1InThisDirectory.extension in $PROJECTNAME
-# hit ctrl+x on the keyboard
-y
-git add File1InThisDirectory.extension
-git status
-git commit --all --message "I modified File1InThisDirectory.extension in $PROJECTNAME"
-git push
-git status
-
-nano Directory1/File1InThisDirectory.extension
-I am modifying File1InThisDirectory.extension in Directory1
-# hit ctrl+x on the keyboard
-y
-git add Directory1/File1InThisDirectory.extension
-git add Directory1/FileNInThisDirectory.extension
-git commit --all --message "I modified File1InThisDirectory.extension in Directory1"
-git status
-git push
-git status
-
-git add Directory2/File2InThisDirectory.extension
-nano Directory2/File2InThisDirectory.extension
-What happens if I modify a file after adding it to tracking?
-# hit ctrl+x on the keyboard
-y
-git commit --all --message "I modified File2InThisDirectory.extension in Directory2"
-git status
-git add Directory2/File2InThisDirectory.extension
-git status
-git commit -am "I Modified File2InThisDirectory.extension in Directory2"
-git status
-git push
-git status
-
-nano Directory3/File3InThisDirectory.extension
-I Always add after modifying a file and commit
-# hit ctrl+x on the keyboard
-y
-git add Directory3/File3InThisDirectory.extension
-git commit --all --message "I modified File3InThisDirectory.extension in Directory3"
-git push
-git status
-git add Directory3/
-
-git status
-nano DirectoryN/FileNInThisDirectory.extension
-I will ALWAYS BE COMMITTING
-# hit ctrl+x on the keyboard
-y
-git add DirectoryN/FileNInThisDirectory.extension
-git commit --all --message "I modified FileNInThisDirectory.extension in DirectoryN"
-git push
-
+cd doe/john
+mkdir .a_hidden_folder_in_john
+touch .a_hidden_file_in_john
+echo "aka_john_doe
+aka_parent_of_lil
+aka_sibling_of_jane
+aka_aunt_of_mary
+child_of_doe
+" > a_file_in_john
+cd ..
 git status
 git add .
 git status
-tree
-git diff
-git diff --cached
-q
-git diff HEAD
-q
-git commit -am "I add new Ffives to be tracked by git"
-git log
-q
-git log --oneline
-git log --graph
-q
-git commit --amend --message "I add new Files and Directories in $PROJECTNAME for git to track"
-git log
-q
-git log --oneline
-git log --merges
-git log --graph
-q
-git push
-git log --oneline
-git log --merges
-git log --graph
-git diff
+git commit --all --message "add joe"
 git status
+git log
+git log --oneline
+git log --graph
+git commit --amend -m "add john"
+git status
+git log
+git log --oneline
+git log --graph
+git push
+
+cd john/lil
+mkdir .a_hidden_folder_in_lil
+touch .a_hidden_file_in_lil
+echo "aka_lil_john_doe
+child_of_john
+child_of_sibling_of_jane
+cousin_of_mary
+grandchild_of_doe
+" > a_file_in_lil
+git status
+git add .
+git status
+git commit --all --message "add smith"
+git status
+git log
+git log --oneline
+git log --graph
+git commit --amend -m "add lil"
+git push
+git status
+git log
+git log --graph
+git log --oneline
 clear
 
 ###############################################################
-#                           Branching                         #
+#                  How to manage branches                     #
 ###############################################################
 
+cd ../../..
 git status
 git branch
 git branch --all
@@ -306,42 +298,52 @@ git status
 git checkout main
 git branch --delete --force a_dead_branch
 git branch --all
-git status
-ls
-tree
 
+git status
 git branch --all
-git branch branch1
-git branch branch2
-git branch branch3
-git branch branchN
+git branch branch_1
+git branch branch_2
+git branch branch_3
+git branch branch_n
 git branch --all
 
 git push origin a_branch
 git branch --all
 git push origin a_new_branch
 git branch --all
-git push origin branch1
+git push origin branch_1
 git branch --all
-git push origin branch2
+git push origin branch_2
 git branch --all
-git push origin branch3
+git push origin branch_3
 git branch --all
-git push origin branchN
+git push origin branch_n
 git branch --all
 
 ###############################################################
-#                       Merging Changes                       #
+#                  How to merge changes                       #
 ###############################################################
 
+git checkout -b a_branch
 git checkout a_branch
-touch file_from_a_branch.extension
-mkdir new_directory_from_a_branch
-touch new_directory_from_a_branch/File{1,2,3,N}InThisDirectory.extension
+cd doe/jane
+echo "aka_aunt_of_lil
+aka_jane_doe
+aka_parent_of_mary
+aka_sibling_of_john
+child_of_doe
+" > a_file_in_jane
+cd ../john
+echo "aka_john_doe
+aka_parent_of_lil
+aka_sibling_of_jane
+aka_uncle_of_mary
+child_of_doe
+" > a_file_in_john
 git status
-git add .
-git commit --all --message "I add a new File and Directory in a_branch"
+git commit --all --message "update jane and john"
 git diff origin/a_branch
+git diff origin a_branch
 git push origin a_branch
 git diff
 git diff main
@@ -355,70 +357,34 @@ git diff origin/main
 git status
 git push origin main
 git status
+git diff
+git diff a_branch
 
+cd ../..
 git checkout -b new_feature
 git branch --all
 git diff main
 git merge main
-nano File1InThisDirectory.extension
-I test Genius Idea in new_feature
-# hit ctrl+x on the keyboard
-y
+echo "I had a genius idea \
+and tested it in new_feature" > new_feature.extension
 git status
 git add .
-git commit -am "I test Genius Idea in new_feature"
+git commit -am "test genius idea"
 git diff main
 git diff remotes/origin/new_feature
 git push origin new_feature
 git checkout main
 git merge --no-ff new_feature
-I test Genius Idea in new_feature and merged it into main
-# save and exit
+# replace commit message with: test genius idea
+# save and exit (:wq in vim)
 git diff
 git diff new_feature
 git diff remotes/origin/main
 git status
-git push origin main
+git push
 git log
 git log --oneline
 git log --merges
 git log --graph
 git branch --delete --force new_feature
 clear
-
-###############################################################
-#                       Tagging                               #
-###############################################################
-
-git tag
-git tag --annotate v0.1 -m "Beta Test version 1"
-git tag
-git tag --annotate v0.1 -m "Beta Test version 1"
-git tag
-git tag --annotate v1.1 -m "Version 1.0 revision 1"
-git tag
-git tag v2.0 --message "Version 2.0"
-git tag
-git tag vN.M --message "Version N revision M"
-git tag
-git tag any_tag --message "Description/Comment for the Tag"
-git status
-clear
-
-git show
-git show v0.1
-git show v1.1
-git show v2.0
-git show vN.M
-git show any_tag
-git show non_existent_tag
-clear
-
-git push origin v0.1
-git push origin vN.M
-git push origin --tags
-
-git log
-git log --oneline
-git log --merges
-git log --graph

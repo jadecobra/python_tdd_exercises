@@ -1,6 +1,6 @@
 .. meta::
-  :description: Build your first Python TDD project by hand with uv, the terminal, and unittest. Jacob Itegboje walks through pumping_python folder setup, uv init person (src/person/__init__.py), mkdir tests, touch tests/person.py then tests/__init__.py, mv tests/person.py to tests/test_person.py, and the first RED test with assert False is True raising AssertionError (FAILED errors=1). Unittest prints NO TESTS RAN until the tests package and test_ prefix exist. Module-level assert False is False still shows NO TESTS RAN (Ran 0 tests) even after GREEN. Covers cd, mkdir, tree, cat, mv, touch, python3 -m unittest, Auto Save close-before-mv, git add and commit. Pumping Python manual TDD environment chapter 1, before pytest-watcher.
-  :keywords: Jacob Itegboje, Pumping Python, manual python tdd setup, uv init person, src/person/__init__.py, python unittest first test, assert False is True AssertionError, FAILED errors=1, NO TESTS RAN unittest, test_ prefix discovery, tests __init__.py package, mkdir tests, mv tests/person.py tests/test_person.py, tree cat touch terminal, python3 -m unittest, red green refactor first failure, Auto Save close file before mv, pumping_python person project
+  :description: Build your first Python TDD project by hand with uv, the terminal, and unittest. Jacob Itegboje walks through pumping_python folder setup, uv init person (src/person/__init__.py), uv run person, mkdir tests, touch tests/person.py then tests/__init__.py (New-Item on Windows), mv tests/person.py to tests/test_person.py (Move-Item on Windows), and the first RED test with assert False is True raising AssertionError (FAILED errors=1). Unittest prints NO TESTS RAN until the tests package and test_ prefix exist. Module-level assert False is False still shows NO TESTS RAN (Ran 0 tests) even after GREEN. Covers cd, mkdir, tree, cat, mv, touch, python3 -m unittest, history, Auto Save close-before-mv, git add and commit. Pumping Python manual TDD environment chapter 1, before pytest-watcher.
+  :keywords: Jacob Itegboje, Pumping Python, manual python tdd setup, uv init person, uv run person, src/person/__init__.py, python unittest first test, assert False is True AssertionError, FAILED errors=1, NO TESTS RAN unittest, test_ prefix discovery, tests __init__.py package, mkdir tests, mv tests/person.py tests/test_person.py, New-Item, Move-Item, tree cat touch history terminal, python3 -m unittest, red green refactor first failure, Auto Save close file before mv, pumping_python person project
 
 .. include:: ../links.rst
 
@@ -265,7 +265,7 @@ how to change directory to the project
   - ``.python-version`` is a file_ that has the version of Python_ I am using, it helps if I do projects with different Python_ versions.
   - ``README.md`` is a file_ that is used to describe the project.
   - ``src`` is a folder_ that contains the code for the project (the source code).
-  - ``pyproject.toml`` is a file_ that is used to configure Python_ projects for packaging see `pyproject.toml`_ for more
+  - ``pyproject.toml`` is a file_ that is used to configure Python_ projects for packaging, see `pyproject.toml`_ for more
 
 ----
 
@@ -564,7 +564,7 @@ because I have not set up the test correctly.
 
   I expect this line to fail because :ref:`False<test_what_is_false>` is NOT :ref:`True<test_what_is_true>`.
 
-* I turn on the ``Auto Save`` feature in the `Integrated Development Environment (IDE)`_ to automatically save files when I make a change so that `I do not repeat myself`_. I do not want to use :kbd:`ctrl/command+s` (Windows_ & Linux_/MacOS_) on the keyboard every time I make a change, I want the computer to do that for me
+* I turn on the ``Auto Save`` feature in the `Integrated Development Environment (IDE)`_ to automatically save files_ when I make a change so that `I do not repeat myself`_. I do not want to use :kbd:`ctrl/command+s` (Windows_ & Linux_/MacOS_) on the keyboard every time I make a change, I want the computer to do that for me
 
   .. attention:: Turn on the ``Auto Save`` feature in the `Integrated Development Environment (IDE)`_
 
@@ -597,9 +597,9 @@ because I have not set up the test correctly.
 
     NO TESTS RAN
 
-  because the ``tests`` folder_ is NOT a `Python package`_ and :ref:`unittest<another way to write tests>` cannot find my test.
+  because the ``tests`` folder_ is NOT a `Python package`_ and :ref:`unittest<another way to write tests>` cannot find my test, the line does not fail.
 
-  I need to add a file_ named ``__init__.py`` to the ``tests`` folder, to make it a `Python package`_ for :ref:`unittest<another way to write tests>` to find the test.
+  I need to add a file_ named ``__init__.py`` to the ``tests`` folder_, to make it a `Python package`_ for :ref:`unittest<another way to write tests>` to find the test.
 
 ----
 
@@ -617,7 +617,7 @@ how to make the tests a Python package
   .. tab-item:: WSL/Linux/Mac
     :sync: unix
 
-    * I use touch_ to add an empty file_ with the name ``__init__.py`` to the ``tests`` folder
+    * I use touch_ to add an empty file_ with the name ``__init__.py`` to the ``tests`` folder_
 
       .. code-block:: python
         :caption: terminal
@@ -644,7 +644,7 @@ how to make the tests a Python package
   .. tab-item:: no WSL
     :sync: no_wsl
 
-    * I use New-Item_ to add an empty file_ with the name ``__init__.py`` to the ``tests`` folder
+    * I use New-Item_ to add an empty file_ with the name ``__init__.py`` to the ``tests`` folder_
 
       .. code-block:: python
         :caption: terminal
@@ -688,7 +688,7 @@ how to change the name of a file
 
 * I close ``tests/person.py``
 
-  .. danger:: if you do not close ``tests/person.py``, there will be 3 files in the ``tests`` folder after the next step (instead of 2), because the ``Auto Save`` feature (enabled earlier) will save the original file_ if it is still open after you change its name.
+  .. danger:: if you do not close ``tests/person.py``, there will be three files_ in the ``tests`` folder_ after the next step (instead of two), because the ``Auto Save`` feature (enabled earlier) will save the original file_ if it is still open after you change its name.
 
 .. tab-set::
   :sync-group: os
@@ -957,7 +957,7 @@ close the project
 
     cd ..
 
-  ``..`` is for the parent of any directory_ I am in. the terminal_ shows
+  ``..`` is for the parent of any directory_ I am in. The terminal_ shows
 
   .. code-block:: python
     :caption: terminal
@@ -1065,7 +1065,7 @@ I know :ref:`how to make a Python Test Driven Development environment manually`
   :titlesonly:
   :maxdepth: 1
 
-  ../exceptions/ModuleNotFoundError/index
+  ../exceptions/ModuleNotFoundError/ModuleNotFoundError
   run_tests_automatically
   ../exceptions/AssertionError/AssertionError
 

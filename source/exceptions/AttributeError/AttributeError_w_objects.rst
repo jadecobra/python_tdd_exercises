@@ -747,8 +747,8 @@ test_attribute_error_w_object_attributes
     git commit -am \
     'add test_attribute_error_w_object_attributes'
 
-* :ref:`A variable in an object is an attribute of the class<test_attribute_error_w_object_attributes>`
-* :ref:`An object in a module is an attribute of the module<test_attribute_error_w_object_attributes>`
+* :ref:`A variable in an object is an attribute of the class<what is an object attribute?>`
+* :ref:`An object in a module is an attribute of the module<what is an object attribute?>`
 * :ref:`A function in a module is an attribute of the module<test_attribute_error_w_functions>`
 * :ref:`A variable in a module is an attribute of the module<test_attribute_error_w_variables>`
 
@@ -1468,9 +1468,9 @@ review
 
 All the tests I have run for :ref:`AttributeError<what causes AttributeError?>` show that
 
-* :ref:`A variable in an object is an attribute of the class<test_attribute_error_w_object_attributes>`
+* :ref:`A variable in an object is an attribute of the class<what is an object attribute?>`
 * :ref:`A function in an object is an attribute of the class<test_attribute_error_w_object_methods>`
-* :ref:`An object in a module is an attribute of the module<test_attribute_error_w_object_attributes>`
+* :ref:`An object in a module is an attribute of the module<what is an object attribute?>`
 * :ref:`A function in a module is an attribute of the module<test_attribute_error_w_functions>`
 * :ref:`A variable in a module is an attribute of the module<test_attribute_error_w_variables>`
 

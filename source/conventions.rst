@@ -38,7 +38,7 @@ how to use object methods and attributes
 
 ----
 
-:ref:`object attributes<test_attribute_error_w_object_attributes>` and :ref:`methods<what is a method?>` can be used inside an :ref:`object<what is an object?>` with ``self``
+:ref:`object attributes<what is an object attribute?>` and :ref:`methods<what is a method?>` can be used inside an :ref:`object<what is an object?>` with ``self``
 
 for example
 
@@ -47,7 +47,7 @@ for example
 
   class AnObject(object):
 
-      an_attribute
+      an_attribute = None
 
       def a_method(self):
           return self.an_attribute
@@ -56,7 +56,7 @@ for example
           return self.a_method()
 
 * ``a_method`` can use the ``an_attribute`` :ref:`object attribute<what is an object attribute?>` with ``self.an_attribute`` instead of ``AnObject.an_attribute``
-* ``another_method`` can use the ``a_method`` :ref:`method<what is a method?>` with ``self.a_method()`` instead of ``AnObject.a_method()``
+* ``another_method`` can use the ``a_method`` :ref:`method<what is a method?>` with ``self.a_method()`` instead of ``AnObject().a_method()``
 
 .. note:: ``self`` is Python_ convention, I can use any name I want
 
@@ -158,7 +158,7 @@ Enclosures must be closed once opened, which means they happen in pairs for exam
 
     <div></div>
 
-  - ``<>`` opens the :ref:`enclosure<enclosures>`
+  - ``<div>`` opens the :ref:`enclosure<enclosures>`
   - ``</div>`` closes the :ref:`enclosure<enclosures>`
 
 The `Integrated Development Environment (IDE)`_ takes care of this, it automatically closes them when you open one
@@ -188,7 +188,7 @@ Quotes are for strings_ and bytes_. They can be
 
     b"double quotes bytes"
 
-* triple single quotes to write one string_ on many lines
+* triple single quotes to write one string_/bytes_ on many lines
 
   .. code-block:: python
 
@@ -202,7 +202,7 @@ Quotes are for strings_ and bytes_. They can be
     triple single quotes
     '''
 
-* triple double quotes to write one string_ on many lines
+* triple double quotes to write one string_/bytes_ on many lines
 
   .. code-block:: python
 
@@ -224,7 +224,7 @@ Quotes are for strings_ and bytes_. They can be
 tuples
 *********************************************************************************
 
-A tuple_ is a sequence or container of :ref:`objects<what is an object?>` that cannot be changed later, this means it is immutable. They are represented with parentheses/brackets (``()``), and the things in them are separated by commas, for example
+A tuple_ is a sequence or container of :ref:`objects<what is an object?>` that cannot be changed later, this means it is immutable. It is represented with parentheses/brackets (``()``), and the things in it are separated by commas, for example
 
 .. code-block:: python
 
@@ -236,6 +236,8 @@ A tuple_ is a sequence or container of :ref:`objects<what is an object?>` that c
       [4, 'five']
   )
 
+``()`` or ``tuple()`` is used for the empty tuple_.
+
 ----
 
 .. _conventions_lists:
@@ -245,7 +247,7 @@ lists
 *********************************************************************************
 
 
-A :ref:`list/array<what is a list?>` is a sequence or container of :ref:`objects<what is an object?>` that can be changed after it is defined, it is mutable. They are represented with square brackets/braces (``[]``) and the things in them are separated by commas, for example
+A :ref:`list/array<what is a list?>` is a sequence or container of :ref:`objects<what is an object?>` that can be changed after it is defined, it is mutable. It is represented with square brackets/braces (``[]``) and the things in it are separated by commas, for example
 
 .. code-block:: python
 
@@ -256,6 +258,8 @@ A :ref:`list/array<what is a list?>` is a sequence or container of :ref:`objects
       (4, "five")
   ]
 
+``[]`` or ``list()`` is used for the empty :ref:`list<what is a list?>`.
+
 ----
 
 *********************************************************************************
@@ -263,7 +267,7 @@ sets
 *********************************************************************************
 
 
-A set_ is a container of :ref:`objects<what is an object?>` that has no duplicates, and are represented with curly braces/brackets (``{}``), for example
+A set_ is a container of :ref:`objects<what is an object?>` that has no duplicates, and is represented with curly braces/brackets (``{element,}``), for example
 
 .. code-block:: python
 
@@ -272,6 +276,8 @@ A set_ is a container of :ref:`objects<what is an object?>` that has no duplicat
       'three',
       (4, 'five')
   }
+
+``set()`` is used for the empty set_.
 
 ----
 
@@ -302,6 +308,8 @@ dictionaries/mappings
           'dictionary': ...
       }
   }
+
+``{}`` or ``dict()`` is used for the empty :ref:`dictionary<what is a dictionary?>`.
 
 ----
 
