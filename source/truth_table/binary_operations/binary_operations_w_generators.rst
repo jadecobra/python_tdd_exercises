@@ -419,7 +419,7 @@ the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
     AttributeError: 'str' object has no attribute '__name__'.
                     Did you mean: '__ne__'?
 
-  .. caution:: Your error message may be different because of your Python version.
+  .. note:: Your error message may be different because of your Python version.
 
 * I change ``operation.__name__`` because I changed the operations from the :ref:`functions<what is a function?>` to their names which are strings_
 

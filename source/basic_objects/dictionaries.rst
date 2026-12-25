@@ -853,7 +853,7 @@ the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
   TypeError: cannot use 'list' as a dict key
              (unhashable type: 'list')
 
-.. caution:: Your error message may be different because of your Python version.
+.. note:: Your error message may be different because of your Python version.
 
 ----
 

@@ -172,6 +172,15 @@ def check_rst(path: Path) -> tuple[list[str], list[str]]:
                 errors.append(f"{path}:{i + 1}: missing literalinclude {argument!r}")
                 i = nxt
                 continue
+            if "lineno-start" in options and "lines" in options:
+                ls = options["lineno-start"]
+                first_part = options["lines"].split(",")[0].strip()
+                first_line = first_part.split("-")[0].strip()
+                if ls.isdigit() and first_line.isdigit() and int(ls) != int(first_line):
+                    errors.append(
+                        f"{path}:{i + 1}: literalinclude lineno-start {ls} "
+                        f"does not match first line of :lines: {options['lines']!r}"
+                    )
             shown = _shown_line_count(target, options.get("lines"))
         else:
             shown = len(body)
@@ -213,12 +222,23 @@ def main(argv: list[str]) -> int:
         print("usage: check_chapter_rst.py CHAPTER.rst [MORE.rst ...]", file=sys.stderr)
         return 2
     failed = False
+    try:
+        from simulate_chapter_lines import _parse_blocks, simulate
+    except ImportError:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from simulate_chapter_lines import _parse_blocks, simulate
+
     for raw in argv[1:]:
         path = Path(raw)
         errors, notes = check_rst(path)
         print(f"# {path}")
         for note in notes:
             print(note)
+        groups: dict[str, list] = {}
+        for blk in _parse_blocks(path):
+            groups.setdefault(blk.caption, []).append(blk)
+        for cap, cap_blocks in groups.items():
+            simulate(cap_blocks, cap)
         for error in errors:
             print(error)
         if errors:

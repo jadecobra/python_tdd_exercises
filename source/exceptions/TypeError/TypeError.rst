@@ -954,6 +954,8 @@ test_type_error_w_keyword_arguments
   - the :ref:`call<how to call a function with input>` uses a :ref:`name<test_keyword_arguments>` (``argument_0``) that is not in the parentheses of its :ref:`definition<how to make a function that takes input>`.
   - :ref:`the call to a function must match its signature (definition)<what causes TypeError?>`.
 
+  .. note:: Your error message may be different because of your Python version.
+
 * I change the name of the input in the :ref:`definition<how to make a function that takes input>` to match :ref:`the call<how to call a function with input>`
 
   .. code-block:: python
@@ -1081,6 +1083,8 @@ test_type_error_w_keyword_arguments
   - the :ref:`function definition (signature)<how to make a function that takes input>` of ``function_06`` only allows two inputs.
   - the :ref:`call<how to call a function with input>` uses a :ref:`name<test_keyword_arguments>` (``argument_2``) that is not in the parentheses of its :ref:`definition<how to make a function that takes input>`.
   - :ref:`the call to a function must match its signature (definition)<what causes TypeError?>`.
+
+  .. note:: Your error message may be different because of your Python version.
 
 * I add ``argument_2`` to the parentheses so that :ref:`the call<how to call a function with input>` to ``function_06`` and its :ref:`definition<how to make a function that takes input>` match
 
@@ -1235,7 +1239,7 @@ test_type_error_w_keyword_arguments
 
   .. code-block:: python
     :caption: type_error/tests/test_type_error.py
-    :lineno-start: 32
+    :lineno-start: 29
 
         def function_05(argument_0, argument_1):
             return None
@@ -1267,7 +1271,7 @@ test_type_error_w_keyword_arguments
 
         def function_07(
             argument_0, argument_1,
-            argument_2, argument_n
+            argument_2, argument_n,
         ):
             return None
 
@@ -2811,7 +2815,7 @@ the test passes because :ref:`the call to the function<how to call a function wi
         function_02(
             third=(0, 1, 2, 'n'),
             second=[0, 1, 2, 'n'],
-            first={0, 1, 2, 'n'}
+            first={0, 1, 2, 'n'},
         )
 
   .. code-block:: python
@@ -2827,7 +2831,7 @@ the test passes because :ref:`the call to the function<how to call a function wi
         function_04(argument='value')
         function_05(
             argument_0='value_1',
-            argument_1=(0, 1, 2, 'n')
+            argument_1=(0, 1, 2, 'n'),
         )
 
   .. code-block:: python

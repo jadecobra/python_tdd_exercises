@@ -1190,7 +1190,7 @@ the test passes.
     └── def w_return_none():
         └── return 'something'
 
-  Using substitution
+  Using substitution since :ref:`I can treat a call to a function as the object it returns<test_what_happens_after_functions_return>`
 
   .. code-block:: python
 
@@ -1510,7 +1510,7 @@ the test passes.
     └── return 'something'
         return None
 
-  Using substitution
+  Using substitution since :ref:`I can treat a call to a function as the object it returns<test_what_happens_after_functions_return>`
 
   .. code-block:: python
 
@@ -1705,7 +1705,7 @@ the test passes.
 
     AssertionError: assert None is 'the same thing'
 
-  because ``constant`` points to :ref:`None<what is None?>`. Using substitution since I can treat a :ref:`variable<what is a variable?>` as the object it returns
+  because ``constant`` points to :ref:`None<what is None?>`. Using substitution since I can treat a :ref:`variable<what is a variable?>` as the :ref:`object<what is an object?>` it points to
 
   .. code-block:: python
 
@@ -1757,7 +1757,7 @@ the test passes.
 
     TypeError: 'NoneType' object is not callable
 
-  because the :ref:`assertion calls<how to call a function>` ``constant`` which points to :ref:`None<what is None?>` and :ref:`I cannot call None like a function<test_type_error_w_the_uncallables>`. Using substitution since :ref:`I can treat a call to a function as the object it returns<test_what_happens_after_functions_return>`
+  because the :ref:`assertion calls<how to call a function>` ``constant`` which points to :ref:`None<what is None?>` and :ref:`I cannot call None like a function<test_type_error_w_the_uncallables>`. Using substitution
 
   .. code-block:: python
 
@@ -1889,7 +1889,7 @@ the test passes.
 
   the terminal_ shows a summary of the changes then goes back to the command line.
 
-:ref:`A constant function always returns the same thing<test_constant_function>` when :ref:`called<how to call a function>`, I can use them in place of :ref:`variables<what is a variable?>` when they are faster.
+:ref:`A constant function always returns the same thing<test_constant_function>` when :ref:`called<how to call a function>`.
 
 All the :ref:`functions<what is a function?>` I have written so far return the same value every time they are called.
 

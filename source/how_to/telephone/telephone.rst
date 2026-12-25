@@ -1815,7 +1815,6 @@ Can I pass a set_ (anything in curly braces ``{ }``, not :ref:`key-value pairs<t
     :caption: telephone/tests/test_telephone.py
     :lineno-start: 38
     :emphasize-lines: 6-10
-    :emphasize-text: '
 
     def test_passing_a_list():
         a_list = [0, 1, 2, 'n']
