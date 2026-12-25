@@ -12,7 +12,7 @@ All the :ref:`functions<what is a function?>` I have written so far have been in
 
 In earlier tests I found it better to keep helper :ref:`functions<what is a function?>` outside test :ref:`functions<what is a function?>` so that they could be :ref:`called<how to call a function with input>` from anywhere in the file_.
 
-I can also place them in another :ref:`module<what is a module?>`, then use the `import statement`_ to bring in the :ref:`module<what is a module?>` and use the :ref:`function<what is a function?>`. This helps me keep tests and solutions separate.
+I can also place them in another :ref:`module<what is a module?>`, then use the `import statement`_ to bring in the :ref:`module<what is a module?>` and use the :ref:`functions<what is a function?>`. This helps me keep tests and solutions separate.
 
 ----
 
@@ -40,7 +40,7 @@ Would you like to test separating tests from solutions in the other projects?
   ../../how_to/telephone/telephone_w_separation
   ../../exceptions/TypeError/TypeError_w_separation
 
-:ref:`click here to see me separate the tests from the solutions in the functions project<separate and equal functions>`
+:ref:`click here to see me separate the tests from the solutions in the functions project<separate and equal functions>`.
 
 ----
 
@@ -49,13 +49,3 @@ rate pumping python
 *********************************************************************************
 
 If this has been a 7 star experience for you, please `CLICK HERE to leave a 5 star review of pumping python`_. It helps other people get into the book too.
-
-----
-
-.. raw:: html
-
-  <!-- TrustBox widget - Review Collector -->
-  <div class="trustpilot-widget" data-locale="en-US" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="69141d0f0902d6a2a1b2436b" data-style-height="52px" data-style-width="100%" data-token="5db17dde-bcdc-460f-81f3-d8ab689b6e4d">
-    <a href="https://www.trustpilot.com/review/pumpingpython.com" target="_blank" rel="noopener">CLICK HERE to leave a 5 star review of pumping python, if this has been a 7 star experience for you</a>
-  </div>
-  <!-- End TrustBox widget -->
