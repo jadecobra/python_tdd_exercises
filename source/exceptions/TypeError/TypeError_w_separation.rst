@@ -1938,6 +1938,7 @@ because ``src`` is not defined in ``tests/test_type_error.py``.
   .. code-block:: python
     :caption: type_error/src/type_error/__init__.py
     :lineno-start: 72
+    :emphasize-lines: 4-5
 
     # def function_08():
     # def function_08(one, two):

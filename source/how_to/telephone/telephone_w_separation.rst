@@ -216,7 +216,7 @@ the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
             └── def text(the_input):
                 └── return f'I got: {the_input}'
 
-  - ``text`` is something in the ``telephone`` :ref:`module<what is a module>`, in this case it is a :ref:`function<what is a function?>` in the ``__init__.py`` file_.
+  - ``text`` is something in the ``telephone`` :ref:`module<what is a module?>`, in this case it is a :ref:`function<what is a function?>` in the ``__init__.py`` file_.
   - ``telephone`` is something in ``src``, in this case it is a folder_ in the ``src`` folder_.
   - ``src`` is something Python_ can import (a :ref:`module<what is a module?>`, `Python package`_ or folder_).
 
@@ -510,7 +510,7 @@ Since the solution is separate from the tests, I can write the program_ that mak
   .. code-block:: python
     :caption: telephone/src/telephone/__init__.py
     :linenos:
-    :emphasize-lines: 4-5
+    :emphasize-lines: 3-5
 
     # text
     # text = None

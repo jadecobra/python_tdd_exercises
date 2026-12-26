@@ -758,7 +758,7 @@ the test passes.
 
 ----
 
-* I remove the commented line and :ref:`the identity function<test_identity_function>` from :ref:`test_identity_function` in ``tests/test_functions.py``
+* I remove the commented lines and :ref:`the identity function<test_identity_function>` from :ref:`test_identity_function` in ``tests/test_functions.py``
 
   .. code-block:: python
     :caption: functions/tests/test_functions.py
@@ -1837,7 +1837,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
     TypeError: unknown_number_of_arguments() missing
                1 required keyword-only argument: 'c'.
 
-  because something called the :ref:`function<what is a function?>` without a value for ``c``
+  because something called the :ref:`function<what is a function?>` without a value for ``c``.
 
 * I make ``c`` an :ref:`optional argument<test_optional_arguments>`
 
@@ -2007,7 +2007,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
     TypeError: optional_arguments() takes
                0 positional arguments but 1 was given
 
-* I add a name to allow the :ref:`function<what is a function?>` take input
+* I add a name to allow the :ref:`function<what is a function?>` to take input
 
   .. code-block:: python
     :caption: functions/src/functions/__init__.py
@@ -2258,7 +2258,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
     AssertionError: assert (None, 'doe')
                         == ('jane', 'doe')
 
-  the :ref:`function<what is a function?>` returned a tuple_ with the :ref:`default value<test_optional_arguments>` of ``argument``
+  the :ref:`function<what is a function?>` returned a tuple_ with the :ref:`default value<test_optional_arguments>` of ``argument``.
 
 * I add ``first_input`` to :ref:`the return statement`
 
@@ -2445,7 +2445,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
 
   I only need two inputs.
 
-* I remove ``argument_b`` from the parentheses and :ref:`return statement<the return statement>`,  then change the :ref:`default value<test_optional_arguments>` of ``last_input`` to ``'doe'``
+* I remove ``argument_b`` from the parentheses and :ref:`return statement<the return statement>`, then change the :ref:`default value<test_optional_arguments>` of ``last_input`` to ``'doe'``
 
   .. code-block:: python
     :caption: functions/src/functions/__init__.py
@@ -2524,7 +2524,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
     TypeError: args_and_kwargs() got
                multiple values for argument 'last_input'
 
-  which means it got called with ``last_input`` as a :ref:`positional <test_keyword_arguments>` and :ref:`keyword argument<test_keyword_arguments>`. Since I have it as the first position, Python_ reads it as two values for the same argument.
+  which means it got called with ``last_input`` as a :ref:`positional<test_positional_arguments>` and :ref:`keyword argument<test_keyword_arguments>`. Since I have it as the first position, Python_ reads it as two values for the same argument.
 
 * I add another name before ``last_input``
 
@@ -2734,7 +2734,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
     :caption: terminal
 
     AssertionError: assert None
-        == ({3, 1, 2, 'n'}, {'key': 'value'})
+        == ({0, 1, 2, 'n'}, {'key': 'value'})
 
 * I copy (:kbd:`ctrl/command+c`) and paste (:kbd:`ctrl/command+v`) the value from the terminal_ to change :ref:`the return statement`
 
@@ -2747,7 +2747,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
     # def positional_arguments(last_input):
     def positional_arguments(last_input, first_input):
         # return None
-        return ({3, 1, 2, 'n'}, {'key': 'value'})
+        return ({0, 1, 2, 'n'}, {'key': 'value'})
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
@@ -2755,7 +2755,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
     :caption: terminal
 
     AssertionError:
-        assert ({1, 2, 3, 'n...ey': 'value'})
+        assert ({0, 1, 2, 'n...ey': 'value'})
             == ('first', 'last')
 
 * I change :ref:`the return statement` to see the difference between the inputs and the output
@@ -2769,7 +2769,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
     # def positional_arguments(last_input):
     def positional_arguments(last_input, first_input):
         # return None
-        # return ({3, 1, 2, 'n'}, {'key': 'value'})
+        # return ({0, 1, 2, 'n'}, {'key': 'value'})
         return last_input, first_input
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
@@ -2778,8 +2778,8 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
     :caption: terminal
 
     AssertionError:
-        assert ({'key': 'val...3, 1, 'n', 2})
-            == ({3, 1, 'n', ...ey': 'value'})
+        assert ({'key': 'val...0, 1, 'n', 2})
+            == ({0, 1, 'n', ...ey': 'value'})
 
   - The order is reversed.
   - :ref:`I want better error messages<another way to write tests>`.
@@ -2795,7 +2795,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
     # def positional_arguments(last_input):
     def positional_arguments(last_input, first_input):
         # return None
-        # return ({3, 1, 2, 'n'}, {'key': 'value'})
+        # return ({0, 1, 2, 'n'}, {'key': 'value'})
         # return last_input, first_input
         return first_input, last_input
 
@@ -2821,7 +2821,7 @@ I can write the :ref:`functions<what is a function?>` that make the tests pass (
     # def positional_arguments(last_input, first_input):
     def positional_arguments(first_input, last_input):
         # return None
-        # return ({3, 1, 2, 'n'}, {'key': 'value'})
+        # return ({0, 1, 2, 'n'}, {'key': 'value'})
         # return last_input, first_input
         return first_input, last_input
 

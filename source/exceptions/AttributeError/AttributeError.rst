@@ -46,7 +46,7 @@ I have these tests by the end of the chapter
 questions about AttributeError
 *********************************************************************************
 
-* :ref:`what causes AttributeError?`.
+* :ref:`what causes AttributeError?`
 * :ref:`what is an attribute?`
 
 ----
@@ -516,6 +516,8 @@ test_attribute_error_w_variables
                     has no attribute 'variable_01'.
                     Did you mean: 'variable_00'?
 
+  .. note:: Your error message may be different because of your Python version.
+
 * I add ``variable_01`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
@@ -628,6 +630,8 @@ test_attribute_error_w_variables
     AttributeError: module 'src.attribute_error'
                     has no attribute 'variable_03'.
                     Did you mean: 'variable_00'?
+
+  .. note:: Your error message may be different because of your Python version.
 
 * I add ``variable_03`` to ``src/attribute_error/__init__.py``
 
@@ -898,6 +902,8 @@ test_attribute_error_w_variables
     AttributeError: module 'src.attribute_error'
                     has no attribute 'variable_08'.
                     Did you mean: 'variable_00'?
+
+  .. note:: Your error message may be different because of your Python version.
 
 * I add ``variable_08`` to ``src/attribute_error/__init__.py``
 
@@ -1304,6 +1310,8 @@ test_attribute_error_w_functions
                     has no attribute 'function_04'.
                     Did you mean: 'function_00'?
 
+  .. note:: Your error message may be different because of your Python version.
+
 * I add a :ref:`definition<how to make a function>` for ``function_04`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
@@ -1516,6 +1524,8 @@ test_attribute_error_w_functions
                     has no attribute 'function_08'.
                     Did you mean: 'function_00'?
 
+  .. note:: Your error message may be different because of your Python version.
+
 * I add a :ref:`definition<how to make a function>` for ``function_08`` to ``src/attribute_error/__init__.py``
 
   .. code-block:: python
@@ -1611,7 +1621,7 @@ test_attribute_error_w_functions
     git commit -am \
     'add test_attribute_error_w_functions'
 
-:ref:`A function in a module is an attribute of the module<test_attribute_error_w_functions>`
+:ref:`A function in a module is an attribute of the module<test_attribute_error_w_functions>`.
 
 ----
 
@@ -1676,7 +1686,6 @@ what is next?
 * :ref:`I know how to make functions that take input<functions that take input>`.
 * :ref:`I know what causes TypeError<what causes TypeError?>`.
 * :ref:`I know how to place values in strings<telephone>`.
-* :ref:`I know how to make a person say hello with f-strings<how to make a person with f-strings>`.
 * :ref:`I know how to separate tests from solutions<separate and equal>`.
 * :ref:`I know what causes AttributeError<what causes AttributeError?>`.
 
