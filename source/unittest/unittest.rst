@@ -825,7 +825,7 @@ test_assertIsNot
                 'self', 'expr1', and 'expr2'
 
   - because a :ref:`method<what is a method?>` of an :ref:`instance<how to test if something is an instance>` takes the :ref:`instance of the object<how to test if something is an instance>` (``self``) it belongs to as the first argument.
-  - The :ref:`definition<how to make a function that takes input>` of the `assertIsNot method`_  of the `TestCase class`_  of the unittest_ library (``unittest.TestCase.assertIsNot``) has two required :ref:`positional arguments<test_positional_arguments>`. I imagine Python_ follows this path when `unittest.TestCase.assertIsNot`_ is :ref:`called<how to call a function with input>`
+  - The :ref:`definition<how to make a function that takes input>` of the `assertIsNot method`_ of the `TestCase class`_ of the unittest_ library (``unittest.TestCase.assertIsNot``) has three required :ref:`positional arguments<test_positional_arguments>`. I imagine Python_ follows this path when `unittest.TestCase.assertIsNot`_ is :ref:`called<how to call a function with input>`
 
     .. code-block:: shell
 
@@ -1288,7 +1288,7 @@ test_assertNotEqual
                2 required positional arguments:
                'first' and 'second'
 
-  the :ref:`definition<how to make a function that takes input>` of the `assertNotEqual method`_  of the `TestCase class`_  of the unittest_ library (``unittest.TestCase.assertNotEqual``) has two required :ref:`positional arguments<test_positional_arguments>` (``first`` and ``second``).
+  the :ref:`definition<how to make a function that takes input>` of the `assertNotEqual method`_ of the `TestCase class`_ of the unittest_ library (``unittest.TestCase.assertNotEqual``) has two required :ref:`positional arguments<test_positional_arguments>` (``first`` and ``second``).
 
 ----
 
@@ -1637,7 +1637,7 @@ test_assertNotIsInstance
                3 required positional arguments:
                'self', 'obj', and 'cls'
 
-  - The :ref:`definition<how to make a function that takes input>` of the `assertNotIsInstance method`_  of the `TestCase class`_  of the unittest_ library (``unittest.TestCase.assertNotIsInstance``) has three required :ref:`positional arguments<test_positional_arguments>` (``self``, ``obj`` and ``cls``)
+  - The :ref:`definition<how to make a function that takes input>` of the `assertNotIsInstance method`_ of the `TestCase class`_ of the unittest_ library (``unittest.TestCase.assertNotIsInstance``) has three required :ref:`positional arguments<test_positional_arguments>` (``self``, ``obj`` and ``cls``)
   - A :ref:`method<what is a method?>` of an :ref:`instance<how to test if something is an instance>` takes the :ref:`instance of the object<how to test if something is an instance>` (``self``) it belongs to as the first argument.
   - ``obj`` is for the :ref:`instance<how to test if something is an instance>` being tested.
   - ``cls`` is for the :ref:`object<what is an object?>`.
@@ -2615,7 +2615,7 @@ I imagine Python_ follows this path when `unittest.TestCase.assertIsSubclass`_ i
           └── def assertIsSubclass(self, cls, superclass):
               └── assert issubclass(cls, superclass)
 
-Compare the error message for ``unittest.TestCase().assertIsSubclass(unittest.TestCase, tuple)`` with the one for ``assert issubclass(unittest.TestCase, set)``
+Compare the error message for ``unittest.TestCase().assertIsSubclass(unittest.TestCase, tuple)`` with the one for ``assert issubclass(unittest.TestCase, tuple)``
 
 .. code-block:: shell
   :caption: terminal
@@ -4258,7 +4258,7 @@ the test passes because
                                 ├── superclass = unittest.TestCase
                                 ...
 
-* I change ``self.TOOLBOX.assertIsSubclass`` to  ``self.assertIsSubclass``
+* I change ``self.TOOLBOX.assertIsSubclass`` to ``self.assertIsSubclass``
 
   .. code-block:: python
     :caption: unittest/tests/test_unittest.py
@@ -4459,14 +4459,14 @@ the test passes because
                                   ├── cls = unittest.TestCase
                                   ...
 
-* I change ``self.TOOLBOX.assertIsInstance`` to  ``self.assertIsInstance``
+* I change ``self.TOOLBOX.assertIsInstance`` to ``self.assertIsInstance``
 
   .. code-block:: python
     :caption: unittest/tests/test_unittest.py
     :lineno-start: 125
     :emphasize-lines: 10-11
 
-    # @staticmethod
+        # @staticmethod
         # def test_assertIs_instance():
         def test_assertIs_instance(self):
             an_object = unittest.TestCase
@@ -4541,10 +4541,10 @@ the test passes because
           └── self.assertNotIsInstance(
                   unittest.TestCase, unittest.TestCase
               )
-              └── TestUnittest().assertIsInstance(
+              └── TestUnittest().assertNotIsInstance(
                       unittest.TestCase, unittest.TestCase
                   )
-                  └── unittest.TestCase().assertIsInstance(
+                  └── unittest.TestCase().assertNotIsInstance(
                           unittest.TestCase, unittest.TestCase
                       )
                       └── unittest

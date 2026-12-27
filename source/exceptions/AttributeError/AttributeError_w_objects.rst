@@ -264,6 +264,8 @@ test_attribute_error_w_object_attributes
                     has no attribute 'attribute_01'.
                     Did you mean: 'attribute_00'?
 
+  .. note:: Your error message may be different because of your Python version.
+
 * I add ``attribute_01`` to the :ref:`object definition<how to make an object>` in ``src/attribute_error/__init__.py``
 
   .. code-block:: python
@@ -276,7 +278,7 @@ test_attribute_error_w_object_attributes
         attribute_00 = function_09()
         attribute_01 = attribute_00
 
-  - the test passes because in this case it does not matter if I use the :ref:`object<what is an object?>` (``AnObject``) or an :ref:`instance of the object<how to test if something is an instance>`  (``AnObject()``).
+  - the test passes because in this case it does not matter if I use the :ref:`object<what is an object?>` (``AnObject``) or an :ref:`instance of the object<how to test if something is an instance>` (``AnObject()``).
   - ``attribute_01`` is now an :ref:`attribute<what is an object attribute?>` of ``AnObject`` in ``src/attribute_error/__init__.py``, and I can use it from outside the file_ with ``src.attribute_error.AnObject.attribute_01`` or ``src.attribute_error.AnObject().attribute_01``
 
     .. code-block:: shell
@@ -312,6 +314,8 @@ test_attribute_error_w_object_attributes
     AttributeError: type object 'AnObject'
                     has no attribute 'attribute_02'.
                     Did you mean: 'attribute_00'?
+
+  .. note:: Your error message may be different because of your Python version.
 
 * I add ``attribute_02`` to the :ref:`object definition<how to make an object>` in ``src/attribute_error/__init__.py``
 
@@ -583,6 +587,8 @@ test_attribute_error_w_object_attributes
     AttributeError: type object 'AnObject'
                     has no attribute 'attribute_07'.
                     Did you mean: 'attribute_00'?
+
+  .. note:: Your error message may be different because of your Python version.
 
 * I add ``attribute_07`` to the :ref:`object definition<how to make an object>` in ``src/attribute_error/__init__.py``
 
@@ -997,7 +1003,7 @@ The tests show that :ref:`variables<what is a variable?>`, :ref:`functions<what 
         def method_00(self): return self.attribute_09
         def method_01(self): return self.method_00()
 
-  the test passes because ``method_01`` is now an :ref:`attribute<what is an object attribute?>` of ``AnObject`` in ``src/attribute_error/__init__.py``, and I can :ref:`call it<how to call a function with input>` from outside the file_ with ``src.attribute_error.AnObject().method_01()``
+  the test passes because ``method_01`` is now an :ref:`attribute<what is an object attribute?>` of ``AnObject`` in ``src/attribute_error/__init__.py``, and I can :ref:`call it<how to call a function>` from outside the file_ with ``src.attribute_error.AnObject().method_01()``
 
   .. code-block:: shell
 
@@ -1044,7 +1050,7 @@ The tests show that :ref:`variables<what is a variable?>`, :ref:`functions<what 
         def method_01(self): return self.method_00()
         def method_02(self): return self.method_01()
 
-  the test passes because ``method_02`` is now an :ref:`attribute<what is an object attribute?>` of ``AnObject`` in ``src/attribute_error/__init__.py``, and I can :ref:`call it<how to call a function with input>` from outside the file_ with ``src.attribute_error.AnObject().method_02()``
+  the test passes because ``method_02`` is now an :ref:`attribute<what is an object attribute?>` of ``AnObject`` in ``src/attribute_error/__init__.py``, and I can :ref:`call it<how to call a function>` from outside the file_ with ``src.attribute_error.AnObject().method_02()``
 
   .. code-block:: shell
 
@@ -1093,7 +1099,7 @@ The tests show that :ref:`variables<what is a variable?>`, :ref:`functions<what 
         def method_02(self): return self.method_01()
         def method_03(self): return self.method_02()
 
-  the test passes because ``method_03`` is now an :ref:`attribute<what is an object attribute?>` of ``AnObject`` in ``src/attribute_error/__init__.py``, and I can :ref:`call it<how to call a function with input>` from outside the file_ with ``src.attribute_error.AnObject().method_03()``
+  the test passes because ``method_03`` is now an :ref:`attribute<what is an object attribute?>` of ``AnObject`` in ``src/attribute_error/__init__.py``, and I can :ref:`call it<how to call a function>` from outside the file_ with ``src.attribute_error.AnObject().method_03()``
 
   .. code-block:: shell
 
@@ -1144,7 +1150,7 @@ The tests show that :ref:`variables<what is a variable?>`, :ref:`functions<what 
         def method_03(self): return self.method_02()
         def method_04(self): return self.method_03()
 
-  the test passes because ``method_04`` is now an :ref:`attribute<what is an object attribute?>` of ``AnObject`` in ``src/attribute_error/__init__.py``, and I can :ref:`call it<how to call a function with input>` from outside the file_ with ``src.attribute_error.AnObject().method_04()``
+  the test passes because ``method_04`` is now an :ref:`attribute<what is an object attribute?>` of ``AnObject`` in ``src/attribute_error/__init__.py``, and I can :ref:`call it<how to call a function>` from outside the file_ with ``src.attribute_error.AnObject().method_04()``
 
   .. code-block:: shell
 
@@ -1153,7 +1159,8 @@ The tests show that :ref:`variables<what is a variable?>`, :ref:`functions<what 
         └── attribute_error/
             └── __init__.py
                 └── class AnObject(object):
-                    └── def method_04(self): return self.method_03()
+                    └── def method_04(self):
+                        └── return self.method_03()
 
 * I add a :ref:`call<how to call a function>` to ``src.attribute_error.AnObject().method_05`` from ``tests/test_attribute_error.py``
 
@@ -1181,6 +1188,8 @@ The tests show that :ref:`variables<what is a variable?>`, :ref:`functions<what 
     AttributeError: 'AnObject' object
                     has no attribute 'method_05'.
                     Did you mean: 'method_00'?
+
+  .. note:: Your error message may be different because of your Python version.
 
 * I add a :ref:`method definition<how to make a function>` for ``method_05`` to the :ref:`definition<how to make an object>` of ``AnObject`` in ``src/attribute_error/__init__.py``
 
@@ -1320,6 +1329,8 @@ The tests show that :ref:`variables<what is a variable?>`, :ref:`functions<what 
                     has no attribute 'method_08'.
                     Did you mean: 'method_00'?
 
+  .. note:: Your error message may be different because of your Python version.
+
 * I add a :ref:`method definition<how to make a function>` for ``method_08`` to the :ref:`definition<how to make an object>` of ``AnObject`` in ``src/attribute_error/__init__.py``
 
   .. code-block:: python
@@ -1410,7 +1421,7 @@ The tests show that :ref:`variables<what is a variable?>`, :ref:`functions<what 
         def method_08(self): return self.method_07()
         def method_09(self): return self.method_08()
 
-  the test passes because ``method_09`` is now an :ref:`attribute<what is an object attribute?>` of ``AnObject`` in ``src/attribute_error/__init__.py``, and I can :ref:`call it<how to call a function with input>` from outside the file_ with ``src.attribute_error.AnObject().method_09()``
+  the test passes because ``method_09`` is now an :ref:`attribute<what is an object attribute?>` of ``AnObject`` in ``src/attribute_error/__init__.py``, and I can :ref:`call it<how to call a function>` from outside the file_ with ``src.attribute_error.AnObject().method_09()``
 
   .. code-block:: shell
 

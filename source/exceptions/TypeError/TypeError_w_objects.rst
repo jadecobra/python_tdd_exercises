@@ -78,7 +78,7 @@ test_type_error_w_object_methods
 
 ----
 
-I add a test with a :ref:`call<how to call a function with input>` to ``AnObject.method`` from ``tests/test_type_error.py``
+I add a test with a :ref:`call<how to call a function with input>` to ``AnObject.method_00`` from ``tests/test_type_error.py``
 
 .. code-block:: python
   :caption: type_error/tests/test_type_error.py
@@ -238,6 +238,8 @@ because ``AnObject`` is not defined in ``src/type_error/__init__.py``.
     AttributeError: 'AnObject' object
                     has no attribute 'method_01'.
                     Did you mean: 'method_00'?
+
+  .. note:: Your error message may be different because of your Python version.
 
 * I add a :ref:`method definition<how to make a function>` for ``method_01`` to ``AnObject`` in ``src/type_error/__init__.py``
 
@@ -438,7 +440,7 @@ because ``AnObject`` is not defined in ``src/type_error/__init__.py``.
 * I add ``AnObject.`` before ``method_02``
 
   .. code-block:: python
-    :caption: type_error/tests/test_type_error.py
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 56
     :emphasize-lines: 2-3
 
@@ -462,7 +464,7 @@ because ``AnObject`` is not defined in ``src/type_error/__init__.py``.
 * I use an :ref:`instance of the object<how to test if something is an instance>` to :ref:`call the method<how to call a function>`
 
   .. code-block:: python
-    :caption: type_error/tests/test_type_error.py
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 56
     :emphasize-lines: 3-4
 
@@ -496,6 +498,8 @@ because ``AnObject`` is not defined in ``src/type_error/__init__.py``.
                     has no attribute 'method_04'.
                     Did you mean: 'method_00'?
 
+  .. note:: Your error message may be different because of your Python version.
+
 * I add a :ref:`method definition<how to make a function>` for ``method_04`` to ``AnObject`` in ``src/type_error/__init__.py``
 
   .. code-block:: python
@@ -527,7 +531,7 @@ because ``AnObject`` is not defined in ``src/type_error/__init__.py``.
 * I pass ``AnObject`` as input in the :ref:`call<how to call a function with input>` to ``method_02``
 
   .. code-block:: python
-    :caption: type_error/tests/test_type_error.py
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 61
     :emphasize-lines: 2-3
 
@@ -679,7 +683,7 @@ because ``AnObject`` is not defined in ``src/type_error/__init__.py``.
 
   the test passes.
 
-* I add a :ref:`call<how to call a function>` to ``src.type_error.AnObject().method_07`` from ``tests/test_type_error.py``
+* I add a :ref:`call<how to call a function>` to ``src.type_error.AnObject.method_07`` from ``tests/test_type_error.py``
 
   .. code-block:: python
     :caption: type_error/tests/test_type_error.py
@@ -701,6 +705,8 @@ because ``AnObject`` is not defined in ``src/type_error/__init__.py``.
     AttributeError: type object 'AnObject'
                     has no attribute 'method_07'.
                     Did you mean: 'method_00'?
+
+  .. note:: Your error message may be different because of your Python version.
 
 * I add a :ref:`method definition<how to make a function>` for ``method_07`` to ``AnObject`` in ``src/type_error/__init__.py``
 
@@ -910,8 +916,8 @@ because ``AnObject`` is not defined in ``src/type_error/__init__.py``.
   .. code-block:: python
     :caption: terminal
 
-     TypeError: AnObject.method_03() takes
-                0 positional arguments but 1 was given
+    TypeError: AnObject.method_03() takes
+               0 positional arguments but 1 was given
 
   because
 
@@ -961,7 +967,7 @@ because ``AnObject`` is not defined in ``src/type_error/__init__.py``.
             return self.method_01()
 
   .. code-block:: python
-    :caption: type_error/tests/test_type_error.py
+    :caption: type_error/src/type_error/__init__.py
     :lineno-start: 55
 
         @staticmethod
@@ -1437,7 +1443,7 @@ I can :ref:`call a function<how to call a function with input>`, :ref:`I cannot 
     :caption: terminal
 
     AttributeError: module 'src.type_error'
-                    has no attribute 'a string'
+                    has no attribute 'a_string'
 
 * I add ``a_string`` and point it to ``'a string'`` in ``src/type_error/__init__.py``
 
