@@ -238,7 +238,7 @@ because there is no definition for ``Person`` in ``tests/test_person.py``.
     .. code-block:: python
       :caption: terminal
 
-    TypeError: Person() takes no arguments
+      TypeError: Person() takes no arguments
 
     because :ref:`objects<what is an object?>` do not take arguments like a :ref:`function<what is a function?>` and I "called" this one with four arguments.
 
@@ -634,7 +634,7 @@ I made a person :ref:`say hi with a function<test say_hello function>`, I can al
             self.first_name
             return None
 
-  the terminal_ still shows :ref:`AttributeError<what causes AttributeError?>` because all I have done is add a reference to the ``first_name``, not defined it.
+  the terminal_ still shows :ref:`AttributeError<what causes AttributeError?>` because all I have done is add a reference to ``first_name``, not defined it.
 
 * I point ``self.first_name`` to the value for ``first_name`` when the :ref:`__init__ method<the constructor method>` is :ref:`called<how to call a function with input>`
 
@@ -3559,9 +3559,9 @@ the test passes.
         assert left == right
 
 
-    def assert_say_hello_works(
+    def assert_person_can_say_hello(
             first_name, last_name,
-            year_of_birth,
+            sex, year_of_birth,
         ):
 
 * I use the value of ``my_expectation`` in :ref:`assert_person_can_say_hello<extract assert_person_can_say_hello function>` without a :ref:`variable<what is a variable?>` since it is only used once

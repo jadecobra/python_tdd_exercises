@@ -10,7 +10,7 @@
 .. _issubclass built-in function: issubclass_
 .. _object: https://docs.python.org/3/glossary.html#term-object
 .. _objects: object_
-.. _class: https://docs.python.org/3/tutorial/objects.html#a-first-look-at-objects
+.. _class: https://docs.python.org/3/tutorial/classes.html#a-first-look-at-classes
 
 #################################################################################
 what is an object?
@@ -409,7 +409,7 @@ start the project
 how to test if something is NOT an instance
 *********************************************************************************
 
-I can make an :ref:`object<what is an object?>` with the class_ keyword, use :ref:`CapWords format<CapWords>` for the name and use a name that tells what the group of :ref:`attributes<what is an object attribute?>` and :ref:`methods<what is a method?>` do.
+I can make an :ref:`object<what is an object?>` with the class_ keyword, use :ref:`CapWords format<CapWords>` for the name and use a name that tells what the group of :ref:`attributes<what is an object attribute?>` and :ref:`methods<what is a method?>` does.
 
 .. code-block:: python
 
@@ -451,6 +451,7 @@ test_making_an_object_w_pass
 
 
     # Exceptions seen
+    # AssertionError
 
   the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 
@@ -583,7 +584,7 @@ I can also make an :ref:`object<what is an object?>` with parentheses/brackets `
 ----
 
 =================================================================================
-:red:`RED`: make it red
+:red:`RED`: make it fail
 =================================================================================
 
 ----
