@@ -402,7 +402,7 @@ the test passes.
 
   because
 
-  - I called the :ref:`person function<extract person function>` with three :ref:`keyword arguments<test_keyword_arguments>` input (``first_name``, ``last_name`` and ``sex``).
+  - I called the :ref:`person function<extract person function>` with three :ref:`keyword arguments<test_keyword_arguments>` (``first_name``, ``last_name`` and ``sex``).
   - The :ref:`function definition (signature)<how to make a function that takes input>` of ``person`` has two required arguments (``first_name`` and ``last_name``).
   - :ref:`The call to a function must match its signature (definition)<what causes TypeError?>`.
 
@@ -4102,7 +4102,7 @@ close the project
 
   .. code-block:: python
 
-    ...\pumping_python
+    .../pumping_python
 
   I am back in the ``pumping_python`` directory_.
 

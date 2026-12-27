@@ -1,7 +1,8 @@
 """Coverage reporter and linter for notes/chapter-review-log.md.
 
 Generates on-demand Markdown coverage tables, lists unreviewed or stale chapters,
-and validates canonical path headings, alphabetical order, and disk existence.
+and validates canonical path headings, alphabetical order, disk existence, and
+explicit `source/...:<line>` references.
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ _KIND_RE = re.compile(r"^- \*\*Kind:\*\* (.+)$", re.M)
 _CHECKS_RE = re.compile(r"^- \*\*Checks:\*\* (.+)$", re.M)
 _OPEN_NONE_RE = re.compile(r"^- \*\*Open:\*\* none\s*$", re.M)
 _DECISIONS_NONE_RE = re.compile(r"^- \*\*Decisions:\*\* none\s*$", re.M)
+_EXPLICIT_LINE_REF_RE = re.compile(r"`?((?:source/[^\s`:]+)):L?(\d+)`?")
 
 
 @dataclass(frozen=True)
@@ -30,6 +32,7 @@ class ChapterEntry:
     has_decisions: bool
     has_open: bool
     line_no: int
+    body: str = ""
 
 
 def parse_log(log_path: Path) -> tuple[list[ChapterEntry], list[str]]:
@@ -95,6 +98,7 @@ def parse_log(log_path: Path) -> tuple[list[ChapterEntry], list[str]]:
                 has_decisions=not bool(_DECISIONS_NONE_RE.search(body)),
                 has_open=not bool(_OPEN_NONE_RE.search(body)),
                 line_no=line_no,
+                body=body,
             )
         )
 
@@ -131,6 +135,31 @@ def lint_entries(
             errors.append(
                 f"line {entry.line_no}: file does not exist on disk: {entry.path}"
             )
+            continue
+
+        line_count_cache: dict[Path, list[str]] = {}
+
+        def _get_lines(target: Path) -> list[str]:
+            if target not in line_count_cache:
+                line_count_cache[target] = target.read_text(encoding="utf-8").splitlines()
+            return line_count_cache[target]
+
+        for offset, raw_line in enumerate(entry.body.splitlines(), start=1):
+            log_line = entry.line_no + offset
+            for m in _EXPLICIT_LINE_REF_RE.finditer(raw_line):
+                ref_path = repo_root / m.group(1)
+                ref_no = int(m.group(2))
+                if not ref_path.exists():
+                    errors.append(
+                        f"line {log_line}: referenced file does not exist: {m.group(1)}"
+                    )
+                    continue
+                ref_lines = _get_lines(ref_path)
+                if ref_no < 1 or ref_no > len(ref_lines):
+                    errors.append(
+                        f"line {log_line}: {m.group(1)}:L{ref_no} out of bounds "
+                        f"(file has {len(ref_lines)} lines)"
+                    )
 
     return errors
 

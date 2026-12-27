@@ -110,6 +110,32 @@ class TestChapterReviewStatus(unittest.TestCase):
             1,
         )
 
+    def test_catches_out_of_bounds_and_missing_explicit_line_refs(self) -> None:
+        log = """# Chapter review log
+
+## Chapters
+
+### `source/a.rst`
+- **Last reviewed:** 2026-12-26
+- **Kind:** default TDD
+- **Checks:** checker OK
+- **Decisions:**
+  - Valid ref `source/a.rst:2`.
+  - Bad line `source/a.rst:L99`.
+  - Missing file `source/missing.rst:1`.
+- **Open:** none
+"""
+        root, source_dir, log_path = self._make_repo(log, ["source/a.rst"])
+        entries, parse_errors = parse_log(log_path)
+        errors = lint_entries(entries, parse_errors, root)
+        joined = "\n".join(errors)
+        self.assertIn("source/a.rst:L99 out of bounds", joined)
+        self.assertIn("referenced file does not exist: source/missing.rst", joined)
+        self.assertEqual(
+            main(["--root", str(root), "--log", str(log_path), "--source", str(source_dir), "--lint"]),
+            1,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
