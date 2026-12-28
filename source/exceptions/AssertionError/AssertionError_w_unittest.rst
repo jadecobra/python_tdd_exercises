@@ -3009,7 +3009,7 @@ the test is green again.
 
             assert_equal(0, 0.0)
 
-  the terminal_ is my friend, and shows :ref:`AssertionError<what is an assertion?>`
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
     :caption: terminal
@@ -3033,7 +3033,7 @@ the test is green again.
 
             assert_equal(0, 0.0)
 
-  the test passes. Compare the :ref:`assertions<what is an assertion?>`: ``assertEqual(0, 0.0)`` vs ``assert 0 == 0.0``.
+  the test passes. Compare the :ref:`assertions<what is an assertion?>`: ``assertIsNot(0, 0.0)`` vs ``assert 0 is not 0.0``.
 
 * I add a :ref:`call<how to call a function with input>` to :ref:`assertNotEqual<test_assertNotEqual>` for ``assert 0 == 0.0``
 
@@ -3048,7 +3048,7 @@ the test is green again.
 
     def will_not_run():
 
-  the terminal_ is my friend, and shows :ref:`AssertionError<what is an assertion?>`
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
     :caption: terminal

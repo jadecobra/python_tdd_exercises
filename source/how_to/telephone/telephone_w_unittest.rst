@@ -1797,8 +1797,8 @@ green again.
   .. code-block:: python
     :caption: terminal
 
-     AssertionError: "I got: <class 'object'>"
-                  == "I got: <class 'object'>"
+    AssertionError: "I got: <class 'object'>"
+                 == "I got: <class 'object'>"
 
 * I change :ref:`assertNotEqual<test_assertNotEqual>` to :ref:`assertEqual<test_assertEqual>` in :ref:`test_passing_an_object`
 

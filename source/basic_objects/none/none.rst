@@ -1363,25 +1363,25 @@ Is :ref:`None<what is None?>` a float_?
 * I go back to the terminal_ where the tests are running
 * I add a test to see if :ref:`None<what is None?>` is a float_ (binary floating point decimal number)
 
-.. code-block:: python
-  :caption: none/tests/test_none.py
-  :lineno-start: 24
-  :emphasize-lines: 3-4
+  .. code-block:: python
+    :caption: none/tests/test_none.py
+    :lineno-start: 24
+    :emphasize-lines: 3-4
 
-          self.assertNotIsInstance(None, int)
+            self.assertNotIsInstance(None, int)
 
-      def test_is_none_a_float(self):
-          self.assertIsNone(-0.1)
+        def test_is_none_a_float(self):
+            self.assertIsNone(-0.1)
 
 
-  # NOTES
+    # NOTES
 
-the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+  the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
-.. code-block:: python
-  :caption: terminal
+  .. code-block:: python
+    :caption: terminal
 
-  AssertionError: -0.1 is not None
+    AssertionError: -0.1 is not None
 
 ----
 
@@ -1518,7 +1518,7 @@ the test passes.
 
     # NOTES
 
-  float_ is the :ref:`object<what is an object?>` for binary floating point numbers. the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
+  float_ is the :ref:`object<what is an object?>` for binary floating point numbers. The terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: shell
     :caption: terminal
@@ -1856,6 +1856,9 @@ the test passes.
             self.assertIsNotNone('')
             self.assertIsNone("characters")
 
+
+    # NOTES
+
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
   .. code-block:: python
@@ -1906,7 +1909,7 @@ the test passes.
 
       AssertionError: '' is an instance of <class 'str'>
 
-    because anything in :ref:`quotes` is a string_
+    because anything in :ref:`quotes` is a string_.
 
 * I change the :ref:`assert method<test_dir_unittest_testcase>`
 

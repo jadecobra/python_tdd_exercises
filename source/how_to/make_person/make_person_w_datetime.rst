@@ -486,8 +486,10 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
   .. code-block:: python
     :caption: terminal
 
-    TypeError: function missing
+    TypeError: date() missing
                required argument 'year' (pos 1)
+
+  .. note:: Your error message may be different because of your Python version.
 
   It is a :ref:`function<what is a function?>` that has required input. I want something that automatically knows the date and gives me the year.
 
@@ -1767,7 +1769,7 @@ I want the :ref:`calculate_age function<add calculate_age function>` to also mak
 
 
     def say_hello(
-            first_name, last_name, year_of_birth
+            first_name, last_name, year_of_birth,
         ):
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
@@ -1955,7 +1957,7 @@ the tests are green again.
                 last_name='last_name',
                 sex='M',
                 # year_of_birth=datetime.date.today().year-121
-                year_of_birth=self.this_year-121
+                year_of_birth=self.this_year-121,
             )
             # ).say_hello() fails
             # because age > 120
@@ -1973,7 +1975,7 @@ the tests are green again.
                 first_name='first_name',
                 last_name='last_name',
                 sex='M',
-                year_of_birth=self.this_year-121
+                year_of_birth=self.this_year-121,
             )
             # ).say_hello() fails
             # because age > 120
@@ -2126,7 +2128,7 @@ I want the :ref:`calculate_age function<add calculate_age function>` to make sur
     TypeError: unsupported operand type(s) for -:
                'int' and 'NoneType'
 
-  because :ref:`I cannot do Arithmetic with None<test_type_error_w_the_unmixables>`.
+  because :ref:`I cannot do Arithmetic with None<what causes TypeError?>`.
 
 * I add an :ref:`assertion<what is an assertion?>` with the :ref:`isinstance built-in function<how to test if something is an instance>` to make sure the :ref:`calculate age function<add calculate_age function>` only works with integers_
 
@@ -2147,7 +2149,7 @@ I want the :ref:`calculate_age function<add calculate_age function>` to make sur
 
 
     def say_hello(
-            first_name, last_name, year_of_birth
+            first_name, last_name, year_of_birth,
         ):
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`

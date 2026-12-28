@@ -1934,7 +1934,7 @@ I add ``self`` to the parentheses of :ref:`test_keyword_arguments`
           keyword_arguments = (
               src.functions.keyword_arguments
           )
-          first, last = 'first', 'last'v
+          first, last = 'first', 'last'
 
 green again.
 
@@ -3628,7 +3628,7 @@ extract a_set object attribute
 
   still green.
 
-* I use the new :ref:`object attributes<what is an object attribute?>` to remove repetition of ``{0, 1, 2, 'n'}`` from :ref:`test_keyword_arguments`
+* I use the new :ref:`object attribute<what is an object attribute?>` to remove repetition of ``{0, 1, 2, 'n'}`` from :ref:`test_keyword_arguments`
 
   .. code-block:: python
     :caption: functions/tests/test_functions.py
@@ -3752,7 +3752,7 @@ extract a_dictionary object attribute
 
         def test_keyword_arguments(self):
 
-* I use the new :ref:`object attributes<what is an object attribute?>` for ``a_dictionary`` in :ref:`test_keyword_arguments`
+* I use the new :ref:`object attribute<what is an object attribute?>` for ``a_dictionary`` in :ref:`test_keyword_arguments`
 
   .. code-block:: python
     :caption: functions/tests/test_functions.py

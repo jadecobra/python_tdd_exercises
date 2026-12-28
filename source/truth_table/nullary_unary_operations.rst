@@ -188,7 +188,7 @@ test_logical_true
     assertTrue(bool(None)                    )
     assertTrue(False                         )
 
-* I change :ref:`None<what is None?>` to :ref:`True <test_what_is_true>` in :ref:`the return statement`
+* I change :ref:`None<what is None?>` to :ref:`True<test_what_is_true>` in :ref:`the return statement`
 
   .. code-block:: python
     :caption: truth_table/src/truth_table/__init__.py
@@ -272,6 +272,8 @@ test_logical_false
                     has no attribute 'logical_false'.
                     Did you mean: 'logical_true'?
 
+  .. note:: Your error message may be different because of your Python version.
+
   because I have not added a definition for :ref:`logical_false<test_logical_false>` to ``src/truth_table/__init__.py``, I only added one for :ref:`logical_true<test_logical_true>`.
 
 ----
@@ -305,7 +307,7 @@ test_logical_false
 
   because the :ref:`function<what is a function?>` returns :green:`True` and the :ref:`assertion<what is an assertion?>` expects :red:`False`.
 
-* I change :ref:`True <test_what_is_true>` to :red:`False` in :ref:`the return statement`
+* I change :ref:`True<test_what_is_true>` to :red:`False` in :ref:`the return statement`
 
   .. code-block:: python
     :caption: truth_table/src/truth_table/__init__.py

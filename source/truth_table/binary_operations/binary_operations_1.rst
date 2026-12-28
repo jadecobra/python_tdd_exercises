@@ -247,7 +247,7 @@ first input     second input   return
 
   because the test :ref:`called<how to call a function with input>` the :ref:`contradiction function<test_contradiction>` with two arguments (:green:`True` and :green:`True`) and the :ref:`definition<how to make a function>` does not allow any arguments (the parentheses are empty).
 
-* I add :ref:`TypeError<what causes TypeError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` , in ``tests/test_binary.py``
+* I add :ref:`TypeError<what causes TypeError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>`, in ``tests/test_binary.py``
 
   .. code-block:: python
     :caption: truth_table/tests/test_binary.py
@@ -777,7 +777,7 @@ the test passes. :ref:`logical_conjunction<test_logical_conjunction>` returns :g
     # TypeError
     # AssertionError
 
-* I make the :ref:`logical_conjunction function<test_logical_conjunction>` in ``src/truth_table/__init__.py`` return :ref:`False <test_what_is_false>`
+* I make the :ref:`logical_conjunction function<test_logical_conjunction>` in ``src/truth_table/__init__.py`` return :ref:`False<test_what_is_false>`
 
   .. code-block:: python
     :caption: truth_table/src/truth_table/__init__.py
@@ -1080,7 +1080,7 @@ An `if statement`_ is a way for a program_ to choose what to do based on somethi
 
   the test is still green because
 
-  - ``if bool(something)`` checks if ``bool(something)`` returns :ref:`True <test_what_is_true>`
+  - ``if bool(something)`` checks if ``bool(something)`` returns :ref:`True<test_what_is_true>`
   - if the result of ``bool(something)`` is :green:`True` then ``if bool(something)`` is the same thing as ``if True``
   - ``if bool(something)`` is the same as ``if bool(something) == True``
 
@@ -1170,7 +1170,6 @@ An `if statement`_ is a way for a program_ to choose what to do based on somethi
             return True
         else:
             return False
-        return None
 
   still green because Python_ checks if ``first_input`` is grouped as :green:`True` when the :ref:`logical_conjunction function<test_logical_conjunction>` is :ref:`called<how to call a function with input>`. When ``if first_input and second_input:`` runs,
 
@@ -1359,7 +1358,7 @@ conditional expressions
 
     # Exceptions seen
 
-* I use the :ref:`variable<what is a variable?>` to remove repetition of ``src.truth_table.logical_conjunction``  from the test
+* I use the :ref:`variable<what is a variable?>` to remove repetition of ``src.truth_table.logical_conjunction`` from the test
 
   .. code-block:: python
     :caption: truth_table/tests/test_binary.py
@@ -1530,9 +1529,9 @@ examples of Logical Conjunction
 
 -----
 
-.. admonition:: All of the statements below have the same result as ``return something`` because Python_ groups :ref:`objects<what is an object?>` as :red:`False` or :green:`True`
+.. admonition:: All of the statements below have the same result as ``return bool(something)`` because Python_ groups :ref:`objects<what is an object?>` as :red:`False` or :green:`True`
 
-  * return :green:`True`  if ``something`` is equal to :green:`True`
+  * return :green:`True` if ``something`` is equal to :green:`True`
 
     .. code-block:: python
 
@@ -1541,7 +1540,7 @@ examples of Logical Conjunction
       else:
           return False
 
-  * return :green:`True` if the result of  ``bool(something)`` is equal to :green:`True`
+  * return :green:`True` if the result of ``bool(something)`` is equal to :green:`True`
 
     .. code-block:: python
 
@@ -1550,7 +1549,7 @@ examples of Logical Conjunction
       else:
           return False
 
-  * return :green:`True` if the result of  ``bool(something)`` is :green:`True`
+  * return :green:`True` if the result of ``bool(something)`` is :green:`True`
 
     .. code-block:: python
 
@@ -1559,7 +1558,7 @@ examples of Logical Conjunction
       else:
           return False
 
-  * return :green:`True` if the result of  ``bool(something)`` is :green:`True`
+  * return :green:`True` if the result of ``bool(something)`` is :green:`True`
 
     .. code-block:: python
 
@@ -1568,7 +1567,7 @@ examples of Logical Conjunction
       else:
           return False
 
-  * return :green:`True` if the result of  ``bool(something)`` is :green:`True`
+  * return :green:`True` if the result of ``bool(something)`` is :green:`True`
 
     .. code-block:: python
 
@@ -1735,6 +1734,12 @@ the test passes. :ref:`project_second<test_project_second>` returns :green:`True
         return second_input
 
 * I add an :ref:`assertion<what is an assertion?>` to :ref:`test_project_second` for the next case, which is if the first input is :red:`False` and the second input is :green:`True`, in ``tests/test_binary.py``
+
+  ==============  ============== ==============
+  first input     second input   return
+  ==============  ============== ==============
+  :red:`False`    :green:`True`  :green:`True`
+  ==============  ============== ==============
 
   .. code-block:: python
     :caption: truth_table/tests/test_binary.py
@@ -2025,12 +2030,12 @@ I add ``converse_non_implication`` to ``src/truth_table/__init__.py``
   :lineno-start: 25
   :emphasize-lines: 5-6
 
-    def project_second(first_input, second_input):
-        return second_input
+  def project_second(first_input, second_input):
+      return second_input
 
 
-    def converse_non_implication(first_input, second_input):
-        return False
+  def converse_non_implication(first_input, second_input):
+      return False
 
 the test passes. :ref:`converse_non_implication<test_converse_non_implication>` returns :red:`False`, if the first input is :green:`True` and the second input is :green:`True`.
 
@@ -2913,7 +2918,7 @@ review
 and
 
 * :ref:`Logical Conjunction is "AND"<test_logical_conjunction>`
-* :ref:`Logical Negation is "NOT" <test_logical_negation>`
+* :ref:`Logical Negation is "NOT"<test_logical_negation>`
 
 One logic statement has been written with :ref:`and<test_logical_conjunction>`, another was written with both :ref:`and<test_logical_conjunction>` and :ref:`not<test_logical_negation>`.
 

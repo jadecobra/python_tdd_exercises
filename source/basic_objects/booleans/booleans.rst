@@ -7992,7 +7992,7 @@ I can add a :ref:`method<what is a method?>` to remove this repetition.
     git commit --all --message \
     'extract assert_is_not_the_same_as_false_or_true method'
 
-:ref:`In Python the value of True is 1<test_the_value_of_true>`.
+:ref:`In Python the value of True is 1<test_is_an_integer_falsy_or_truthy>`.
 
 ----
 
@@ -8029,7 +8029,7 @@ I know that :ref:`bool is an object<test_is_a_boolean_an_object>`. It only has t
 
 In Python_ the following :ref:`objects<what is an object?>` are grouped as
 
-* The following things are grouped as :ref:`False<test_what_is_false>`
+* :ref:`False<test_what_is_false>`
 
   * an empty container (strings_, tuples_, :ref:`lists<what is a list?>`, sets_, :ref:`dictionaries<what is a dictionary?>`)
   * ``0``
@@ -8038,14 +8038,14 @@ In Python_ the following :ref:`objects<what is an object?>` are grouped as
 
   they are not the same :ref:`object<what is an object?>` as :ref:`False<test_what_is_false>` whose value is ``0``.
 
-* The following things are grouped as :ref:`True<test_what_is_true>`
+* :ref:`True<test_what_is_true>`
 
   * containers with things
   * positive and negative numbers
 
   they are not the same :ref:`object<what is an object?>` as :ref:`True<test_what_is_true>` whose value is ``1``.
 
-This comes in handy when I want :ref:`programs to make decisions<if statements>`, because they can choose what to do based on if an :ref:`object<what is an object?>` is grouped as :ref:`False<test_what_is_false>` (``0``, empty or :ref:`None<what is None?>` ) or is grouped as :ref:`True<test_what_is_true>` (positive and negative numbers or has something in it).
+This comes in handy when I want :ref:`programs to make decisions<if statements>`, because they can choose what to do based on if an :ref:`object<what is an object?>` is grouped as :ref:`False<test_what_is_false>` (``0``, empty or :ref:`None<what is None?>`) or is grouped as :ref:`True<test_what_is_true>` (positive and negative numbers or has something in it).
 
 I can use :ref:`assertFalse<another way to test if something is grouped as False>` in place of ``assertIs(bool(x), False)`` and :ref:`assertTrue<another way to test if something is grouped as True>` for ``assertIs(bool(x), True)``.
 

@@ -53,8 +53,8 @@ I have used the following commands to make a :ref:`Python Test Driven Developmen
     .. code-block:: python
       :emphasize-text: NAME_OF_THE_PROJECT
 
-      uv init $NAME_OF_THE_PROJECT
-      cd $NAME_OF_THE_PROJECT
+      uv init NAME_OF_THE_PROJECT
+      cd NAME_OF_THE_PROJECT
       mkdir tests
       New-Item tests/__init__.py
       "pytest" | Out-File requirements.txt -Encoding UTF8
@@ -83,7 +83,7 @@ Here is the program_ I have by the end of the chapter to :ref:`automatically mak
 
     .. literalinclude:: ../code/make_tdd/makePythonTddNoVariables.sh
       :caption: makePythonTdd.sh
-      :language: shell
+      :language: python
       :linenos:
 
   .. tab-item:: no WSL
@@ -91,7 +91,7 @@ Here is the program_ I have by the end of the chapter to :ref:`automatically mak
 
     .. literalinclude:: ../code/make_tdd/makePythonTddNoVariables.ps1
       :caption: makePythonTdd.ps1
-      :language: Powershell
+      :language: PowerShell
       :linenos:
 
 *********************************************************************************
@@ -353,9 +353,9 @@ I go back to the terminal_ to run the program_
     :sync: no_wsl
 
     .. code-block:: python
-        :emphasize-lines: 1
+      :emphasize-lines: 1
 
-        makePythonTdd.ps1
+      makePythonTdd.ps1
 
     the terminal_ is my friend, and shows
 
@@ -572,7 +572,7 @@ how to use makePythonTdd to make a different project
       :sync: no_wsl
 
       .. literalinclude:: ../code/make_tdd/makePythonTddNoVariables.ps1
-        :language: Powershell
+        :language: PowerShell
         :linenos:
         :emphasize-lines: 1-2, 9, 17
 

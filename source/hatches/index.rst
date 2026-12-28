@@ -62,8 +62,8 @@ Pick a time that works best for you
         <div class="price-card">
             <h3>morning marauders</h3>
             <h4>daylight</h4>
-            <div class="price"><s>$799.92</s></div>
-            <div class="price">$399.96</div>
+            <div class="price"><s>$1599.84</s></div>
+            <div class="price">$799.92</div>
             <p class="time-slot">10AM - 12PM CST</p>
             <ul>
                 <!-- <li>May 18 - July 24</li> -->
@@ -76,8 +76,8 @@ Pick a time that works best for you
         <div class="price-card">
             <h3>sunlight soldiers</h3>
             <h4>daylight</h4>
-            <div class="price"><s>$799.92</s></div>
-            <div class="price">$399.96</div>
+            <div class="price"><s>$1599.84</s></div>
+            <div class="price">$799.92</div>
             <p class="time-slot">1PM - 3PM CST</p>
             <ul>
                 <!-- <li>May 18 - July 24</li> -->
