@@ -941,7 +941,7 @@ When the ``controller`` :ref:`function is called<how to call a function with inp
     .. code-block:: shell
 
       src.elevator.controller(
-          number_pushed=False, doors_closed=True
+          number_pushed=True, doors_closed=False
       ) -> False
       └── src/elevator/__init__.py
           └── def controller(number_pushed, doors_closed=False):
@@ -1177,7 +1177,7 @@ test_below_weight_doors_open_number_not_pushed
   =================  ===============  ============== =============
   floor button       doors            weight limit   output
   =================  ===============  ============== =============
-  :red:`NOT pushed`  :green:`closed`  :red:`below`   :red:`False`
+  :red:`NOT pushed`  :red:`open`      :red:`below`   :red:`False`
   =================  ===============  ============== =============
 
   .. code-block:: python
@@ -1790,7 +1790,7 @@ test_below_weight_doors_closed_number_pushed
 ----
 
 * I go back to the terminal_ where the tests are running
-* I add a test with an :ref:`assertion<what is an assertion?>` for if the button for a floor is :green:`pushed` AND the **Elevator** doors are :green:`closed` the **Elevator** is :red:`below` the weight limit
+* I add a test with an :ref:`assertion<what is an assertion?>` for if the button for a floor is :green:`pushed` AND the **Elevator** doors are :green:`closed` AND the **Elevator** is :red:`below` the weight limit
 
   =================  ===============  ============== =============
   floor button       doors            weight limit   output
@@ -2234,25 +2234,25 @@ floor button       doors            weight limit   emergency button   output
     :lineno-start: 7
     :emphasize-lines: 10
 
-          def test_above_weight_doors_closed_number_pushed(self):
-              self.assertFalse(
-                  src.elevator.controller(
-                      number_pushed=True,
-                      doors_closed=True,
-                      above_weight=True,
-                      emergency=True,
-                  )
-              )
-              self.assertFalse(
-                  src.elevator.controller(
-                      number_pushed=True,
-                      doors_closed=True,
-                      above_weight=True,
-                      emergency=False,
-                  )
-              )
+        def test_above_weight_doors_closed_number_pushed(self):
+            self.assertFalse(
+                src.elevator.controller(
+                    number_pushed=True,
+                    doors_closed=True,
+                    above_weight=True,
+                    emergency=True,
+                )
+            )
+            self.assertFalse(
+                src.elevator.controller(
+                    number_pushed=True,
+                    doors_closed=True,
+                    above_weight=True,
+                    emergency=False,
+                )
+            )
 
-          def test_below_weight_doors_closed_number_pushed(self):
+        def test_below_weight_doors_closed_number_pushed(self):
 
   the test passes.
 
@@ -2271,7 +2271,7 @@ floor button       doors            weight limit   emergency button   output
 
   .. code-block:: python
     :caption: elevator/tests/test_elevator.py
-    :lineno-start: 7
+    :lineno-start: 5
     :emphasize-lines: 3
 
     class TestElevator(unittest.TestCase):
@@ -4051,7 +4051,7 @@ When the ``controller`` :ref:`function is called<how to call a function with inp
                           return False
                       if emergency:
                           return False
-                  return True
+                      return True
 
   - if the total weight of the **Elevator** is :red:`below` the weight limit, it checks if the **Elevator** doors are :green:`closed`
 

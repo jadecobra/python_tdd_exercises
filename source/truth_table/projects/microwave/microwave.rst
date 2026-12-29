@@ -2511,7 +2511,7 @@ door            timer           start button        too hot             output
                 )
             )
 
-        def test_too_hot_w_timer_set_open_door_not_pressed_start
+        def test_too_hot_w_timer_set_open_door_not_pressed_start(self):
 
   the test is still green.
 
