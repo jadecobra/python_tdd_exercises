@@ -1175,14 +1175,14 @@ examples of Exclusive Disjunction
   - I go
   - You go
 
-  ================  ==================  ==================
-  I go              you go              we both go through
-  ================  ==================  ==================
+  ================  ==================  =======================
+  I go              you go              one person goes through
+  ================  ==================  =======================
   :green:`go`       :green:`go`         :red:`no`
   :green:`go`       :red:`stop`         :green:`yes`
   :red:`stop`       :green:`go`         :green:`yes`
   :red:`stop`       :red:`stop`         :red:`no`
-  ================  ==================  ==================
+  ================  ==================  =======================
 
 * A broken vending machine, if the inputs are
 
@@ -2581,6 +2581,12 @@ the test passes. :ref:`converse_implication<test_converse_implication>` returns 
 
 * time for the next case, which is if the first input is :red:`False` and the second input is :green:`True`
 
+  ==============  ============== ==============
+  first input     second input   return
+  ==============  ============== ==============
+  :red:`False`    :green:`True`  :red:`False`
+  ==============  ============== ==============
+
   .. code-block:: python
     :caption: truth_table/tests/test_binary.py
     :lineno-start: 92
@@ -3141,7 +3147,7 @@ examples of Converse Implication
 
 ----
 
-* I cannot get a table at a restaurant, if the inputs are
+* Getting a table at a restaurant, if the inputs are
 
   - do I have a reservation?
   - is the place full?
@@ -3402,19 +3408,19 @@ All the :ref:`binary operations<truth table: binary operations>` or conditions h
 
 * :ref:`Logical Disjunction (OR)<test_logical_disjunction>`
 * :ref:`Logical Conjunction (AND)<test_logical_conjunction>`
-* :ref:`Logical Negation is (NOT)<test_logical_negation>`
+* :ref:`Logical Negation (NOT)<test_logical_negation>`
 
 =============================================== ============== ============== ============= ============= ==============================================================
 return                                          :green:`True`, :green:`True`, :red:`False`, :red:`False`, name of operation
                                                 :green:`True`  :red:`False`   :green:`True` :red:`False`
 =============================================== ============== ============== ============= ============= ==============================================================
-False                                           :red:`False`   :red:`False`   :red:`False`  :red:`False`  :ref:`contradiction<test_contradiction>`
+:red:`False`                                    :red:`False`   :red:`False`   :red:`False`  :red:`False`  :ref:`contradiction<test_contradiction>`
 first and second                                :green:`True`  :red:`False`   :red:`False`  :red:`False`  :ref:`logical_conjunction<test_logical_conjunction>`
 second                                          :green:`True`  :red:`False`   :green:`True` :red:`False`  :ref:`project_second<test_project_second>`
 (not first) and second                          :red:`False`   :red:`False`   :green:`True` :red:`False`  :ref:`converse_non_implication<test_converse_non_implication>`
 not first                                       :red:`False`   :red:`False`   :green:`True` :green:`True` :ref:`negate_first<test_negate_first>`
 not (first and second)                          :red:`False`   :green:`True`  :green:`True` :green:`True` :ref:`logical_nand<test_logical_nand>`
-True                                            :green:`True`  :green:`True`  :green:`True` :green:`True` :ref:`tautology<test_tautology>`
+:green:`True`                                   :green:`True`  :green:`True`  :green:`True` :green:`True` :ref:`tautology<test_tautology>`
 first or second                                 :green:`True`  :green:`True`  :green:`True` :red:`False`  :ref:`logical_disjunction<test_logical_disjunction>`
 (not (first and second)) and (first or second)  :red:`False`   :green:`True`  :green:`True` :red:`False`  :ref:`exclusive_disjunction<test_exclusive_disjunction>`
 first and (not second)                          :red:`False`   :green:`True`  :red:`False`  :red:`False`  :ref:`material_non_implication<test_material_non_implication>`

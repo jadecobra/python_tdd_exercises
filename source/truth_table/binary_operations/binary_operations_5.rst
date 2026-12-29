@@ -1037,7 +1037,7 @@ I do not need to know or memorize every operation, the only operations that I wa
 review
 *********************************************************************************
 
-The :ref:`truth table` shows the possible states inputs can take and how they interact to give possible outputs. In most cases, I do not need to know all the operations. I only need to know the conditions for the problem I am solving, and remember that they can be made with some combination of :ref:`NOT<test_logical_negation>`, :ref:`AND<test_logical_conjunction>` and :ref:`OR<test_logical_disjunction>`
+The :ref:`truth table` shows the possible states inputs can take and how they interact to give possible outputs. In most cases, I do not need to know all the operations. I only need to know the conditions for the problem I am solving, and remember that they can be made with some combination of :ref:`NOT<test_logical_negation>`, :ref:`AND<test_logical_conjunction>` and :ref:`OR<test_logical_disjunction>`.
 
 
 The examples above show
@@ -1076,7 +1076,7 @@ The examples above show
   :ref:`project_second<test_project_second>`                      outputs :green:`ON` only if the :green:`right code` is entered
   :ref:`converse_non_implication<test_converse_non_implication>`  outputs :green:`ON` only if there is :red:`no motion` AND the :green:`right code` is entered
   :ref:`negate_first<test_negate_first>`                          outputs :green:`ON` only if there is :red:`no motion`, it does not care if the :green:`right code` or :red:`wrong code` was entered
-  :ref:`logical_nand<test_logical_nand>`                          outputs :red:`OFF` only if there is :green:`motion` AND the :green:`right code` is entered.
+  :ref:`logical_nand<test_logical_nand>`                          outputs :red:`OFF` only if there is :green:`motion` AND the :green:`right code` is entered
   :ref:`tautology<test_tautology>`                                outputs :green:`ON` always, it does not care about the inputs
   :ref:`logical_disjunction<test_logical_disjunction>`            outputs :red:`OFF` only if there is :red:`no motion` AND the :red:`wrong code` is entered
   :ref:`exclusive_disjunction<test_exclusive_disjunction>`        outputs :red:`OFF` if there is :green:`motion` AND the :green:`right code` is entered, OR if there is :red:`no motion` AND the :red:`wrong code` is entered
@@ -1086,7 +1086,7 @@ The examples above show
   :ref:`negate_second<test_negate_second>`                        outputs :green:`ON` only if the :red:`wrong code` is entered
   :ref:`logical_nor<test_logical_nor>`                            outputs :green:`ON` only if there is :red:`no motion` AND the :red:`wrong code` is entered
   :ref:`logical_equality<test_logical_equality>`                  outputs :green:`ON` if there is :green:`motion` AND the :green:`right code` is entered, OR if there is :red:`no motion` AND the :red:`wrong code` is entered
-  :ref:`material_implication<test_material_implication>`          outputs :red:`OFF` only if there is :green:`motion` AND :red:`NOT the right code` is entered.
+  :ref:`material_implication<test_material_implication>`          outputs :red:`OFF` only if there is :green:`motion` AND :red:`NOT the right code` is entered
   ==============================================================  ===================================================================================================================================================================
 
 * :ref:`hiring`
@@ -1227,7 +1227,7 @@ The examples above show
   :ref:`negate_second<test_negate_second>`                        :green:`WATER` only if it did :red:`NOT rain`, I do not care if the :green:`soil is dry` or if the :red:`soil is wet`
   :ref:`logical_nor<test_logical_nor>`                            :green:`WATER` only if the :red:`soil is wet` AND it did :red:`NOT rain`
   :ref:`logical_equality<test_logical_equality>`                  :green:`WATER` if the :green:`soil is dry` AND :green:`it rained`, OR if the :red:`soil is wet` AND it did :red:`NOT rain`
-  :ref:`material_implication<test_material_implication>`          :red:`DO NOT WATER` if the :green:`soil is dry` AND it did :red:`NOT rain`
+  :ref:`material_implication<test_material_implication>`          :red:`DO NOT WATER` only if the :green:`soil is dry` AND it did :red:`NOT rain`
   ==============================================================  =====================================================================================================================================================
 
 ----

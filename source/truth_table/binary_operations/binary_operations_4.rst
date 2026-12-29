@@ -1257,6 +1257,8 @@ first input     second input   return
                     has no attribute 'logical_equality'.
                     Did you mean: 'logical_identity'?
 
+  .. note:: Your error message may be different because of your Python version.
+
   because there is no definition for :ref:`logical_equality<test_logical_equality>` in ``src/truth_table/__init__.py``.
 
 ----
@@ -2507,7 +2509,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
       .. literalinclude:: ../../code/truth_table/src/if_not_something_true.py
         :language: python
 
-  * when ``if something == True:`` runs, Python_ checks if ``(something)`` is equal to :green:`True`. I can assume the following substitutions
+  * when ``if something == True:`` runs, Python_ checks if ``something`` is equal to :green:`True`. I can assume the following substitutions
 
     - if the value of ``something`` is :red:`False`
 
@@ -2570,7 +2572,7 @@ the test passes. :ref:`material_implication<test_material_implication>` returns 
 
   still green.
 
-* I change the :ref:`else clause<if statements>` to the :ref:`Logical Negation (NOT)<if statements>` of the :ref:`if statement<if statements>`
+* I change the :ref:`else clause<if statements>` to the :ref:`Logical Negation (NOT)<test_logical_negation>` of the :ref:`if statement<if statements>`
 
   .. code-block:: python
     :caption: truth_table/src/truth_table/__init__.py
@@ -2884,7 +2886,7 @@ extract global variables for truth table cases
             contradiction = src.truth_table.contradiction
             # self.assertFalse(contradiction(True, True))
             self.assertFalse(contradiction(*TT))
-            # self.assertFalse(contradiction(True, True))
+            # self.assertFalse(contradiction(True, False))
             self.assertFalse(contradiction(*TF))
             # self.assertFalse(contradiction(False, True))
             self.assertFalse(contradiction(*FT))

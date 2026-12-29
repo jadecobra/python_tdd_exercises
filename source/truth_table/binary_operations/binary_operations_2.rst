@@ -2473,10 +2473,10 @@ the test passes. :ref:`logical_disjunction<test_logical_disjunction>` returns :g
 
     git commit -am 'add logical_disjunction'
 
-:ref:`Logical Disjunction<test_logical_disjunction>` also known as "OR_" returns
+:ref:`Logical Disjunction<test_logical_disjunction>` also known as "OR_"
 
-* ``first_input or second_input``.
-* :red:`False`, if the first input is :red:`False` and the second input is :red:`False`.
+* returns ``first_input or second_input``.
+* returns :red:`False`, if the first input is :red:`False` and the second input is :red:`False`.
 * is the :ref:`Logical Negation (NOT)<test_logical_negation>` of :ref:`Logical NOR<test_logical_nor>` which returns :green:`True` only if ``first_input`` is :red:`False` and ``second_input`` is :red:`False`.
 
 ----
