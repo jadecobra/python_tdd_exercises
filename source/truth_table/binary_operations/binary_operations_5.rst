@@ -810,7 +810,7 @@ and the possible outputs are
 * :green:`WATER`
 * :red:`DO NOT WATER`
 
-the :ref:`truth table` shows all the logically possible states of if I should water the plants or not
+the :ref:`truth table` shows all the possible states of if I should water the plants or not
 
 * :ref:`contradiction<test_contradiction>`: ``return False``
 

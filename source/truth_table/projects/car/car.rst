@@ -625,15 +625,15 @@ test_key_not_close_start_pressed
     :lineno-start: 12
     :emphasize-lines: 3-7
 
-          self.assertTrue(reality)
+            self.assertTrue(reality)
 
-      def test_key_not_close_start_pressed(self):
-          reality = src.car.ignition(
-              start_is_pressed=True,
-          )
-          self.assertFalse(reality)
+        def test_key_not_close_start_pressed(self):
+            reality = src.car.ignition(
+                start_is_pressed=True,
+            )
+            self.assertFalse(reality)
 
-      def test_start_not_pressed(self):
+        def test_start_not_pressed(self):
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
@@ -1061,7 +1061,7 @@ I can :ref:`call<how to call a function with input>` the ``ignition`` :ref:`func
             # )
             # self.assertFalse(reality)
             self.assertFalse(
-                  src.car.ignition(
+                src.car.ignition(
                     key_is_close=True,
                     start_is_pressed=False,
                 )
@@ -1079,7 +1079,7 @@ I can :ref:`call<how to call a function with input>` the ``ignition`` :ref:`func
 
         def test_key_close_start_not_pressed(self):
             self.assertFalse(
-                  src.car.ignition(
+                src.car.ignition(
                     key_is_close=True,
                     start_is_pressed=False,
                 )
@@ -1202,7 +1202,7 @@ test_brake_pressed_key_close_start_pressed
 ----
 
 * I go back to the terminal_ where the tests are running
-* I add a value for ``brake_is_pressed`` to the :ref:`assertion<what is an assertion?>` in :ref:`test_key_close_start_pressed`, for if the start button is :green:`pressed` AND the key is :green:`close` to the ignition AND the brake is being :green:`pressed`
+* I add a value for ``brake_is_pressed`` to the :ref:`assertion<what is an assertion?>` in :ref:`test_key_close_start_pressed`, for if the start button is :green:`pressed` AND the key is :green:`close` to the ignition AND the brake is :green:`pressed`
 
   ================  ==================  ==================  =============
   key               brake               start button        output
@@ -1341,7 +1341,7 @@ test_brake_pressed_key_close_start_pressed
     :caption: terminal
     :emphasize-lines: 1-2
 
-    git commit -am
+    git commit -am \
     'add test_brake_pressed_key_close_start_pressed'
 
 ----
@@ -1509,7 +1509,7 @@ When the ``ignition`` :ref:`function is called<how to call a function with input
 test_brake_pressed_key_not_close_start_pressed
 *********************************************************************************
 
-* I add values for the ``key_is_close`` and ``brake_is_pressed`` parameters to the :ref:`assertion<what is an assertion?>` in :ref:`test_key_not_close_start_pressed` for if the start button is :green:`pressed` AND the key is :red:`NOT close` to the ignition AND the brake is being :green:`pressed`
+* I add values for the ``key_is_close`` and ``brake_is_pressed`` parameters to the :ref:`assertion<what is an assertion?>` in :ref:`test_key_not_close_start_pressed` for if the start button is :green:`pressed` AND the key is :red:`NOT close` to the ignition AND the brake is :green:`pressed`
 
   ================  ==================  ==================  =============
   key               brake               start button        output
@@ -1760,7 +1760,7 @@ test_brake_pressed_key_close_start_not_pressed
 *********************************************************************************
 
 * I go back to the terminal_ where the tests are running
-* I add a value for the ``brake_is_pressed`` parameter to the :ref:`assertion<what is an assertion?>` in :ref:`test_key_close_start_not_pressed` for the case where the start button is :red:`NOT pressed` AND the key is :green:`close` to the ignition AND the brake is being :green:`pressed`
+* I add a value for the ``brake_is_pressed`` parameter to the :ref:`assertion<what is an assertion?>` in :ref:`test_key_close_start_not_pressed` for the case where the start button is :red:`NOT pressed` AND the key is :green:`close` to the ignition AND the brake is :green:`pressed`
 
   ================  ==================  ==================  =============
   key               brake               start button        output
@@ -1895,16 +1895,16 @@ test_brake_not_pressed_key_close_start_not_pressed
     :lineno-start: 52
     :emphasize-lines: 2
 
-          def test_brake_not_pressed_key_close_start_not_pressed(self):
-              self.assertFalse(
-                  src.car.ignition(
-                      start_is_pressed=False,
-                      key_is_close=True,
-                      brake_is_pressed=False,
-                  )
-              )
+        def test_brake_not_pressed_key_close_start_not_pressed(self):
+            self.assertFalse(
+                src.car.ignition(
+                    start_is_pressed=False,
+                    key_is_close=True,
+                    brake_is_pressed=False,
+                )
+            )
 
-          def test_key_not_close_start_not_pressed(self):
+        def test_key_not_close_start_not_pressed(self):
 
   the test passes.
 
@@ -1935,7 +1935,7 @@ test_brake_pressed_key_not_close_start_not_pressed
 *********************************************************************************
 
 * I go back to the terminal_ where the tests are running
-* I add values for the ``key_is_close`` and ``brake_is_pressed`` parameters to :ref:`test_key_not_close_start_not_pressed` for if the start button is :red:`NOT pressed` AND the key is :red:`NOT close` to the ignition AND the brake is being :green:`pressed`
+* I add values for the ``key_is_close`` and ``brake_is_pressed`` parameters to :ref:`test_key_not_close_start_not_pressed` for if the start button is :red:`NOT pressed` AND the key is :red:`NOT close` to the ignition AND the brake is :green:`pressed`
 
   ================  ==================  ==================  =============
   key               brake               start button        output
@@ -2282,7 +2282,7 @@ test_park_w_brake_not_pressed_key_not_close_start_not_pressed
 ----
 
 * I go back to the terminal_ where the tests are running
-* I add a value for ``in_park`` to the :ref:`assertion<what is an assertion?>` in :ref:`test_brake_not_pressed_key_not_close_start_not_pressed` for the case where the start button is :red:`NOT pressed` AND the key is :red:`NOT close` to the ignition AND the brake is being :red:`NOT pressed` AND the car gear is :green:`in park`, to :ref:`test_brake_not_pressed_key_not_close_start_not_pressed`
+* I add a value for ``in_park`` to the :ref:`assertion<what is an assertion?>` in :ref:`test_brake_not_pressed_key_not_close_start_not_pressed` for the case where the start button is :red:`NOT pressed` AND the key is :red:`NOT close` to the ignition AND the brake is :red:`NOT pressed` AND the car gear is :green:`in park`
 
   ================  ==================  ==================  ==================  ============
   key               brake               start               gear                output
@@ -2308,7 +2308,7 @@ test_park_w_brake_not_pressed_key_not_close_start_not_pressed
 
     # Exceptions seen
 
-  the terminal shows :ref:`TypeError<what causes TypeError?>`
+  the terminal_ shows :ref:`TypeError<what causes TypeError?>`
 
   .. code-block:: python
     :caption: terminal
@@ -2381,7 +2381,7 @@ test_park_w_brake_not_pressed_key_not_close_start_not_pressed
 
 ----
 
-* I add an :ref:`assertion<what is an assertion?>` for if the start button is :red:`NOT pressed` AND the key is :red:`NOT close` to the ignition AND the brake is being :red:`NOT pressed` AND the car gear is :red:`NOT in park`
+* I add an :ref:`assertion<what is an assertion?>` for if the start button is :red:`NOT pressed` AND the key is :red:`NOT close` to the ignition AND the brake is :red:`NOT pressed` AND the car gear is :red:`NOT in park`
 
   ================  ==================  ==================  ==================  ============
   key               brake               start               gear                output
@@ -2470,7 +2470,7 @@ test_park_w_brake_not_pressed_key_not_close_start_not_pressed
         brake_is_pressed=False, in_park=False
     ) -> False
 
-* I change the name of the test to from :ref:`test_brake_not_pressed_key_not_close_start_not_pressed` to :ref:`test_park_w_brake_not_pressed_key_not_close_start_not_pressed`
+* I change the name of the test from :ref:`test_brake_not_pressed_key_not_close_start_not_pressed` to :ref:`test_park_w_brake_not_pressed_key_not_close_start_not_pressed`
 
   .. code-block:: python
     :caption: car/tests/test_car.py
@@ -2518,7 +2518,7 @@ test_park_w_brake_pressed_key_not_close_start_not_pressed
 ----
 
 * I go back to the terminal_ where the tests are running
-* I add a value for the ``in_park`` parameter to the :ref:`assertion<what is an assertion?>` in :ref:`test_brake_pressed_key_not_close_start_not_pressed` for if the start button is :red:`NOT pressed` AND the key is :red:`NOT close` to the ignition AND the brake is being :green:`pressed` AND the car gear is :green:`in park`
+* I add a value for the ``in_park`` parameter to the :ref:`assertion<what is an assertion?>` in :ref:`test_brake_pressed_key_not_close_start_not_pressed` for if the start button is :red:`NOT pressed` AND the key is :red:`NOT close` to the ignition AND the brake is :green:`pressed` AND the car gear is :green:`in park`
 
   ================  ================  ==================  ==================  ============
   key               brake             start               gear                output
@@ -2552,7 +2552,7 @@ test_park_w_brake_pressed_key_not_close_start_not_pressed
         brake_is_pressed=True, in_park=True
     ) -> False
 
-* I add an :ref:`assertion<what is an assertion?>` for if the start button is :red:`NOT pressed` AND the key is :red:`NOT close` to the ignition AND the brake is being :green:`pressed` AND the car gear is :red:`NOT in park`
+* I add an :ref:`assertion<what is an assertion?>` for if the start button is :red:`NOT pressed` AND the key is :red:`NOT close` to the ignition AND the brake is :green:`pressed` AND the car gear is :red:`NOT in park`
 
   ================  ================  ==================  ==================  ============
   key               brake             start               gear                output
@@ -2874,7 +2874,7 @@ test_park_w_brake_pressed_key_close_start_not_pressed
 ----
 
 * I go back to the terminal_ where the tests are running
-* I add a value for the ``in_park`` parameter to the :ref:`assertion<what is an assertion?>` in :ref:`test_brake_pressed_key_close_start_not_pressed` for if the start button is :red:`NOT pressed` AND the key is :green:`close` to the ignition AND the brake is being :green:`pressed` AND the car gear is :green:`in park`
+* I add a value for the ``in_park`` parameter to the :ref:`assertion<what is an assertion?>` in :ref:`test_brake_pressed_key_close_start_not_pressed` for if the start button is :red:`NOT pressed` AND the key is :green:`close` to the ignition AND the brake is :green:`pressed` AND the car gear is :green:`in park`
 
   ==============  ================  ==================  ==================  ================
   key             brake             start button        gear                output
@@ -2908,7 +2908,7 @@ test_park_w_brake_pressed_key_close_start_not_pressed
         brake_is_pressed=True, in_park=True
     ) -> False
 
-* I add an :ref:`assertion<what is an assertion?>` for if the start button is :red:`NOT pressed` AND the key is :green:`close` to the ignition AND the brake is being :green:`pressed` AND the car gear is :red:`NOT in park`
+* I add an :ref:`assertion<what is an assertion?>` for if the start button is :red:`NOT pressed` AND the key is :green:`close` to the ignition AND the brake is :green:`pressed` AND the car gear is :red:`NOT in park`
 
   ==============  ==================  ==================  ==================  ============
   key             brake               start               gear                output
@@ -3586,7 +3586,7 @@ test_park_w_brake_pressed_key_close_start_pressed
 ----
 
 * I go back to the terminal_ where the tests are running
-* I add a value for the ``in_park`` parameter to the :ref:`assertion<what is an assertion?>` in :ref:`test_brake_pressed_key_close_start_pressed` for if the start button is :green:`pressed` AND the key is :green:`close` to the ignition AND the brake is being :green:`pressed` AND the car gear is :green:`in park`
+* I add a value for the ``in_park`` parameter to the :ref:`assertion<what is an assertion?>` in :ref:`test_brake_pressed_key_close_start_pressed` for if the start button is :green:`pressed` AND the key is :green:`close` to the ignition AND the brake is :green:`pressed` AND the car gear is :green:`in park`
 
   ==============  ==================  ==================  ==================  =============
   key             brake               start               gear                output
@@ -3620,7 +3620,7 @@ test_park_w_brake_pressed_key_close_start_pressed
         brake_is_pressed=True, in_park=True
     ) -> True
 
-* I add an :ref:`assertion<what is an assertion?>` for if the start button is :green:`pressed` AND the key is :green:`close` to the ignition AND the brake is being :green:`pressed` AND the car gear is :red:`NOT in park`
+* I add an :ref:`assertion<what is an assertion?>` for if the start button is :green:`pressed` AND the key is :green:`close` to the ignition AND the brake is :green:`pressed` AND the car gear is :red:`NOT in park`
 
   ==============  ==================  ==================  ==================  =============
   key             brake               start               gear                output
@@ -4044,7 +4044,7 @@ When the ``ignition`` :ref:`function is called<how to call a function with input
                 │       return in_park
                 └── return False
 
-* if the start button is :green:`pressed` AND the key is :green:`close` to the ignition it checks if the brake is being :green:`pressed`
+* if the start button is :green:`pressed` AND the key is :green:`close` to the ignition it checks if the brake is :green:`pressed`
 
   - if the start button is :green:`pressed` AND the key is :green:`close` to the ignition AND the brake is :red:`NOT pressed` it leaves the :ref:`if statement<if statements>` then returns :red:`False`
 
@@ -4198,7 +4198,7 @@ key               brake               start               gear                ou
 :red:`NOT close`  :red:`NOT pressed`  :red:`NOT pressed`  :red:`NOT in park`  :red:`False`
 ================  ==================  ==================  ==================  ============
 
-the only time I can start this car is if the start button is :green:`pressed` AND the key is :green:`close` to the ignition AND the brake is being :green:`pressed` AND the car gear is :green:`in park`.
+the only time I can start this car is if the start button is :green:`pressed` AND the key is :green:`close` to the ignition AND the brake is :green:`pressed` AND the car gear is :green:`in park`.
 
 ----
 

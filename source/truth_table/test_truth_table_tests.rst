@@ -74,7 +74,7 @@ open the project
     configfile: pyproject.toml
     collected 20 items
 
-    tests/test_binary.py ....................          [ 80%]
+    tests/test_binary.py ................              [ 80%]
     tests/test_nullary_unary.py ....                   [100%]
 
     ================== 20 passed in G.HIs ===================
@@ -3235,7 +3235,7 @@ I ran tests using :ref:`booleans<what are booleans?>` which can be :ref:`False<t
 
     - always returns :green:`True`
     - never returns :red:`False`
-    - is the :ref:`Logical Negation (NOT)<test_logical_negation>` of :ref:`contradiction<test_contradiction>`  which always returns :red:`False`
+    - is the :ref:`Logical Negation (NOT)<test_logical_negation>` of :ref:`contradiction<test_contradiction>` which always returns :red:`False`
 
 and
 

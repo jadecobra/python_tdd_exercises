@@ -2611,7 +2611,7 @@ I can :ref:`call<how to call a function with input>` the ``withdraw`` :ref:`func
 
   the test is still green.
 
-* I remove the commented lines from :ref:`test_below_limit_right_pin_not_enough_cash`
+* I remove the commented lines from :ref:`test_below_limit_right_pin_enough_cash`
 
   .. code-block:: python
     :caption: atm/tests/test_atm.py
@@ -3065,7 +3065,7 @@ PIN                 cash                  daily limit             card expired  
 
   .. code-block:: python
     :caption: atm/tests/test_atm.py
-    :lineno-start: 41
+    :lineno-start: 40
     :emphasize-lines: 8
 
             self.assertEqual(
