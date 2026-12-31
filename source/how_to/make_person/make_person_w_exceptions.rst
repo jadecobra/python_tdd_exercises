@@ -25,7 +25,7 @@ I had a problem when I :ref:`made a person with conditions<how to make a person 
       ...
 
   @unittest.skip(
-      'fails because year of birth is not an integer'
+      'fails because year_of_birth is not an integer'
   )
   def test_when_year_of_birth_is_not_an_integer(self):
       ...
@@ -148,6 +148,14 @@ add exception handler to test_when_person_is_older_than_120
 
     E       AssertionError
 
+----
+
+=================================================================================
+:green:`GREEN`: make it pass
+=================================================================================
+
+----
+
 * I open ``__init__.py`` from the ``person`` folder_ in the ``src`` folder_
 * I change ``assert age <= 120`` to an :ref:`if statement<if statements>` that :ref:`raises an Exception<how to raise an Exception>` if the age is greater than ``120`` in ``src/person/__init__.py``
 
@@ -227,6 +235,14 @@ add exception handler to test_when_person_is_older_than_120
   - ``except`` - if **something** raises an :ref:`Exception<how to test that an Exception is raised>` do something else
 
   pass_ is a special keyword that allows the :ref:`try statement<how to handle Exceptions>` to follow Python_ language rules (the :ref:`except block<how to handle Exceptions>` must have a body), it does not do anything.
+
+----
+
+=================================================================================
+:yellow:`REFACTOR`: make it better
+=================================================================================
+
+----
 
 * I remove the commented line from :ref:`test_when_person_is_older_than_120`
 
@@ -391,7 +407,7 @@ add exception handler to test_when_year_of_birth_is_the_future
             except:
                 pass
 
-  the test passes because the :ref:`try statement<how to handle Exceptions>` is like an :ref:`if statement<if statements>` for :ref:`Exceptions<how to test that an Exception is raised>`. It tells the program_ what to do if an :ref:`Exception<how to test that an Exception is raised>` is :ref:`raised<how to raise an Exception>`
+  the test passes because the :ref:`try statement<how to handle Exceptions>` is like an :ref:`if statement<if statements>` for :ref:`Exceptions<how to test that an Exception is raised>`. It tells the program_ what to do if an :ref:`Exception<how to test that an Exception is raised>` is :ref:`raised<how to raise an Exception>`.
 
 ----
 
@@ -566,7 +582,7 @@ add exception handler to test_when_year_of_birth_is_not_an_integer
     :emphasize-lines: 5-16
 
         # @unittest.skip(
-        #     'fails because year of birth is not an integer'
+        #     'fails because year_of_birth is not an integer'
         # )
         def test_when_year_of_birth_is_not_an_integer(self):
             if (
@@ -1345,7 +1361,7 @@ My tests still have problems:
 
 * The attribute tests - :ref:`test_dir_person_object` and :ref:`test_dir_person_instance` catch changes to the :ref:`attributes and methods of the Person object<test_dir_person_instance>` and they are a problem to maintain. There has to be a better way.
 * :ref:`test_joe`, :ref:`test_jane`, :ref:`test_john` and :ref:`test_mary` all still have the same three tests. :ref:`There has to be a better way<how to make a person with loops>`.
-* :ref:`test_when_year_of_birth_is_not_an_integer` has four tests that are basically the same, the only thing that changes are the values for the ``year_of_birth`` parameter. :ref:`There has to be a better way<how to make a person with loops>`.
+* :ref:`test_when_year_of_birth_is_not_an_integer` has four tests that are basically the same, :ref:`there has to be a better way<how to make a person with loops>`.
 * The :ref:`exception handlers<how to handle Exceptions>` also have a problem
 
   - If the code raises the expected :ref:`Exception<how to test that an Exception is raised>`, the test passes

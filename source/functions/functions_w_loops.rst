@@ -936,14 +936,15 @@ the test passes.
 test_args_and_kwargs with for loops
 *********************************************************************************
 
-:ref:`test_positional_arguments` and :ref:`test_keyword_arguments` now look the same, one uses :ref:`for loops<what is a for loop?>`
+:ref:`test_positional_arguments` and :ref:`test_keyword_arguments` now look the same
 
 .. code-block:: python
 
   self.assertEqual(
       function(
           last_input=something,
-          first_input=something_else),
+          first_input=something_else,
+      ),
       (something_else, something)
   )
 

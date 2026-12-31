@@ -1464,7 +1464,7 @@ I move ``self.assertIsNot(first, second)`` into a :ref:`try statement<how to han
 
 .. code-block:: python
   :caption: assertion_error/tests/test_assertion_error.py
-  :lineno-start: 35
+  :lineno-start: 38
   :emphasize-lines: 2-5
 
                   with self.subTest(pair=(first, second)):
@@ -1566,7 +1566,7 @@ the test passes.
 
   yikes!
 
-* I move ``self.assertEqual(first, second)`` into a :ref:`try statement<how to handle Exceptions>` for the cases where the first item is equal to the second one
+* I move ``self.assertEqual(first, second)`` into a :ref:`try statement<how to handle Exceptions>` for the cases where the first item is NOT equal to the second one
 
   .. code-block:: python
     :caption: assertion_error/tests/test_assertion_error.py

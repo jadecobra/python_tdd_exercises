@@ -488,7 +488,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         ),
                         (src.truth_table.project_second, 'POW!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for fifty six subtests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for fifty-six subtests.
 
 * I change the value of ``expectation`` for :ref:`project_second<test_project_second>`
 
@@ -504,7 +504,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         (src.truth_table.project_second, second),
                         (src.truth_table.converse_non_implication, 'BOOM!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for fifty two subtests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for fifty-two subtests.
 
 * I change the value of ``expectation`` for :ref:`converse_non_implication<test_converse_non_implication>`
 
@@ -520,7 +520,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         ),
                         (src.truth_table.negate_first, 'BAP!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for forty eight subtests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for forty-eight subtests.
 
 * I change the value of ``expectation`` for :ref:`negate_first<test_negate_first>`
 
@@ -536,7 +536,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         (src.truth_table.negate_first, not first),
                         (src.truth_table.logical_nand, 'POW!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for forty four subtests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for forty-four subtests.
 
 * I change the value of ``expectation`` for :ref:`logical_nand<test_logical_nand>`
 
@@ -568,7 +568,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         (src.truth_table.tautology, True),
                         (src.truth_table.logical_disjunction, 'BAP!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for thirty six subtests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for thirty-six subtests.
 
 * I change the value of ``expectation`` for :ref:`logical_disjunction<test_logical_disjunction>`
 
@@ -584,7 +584,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         ),
                         (src.truth_table.exclusive_disjunction, 'POW!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for thirty two subtests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for thirty-two subtests.
 
 * I change the value of ``expectation`` for :ref:`exclusive_disjunction<test_exclusive_disjunction>`
 
@@ -603,7 +603,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         ),
                         (src.truth_table.material_non_implication, 'BOOM!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twenty eight subtests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twenty-eight subtests.
 
 * I change the value of ``expectation`` for :ref:`material_non_implication<test_material_non_implication>`
 
@@ -622,7 +622,7 @@ the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for sixty
                         ),
                         (src.truth_table.project_first, 'BAP!!!'),
 
-  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twenty four subtests.
+  the terminal_ shows :ref:`AssertionError<what causes AssertionError?>` for twenty-four subtests.
 
 * I change the value of ``expectation`` for :ref:`project_first<test_project_first>`
 

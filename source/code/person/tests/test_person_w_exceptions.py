@@ -247,7 +247,7 @@ class TestPerson(unittest.TestCase):
                 first_name='first_name',
                 last_name='last_name',
                 sex='M',
-                year_of_birth=None,     # fails
+                year_of_birth=None,
             )
         except TypeError:
             pass

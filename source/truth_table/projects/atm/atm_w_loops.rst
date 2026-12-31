@@ -1,10 +1,10 @@
 .. meta::
-  :description: Pumping Python chapter "test atm with loops" by Jacob Itegboje. One test_atm loops the four withdrawal inputs right_pin, enough_cash, above_daily_limit, and card_expired. The withdraw function checks them in that denial order: "DENIED: Card Expired", then "DENIED: Exceeded daily withdrawal limit", then "DENIED: Wrong PIN. Try again...", then "DENIED: Not enough CASH in Account". Only a right PIN, enough cash, a withdrawal that is not above the daily limit, and a card that has not expired returns "CASH". The chapter shows pytest-watcher subTest AssertionError failures, TypeError for the unexpected keywords above_daily_limit_a (Did you mean above_daily_limit) and right_pin_a (Did you mean right_pin), then replaces nested if statements with elif. Commands include uv run pytest-watcher . --now and git commit -am.
+  :description: Pumping Python chapter "test atm with loops" by Jacob Itegboje. One test_atm loops the four withdrawal inputs right_pin, enough_cash, above_daily_limit, and card_expired. The withdraw function checks card_expired, above_daily_limit, not right_pin, and not enough_cash in this denial order: "DENIED: Card Expired", then "DENIED: Exceeded daily withdrawal limit", then "DENIED: Wrong PIN. Try again...", then "DENIED: Not enough CASH in Account". Only a right PIN, enough cash, a withdrawal that is not above the daily limit, and a card that has not expired returns "CASH". The chapter shows pytest-watcher subTest AssertionError failures, TypeError for the unexpected keywords above_daily_limit_a (Did you mean above_daily_limit) and right_pin_a (Did you mean right_pin), then replaces nested if statements with elif. Commands include uv run pytest-watcher . --now and git commit -am.
   :keywords: test atm with loops, Automated Teller Machine, withdraw, for loop, subTest, card_expired, above_daily_limit, right_pin, enough_cash, DENIED: Card Expired, DENIED: Exceeded daily withdrawal limit, DENIED: Wrong PIN. Try again..., DENIED: Not enough CASH in Account, CASH, TypeError, unexpected keyword argument, elif, pytest-watcher, git commit -am, Pumping Python, Jacob Itegboje
 
 .. include:: ../../../links.rst
 
-.. _atm:
+.. _atm_w_loops:
 
 #################################################################################
 test atm with loops
@@ -122,7 +122,7 @@ PIN                 cash                    daily limit             card expired
 :red:`wrong PIN`    :red:`NOT enough cash`  :red:`NOT above limit`  :green:`expired`    :red:`DENIED: Card Expired`
 ==================  ======================= ======================  ==================  ===========================
 
-I can write one :ref:`function<what is a function>` with :ref:`for loops<what is a for loop?>` for these cases.
+I can write one :ref:`function<what is a function?>` with :ref:`for loops<what is a for loop?>` for these cases.
 
 ----
 
@@ -544,7 +544,7 @@ PIN                 cash                    daily limit             card expired
 :red:`wrong PIN`    :red:`NOT enough cash`  :green:`above limit`    :red:`NOT expired`  :red:`DENIED: Exceeded daily withdrawal limit`
 ==================  ======================= ======================  ==================  =============
 
-I can write one :ref:`function<what is a function>` with :ref:`for loops<what is a for loop?>` for these cases.
+I can write one :ref:`function<what is a function?>` with :ref:`for loops<what is a for loop?>` for these cases.
 
 ----
 
@@ -805,7 +805,7 @@ PIN                 cash                    daily limit             card expired
 :red:`wrong PIN`    :red:`NOT enough cash`  :red:`NOT above limit`  :red:`NOT expired`  :red:`DENIED: Wrong PIN. Try again...`
 ==================  ======================= ======================  ==================  =============
 
-I can write one :ref:`function<what is a function>` with :ref:`for loops<what is a for loop?>` for the two cases.
+I can write one :ref:`function<what is a function?>` with :ref:`for loops<what is a for loop?>` for the two cases.
 
 ----
 
@@ -1315,7 +1315,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
 ----
 
-* I add a :ref:`variable<what is a variable?>` for the result of the :ref:`call<how to call a function with input>` to the ``withdraw`` :ref:`function<what is a function>` then an :ref:`if statement<if statements>` for if the card has :green:`expired`
+* I add a :ref:`variable<what is a variable?>` for the result of the :ref:`call<how to call a function with input>` to the ``withdraw`` :ref:`function<what is a function?>` then an :ref:`if statement<if statements>` for if the card has :green:`expired`
 
   .. code-block:: python
     :caption: atm/tests/test_atm.py

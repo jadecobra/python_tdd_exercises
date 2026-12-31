@@ -335,7 +335,7 @@ I can make one :ref:`function<what is a function?>` with a :ref:`for loop<what i
             )
             for a_person in people:
 
-  still green, because the result when the :ref:`person function<extract person function>` is :ref:`called<how to call a function with input>` with ``'jane'``, ``'doe'``, ``'F'`` and ``'1991'`` is ``'jane, doe, F, 1991'``.
+  still green, because the result when the :ref:`person function<extract person function>` is :ref:`called<how to call a function with input>` with ``'jane'``, ``'doe'``, ``'F'`` and ``1991`` is ``'jane, doe, F, 1991'``.
 
   .. code-block:: shell
 
@@ -401,8 +401,8 @@ I can make one :ref:`function<what is a function?>` with a :ref:`for loop<what i
   .. code-block:: shell
 
         for a_person in (
-        │   ('joe', 'blow', 'M', 1996),
         │   ('jane', 'doe', 'F', 1991),
+        │   ('joe', 'blow', 'M', 1996),
     ┌───┴── ('mary', 'public', 'F', 2000),
     │   ):
     ├────── a_person = ('mary', 'public', 'F', 2000)
@@ -464,8 +464,8 @@ I can make one :ref:`function<what is a function?>` with a :ref:`for loop<what i
   .. code-block:: shell
 
         for a_person in (
-        │   ('joe', 'blow', 'M', 1996),
         │   ('jane', 'doe', 'F', 1991),
+        │   ('joe', 'blow', 'M', 1996),
         │   ('mary', 'public', 'F', 2000),
     ┌───┴── ('john', 'smith', 'M', 1980),
     │   ):
@@ -5678,9 +5678,9 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 .. code-block:: python
   :caption: terminal
 
-  SUBFAILED(year_of_birth=XXXX) ...AssertionError:
+  SUBFAILED[XXXX] ...AssertionError:
       "BOOM!!!" does not match "a -1 year old person is not alive."
-  SUBFAILED(year_of_birth=YYYY) ...AssertionError:
+  SUBFAILED[YYYY] ...AssertionError:
       "BOOM!!!" does not match "a 121 year old person is not alive."
 
 ----

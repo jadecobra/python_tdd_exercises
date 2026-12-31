@@ -68,21 +68,7 @@ open the project
 
     uv run pytest-watcher . --now
 
-  the terminal_ is my friend, and shows
-
-  .. code-block:: python
-    :caption: terminal
-    :emphasize-lines: 5
-
-    rootdir: .../pumping_python/exceptions
-    configfile: pyproject.toml
-    collected 8 items
-
-    tests/test_exceptions.py ........                      [100%]
-
-    ==================== 8 passed in X.YZs ======================
-
-* I hold :kbd:`ctrl` on the keyboard, then click on ``tests/test_exceptions.py`` to open it
+* I open ``test_exceptions.py`` from the ``tests`` folder_
 
 ----
 
@@ -679,7 +665,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
               └── def function_name():
                   └── return None
 
-* I move the statements into a :ref:`try statement<how to handle Exceptions>` in ``an_exception_handler`` to make it choose what to do if an :ref:`Exception is raised<how to raise an Exception>`,  in ``src/exceptions/__init__.py``
+* I move the statements into a :ref:`try statement<how to handle Exceptions>` in ``an_exception_handler`` to make it choose what to do if an :ref:`Exception is raised<how to raise an Exception>`, in ``src/exceptions/__init__.py``
 
   .. code-block:: python
     :caption: exceptions/src/exceptions/__init__.py
@@ -841,9 +827,9 @@ In this case
 
 The :ref:`try statement<how to handle Exceptions>` is how I think of `Test Driven Development`_ or the scientific method
 
--  Try something
--  if it fails, try something else
--  do this as many times as you can until you get what you want
+- Try something
+- if it fails, try something else
+- do this as many times as you can until you get what you want
 
 or in the words of a famous artiste...
 

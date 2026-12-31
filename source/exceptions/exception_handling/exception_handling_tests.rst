@@ -12,7 +12,7 @@
 .. _unittest.TestCase.assertRaises: assertRaises_
 .. _unittest.TestCase.assertRaisesRegex: assertRaisesRegex_
 .. _exec: https://docs.python.org/3/library/functions.html#exec
-.. _exec built-in function: exec
+.. _exec built-in function: exec_
 .. _raise: https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement
 .. _raises: raise_
 .. _raise statement: raises_
@@ -1967,7 +1967,7 @@ the test passes.
 
   the tests are still green.
 
-  The problem with using :ref:`Exception<how to test that an Exception is raised>` to catch its children, is it does not tell anyone that reads the code what the actual :ref:`Exception<how to test that an Exception is raised>` is. It is better to be specific.
+  The problem with using :ref:`Exception<how to test that an Exception is raised>` to catch its children is it does not tell anyone that reads the code what the actual :ref:`Exception<how to test that an Exception is raised>` is. It is better to be specific.
 
   From the :PEP:`Zen of Python <20>`: ``Explicit is better than implicit``. I change the :ref:`Exceptions<how to test that an Exception is raised>` back.
 
@@ -2039,7 +2039,7 @@ the test passes.
 
   the test is green again.
 
-* I cannot use a :ref:`child<how to test if something is a subclass>` :ref:`Exceptions<how to test that an Exception is raised>` to catch its parent :ref:`Exception<how to test that an Exception is raised>`.
+* I cannot use a :ref:`child<how to test if something is a subclass>` :ref:`Exception<how to test that an Exception is raised>` to catch its parent :ref:`Exception<how to test that an Exception is raised>`.
 
   .. code-block:: python
     :caption: exceptions/tests/test_exceptions.py

@@ -46,7 +46,7 @@ Here is the code I have in ``makePythonTdd`` at the end of the chapter
 
     .. literalinclude:: ../code/make_tdd/makePythonTdd.ps1
       :caption: makePythonTdd.ps1
-      :language: shell
+      :language: PowerShell
       :linenos:
 
 ----
@@ -73,8 +73,8 @@ then it installs the dependencies and automatically runs tests. This way I give 
 As a reminder, it will always make this structure
 
 .. code-block:: shell
-  :emphasize-text: NAME_OF_THE_PROJECT
   :emphasize-lines: 8-14
+  :emphasize-text: NAME_OF_THE_PROJECT
 
   NAME_OF_THE_PROJECT
   ├── .git
@@ -121,7 +121,7 @@ I can use a :ref:`variable<what is a variable?>` for the name of the project
 
     * I add ``$NAME_OF_THE_PROJECT`` for any project name I use to make a project
 
-      .. code-block:: python
+      .. code-block:: PowerShell
         :caption: makePythonTdd.ps1
         :linenos:
         :emphasize-lines: 1
@@ -164,7 +164,7 @@ I can use a :ref:`variable<what is a variable?>` for the name of the project
     :sync: no_wsl
 
     .. literalinclude:: ../code/make_tdd/makePythonTddVariables.ps1
-      :language: Powershell
+      :language: PowerShell
       :linenos:
       :emphasize-lines: 2-3, 10, 18
 
@@ -215,45 +215,65 @@ I can use a :ref:`variable<what is a variable?>` for the name of the project
 * I click in the terminal_ where the tests are running
 * I use :kbd:`q` on the keyboard to leave the tests. The terminal_ goes back to the command line.
 
-* I run tree_ to see what I have in the ``pro_magic`` folder_
+* I check what is in the ``pro_magic`` folder_
 
-.. tab-set::
-  :sync-group: os
+  .. tab-set::
+    :sync-group: os
 
-  .. tab-item:: WSL/Linux/Mac
-    :sync: unix
+    .. tab-item:: WSL/Linux/Mac
+      :sync: unix
 
-    .. code-block:: python
-      :caption: terminal
-      :emphasize-lines: 1
+      I run tree_
 
-      tree -a -L 1 pro_magic
+      .. code-block:: python
+        :caption: terminal
+        :emphasize-lines: 1
 
-  .. tab-item:: no WSL
-    :sync: no_wsl
+        tree -a -L 1 pro_magic
 
-    .. code-block:: python
-      :caption: terminal
-      :emphasize-lines: 1
+      the terminal_ shows
 
-      tree pro_magic
+      .. code-block:: shell
 
-* the terminal_ shows
+        pro_magic
+        ├── .git
+        ├── .gitignore
+        ├── pyproject.toml
+        ├── .pytest_cache
+        ├── .python-version
+        ├── README.md
+        ├── requirements.txt
+        ├── src
+        ├── tests
+        ├── uv.lock
+        └── .venv
 
-  .. code-block:: shell
+    .. tab-item:: no WSL
+      :sync: no_wsl
 
-    pro_magic
-    ├── .git
-    ├── .gitignore
-    ├── pyproject.toml
-    ├── .pytest_cache
-    ├── .python-version
-    ├── README.md
-    ├── requirements.txt
-    ├── src
-    ├── tests
-    ├── uv.lock
-    └── .venv
+      I run `Get-ChildItem <https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem?view=powershell-7.6>`_
+
+      .. code-block:: PowerShell
+        :caption: terminal
+        :emphasize-lines: 1
+
+        Get-ChildItem -Force -Name pro_magic
+
+      the terminal_ shows
+
+      .. code-block:: shell
+
+        .git
+        .pytest_cache
+        .venv
+        src
+        tests
+        .gitignore
+        .python-version
+        pyproject.toml
+        README.md
+        requirements.txt
+        uv.lock
 
 The program_ does what I want, and I only need to give the project name in one place. It would be nice if I do not have to go into the file_ to give it the project name.
 
@@ -331,7 +351,7 @@ Here are a few other examples
 
     * I change ``pro_magic`` to ``$1`` in ``makePythonTdd.sh``
 
-      .. code-block:: python
+      .. code-block:: shell
         :caption: makePythonTdd.sh
         :linenos:
         :emphasize-lines: 2
@@ -354,7 +374,7 @@ Here are a few other examples
 
     * I change ``pro_magic`` to ``$args[0]`` in ``makePythonTdd.ps1``
 
-      .. code-block:: python
+      .. code-block:: shell
         :caption: makePythonTdd.ps1
         :linenos:
         :emphasize-lines: 1
@@ -392,11 +412,11 @@ Here are a few other examples
     FAILED tests/test_pro_magic_plus.py::Testpro_magic_plus::test_failure - AssertionError: True is not false
     ==================== 1 failed in X.YZs =====================
 
-* I hold :kbd:`ctrl` on the keyboard in the terminal_ and click on ``tests/test_pro_magic_plus.py`` to open it, then make the test pass
+* I open ``tests/test_pro_magic_plus.py``, then make the test pass
 
 * I use :kbd:`q` on the keyboard to leave the tests. The terminal_ goes back to the command line.
 
-* I run tree_ to see what I have in the ``pro_magic_plus`` folder_
+* I check what is in the ``pro_magic_plus`` folder_
 
   .. tab-set::
     :sync-group: os
@@ -404,37 +424,57 @@ Here are a few other examples
     .. tab-item:: WSL/Linux/Mac
       :sync: unix
 
+      I run tree_
+
       .. code-block:: python
         :caption: terminal
         :emphasize-lines: 1
 
         tree -aL 1 pro_magic_plus
 
+      the terminal_ is my friend, and shows
+
+      .. code-block:: shell
+
+        pro_magic_plus
+        ├── .git
+        ├── .gitignore
+        ├── pyproject.toml
+        ├── .pytest_cache
+        ├── .python-version
+        ├── README.md
+        ├── requirements.txt
+        ├── src
+        ├── tests
+        ├── uv.lock
+        └── .venv
+
     .. tab-item:: no WSL
       :sync: no_wsl
 
-      .. code-block:: python
+      I run `Get-ChildItem <https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem?view=powershell-7.6>`_
+
+      .. code-block:: PowerShell
         :caption: terminal
         :emphasize-lines: 1
 
-        tree pro_magic_plus
+        Get-ChildItem -Force -Name pro_magic_plus
 
-  the terminal_ is my friend, and shows
+      the terminal_ is my friend, and shows
 
-  .. code-block:: shell
+      .. code-block:: shell
 
-    pro_magic_plus
-    ├── .git
-    ├── .gitignore
-    ├── pyproject.toml
-    ├── .pytest_cache
-    ├── .python-version
-    ├── README.md
-    ├── requirements.txt
-    ├── src
-    ├── tests
-    ├── uv.lock
-    └── .venv
+        .git
+        .pytest_cache
+        .venv
+        src
+        tests
+        .gitignore
+        .python-version
+        pyproject.toml
+        README.md
+        requirements.txt
+        uv.lock
 
 * I can now make a :ref:`Test Driven Development environment<what is a Test Driven Development Environment?>` with ``makePythonTdd`` when I give it a name for the ``NAME_OF_THE_PROJECT`` :ref:`variable<what is a variable?>`. For example, when I type this in the terminal_
 
@@ -496,7 +536,7 @@ review
 code from the chapter
 *************************************************************************************
 
-:ref:`Do you want to see the CODE for makePythonTdd.sh?<makePythonTdd with variables>`
+:ref:`Do you want to see the CODE for makePythonTdd?<makePythonTdd with variables>`
 
 ----
 

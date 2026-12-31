@@ -232,7 +232,7 @@ the test passes.
 
 ----
 
-* I use a :ref:`for loop<what is a for loop?>` to add the values of ``is_citizen`` to the tuple_ for each ``year_of_birth``
+* I use a :ref:`for loop<what is a for loop?>` to add the values of ``is_citizen`` to a :ref:`list<what is a list?>` for each ``year_of_birth``
 
   .. code-block:: python
     :caption: person/tests/test_person.py
@@ -417,7 +417,7 @@ the test passes.
             booleans = (False, True)
             people = []
 
-  each ``year_of_birth`` now has the sixteen combinations of ``is_citizen``, ``passed_test``, ``can_vote`` and  ``can_get_license``. It removes repetition of ``year_of_birth`` and is better than the ``people`` :ref:`object attribute<what is an object attribute?>` because it covers more cases.
+  each ``year_of_birth`` now has the sixteen combinations of ``is_citizen``, ``passed_test``, ``can_vote`` and ``can_get_license``. It removes repetition of ``year_of_birth`` and is better than the ``people`` :ref:`object attribute<what is an object attribute?>` because it covers more cases.
 
 * I remove the :ref:`assertion<what is an assertion?>` for the ``people`` :ref:`variable<what is a variable?>` then try the :ref:`variable<what is a variable?>` in place of ``self.people``
 

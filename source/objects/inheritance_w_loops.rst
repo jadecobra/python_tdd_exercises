@@ -8,7 +8,7 @@
 test objects with loops
 #################################################################################
 
-I want to use :ref:`for loops<for loops>` in the :ref:`objects<what is an object?>` project.
+I want to use :ref:`for loops<what is a for loop?>` in the :ref:`objects<what is an object?>` project.
 
 ----
 

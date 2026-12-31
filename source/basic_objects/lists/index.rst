@@ -1,5 +1,5 @@
 .. meta::
-  :description: Python lists for beginners: step-by-step TDD tutorial testing mutable sequence objects with unittest and pytest. Learn how to create lists with list() and [], explore dir(list) and dir(object) with maxDiff = None, and test all list methods: append, clear, copy, count, extend, index, insert, pop, remove, reverse, and sort. Master 0-based indexing, negative indexing, item assignment (mutation), slicing ([start:stop]), and the exceptions every beginner encounters: TypeError ('int' object is not iterable), ValueError ('not in list' is not in list), and IndexError (list index out of range, pop from empty list).
+  :description: Python lists for beginners: step-by-step TDD tutorial testing mutable sequence objects with unittest and pytest. Learn how to create lists with list() and [], explore dir(list) and dir(object) with maxDiff = None, and test all list methods: append, clear, copy, count, extend, index, insert, pop, remove, reverse, and sort. Master 0-based indexing, negative indexing, item assignment (mutation), slicing ([start:stop]), and the exceptions every beginner encounters: TypeError ('int' object is not iterable), ValueError (list.index(x): x not in list), and IndexError (list index out of range, pop from empty list).
   :keywords: Jacob Itegboje, Pumping Python, python lists tutorial, python list methods, list append clear copy, list count extend index, list insert pop remove, list reverse sort, python list indexing, negative indexing python, python list slicing, python list mutation, TDD python lists, unittest test list, TypeError int object is not iterable, IndexError list index out of range, IndexError pop from empty list, ValueError not in list, dir list maxDiff None, python basic objects lists, red green refactor lists, mutable sequence python
 
 
@@ -313,7 +313,7 @@ the test passes. I can make an empty list_ with ``list()`` or ``[]``
 
 ----
 
-* I add another :ref:`assertion<what is an assertion?>` with input to ``list()``  to make a list_ that has things in it
+* I add another :ref:`assertion<what is an assertion?>` with input to ``list()`` to make a list_ that has things in it
 
   .. code-block:: python
     :caption: lists/tests/test_lists.py
@@ -468,7 +468,7 @@ there is also a note on how to see the full difference between ``dir(list)`` and
                 []
             )
 
-  the terminal_ is my friend, and shows a long list_ of items. I copy (:kbd:`ctrl/command+c`) and paste (:kbd:`ctrl/command+v`) them then use `find and replace`_ to remove the extra characters ``E`` and  ``-``
+  the terminal_ is my friend, and shows a long list_ of items. I copy (:kbd:`ctrl/command+c`) and paste (:kbd:`ctrl/command+v`) them then use `find and replace`_ to remove the extra characters ``E`` and ``-``
 
   .. note:: results can be different because of the Python_ version
 
@@ -1557,7 +1557,9 @@ the test passes.
   .. code-block:: python
     :caption: terminal
 
-    ValueError: 0 is not in list
+    ValueError: list.index(x): x not in list
+
+  .. note:: Your error message may be different because of your Python version.
 
   the `index method`_ raises ValueError_ if the item is not in the list_
 
@@ -1592,7 +1594,9 @@ the test passes.
   .. code-block:: python
     :caption: terminal
 
-    ValueError: 'not in list' is not in list
+    ValueError: list.index(x): x not in list
+
+  .. note:: Your error message may be different because of your Python version.
 
 * I add :ref:`assertRaises<another way to test if an Exception is raised>` to handle the :ref:`Exception<how to test that an Exception is raised>`
 
@@ -1800,7 +1804,7 @@ the test passes.
     :lineno-start: 102
     :emphasize-lines: 1
 
-    self.assertEqual(a_list.index('1st', 1), 4)
+            self.assertEqual(a_list.index('1st', 1), 4)
 
   the test passes, the second input is the position I want the `index method`_ to start from
 
@@ -1841,7 +1845,6 @@ the test passes.
   .. code-block:: python
     :caption: lists/tests/test_lists.py
     :lineno-start: 104
-    :emphasize-lines: 5
 
             with self.assertRaises(ValueError):
                 a_list.index('not in list')
@@ -2232,7 +2235,7 @@ the test passes.
   .. code-block:: python
     :caption: lists/tests/test_lists.py
     :lineno-start: 114
-    :emphasize-lines: 2
+    :emphasize-lines: 6
 
         def test_pop(self):
             a_list = [0, 1, 2, 'n']
@@ -2542,7 +2545,7 @@ test_reverse_a_list
 
   .. code-block:: python
     :caption: lists/tests/test_lists.py
-    :lineno-start:  129
+    :lineno-start: 129
     :emphasize-lines: 2
 
         def test_reverse(self):
@@ -2953,7 +2956,7 @@ the test passes.
   the test passes because
 
   - ``a_list.index('1st')`` returns ``0``
-  - ``a_list[0]`` returns ``1st``
+  - ``a_list[0]`` returns ``'1st'``
 
 * I can also use negative numbers. The last item has an :ref:`index<test_index_returns_the_first_position_of_a_given_item>` of ``-1`` and the first item has an :ref:`index<test_index_returns_the_first_position_of_a_given_item>` of negative the length of the list_
 

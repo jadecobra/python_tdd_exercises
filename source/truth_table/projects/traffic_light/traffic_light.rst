@@ -3762,7 +3762,7 @@ the test passes.
                 if current_cross == red:
                     return green, red
 
-* I add a ``red_phase=parallel,`` to :ref:`test_cross_green_parallel_red_timer_not_done` to make it clearer
+* I add ``red_phase='parallel',`` to :ref:`test_cross_green_parallel_red_timer_not_done` to make it clearer
 
   .. code-block:: python
     :caption: traffic_light/tests/test_traffic_light.py
@@ -4372,7 +4372,7 @@ the test passes.
   .. code-block:: python
 
     control(
-        current_parallel=RED, current_cross='POW',
+        current_parallel='RED', current_cross='POW',
         timer_done=False, red_phase='parallel'
     ) -> 'RED', 'RED'
     control(
@@ -4444,7 +4444,7 @@ the test passes.
         timer_done=False, red_phase='BOOM'
     ) -> 'RED', 'RED'
     control(
-        current_parallel=RED, current_cross='POW',
+        current_parallel='RED', current_cross='POW',
         timer_done=False, red_phase='parallel'
     ) -> 'RED', 'RED'
     control(
@@ -4516,7 +4516,7 @@ the test passes.
         timer_done=False, red_phase='BOOM'
     ) -> 'RED', 'RED'
     control(
-        current_parallel=RED, current_cross='POW',
+        current_parallel='RED', current_cross='POW',
         timer_done=False, red_phase='parallel'
     ) -> 'RED', 'RED'
     control(
@@ -4593,7 +4593,7 @@ the test passes.
         timer_done=False, red_phase='BOOM'
     ) -> 'RED', 'RED'
     control(
-        current_parallel=RED, current_cross='POW',
+        current_parallel='RED', current_cross='POW',
         timer_done=False, red_phase='parallel'
     ) -> 'RED', 'RED'
     control(
@@ -4676,7 +4676,7 @@ the test passes.
         timer_done=False, red_phase='BOOM'
     ) -> 'RED', 'RED'
     control(
-        current_parallel=RED, current_cross='POW',
+        current_parallel='RED', current_cross='POW',
         timer_done=False, red_phase='parallel'
     ) -> 'RED', 'RED'
     control(
@@ -5457,55 +5457,55 @@ When the ``control`` :ref:`function is called<how to call a function with input>
 
     src.traffic_light.control(
         current_parallel='RED', current_cross='POW',
-        timer_done=False, red_phase='BOOM'
+        timer_done=False, red_phase='parallel'
     ) -> 'RED', 'RED'
     └── src/traffic_light/__init__.py
         └── def control(
-                    timer_done, red_phase='parallel',
-                    current_parallel=RED, current_cross=RED,
-                ):
-                └── if triggers_failsafe(current_parallel, current_cross):
-                    ├── def triggers_failsafe(parallel, cross):
-                    │   └── return (
-                    │       │   is_not_light(parallel)
-                    │       └── or is_not_light(cross)
-                    │           or is_not_safe(parallel, cross)
-                    │       )
-                    │       └── def is_not_light(light):
-                    │           └── return not (
-                    │                   light == GREEN or light == YELLOW
-                    │                   or light == RED
-                    │               )
-                    │               return True
-                    └── return RED, RED
-                    if not timer_done:
+                timer_done, red_phase='parallel',
+                current_parallel=RED, current_cross=RED,
+            ):
+            └── if triggers_failsafe(current_parallel, current_cross):
+                ├── def triggers_failsafe(parallel, cross):
+                │   └── return (
+                │       │   is_not_light(parallel)
+                │       └── or is_not_light(cross)
+                │           or is_not_safe(parallel, cross)
+                │       )
+                │       └── def is_not_light(light):
+                │           └── return not (
+                │                   light == GREEN or light == YELLOW
+                │                   or light == RED
+                │               )
+                │               return True
+                └── return RED, RED
+                if not timer_done:
 
   .. code-block:: shell
 
     src.traffic_light.control(
         current_parallel='BAP', current_cross='RED',
-        timer_done=False, red_phase='BOOM'
+        timer_done=False, red_phase='cross'
     ) -> 'RED', 'RED'
     └── src/traffic_light/__init__.py
         └── def control(
-                    timer_done, red_phase='parallel',
-                    current_parallel=RED, current_cross=RED,
-                ):
-                └── if triggers_failsafe(current_parallel, current_cross):
-                    ├── def triggers_failsafe(parallel, cross):
-                    │   └── return (
-                    │       └── is_not_light(parallel)
-                    │           or is_not_light(cross)
-                    │           or is_not_safe(parallel, cross)
-                    │       )
-                    │       └── def is_not_light(light):
-                    │           └── return not (
-                    │                   light == GREEN or light == YELLOW
-                    │                   or light == RED
-                    │               )
-                    │               return True
-                    └── return RED, RED
-                    if not timer_done:
+                timer_done, red_phase='parallel',
+                current_parallel=RED, current_cross=RED,
+            ):
+            └── if triggers_failsafe(current_parallel, current_cross):
+                ├── def triggers_failsafe(parallel, cross):
+                │   └── return (
+                │       └── is_not_light(parallel)
+                │           or is_not_light(cross)
+                │           or is_not_safe(parallel, cross)
+                │       )
+                │       └── def is_not_light(light):
+                │           └── return not (
+                │                   light == GREEN or light == YELLOW
+                │                   or light == RED
+                │               )
+                │               return True
+                └── return RED, RED
+                if not timer_done:
 
   .. code-block:: shell
 
@@ -5515,24 +5515,24 @@ When the ``control`` :ref:`function is called<how to call a function with input>
     ) -> 'RED', 'RED'
     └── src/traffic_light/__init__.py
         └── def control(
-                    timer_done, red_phase='parallel',
-                    current_parallel=RED, current_cross=RED,
-                ):
-                └── if triggers_failsafe(current_parallel, current_cross):
-                    ├── def triggers_failsafe(parallel, cross):
-                    │   └── return (
-                    │       │   is_not_light(parallel) or is_not_light(cross)
-                    │       └── or is_not_safe(parallel, cross)
-                    │       )
-                    │       └── def is_not_safe(parallel, cross):
-                    │           └── return (
-                    │               └── (parallel == cross != RED)
-                    │                   or (parallel == GREEN and cross == YELLOW)
-                    │                   or (parallel == YELLOW and cross == GREEN)
-                    │               )
-                    │               return True
-                    └── return RED, RED
-                    if not timer_done:
+                timer_done, red_phase='parallel',
+                current_parallel=RED, current_cross=RED,
+            ):
+            └── if triggers_failsafe(current_parallel, current_cross):
+                ├── def triggers_failsafe(parallel, cross):
+                │   └── return (
+                │       │   is_not_light(parallel) or is_not_light(cross)
+                │       └── or is_not_safe(parallel, cross)
+                │       )
+                │       └── def is_not_safe(parallel, cross):
+                │           └── return (
+                │               └── (parallel == cross != RED)
+                │                   or (parallel == GREEN and cross == YELLOW)
+                │                   or (parallel == YELLOW and cross == GREEN)
+                │               )
+                │               return True
+                └── return RED, RED
+                if not timer_done:
 
   .. code-block:: shell
 
@@ -5542,24 +5542,24 @@ When the ``control`` :ref:`function is called<how to call a function with input>
     ) -> 'RED', 'RED'
     └── src/traffic_light/__init__.py
         └── def control(
-                    timer_done, red_phase='parallel',
-                    current_parallel=RED, current_cross=RED,
-                ):
-                └── if triggers_failsafe(current_parallel, current_cross):
-                    ├── def triggers_failsafe(parallel, cross):
-                    │   └── return (
-                    │       │   is_not_light(parallel) or is_not_light(cross)
-                    │       └── or is_not_safe(parallel, cross)
-                    │       )
-                    │       └── def is_not_safe(parallel, cross):
-                    │           └── return (
-                    │               │   (parallel == cross != RED)
-                    │               └── or (parallel == GREEN and cross == YELLOW)
-                    │                   or (parallel == YELLOW and cross == GREEN)
-                    │               )
-                    │               return True
-                    └── return RED, RED
-                    if not timer_done:
+                timer_done, red_phase='parallel',
+                current_parallel=RED, current_cross=RED,
+            ):
+            └── if triggers_failsafe(current_parallel, current_cross):
+                ├── def triggers_failsafe(parallel, cross):
+                │   └── return (
+                │       │   is_not_light(parallel) or is_not_light(cross)
+                │       └── or is_not_safe(parallel, cross)
+                │       )
+                │       └── def is_not_safe(parallel, cross):
+                │           └── return (
+                │               │   (parallel == cross != RED)
+                │               └── or (parallel == GREEN and cross == YELLOW)
+                │                   or (parallel == YELLOW and cross == GREEN)
+                │               )
+                │               return True
+                └── return RED, RED
+                if not timer_done:
 
   .. code-block:: shell
 
@@ -5569,24 +5569,24 @@ When the ``control`` :ref:`function is called<how to call a function with input>
     ) -> 'RED', 'RED'
     └── src/traffic_light/__init__.py
         └── def control(
-                    timer_done, red_phase='parallel',
-                    current_parallel=RED, current_cross=RED,
-                ):
-                └── if triggers_failsafe(current_parallel, current_cross):
-                    ├── def triggers_failsafe(parallel, cross):
-                    │   └── return (
-                    │       │   is_not_light(parallel) or is_not_light(cross)
-                    │       └── or is_not_safe(parallel, cross)
-                    │       )
-                    │       └── def is_not_safe(parallel, cross):
-                    │           └── return (
-                    │               │   (parallel == cross != RED)
-                    │               │   or (parallel == GREEN and cross == YELLOW)
-                    │               └── or (parallel == YELLOW and cross == GREEN)
-                    │               )
-                    │               return True
-                    └── return RED, RED
-                    if not timer_done:
+                timer_done, red_phase='parallel',
+                current_parallel=RED, current_cross=RED,
+            ):
+            └── if triggers_failsafe(current_parallel, current_cross):
+                ├── def triggers_failsafe(parallel, cross):
+                │   └── return (
+                │       │   is_not_light(parallel) or is_not_light(cross)
+                │       └── or is_not_safe(parallel, cross)
+                │       )
+                │       └── def is_not_safe(parallel, cross):
+                │           └── return (
+                │               │   (parallel == cross != RED)
+                │               │   or (parallel == GREEN and cross == YELLOW)
+                │               └── or (parallel == YELLOW and cross == GREEN)
+                │               )
+                │               return True
+                └── return RED, RED
+                if not timer_done:
 
   .. code-block:: shell
 
@@ -5596,24 +5596,24 @@ When the ``control`` :ref:`function is called<how to call a function with input>
     ) -> 'RED', 'RED'
     └── src/traffic_light/__init__.py
         └── def control(
-                    timer_done, red_phase='parallel',
-                    current_parallel=RED, current_cross=RED,
-                ):
-                └── if triggers_failsafe(current_parallel, current_cross):
-                    ├── def triggers_failsafe(parallel, cross):
-                    │   └── return (
-                    │       │   is_not_light(parallel) or is_not_light(cross)
-                    │       └── or is_not_safe(parallel, cross)
-                    │       )
-                    │       └── def is_not_safe(parallel, cross):
-                    │           └── return (
-                    │               └── (parallel == cross != RED)
-                    │                   or (parallel == GREEN and cross == YELLOW)
-                    │                   or (parallel == YELLOW and cross == GREEN)
-                    │               )
-                    │               return True
-                    └── return RED, RED
-                    if not timer_done:
+                timer_done, red_phase='parallel',
+                current_parallel=RED, current_cross=RED,
+            ):
+            └── if triggers_failsafe(current_parallel, current_cross):
+                ├── def triggers_failsafe(parallel, cross):
+                │   └── return (
+                │       │   is_not_light(parallel) or is_not_light(cross)
+                │       └── or is_not_safe(parallel, cross)
+                │       )
+                │       └── def is_not_safe(parallel, cross):
+                │           └── return (
+                │               └── (parallel == cross != RED)
+                │                   or (parallel == GREEN and cross == YELLOW)
+                │                   or (parallel == YELLOW and cross == GREEN)
+                │               )
+                │               return True
+                └── return RED, RED
+                if not timer_done:
 
   If the failsafe is :red:`NOT triggered`, it checks if the timer is :red:`NOT done`
 
@@ -5627,15 +5627,15 @@ When the ``control`` :ref:`function is called<how to call a function with input>
     ) -> 'RED', 'GREEN'
     └── src/traffic_light/__init__.py
         └── def control(
-                    timer_done, red_phase='parallel',
-                    current_parallel=RED, current_cross=RED,
-                ):
-                ├── if triggers_failsafe(current_parallel, current_cross):
-                │       return RED, RED
-                └── if not timer_done:
-                    └── return current_parallel, current_cross
-                        return 'RED'           , 'GREEN'
-                    if timer_done:
+                timer_done, red_phase='parallel',
+                current_parallel=RED, current_cross=RED,
+            ):
+            ├── if triggers_failsafe(current_parallel, current_cross):
+            │       return RED, RED
+            └── if not timer_done:
+                └── return current_parallel, current_cross
+                    return 'RED'           , 'GREEN'
+                if timer_done:
 
   .. code-block:: shell
 
@@ -5645,15 +5645,15 @@ When the ``control`` :ref:`function is called<how to call a function with input>
     ) -> 'RED', 'YELLOW'
     └── src/traffic_light/__init__.py
         └── def control(
-                    timer_done, red_phase='parallel',
-                    current_parallel='RED', current_cross='RED',
-                ):
-                ├── if triggers_failsafe(current_parallel, current_cross):
-                │       return RED, RED
-                └── if not timer_done:
-                    └── return current_parallel, current_cross
-                        return 'RED'           , 'YELLOW'
-                    if timer_done:
+                timer_done, red_phase='parallel',
+                current_parallel=RED, current_cross=RED,
+            ):
+            ├── if triggers_failsafe(current_parallel, current_cross):
+            │       return RED, RED
+            └── if not timer_done:
+                └── return current_parallel, current_cross
+                    return 'RED'           , 'YELLOW'
+                if timer_done:
 
   .. code-block:: shell
 
@@ -5663,15 +5663,15 @@ When the ``control`` :ref:`function is called<how to call a function with input>
     ) -> 'RED', 'RED'
     └── src/traffic_light/__init__.py
         └── def control(
-                    timer_done, red_phase='parallel',
-                    current_parallel='RED', current_cross='RED',
-                ):
-                ├── if triggers_failsafe(current_parallel, current_cross):
-                │       return RED, RED
-                └── if not timer_done:
-                    └── return current_parallel, current_cross
-                        return 'RED'           , 'RED'
-                    if timer_done:
+                timer_done, red_phase='parallel',
+                current_parallel=RED, current_cross=RED,
+            ):
+            ├── if triggers_failsafe(current_parallel, current_cross):
+            │       return RED, RED
+            └── if not timer_done:
+                └── return current_parallel, current_cross
+                    return 'RED'           , 'RED'
+                if timer_done:
 
   .. code-block:: shell
 
@@ -5681,15 +5681,15 @@ When the ``control`` :ref:`function is called<how to call a function with input>
     ) -> 'GREEN', 'RED'
     └── src/traffic_light/__init__.py
         └── def control(
-                    timer_done, red_phase='parallel',
-                    current_parallel='RED', current_cross='RED',
-                ):
-                ├── if triggers_failsafe(current_parallel, current_cross):
-                │       return RED, RED
-                └── if not timer_done:
-                    └── return current_parallel, current_cross
-                        return 'GREEN'         , 'RED'
-                    if timer_done:
+                timer_done, red_phase='parallel',
+                current_parallel=RED, current_cross=RED,
+            ):
+            ├── if triggers_failsafe(current_parallel, current_cross):
+            │       return RED, RED
+            └── if not timer_done:
+                └── return current_parallel, current_cross
+                    return 'GREEN'         , 'RED'
+                if timer_done:
 
   .. code-block:: shell
 
@@ -5699,15 +5699,15 @@ When the ``control`` :ref:`function is called<how to call a function with input>
     ) -> 'YELLOW', 'RED'
     └── src/traffic_light/__init__.py
         └── def control(
-                    timer_done, red_phase='parallel',
-                    current_parallel='RED', current_cross='RED',
-                ):
-                ├── if triggers_failsafe(current_parallel, current_cross):
-                │       return RED, RED
-                └── if not timer_done:
-                    └── return current_parallel, current_cross
-                        return 'YELLOW'        , 'RED'
-                    if timer_done:
+                timer_done, red_phase='parallel',
+                current_parallel=RED, current_cross=RED,
+            ):
+            ├── if triggers_failsafe(current_parallel, current_cross):
+            │       return RED, RED
+            └── if not timer_done:
+                └── return current_parallel, current_cross
+                    return 'YELLOW'        , 'RED'
+                if timer_done:
 
   .. code-block:: shell
 
@@ -5717,15 +5717,15 @@ When the ``control`` :ref:`function is called<how to call a function with input>
     ) -> 'RED', 'RED'
     └── src/traffic_light/__init__.py
         └── def control(
-                    timer_done, red_phase='parallel',
-                    current_parallel='RED', current_cross='RED',
-                ):
-                ├── if triggers_failsafe(current_parallel, current_cross):
-                │       return RED, RED
-                └── if not timer_done:
-                    └── return current_parallel, current_cross
-                        return 'RED'           , 'RED'
-                    if timer_done:
+                timer_done, red_phase='parallel',
+                current_parallel=RED, current_cross=RED,
+            ):
+            ├── if triggers_failsafe(current_parallel, current_cross):
+            │       return RED, RED
+            └── if not timer_done:
+                └── return current_parallel, current_cross
+                    return 'RED'           , 'RED'
+                if timer_done:
 
 * If the timer is :green:`done`, it :ref:`calls<how to call a function with input>` the :ref:`next_light function<extract next_light function>` which checks if ``'cross'`` traffic is in the :red:`RED` phase
 
@@ -5741,22 +5741,22 @@ When the ``control`` :ref:`function is called<how to call a function with input>
         ) -> 'YELLOW', 'RED'
         └── src/traffic_light/__init__.py
             └── def control(
-                        timer_done, red_phase='parallel',
-                        current_parallel='RED', current_cross='RED',
-                    ):
-                    ├── if triggers_failsafe(current_parallel, current_cross):
-                    │       return RED, RED
-                    ├── if not timer_done:
-                    │       return current_parallel, current_cross
-                    └── if timer_done:
-                        └── return next_light(
-                                red_phase, current_parallel, current_cross
-                            )
-                            └── def next_light(red_phase, parallel, cross):
-                                └── if red_phase == 'cross':
-                                    └── if parallel == GREEN:
-                                        └── return YELLOW, RED
-                                        if parallel == RED:
+                    timer_done, red_phase='parallel',
+                    current_parallel=RED, current_cross=RED,
+                ):
+                ├── if triggers_failsafe(current_parallel, current_cross):
+                │       return RED, RED
+                ├── if not timer_done:
+                │       return current_parallel, current_cross
+                └── if timer_done:
+                    └── return next_light(
+                            red_phase, current_parallel, current_cross
+                        )
+                        └── def next_light(red_phase, parallel, cross):
+                            └── if red_phase == 'cross':
+                                └── if parallel == GREEN:
+                                    └── return YELLOW, RED
+                                    if parallel == RED:
 
     * If the current parallel light is :red:`RED`, it returns ``RED, GREEN``, which means the parallel light will stay :red:`RED` since it is now in the :red:`RED` phase and the next cross light will be :green:`GREEN`
 
@@ -5768,24 +5768,24 @@ When the ``control`` :ref:`function is called<how to call a function with input>
         ) -> 'RED', 'GREEN'
         └── src/traffic_light/__init__.py
             └── def control(
-                        timer_done, red_phase='parallel',
-                        current_parallel='RED', current_cross='RED',
-                    ):
-                    ├── if triggers_failsafe(current_parallel, current_cross):
-                    │       return RED, RED
-                    ├── if not timer_done:
-                    │       return current_parallel, current_cross
-                    └── if timer_done:
-                        └── return next_light(
-                                red_phase, current_parallel, current_cross
-                            )
-                            └── def next_light(red_phase, parallel, cross):
-                                └── if red_phase == 'cross':
-                                    ├── if parallel == GREEN:
-                                    │       return YELLOW, RED
-                                    └── if parallel == RED:
-                                        └── return RED, GREEN
-                                    if red_phase == 'parallel':
+                    timer_done, red_phase='parallel',
+                    current_parallel=RED, current_cross=RED,
+                ):
+                ├── if triggers_failsafe(current_parallel, current_cross):
+                │       return RED, RED
+                ├── if not timer_done:
+                │       return current_parallel, current_cross
+                └── if timer_done:
+                    └── return next_light(
+                            red_phase, current_parallel, current_cross
+                        )
+                        └── def next_light(red_phase, parallel, cross):
+                            └── if red_phase == 'cross':
+                                ├── if parallel == GREEN:
+                                │       return YELLOW, RED
+                                └── if parallel == RED:
+                                    └── return RED, GREEN
+                                if red_phase == 'parallel':
 
     * If ``'cross'`` traffic is not in the :red:`RED` phase, it checks if ``'parallel'`` traffic is in the :red:`RED` phase
 
@@ -5801,24 +5801,24 @@ When the ``control`` :ref:`function is called<how to call a function with input>
         ) -> 'RED', 'YELLOW'
         └── src/traffic_light/__init__.py
             └── def control(
-                        timer_done, red_phase='parallel',
-                        current_parallel='RED', current_cross='RED',
-                    ):
-                    ├── if triggers_failsafe(current_parallel, current_cross):
-                    │       return RED, RED
-                    ├── if not timer_done:
-                    │       return current_parallel, current_cross
-                    └── if timer_done:
-                        └── return next_light(
-                                red_phase, current_parallel, current_cross
-                            )
-                            └── def next_light(red_phase, parallel, cross):
-                                ├── if red_phase == 'cross':
-                                │       ...
-                                └── if red_phase == 'parallel':
-                                    └── if cross == GREEN:
-                                        └── return RED, YELLOW
-                                        if cross == RED:
+                    timer_done, red_phase='parallel',
+                    current_parallel=RED, current_cross=RED,
+                ):
+                ├── if triggers_failsafe(current_parallel, current_cross):
+                │       return RED, RED
+                ├── if not timer_done:
+                │       return current_parallel, current_cross
+                └── if timer_done:
+                    └── return next_light(
+                            red_phase, current_parallel, current_cross
+                        )
+                        └── def next_light(red_phase, parallel, cross):
+                            ├── if red_phase == 'cross':
+                            │       ...
+                            └── if red_phase == 'parallel':
+                                └── if cross == GREEN:
+                                    └── return RED, YELLOW
+                                    if cross == RED:
 
     * If the current cross light is :red:`RED`, it returns ``GREEN, RED``, which means the next parallel light will be :green:`GREEN` and the cross light will stay :red:`RED` since it is now in the :red:`RED` phase
 
@@ -5830,26 +5830,26 @@ When the ``control`` :ref:`function is called<how to call a function with input>
         ) -> 'GREEN', 'RED'
         └── src/traffic_light/__init__.py
             └── def control(
-                        timer_done, red_phase='parallel',
-                        current_parallel='RED', current_cross='RED',
-                    ):
-                    ├── if triggers_failsafe(current_parallel, current_cross):
-                    │       return RED, RED
-                    ├── if not timer_done:
-                    │       return current_parallel, current_cross
-                    └── if timer_done:
-                        └── return next_light(
-                                red_phase, current_parallel, current_cross
-                            )
-                            └── def next_light(red_phase, parallel, cross):
-                                ├── if red_phase == 'cross':
-                                │       ...
-                                └── if red_phase == 'parallel':
-                                    ├── if cross == GREEN:
-                                    │       return RED, YELLOW
-                                    └── if cross == RED:
-                                        └── return GREEN, RED
-                                    return RED, RED
+                    timer_done, red_phase='parallel',
+                    current_parallel=RED, current_cross=RED,
+                ):
+                ├── if triggers_failsafe(current_parallel, current_cross):
+                │       return RED, RED
+                ├── if not timer_done:
+                │       return current_parallel, current_cross
+                └── if timer_done:
+                    └── return next_light(
+                            red_phase, current_parallel, current_cross
+                        )
+                        └── def next_light(red_phase, parallel, cross):
+                            ├── if red_phase == 'cross':
+                            │       ...
+                            └── if red_phase == 'parallel':
+                                ├── if cross == GREEN:
+                                │       return RED, YELLOW
+                                └── if cross == RED:
+                                    └── return GREEN, RED
+                                return RED, RED
 
     * If none of the above :ref:`conditions<if statements>` are met, it returns ``RED, RED``, which means there will be no traffic in the intersection, the parallel and cross lights will both be :red:`RED`
 
@@ -5861,26 +5861,26 @@ When the ``control`` :ref:`function is called<how to call a function with input>
         ) -> 'RED', 'RED'
         └── src/traffic_light/__init__.py
             └── def control(
-                        timer_done, red_phase='parallel',
-                        current_parallel='RED', current_cross='RED',
-                    ):
-                    ├── if triggers_failsafe(current_parallel, current_cross):
-                    │       return RED, RED
-                    ├── if not timer_done:
-                    │       return current_parallel, current_cross
-                    └── if timer_done:
-                        └── return next_light(
-                                red_phase, current_parallel, current_cross
-                            )
-                            └── def next_light(red_phase, parallel, cross):
-                                └── if red_phase == 'cross':
-                                    ├── if parallel == GREEN:
-                                    │       return YELLOW, RED
-                                ┌───┴── if parallel == RED:
-                                │           return RED, GREEN
-                                │   if red_phase == 'parallel':
-                                │       ...
-                                └── return RED, RED
+                    timer_done, red_phase='parallel',
+                    current_parallel=RED, current_cross=RED,
+                ):
+                ├── if triggers_failsafe(current_parallel, current_cross):
+                │       return RED, RED
+                ├── if not timer_done:
+                │       return current_parallel, current_cross
+                └── if timer_done:
+                    └── return next_light(
+                            red_phase, current_parallel, current_cross
+                        )
+                        └── def next_light(red_phase, parallel, cross):
+                            └── if red_phase == 'cross':
+                                ├── if parallel == GREEN:
+                                │       return YELLOW, RED
+                            ┌───┴── if parallel == RED:
+                            │           return RED, GREEN
+                            │   if red_phase == 'parallel':
+                            │       ...
+                            └── return RED, RED
 
       .. code-block:: shell
 
@@ -5890,26 +5890,26 @@ When the ``control`` :ref:`function is called<how to call a function with input>
         ) -> 'RED', 'RED'
         └── src/traffic_light/__init__.py
             └── def control(
-                        timer_done, red_phase='parallel',
-                        current_parallel='RED', current_cross='RED',
-                    ):
-                    ├── if triggers_failsafe(current_parallel, current_cross):
-                    │       return RED, RED
-                    ├── if not timer_done:
-                    │       return current_parallel, current_cross
-                    └── if timer_done:
-                        └── return next_light(
-                                red_phase, current_parallel, current_cross
-                            )
-                            └── def next_light(red_phase, parallel, cross):
-                                ├── if red_phase == 'cross':
-                                │       ...
-                                └── if red_phase == 'parallel':
-                                    ├── if cross == GREEN:
-                                    │       return RED, YELLOW
-                                ┌───┴── if cross == RED:
-                                │           return GREEN, RED
-                                └── return RED, RED
+                    timer_done, red_phase='parallel',
+                    current_parallel=RED, current_cross=RED,
+                ):
+                ├── if triggers_failsafe(current_parallel, current_cross):
+                │       return RED, RED
+                ├── if not timer_done:
+                │       return current_parallel, current_cross
+                └── if timer_done:
+                    └── return next_light(
+                            red_phase, current_parallel, current_cross
+                        )
+                        └── def next_light(red_phase, parallel, cross):
+                            ├── if red_phase == 'cross':
+                            │       ...
+                            └── if red_phase == 'parallel':
+                                ├── if cross == GREEN:
+                                │       return RED, YELLOW
+                            ┌───┴── if cross == RED:
+                            │           return GREEN, RED
+                            └── return RED, RED
 
 * If none of the above :ref:`conditions<if statements>` are met, it returns ``RED, RED``, which means there will be no traffic in the intersection, the parallel and cross lights will both be :red:`RED`
 
@@ -5917,18 +5917,18 @@ When the ``control`` :ref:`function is called<how to call a function with input>
 
     src/traffic_light/__init__.py
     └── def control(
-                timer_done, red_phase='parallel',
-                current_parallel='RED', current_cross='RED',
-            ):
-            ├── if triggers_failsafe(current_parallel, current_cross):
-            │       return RED, RED
-            ├── if not timer_done:
-            │       return current_parallel, current_cross
-            ├── if timer_done:
-            │       return next_light(
-            │           red_phase, current_parallel, current_cross
-            │        )
-            └── return RED, RED
+            timer_done, red_phase='parallel',
+            current_parallel=RED, current_cross=RED,
+        ):
+        ├── if triggers_failsafe(current_parallel, current_cross):
+        │       return RED, RED
+        ├── if not timer_done:
+        │       return current_parallel, current_cross
+        ├── if timer_done:
+        │       return next_light(
+        │           red_phase, current_parallel, current_cross
+        │        )
+        └── return RED, RED
 
 ----
 

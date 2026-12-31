@@ -98,7 +98,7 @@ This is one way to make a :ref:`Python Test Driven Development project<what is a
 
   make TDD manually<make_tdd_manually>
   make TDD automatically<make_tdd_automatically>
-  make TDD automatically with variables<make_tdd_automatically_w_variables/index>
+  make TDD automatically with variables<make_tdd_automatically_w_variables>
 
 
 *************************************************************************************
