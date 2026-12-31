@@ -56,6 +56,13 @@ I have these tests by the end of the chapter
   :lineno-start: 98
   :lines: 98-
 
+*********************************************************************************
+questions about making a person with f-strings
+*********************************************************************************
+
+* :ref:`how can I make one function that returns an f-string for any person?<extract person function>`
+* :ref:`how can I move repetition in tests into a helper function?<extract assert_person_factory_works function>`
+* :ref:`how can I separate tests and solutions into different files?<separate and equal person>`
 
 -----
 
@@ -4125,6 +4132,8 @@ review
     * ``year_of_birth``
 
     There has to be :ref:`a better way<how to make a person with class>`, where I can give those values once, and get a representation for a person when I :ref:`call<how to call a function with input>` the :ref:`person function<extract person function>` and a message when I call the :ref:`say_hello function<test say_hello function>`.
+
+:ref:`How many questions can you answer after going through this chapter?<questions about making a person with f-strings>`
 
 ----
 

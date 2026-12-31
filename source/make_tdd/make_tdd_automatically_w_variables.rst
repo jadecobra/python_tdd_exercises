@@ -49,6 +49,13 @@ Here is the code I have in ``makePythonTdd`` at the end of the chapter
       :language: PowerShell
       :linenos:
 
+*********************************************************************************
+questions about using variables in a shell script
+*********************************************************************************
+
+* :ref:`how can I use a variable in a shell script?<how to use a variable in a shell script>`
+* :ref:`how can I call a shell script with arguments?<how to call a shell script with arguments>`
+
 ----
 
 ********************************************************************************************
@@ -529,6 +536,8 @@ review
 ********************************************************************************************
 
 `Computer Programming`_ allows me to take some steps and make them a one line command for the computer to do for me. You have seen a way to make a :ref:`Python Test Driven Development environment<what is a Test Driven Development Environment?>`, and have a :ref:`program<makePythonTdd>` to do it for you on any Linux_, Windows_ or MacOS_ computers.
+
+:ref:`How many questions can you answer after going through this chapter?<questions about using variables in a shell script>`
 
 ----
 

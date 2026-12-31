@@ -91,6 +91,14 @@ I add the following code by the end of the chapter
   :lineno-start: 219
   :lines: 219-242
 
+*********************************************************************************
+questions about test person with datetime
+*********************************************************************************
+
+* :ref:`how can I see what is in the datetime module?<test_dir_datetime>`
+* :ref:`how can I get the current year with datetime?<test_datetime_date_today_year>`
+* :ref:`how can I calculate age with the current year?<extract calculate_age method>`
+
 -----
 
 *********************************************************************************
@@ -2329,6 +2337,8 @@ review
 * I can use :ref:`assertions<what is an assertion?>` to make sure certain :ref:`conditions<if statements>` are met before a program_ does something.
 * My tests have a new problem - when they cause an :ref:`Exception<how to test that an Exception is raised>` the test stops in a :red:`RED` state. My solution was to add notes and comment out the problems, which means the only way to know that the code causes the :ref:`Exception<how to test that an Exception is raised>` is to remove the comments. :ref:`There has to be a better way<how to test that an Exception is raised>`
 * :ref:`test_joe`, :ref:`test_jane`, :ref:`test_john` and :ref:`test_mary` also still have the problem where they are the same three tests. :ref:`There has to be a better way<how to make a person with loops>`.
+
+:ref:`How many questions can you answer after going through this chapter?<questions about test person with datetime>`
 
 ----
 

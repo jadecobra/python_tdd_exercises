@@ -107,6 +107,16 @@ I have these tests by the end of the chapter
   :lineno-start: 189
   :lines: 189-
 
+*********************************************************************************
+questions about making a person with class
+*********************************************************************************
+
+* :ref:`what is the constructor method?<the constructor method>`
+* :ref:`how can I add a method to a class?<add say_hello method>`
+* :ref:`what is the staticmethod decorator?`
+* :ref:`how can I see the attributes and methods of a class?<test_dir_person_object>`
+* :ref:`how can I see the attributes and methods of an instance?<test_dir_person_instance>`
+
 -----
 
 *********************************************************************************
@@ -4362,6 +4372,8 @@ review
 
   - each test is now the same three tests. :ref:`There has to be a way that I can use one test for all the people<how to make a person with loops>`.
   - the tests with the `dir built-in function`_ both require the expectation to be in alphabetical order and can break when the Python_ version changes.
+
+:ref:`How many questions can you answer after going through this chapter?<questions about making a person with class>`
 
 ----
 

@@ -39,6 +39,12 @@ I have these tests by the end of the chapter
   :lineno-start: 17
   :lines: 17-
 
+*********************************************************************************
+questions about making a person with strings
+*********************************************************************************
+
+* :ref:`how can I make a function that returns a string for a person?<test_joe>`
+
 -----
 
 *********************************************************************************
@@ -868,6 +874,8 @@ I ran tests to make :ref:`functions<what is a function?>` that return strings_ w
 - Each test is basically a repetition of the information for each person.
 
 I want something that will take in information for a person and return a string_ for the person. That way I can use one thing to make as many people as I want. I can do that with :ref:`functions that take input<functions that take input>`.
+
+:ref:`How many questions can you answer after going through this chapter?<questions about making a person with strings>`
 
 ----
 

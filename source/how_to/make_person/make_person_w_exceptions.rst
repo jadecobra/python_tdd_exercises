@@ -76,6 +76,13 @@ I have these tests by the end of the chapter
   :lineno-start: 275
   :lines: 275-283
 
+*********************************************************************************
+questions about making a person with Exceptions
+*********************************************************************************
+
+* :ref:`how can I raise TypeError when an input is not an integer?<raise TypeError when year_of_birth is not an integer>`
+* :ref:`how can I raise ValueError when a value is out of range?<raise ValueError when age is greater than 120 or less than 0>`
+
 -----
 
 *********************************************************************************
@@ -1369,6 +1376,8 @@ My tests still have problems:
   - The only time those tests fail is if the code raises an :ref:`Exception<how to test that an Exception is raised>` that the test is not expecting
 
   :ref:`there has to be a better way<another way to test if an Exception is raised>`
+
+:ref:`How many questions can you answer after going through this chapter?<questions about making a person with Exceptions>`
 
 ----
 

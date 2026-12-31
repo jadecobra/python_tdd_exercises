@@ -156,6 +156,14 @@ I have these tests by the end of the chapter
   :lineno-start: 206
   :lines: 206-240
 
+*********************************************************************************
+questions about making a person with loops
+*********************************************************************************
+
+* :ref:`what is the subTest method?<the subTest method>`
+* :ref:`how can I test repeating cases with a loop?<extract test_person_factory>`
+* :ref:`how can I test raised Exceptions with assertRaises?<use assertRaises with test_when_person_is_older_than_120>`
+
 -----
 
 *********************************************************************************
@@ -5960,6 +5968,8 @@ The tests still have problems:
 * The :ref:`attribute<what is an object attribute?>` tests - :ref:`test_dir_person_object` and :ref:`test_dir_person_instance` catch changes to the :ref:`attributes and methods of the Person object<test_dir_person_instance>` and they are a problem to maintain. :ref:`There has to be a better way<test person with lists>`.
 * The ``people`` :ref:`object attribute<what is an object attribute?>` is confusing, anyone who reads it without going through the process of making it would not know what the :ref:`booleans<what are booleans?>` stand for.
 * The tests check that the values given for ``first_name``, ``last_name`` and ``sex`` are the same values returned. What happens when I pass a value that is not a string_?
+
+:ref:`How many questions can you answer after going through this chapter?<questions about making a person with loops>`
 
 ----
 

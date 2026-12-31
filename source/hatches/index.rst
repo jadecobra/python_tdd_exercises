@@ -53,7 +53,7 @@ Pick a time that works best for you
 
 .. note::
 
-  Every Hatch covers the same 10-week curriculum: evening and weekend slots cost more for after-hours and weekend convenience around a 9-to-5 workday.
+  Every Hatch covers the same 10-week curriculum: evening and weekend slots cost more for after-hours and weekend convenience around an 8-to-5 workday.
 
 .. raw:: html
 

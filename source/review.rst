@@ -75,6 +75,34 @@ how to make a python test driven development environment automatically review
 
 ----
 
+************************************************************************************************************
+how to make a python test driven development environment automatically with variables review
+************************************************************************************************************
+
+* :ref:`how can I use a variable in a shell script?<how to use a variable in a shell script>`
+* :ref:`how can I call a shell script with arguments?<how to call a shell script with arguments>`
+
+----
+
+*********************************************************************************
+how to make a person with Exceptions review
+*********************************************************************************
+
+* :ref:`how can I raise TypeError when an input is not an integer?<raise TypeError when year_of_birth is not an integer>`
+* :ref:`how can I raise ValueError when a value is out of range?<raise ValueError when age is greater than 120 or less than 0>`
+
+----
+
+*********************************************************************************
+how to make a person with loops review
+*********************************************************************************
+
+* :ref:`what is the subTest method?<the subTest method>`
+* :ref:`how can I test repeating cases with a loop?<extract test_person_factory>`
+* :ref:`how can I test raised Exceptions with assertRaises?<use assertRaises with test_when_person_is_older_than_120>`
+
+----
+
 *********************************************************************************
 AssertionError review
 *********************************************************************************
@@ -105,6 +133,14 @@ functions review
 ----
 
 *********************************************************************************
+how to make a person with strings review
+*********************************************************************************
+
+* :ref:`how can I make a function that returns a string for a person?<test_joe>`
+
+----
+
+*********************************************************************************
 functions that take input review
 *********************************************************************************
 
@@ -121,6 +157,28 @@ functions that take input review
 * :ref:`what can I do with double starred expressions?<double starred expressions>`
 * :ref:`how does Python read starred expressions?<how Python treats starred expressions>`
 * :ref:`how does Python read double starred expressions?<how Python treats double starred expressions>`
+
+----
+
+*********************************************************************************
+how to make a person with f-strings review
+*********************************************************************************
+
+* :ref:`how can I make one function that returns an f-string for any person?<extract person function>`
+* :ref:`how can I move repetition in tests into a helper function?<extract assert_person_factory_works function>`
+* :ref:`how can I separate tests and solutions into different files?<separate and equal person>`
+
+----
+
+*********************************************************************************
+how to make a person with class review
+*********************************************************************************
+
+* :ref:`what is the constructor method?<the constructor method>`
+* :ref:`how can I add a method to a class?<add say_hello method>`
+* :ref:`what is the staticmethod decorator?`
+* :ref:`how can I see the attributes and methods of a class?<test_dir_person_object>`
+* :ref:`how can I see the attributes and methods of an instance?<test_dir_person_instance>`
 
 ----
 
@@ -189,6 +247,16 @@ unittest review
 ----
 
 *********************************************************************************
+test person with datetime review
+*********************************************************************************
+
+* :ref:`how can I see what is in the datetime module?<test_dir_datetime>`
+* :ref:`how can I get the current year with datetime?<test_datetime_date_today_year>`
+* :ref:`how can I calculate age with the current year?<extract calculate_age method>`
+
+----
+
+*********************************************************************************
 None review
 *********************************************************************************
 
@@ -203,6 +271,15 @@ None review
 * :ref:`Is None a dictionary?<test_is_none_a_dictionary>`
 * :ref:`how can I test if something is the same object as None?<another way to test if something is None>`
 * :ref:`how can I test if something is NOT the same object as None?<another way to test if something is NOT None>`
+
+----
+
+*********************************************************************************
+how to make a person with conditions review
+*********************************************************************************
+
+* :ref:`how can I use conditions in a method?<add condition to can_vote>`
+* :ref:`how can I skip a test in unittest?<how to skip a test>`
 
 ----
 
