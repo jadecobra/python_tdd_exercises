@@ -207,10 +207,9 @@
   }
 
   .btn-icon {
-    width: 14px;
-    height: 14px;
-    vertical-align: -2px;
-    margin-right: 5px;
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
     color: var(--python-yellow);
   }
 
@@ -348,16 +347,20 @@
   }
 
   .enroll-btn {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     width: 100%;
     background: var(--python-blue);
     color: #ffffff;
-    padding: 11px 12px;
+    padding: 11px 8px;
     border-radius: 8px;
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: -0.02em;
+    white-space: nowrap;
     text-decoration: none;
     border: 1px solid rgba(255, 255, 255, 0.14);
   }
@@ -488,7 +491,7 @@
       <!-- Borderless footer + CTA -->
       <footer class="cta-section">
         <p class="cta-copy">Hard work. Code every day. No more tutorial hell.</p>
-        <a class="enroll-btn" href="https://www.pumpingpython.com/hatches/index.html"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>www.pumpingpython.com/hatches/index.html</a>
+        <a class="enroll-btn" href="https://www.pumpingpython.com/hatches/index.html"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>www.pumpingpython.com/hatches/index.html<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></a>
       </footer>
     </main>
   </div>
