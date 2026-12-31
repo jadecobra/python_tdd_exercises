@@ -384,8 +384,9 @@ the test passes. These are two ways to make an empty :ref:`dictionary<what is a 
 
   .. code-block:: none
 
-    TypeError: cannot convert dictionary update
-               sequence element #0 to a sequence
+    TypeError: object is not iterable
+
+  .. note:: Your error message may be different because of your Python version.
 
 * I try a :ref:`keyword argument<test_keyword_arguments>`
 
@@ -936,7 +937,10 @@ the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 .. code-block:: python
   :caption: terminal
 
-  TypeError: unhashable type: 'set'
+  TypeError: cannot use 'set' as a dict key
+             (unhashable type: 'set')
+
+.. note:: Your error message may be different because of your Python version.
 
 ----
 
@@ -1007,7 +1011,10 @@ the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 .. code-block:: python
   :caption: terminal
 
-  TypeError: unhashable type: 'dict'
+  TypeError: cannot use 'dict' as a dict key
+             (unhashable type: 'dict')
+
+.. note:: Your error message may be different because of your Python version.
 
 ----
 
@@ -2377,11 +2384,11 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 
 ----
 
-* I copy the ``dict_items`` :ref:`object<what is an object?>` from the terminal_ and paste  it as the expectation
+* I copy the ``dict_items`` :ref:`object<what is an object?>` from the terminal_ and paste it as the expectation
 
   .. code-block:: python
     :caption: dictionaries/tests/test_dictionaries.py
-    :lineno-start: 105
+    :lineno-start: 106
     :emphasize-lines: 2-5
 
             a_dictionary = {'key': 'value'}

@@ -250,6 +250,8 @@ the test is green again.
      NameError: name 'itertools' is not defined.
                 Did you forget to import 'itertools'?
 
+  .. note:: Your error message may be different because of your Python version.
+
 * I add an `import statement`_ for the `itertools library`_
 
   .. code-block:: python
@@ -413,7 +415,7 @@ the terminal_ is my friend, and shows :ref:`TypeError<what causes TypeError?>`
 
   the terminal_ is my friend, and shows :ref:`AttributeError<what causes AttributeError?>`
 
-  .. code-block:: python
+  .. code-block:: shell
     :caption: terminal
 
     AttributeError: 'str' object has no attribute '__name__'.

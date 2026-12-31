@@ -8,7 +8,7 @@
 can we measure learning?
 #################################################################################
 
-What follows is an exercise in measuring learning. It is somewhat philosophical in its meaning and arithmetic_ in its representation. I am curious to know what you think and what solutions you come up with
+What follows is an exercise in measuring learning. It is somewhat philosophical in its meaning and arithmetic_ in its representation. I am curious to know what you think and what solutions you come up with.
 
 *********************************************************************************
 An Infinite Learning Model
@@ -95,7 +95,7 @@ I would love to see your solutions, please send them to `jacobitegboje@gmail.com
 
 ----
 
-"And thus concludes, my concerto..." This is the end of the coding part of the book. The rest is :ref:`review<pumping python review>` of everything I showed.
+"And thus concludes, my concerto...". This is the end of the coding part of the book. The rest is :ref:`review<pumping python review>` of everything I showed.
 
 Thank you for taking the time to go through the book and trusting me to be your guide. I hope you had fun.
 

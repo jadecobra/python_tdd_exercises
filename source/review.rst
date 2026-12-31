@@ -37,7 +37,6 @@ how to make a python test driven development environment review
 * :ref:`how can I make a Python Test Driven Development Environment manually?<how to make a Python Test Driven Development environment manually>`
 * :ref:`how can I change directories?<how to change directory>`
 * :ref:`how can I make a directory?<how to make a directory>`
-* :ref:`how can I see directory structure?<how to look at directory relationships>`
 * :ref:`how can I make an empty file?<how to make an empty file>`
 * :ref:`how can I write text to a file?<how to write text to a file>`
 * :ref:`how can I see what is inside a file?<how to see what is inside a file>`
@@ -46,15 +45,33 @@ how to make a python test driven development environment review
 * :ref:`how can I test for failure?<test_failure>`
 * :ref:`how can I make a Python package?<how to make the tests a Python package>`
 * :ref:`how can I run tests manually?<how to manually run tests>`
+* :ref:`how can I set up a project with uv?<how to setup a project with uv>`
+
+----
+
+************************************************************************************************************
+how to run tests automatically review
+************************************************************************************************************
+
 * :ref:`how can I run tests automatically?<how to run tests automatically>`
 * :ref:`how can I stop automated Python tests from running?<how to stop the automated tests>`
-* :ref:`how can I set up a project with uv?<how to setup a project with uv>`
 * :ref:`what is a Virtual Environment?<what is a virtual environment?>`
 * :ref:`how can I activate a Virtual Environment?<how to activate a virtual environment>`
 * :ref:`how can I deactivate a Virtual Environment?<how to deactivate a virtual environment>`
 * :ref:`how can I document the Python programs my project needs?<how to write text to a file>`
 * :ref:`how can I install the Python programs my project needs from a file?<how to install Python packages with uv>`
-* :ref:`how can I view all the commands I type in a terminal?<how to view all the commands typed in a terminal>`
+* :ref:`how can I view all the commands I type in a terminal?<how to view all the commands I typed to automate running tests>`
+
+----
+
+************************************************************************************************************
+how to make a python test driven development environment automatically review
+************************************************************************************************************
+
+* :ref:`how can I make a shell script?<how to make a shell script>`
+* :ref:`how can I view the permissions of a file?<how to view the permissions of a file>`
+* :ref:`how can I make a shell script run as a command?<how to make a shell script run as a command>`
+* :ref:`how can I run a shell script?<how to run a shell script>`
 
 ----
 
@@ -63,25 +80,16 @@ AssertionError review
 *********************************************************************************
 
 * :ref:`what is an assertion?<what is an assertion?>`
-* :ref:`what is a variable?<what is a variable?>`
 * :ref:`what causes AssertionError?<what causes AssertionError?>`
 * :ref:`how can I test if something is NOT the same object as None?<test_assertion_error_w_none>`
 * :ref:`how can I test if something is the same object as None?<test_assertion_error_w_none>`
-* :ref:`how can I test if something is the same object as False?<test_assertion_error_w_false>`
 * :ref:`how can I test if something is NOT the same object as False?<test_assertion_error_w_false>`
-* :ref:`how can I test if something is the same object as True?<test_assertion_error_w_true>`
+* :ref:`how can I test if something is the same object as False?<test_assertion_error_w_false>`
 * :ref:`how can I test if something is NOT the same object as True?<test_assertion_error_w_true>`
-* :ref:`how can I test if two things are NOT Equal?<test_assertion_error_w_equality>`
-* :ref:`how can I test if two things are Equal?<test_assertion_error_w_equality>`
-* :ref:`what is another way to test if something is the same object as None?<test_assertIs>`
-* :ref:`what is another way to test if something is NOT the same object as None?<test_assertIsNot>`
-* :ref:`what is another way to test if something is the same object as False?<another way to test if something is the same object as False>`
-* :ref:`what is another way to test if something is NOT the same object as False?<another way to test if something is NOT the same object as False>`
-* :ref:`what is another way to test if something is the same object as True?<another way to test if something is the same object as True>`
-* :ref:`what is another way to test if something is NOT the same object as True?<another way to test if something is NOT the same object as True>`
-* :ref:`what is another way to test if two things are NOT Equal?<test_assertNotEqual>`
-* :ref:`what is another way to test if two things are Equal?<test_assertEqual>`
-* :ref:`what is the difference between is and equal<test_assertion_error_w_is_vs_equal>`
+* :ref:`how can I test if something is the same object as True?<test_assertion_error_w_true>`
+* :ref:`how can I test if two things are NOT equal?<test_assertion_error_w_equality>`
+* :ref:`how can I test if two things are equal?<test_assertion_error_w_equality>`
+* :ref:`what is the difference between is and equal?<test_assertion_error_w_is_vs_equal>`
 
 ----
 
@@ -93,14 +101,6 @@ functions review
 * :ref:`what do functions return by default?<test_making_a_function_w_return_none>`
 * :ref:`what happens after a function returns?<test_what_happens_after_functions_return>`
 * :ref:`what is a constant function?<test_constant_function>`
-* :ref:`what is the identity function?<test_identity_function>`
-* :ref:`what is a positional argument?<test_positional_arguments>`
-* :ref:`what is a keyword argument?<test_keyword_arguments>`
-* :ref:`how can I make arguments a choice in a function?<test_optional_arguments>`
-* :ref:`how can I make a function take any number of positional arguments?<test_unknown_number_of_arguments>`
-* :ref:`how can I make a function take any number of keyword arguments?<test_unknown_number_of_arguments>`
-* :ref:`how does Python represent positional arguments in a function?<how Python treats starred expressions>`
-* :ref:`how does Python represent keyword arguments in a function?<how Python treats double starred expressions>`
 
 ----
 
@@ -115,9 +115,9 @@ functions that take input review
 * :ref:`what is a positional argument?<test_positional_arguments>`
 * :ref:`what is a keyword argument?<test_keyword_arguments>`
 * :ref:`how can I make arguments a choice in a function?<test_optional_arguments>`
-* :ref:`how can I make a function take any number of positional arguments?<test_unknown_number_of_arguments>`
-* :ref:`how can I make a function take any number of keyword arguments?<test_unknown_number_of_arguments>`
-* :ref:`what can I do with starred expressions?<single starred expressions>`
+* :ref:`how can I make a function take any number of positional arguments?<single starred expressions>`
+* :ref:`how can I make a function take any number of keyword arguments?<double starred expressions>`
+* :ref:`what can I do with single starred expressions?<single starred expressions>`
 * :ref:`what can I do with double starred expressions?<double starred expressions>`
 * :ref:`how does Python read starred expressions?<how Python treats starred expressions>`
 * :ref:`how does Python read double starred expressions?<how Python treats double starred expressions>`
@@ -154,6 +154,7 @@ everything is an object review
 * :ref:`is a dictionary an object?<test_is_a_dictionary_an_object>`
 * :ref:`what is the difference between an instance and a subclass?<instance vs subclass>`
 * :ref:`what do all Python objects inherit from?<what is an object?>`
+* :ref:`how can I see the attributes and methods of an object?<test_dir_object>`
 
 ----
 
@@ -173,6 +174,21 @@ family ties review
 ----
 
 *********************************************************************************
+unittest review
+*********************************************************************************
+
+* :ref:`What are two ways to test if something is not something else?<test_assertIsNot>`
+* :ref:`What are two ways to test if something is something?<test_assertIs>`
+* :ref:`What are two ways to test if two things are not equal?<test_assertNotEqual>`
+* :ref:`What are two ways to test if two things are equal?<test_assertEqual>`
+* :ref:`What are two ways to test if something is not an instance?<test_assertNotIsInstance>`
+* :ref:`What are two ways to test if something is an instance?<test_assertIs_instance>`
+* :ref:`What are two ways to test if something is not a subclass?<test_assertNotIsSubclass>`
+* :ref:`What are two ways to test if something is a subclass?<test_assertIs_subclass>`
+
+----
+
+*********************************************************************************
 None review
 *********************************************************************************
 
@@ -185,12 +201,8 @@ None review
 * :ref:`Is None a list?<test_is_none_a_list>`
 * :ref:`Is None a set?<test_is_none_a_set>`
 * :ref:`Is None a dictionary?<test_is_none_a_dictionary>`
-* :ref:`how can I test if something is NOT the same object as None?<test_assertion_error_w_none>`
-* :ref:`how can I test if something is the same object as None?<test_assertion_error_w_none>`
-* :ref:`how can I test if something is an instance?<how to test if something is an instance>`
-* :ref:`how can I test if something is NOT an instance of class<how to test if something is an instance>`
-* :ref:`what is another way to test if something is the same object as None?<test_assertIs>`
-* :ref:`what is another way to test if something is NOT the same object as None?<test_assertIsNot>`
+* :ref:`how can I test if something is the same object as None?<another way to test if something is None>`
+* :ref:`how can I test if something is NOT the same object as None?<another way to test if something is NOT None>`
 
 ----
 
@@ -220,9 +232,31 @@ Nullary and Unary Operations review
 * :ref:`what are the Unary Operations?<Unary Operations>`
 * :ref:`How many inputs do Unary Operations take?<Unary Operations>`
 * :ref:`what is a function that returns its input as output?<test_logical_identity>`
-* :ref:`what is not?<test_logical_negation>`
+* :ref:`what is 'not' used for?<test_logical_negation>`
 * :ref:`what is a function that returns the negation of its input as output?<test_logical_negation>`
 * :ref:`how can I return the opposite of a boolean?<how to return the opposite of a boolean>`
+
+----
+
+*********************************************************************************
+Binary Operations 1 review
+*********************************************************************************
+
+* :ref:`how many inputs do binary operations take?<truth table: Binary Operations>`
+* :ref:`what is contradiction?<test_contradiction>`
+* :ref:`what is and?<test_logical_conjunction>`
+* :ref:`what is an if statement?<if statements>`
+* :ref:`what is a conditional expression?<conditional expressions>`
+* :ref:`what is a ternary operator?<conditional expressions>`
+
+----
+
+*********************************************************************************
+AttributeError review
+*********************************************************************************
+
+* :ref:`what causes AttributeError?`
+* :ref:`what is an attribute?`
 
 ----
 
@@ -230,6 +264,8 @@ Nullary and Unary Operations review
 Exception handling in Tests review
 *********************************************************************************
 
+* :ref:`how can I handle an Exception when it happens?<how to handle Exceptions>`
+* :ref:`how can I make sure an Exception is raised?<how to test that an Exception is raised>`
 * :ref:`what causes ModuleNotFoundError?<test_catching_module_not_found_error>`
 * :ref:`what causes NameError?<test_catching_name_error>`
 * :ref:`what causes AttributeError?<test_catching_attribute_error>`
@@ -237,7 +273,10 @@ Exception handling in Tests review
 * :ref:`what causes IndexError?<test_catching_index_error>`
 * :ref:`what causes KeyError?<test_catching_key_error>`
 * :ref:`what causes ZeroDivisionError?<test_catching_zero_division_error>`
-* :ref:`what Exception do all the other Exceptions come from<test_catching_exceptions>`
+* :ref:`what Exception do all the other Exceptions come (inherit) from?<test_catching_exceptions>`
+* :ref:`what is the exec function?<the exec function>`
+* :ref:`why use one exception handler for one exception?<one exception one exception handler>`
+* :ref:`how can I use the else clause when handling Exceptions?<how to use try...except...else>`
 
 ----
 
@@ -254,12 +293,19 @@ Exception handling in Programs review
 TypeError review
 *********************************************************************************
 
-* :ref:`I know what causes TypeError<what causes TypeError?>`.
-* :ref:`are data structures callable?<test_type_error_w_the_uncallables>`
-* :ref:`what happens when I call a function and do not send the right number of inputs?<test_type_error_w_function_signatures>`
-* :ref:`what happens when I try objects that do not mix?<test_type_error_w_objects_that_do_not_mix>`
-* :ref:`how can I make sure a function only takes a certain data type?<test_calculator_sends_message_when_input_is_not_a_number>`
-* :ref:`what is a decorator function?`
+* :ref:`what causes TypeError?`
+* :ref:`what happens when I call a function and do not send the right number of inputs?<test_type_error_w_positional_arguments>`
+* :ref:`what happens when I call a function and do not use the right names?<test_type_error_w_keyword_arguments>`
+* :ref:`what happens when I call a function with multiple values for the same argument?<test_type_error_w_args_and_kwargs>`
+
+----
+
+*********************************************************************************
+TypeError with objects review
+*********************************************************************************
+
+* :ref:`How do methods behave when I call them with an object or an instance<test_type_error_w_object_methods>`?
+* :ref:`Is every object callable<test_type_error_w_the_uncallables>`?
 
 ----
 
@@ -276,7 +322,7 @@ lists review
 * :ref:`how can I get the first position of an item in a list?<test_index_returns_the_first_position_of_a_given_item>`
 * :ref:`how can I put an item at a position in a list?<test_insert_item_at_position_in_a_list>`
 * :ref:`how can I remove the last item from a list?<test_pop_removes_and_returns_last_item_from_a_list>`
-* :ref:`how can I remove the first time an item is in a list<test_remove_first_time_item_is_in_a_list>`
+* :ref:`how can I remove the first time an item is in a list?<test_remove_first_time_item_is_in_a_list>`
 * :ref:`how can I reverse a list?<test_reverse_a_list>`
 * :ref:`how can I sort a list?<test_sort_a_list>`
 * :ref:`how can I get items of a list?<test_getting_items_of_a_list>`
@@ -293,12 +339,34 @@ list comprehensions review
 * :ref:`what is a list comprehension?`
 * :ref:`what is a for loop?`
 * :ref:`how can I make a list with the extend method?<test_making_a_list_w_extend>`
-* :ref:`how can I make a list with a list comprehension<test_making_a_list_w_a_list_comprehension>`
+* :ref:`how can I make a list with a list comprehension?<test_making_a_list_w_a_list_comprehension>`
 * :ref:`how can I make a list based on a condition?<test_making_a_list_w_conditions>`
-* :ref:`how can I use the filter function?<test_making_a_list_w_conditions>`
+* :ref:`how can I use the filter function?<another way to make a list based on a condition>`
 * :ref:`how can I transform a list?<test_making_a_list_w_processes>`
-* :ref:`how can I transform and filter a list<test_making_a_list_w_processes_and_conditions>`
+* :ref:`how can I use the map function?<another way to process a list>`
+* :ref:`how can I transform and filter a list?<test_making_a_list_w_processes_and_conditions>`
 * :ref:`how can I make sure object attributes are reset for every test?<how to use the setUp method to reset object attributes for every test>`
+
+----
+
+*********************************************************************************
+dictionaries review
+*********************************************************************************
+
+* :ref:`what is a dictionary?`
+* :ref:`how can I empty a dictionary?<test_clear_empties_a_dictionary>`
+* :ref:`how can I copy a dictionary<test_copy_a_dictionary>`
+* :ref:`how can I make a dictionary from an iterable?<test_fromkeys_makes_a_dictionary_from_an_iterable>`
+* :ref:`how can I get a value that is in a dictionary?<test_get_value_of_a_key_in_a_dictionary>`
+* :ref:`how can I look at the key-value pairs in a dictionary as a list of tuples?<test_items_returns_iterable_of_key_value_pairs_of_a_dictionary>`
+* :ref:`how can I look at only the keys in a dictionary?<test_keys_of_a_dictionary>`
+* :ref:`how can I remove a key-value pair from a dictionary?<test_pop_removes_given_key_from_a_dictionary_and_returns_its_value>`
+* :ref:`how can I remove the last key-value pair from a dictionary?<test_popitem_removes_and_returns_last_key_value_pair_from_a_dictionary>`
+* :ref:`how can I add a key with a default value to a dictionary?<test_setdefault_adds_given_key_to_a_dictionary>`
+* :ref:`how can I update a dictionary?<test_update_a_dictionary>`
+* :ref:`how can I add the key-value pairs from one dictionary to another?<test_update_a_dictionary>`
+* :ref:`how can I look at only the values in a dictionary?<test_values_of_a_dictionary>`
+* :ref:`what causes KeyError?<test_key_error>`
 
 ----
 
@@ -327,8 +395,8 @@ what is next?
 * :ref:`how to raise TypeError<what causes TypeError?>`
 * :ref:`what you can do with Lists<what is a list?>`
 * :ref:`how to use list comprehensions<what is a list comprehension?>`
-* :ref:`how to make dictionaries with functions<how to make a person>`
-* :ref:`what you can do with dictionaries<dictionaries>`
+* :ref:`how to make dictionaries with functions<test person with dictionaries>`
+* :ref:`what you can do with dictionaries<what is a dictionary?>`
 * :ref:`what you can do with objects<what is an object?>`
 * :ref:`how to raise ModuleNotFoundError<what is a module?>`
 

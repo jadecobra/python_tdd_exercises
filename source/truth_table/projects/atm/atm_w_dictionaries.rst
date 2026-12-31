@@ -1,5 +1,5 @@
 .. meta::
-  :description: Beginner Python TDD tutorial (Jacob Itegboje, Pumping Python): test atm with dictionaries in the atm project. Continues the Automated Teller Machine truth table from test atm with generators. Open existing project with uv run pytest-watcher . --now. Add a denials dictionary mapping card_expired, above_daily_limit, not_right_pin, and not_enough_cash to their denial messages in test_atm, and replace each branch's expected string with denials[...] while keeping tests green. Assign the expected message to an expectation variable in each if/elif/else branch and collapse the five self.assertEqual calls into one self.assertEqual(result, expectation); observe the test is slower due to dictionary lookup. Git commit 'test_atm with dictionaries'.
+  :description: Beginner Python TDD tutorial (Jacob Itegboje, Pumping Python): test atm with dictionaries in the atm project. Continues the Automated Teller Machine truth table from test atm with generators. Open existing project with uv run pytest-watcher . --now. Add a denials dictionary mapping card_expired, above_daily_limit, not_right_pin, and not_enough_cash to their denial messages in test_atm, and replace each branch's expected string with denials[...] while keeping tests green. Assign the expected message to an expectation variable in each if/elif/else branch and collapse the five self.assertEqual calls into one self.assertEqual(result, expectation); observe the test has more steps with the dictionary. Git commit 'test_atm with dictionaries'.
   :keywords: Jacob Itegboje, Pumping Python, test atm with dictionaries, Automated Teller Machine, ATM project, Python dictionary, dict lookup, denials dictionary, expectation variable, itertools.product, subTest, unittest assertEqual, uv run pytest-watcher, pytest-watcher, withdraw, truth table
 
 .. include:: ../../../links.rst
@@ -86,7 +86,7 @@ test_atm with dictionaries
                 above_daily_limit, card_expired,
             ) in itertools.product((False, True), repeat=4):
 
-* I change the expectation in the :ref:`assertion<what is an assertion?>` for when the card has :green:`expired` to a :ref:`value<test_values_of_a_dictionary>` from the ``denials`` :ref:`dictionary<what is a dictionary?>`
+* I change the expectation in the :ref:`assertion<what is an assertion?>` for when the card has :green:`expired`, to a :ref:`value<test_values_of_a_dictionary>` from the ``denials`` :ref:`dictionary<what is a dictionary?>`
 
   .. code-block:: python
     :caption: atm/tests/test_atm.py
@@ -162,7 +162,7 @@ test_atm with dictionaries
   .. code-block:: python
     :caption: atm/tests/test_atm.py
     :lineno-start: 39
-    :emphasize-lines: 2, 4, 6, 8, 10
+    :emphasize-lines: 2, 4, 6, 8, 10, 12
 
                       if card_expired:
                           expectation = denials['card_expired']
@@ -180,7 +180,7 @@ test_atm with dictionaries
 
     # Exceptions seen
 
-  the test is still green, and slower than when I did not have a :ref:`dictionary<what is a dictionary?>` to check for the values of the denial message.
+  the test is still green, with more steps than when I did not have a :ref:`dictionary<what is a dictionary?>`.
 
 * I add a git_ commit message
 
@@ -214,7 +214,7 @@ close the project
 review
 *************************************************************************************
 
-In this case adding a :ref:`dictionary<what is a dictionary?>` makes the test slower than what I had before because it adds an extra step to the process - it has to look up the :ref:`value<test_values_of_a_dictionary>` of a denial.
+In this case, I have more steps in the process than what I had before adding a :ref:`dictionary<what is a dictionary?>`.
 
 ----
 

@@ -380,7 +380,7 @@ A `for loop`_ is a way to repeat the same command over an :ref:`iterable<what is
             for number in range(10):
                 a_list.append(number)
 
-  ``range(10)`` makes a :ref:`range object<the range object>` that goes from the ``0`` to the given number minus ``1``, in this case it goes from ``0`` to ``9``.
+  ``range(10)`` makes a :ref:`range object<the range object>` that goes from ``0`` to the given number minus ``1``, in this case it goes from ``0`` to ``9``.
 
 * The `for loop`_ is simpler than calling the :ref:`append method<test_append_adds_item_to_end_of_a_list>` for each item I want to add to a :ref:`list<what is a list?>`, and there is an easier way. I can do the same thing with the :ref:`list constructor<test_making_a_list>` since it takes an :ref:`iterable<what is an iterable?>` as input
 
@@ -986,7 +986,7 @@ The :ref:`unittest.TestCase class<test_dir_unittest_testcase>` has a :ref:`metho
         AttributeError: 'TestListComprehensions' object
                         has no attribute 'an_iterable'
 
-  because the other :ref:`methods<what is a method?>` can not reach the ``an_iterable`` :ref:`variable<what is a variable?>` from outside the `setUp method`_. I have to make it an :ref:`object attribute<what is an object attribute?>`.
+  because the other :ref:`methods<what is a method?>` cannot reach the ``an_iterable`` :ref:`variable<what is a variable?>` from outside the `setUp method`_. I have to make it an :ref:`object attribute<what is an object attribute?>`.
 
 ----
 
@@ -1017,9 +1017,9 @@ The :ref:`unittest.TestCase class<test_dir_unittest_testcase>` has a :ref:`metho
     AttributeError: 'TestListComprehensions' object
                     has no attribute 'a_list'
 
-  because the other :ref:`methods<what is a method?>` can not reach the ``a_list`` :ref:`variable<what is a variable?>` from outside the `setUp method`_. I have to make it an :ref:`object attribute<what is an object attribute?>`.
+  because the other :ref:`methods<what is a method?>` cannot reach the ``a_list`` :ref:`variable<what is a variable?>` from outside the `setUp method`_. I have to make it an :ref:`object attribute<what is an object attribute?>`.
 
-* I add ``self.`` to ``a_list``  in the `setUp method`_ to make it an :ref:`object attribute<what is an object attribute?>`
+* I add ``self.`` to ``a_list`` in the `setUp method`_ to make it an :ref:`object attribute<what is an object attribute?>`
 
   .. code-block:: python
     :caption: list_comprehensions/tests/test_list_comprehensions.py
@@ -2548,7 +2548,7 @@ I can also do this with :ref:`dictionaries<what is a dictionary?>`, they are cal
 generator expressions
 *********************************************************************************
 
-There are also `generator expressions`_, they are the same syntax as `list comprehensions`_ but with parentheses (``()``)  instead of brackets (``[]``)
+There are also `generator expressions`_, they are the same syntax as `list comprehensions`_ but with parentheses (``()``) instead of brackets (``[]``)
 
 .. code-block:: python
 
