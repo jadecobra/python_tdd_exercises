@@ -14,7 +14,6 @@ Here are the tests and solutions in the book
   Automated Teller Machine<code/code_atm>
   AttributeError<code/code_attribute_error>
   booleans<code/code_booleans>
-  calculator<code/code_calculator>
   objects<code/code_objects>
   dictionaries<code/code_dictionaries>
   Elevator<code/code_elevator>
@@ -29,7 +28,6 @@ Here are the tests and solutions in the book
   ModuleNotFoundError<code/code_module_not_found_error>
   None<code/code_none>
   person<code/code_person>
-  sleep duration<code/code_sleep_duration>
   telephone<code/code_telephone>
   Traffic Light<code/code_traffic_light>
   Truth Table<code/code_truth_table>

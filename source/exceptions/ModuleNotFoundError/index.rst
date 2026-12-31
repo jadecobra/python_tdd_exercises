@@ -8,7 +8,7 @@
 ModuleNotFoundError
 #################################################################################
 
-These chapters cover :ref:`modules<what is a module?>`
+These chapters cover :ref:`modules<what is a module?>`.
 
 .. toctree::
   :titlesonly:

@@ -5,16 +5,6 @@ catalog of tests
 #################################################################################
 
 *********************************************************************************
-test_calculator
-*********************************************************************************
-
-#. :ref:`test_addition`
-#. :ref:`test_subtraction`
-#. :ref:`test_multiplication`
-#. :ref:`test_division`
-#. :ref:`test_calculator_tests`
-
-*********************************************************************************
 test_telephone
 *********************************************************************************
 
@@ -34,22 +24,6 @@ extract person function
 
 #. :ref:`test_factory_w_keyword_arguments`
 #. :ref:`test_factory_w_optional_arguments`
-
-*********************************************************************************
-test_sleep_duration
-*********************************************************************************
-
-#. :ref:`test_string_splitting`
-#. :ref:`test_converting_strings_to_numbers`
-#. :ref:`test_floor_aka_integer_division`
-#. :ref:`test_the_modulo_operation`
-#. :ref:`test_datetime_objects`
-#. :ref:`test_get_datetime`
-#. :ref:`test_duration_w_hours<how to measure sleep duration: test_duration_w_hours>`
-#. :ref:`test_duration_w_hours_and_minutes<how to measure sleep duration: test_duration_w_hours_and_minutes>`
-#. :ref:`test_duration_calculation<test_duration_calculation>`
-#. :ref:`test_duration_w_an_earlier_wake_than_sleep_time<how to measure sleep duration: test_duration_w_an_earlier_wake_than_sleep_time>`
-#. :ref:`test_duration_w_date_and_time <how to measure sleep duration: test_duration_w_date_and_time>`
 
 *********************************************************************************
 test_exceptions

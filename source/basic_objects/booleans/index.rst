@@ -8,7 +8,7 @@
 booleans
 #################################################################################
 
-These chapters cover :ref:`what booleans are<what are booleans?>`
+These chapters cover :ref:`what booleans are<what are booleans?>`.
 
 .. toctree::
   :titlesonly:

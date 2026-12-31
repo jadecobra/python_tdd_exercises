@@ -17,21 +17,5 @@ Here are a few exercises that get you up and running in Python right now, they b
   setup my computer<../setup/index>
   make TDD manually<../make_tdd/index>
   telephone<telephone/index>
-  make a calculator<../calculator/index>
   handle Exceptions<../exceptions/exception_handling/index>
   make a person<make_person>
-
-----
-
-*********************************************************************************
-code from the chapters
-*********************************************************************************
-
-Here is the code you will have at the end of the above chapters
-
-* :ref:`makePythonTdd`
-* :ref:`how to make a calculator: tests and solutions`
-* :ref:`how to make a person: tests and solution`
-* :ref:`how to pass values (telephone): tests and solution<telephone: tests and solution>`
-* :ref:`how to handle Exceptions (Errors): tests and solutions`
-* :ref:`how to measure sleep duration: tests and solution`

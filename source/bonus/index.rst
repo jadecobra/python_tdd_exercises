@@ -1,12 +1,10 @@
-:orphan:
-
 .. include:: ../links.rst
 
 #################################################################################
 BONUS: My gifts to you
 #################################################################################
 
-In the chapters that follow are things that I think will help you understand your computer more or give you more practice with programming concepts
+These bonus chapters will help you understand your computer more or give you more practice with programming concepts
 
 Thank you for choosing to spend time practicing `Test Driven Development` in Python_ with me
 
@@ -20,7 +18,7 @@ what is covered?
   :titlesonly:
 
   learn_directory_relationships
-  sleep_duration/index
+  learn_git
 
 ----
 

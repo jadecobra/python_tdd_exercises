@@ -16,7 +16,7 @@ These chapters test basic :ref:`Python objects<what is an object?>`, which are a
   :titlesonly:
   :maxdepth: 1
 
-  None (the simplest object)<none/index>
+  None (the simplest object)<none>
   booleans/index
   Lists: anything in [ ]<lists/index>
   Dictionaries: key-value pairs<dictionaries>

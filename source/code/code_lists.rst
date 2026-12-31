@@ -79,25 +79,3 @@ The code in ``lists/tests/test_lists.py`` from :ref:`what is a list?`
   :language: python
   :lineno-start: 134
   :lines: 134-151
-
-----
-
-*********************************************************************************
-lists with the Calculator tests
-*********************************************************************************
-
-The code in ``calculator/tests/test_calculator.py`` from :ref:`lists`
-
-.. literalinclude:: calculator/tests/test_calculator_5.py
-  :language: python
-  :linenos:
-
-*********************************************************************************
-lists with the Calculator solutions
-*********************************************************************************
-
-the solutions in ``calculator/src/calculator.py`` from :ref:`lists`
-
-.. literalinclude:: calculator/src/calculator_5.py
-  :language: python
-  :linenos:
