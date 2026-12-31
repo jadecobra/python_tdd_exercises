@@ -1,3 +1,7 @@
+.. meta::
+  :description: Dot notation reference in Jacob Itegboje's Pumping Python series: concise end-of-book cheat sheet covering seven Python access patterns across modules, variables, functions, classes, attributes, and methods: module, module.variable, module.function(), module.function(*args, **kwargs), module.AnObject.attribute (class attribute and __init__ instance attribute), module.AnObject.method(), and module.AnObject.method(*args, **kwargs).
+  :keywords: Jacob Itegboje, Pumping Python, Python dot notation, module, module.variable, module.function, args kwargs, AnObject, class attribute, instance attribute, __init__, Python method, Python import, end of book reference, connect the dots
+
 .. include:: links.rst
 
 #################################################################################
@@ -56,12 +60,12 @@ module.function()
 
 - defined in ``module.py``
 
-  .. code-block::  python
+  .. code-block:: python
 
     def function():
         return None
 
-- called in a different file_
+- :ref:`called<how to call a function>` in a different file_
 
   .. code-block:: python
 
@@ -80,8 +84,9 @@ module.function(*args, **kwargs)
   .. code-block:: python
 
     def function(*args, **kwargs):
+        return None
 
-- called in a different file_
+- :ref:`called<how to call a function with input>` in a different file_
 
   .. code-block:: python
 
@@ -109,8 +114,8 @@ module.AnObject.attribute
 
     import module
 
-    child = module.AnObject()
-    child.attribute
+    an_instance = module.AnObject()
+    an_instance.attribute
 
 - defined in ``module.py`` with ``__init__()`` :ref:`method<what is a method?>`
 
@@ -127,8 +132,8 @@ module.AnObject.attribute
 
     import module
 
-    child = module.AnObject(attribute='Attribute')
-    child.attribute
+    an_instance = module.AnObject(attribute='Attribute')
+    an_instance.attribute
 
 ----
 
@@ -145,14 +150,14 @@ module.AnObject.method()
         def method(self):
             return None
 
-- used in a different file_
+- :ref:`called<how to call a function>` in a different file_
 
   .. code-block:: python
 
     import module
 
-    child = module.AnObject()
-    child.method()
+    an_instance = module.AnObject()
+    an_instance.method()
 
 ----
 
@@ -169,14 +174,14 @@ module.AnObject.method(*args, **kwargs)
         def method(self, *args, **kwargs):
             return None
 
-- used in a different file_
+- :ref:`called<how to call a function with input>` in a different file_
 
   .. code-block:: python
 
     import module
 
-    child = module.AnObject()
-    child.method(*args, **kwargs)
+    an_instance = module.AnObject()
+    an_instance.method(*args, **kwargs)
 
 ----
 

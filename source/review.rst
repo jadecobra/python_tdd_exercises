@@ -85,39 +85,25 @@ how to make a python test driven development environment automatically with vari
 ----
 
 *********************************************************************************
-how to make a person with Exceptions review
+unittest review
 *********************************************************************************
 
-* :ref:`how can I raise TypeError when an input is not an integer?<raise TypeError when year_of_birth is not an integer>`
-* :ref:`how can I raise ValueError when a value is out of range?<raise ValueError when age is greater than 120 or less than 0>`
+* :ref:`What are two ways to test if something is not something else?<test_assertIsNot>`
+* :ref:`What are two ways to test if something is something?<test_assertIs>`
+* :ref:`What are two ways to test if two things are not equal?<test_assertNotEqual>`
+* :ref:`What are two ways to test if two things are equal?<test_assertEqual>`
+* :ref:`What are two ways to test if something is not an instance?<test_assertNotIsInstance>`
+* :ref:`What are two ways to test if something is an instance?<test_assertIs_instance>`
+* :ref:`What are two ways to test if something is not a subclass?<test_assertNotIsSubclass>`
+* :ref:`What are two ways to test if something is a subclass?<test_assertIs_subclass>`
 
 ----
 
 *********************************************************************************
-how to make a person with loops review
+testing
 *********************************************************************************
 
-* :ref:`what is the subTest method?<the subTest method>`
-* :ref:`how can I test repeating cases with a loop?<extract test_person_factory>`
-* :ref:`how can I test raised Exceptions with assertRaises?<use assertRaises with test_when_person_is_older_than_120>`
-
-----
-
-*********************************************************************************
-AssertionError review
-*********************************************************************************
-
-* :ref:`what is an assertion?<what is an assertion?>`
-* :ref:`what causes AssertionError?<what causes AssertionError?>`
-* :ref:`how can I test if something is NOT the same object as None?<test_assertion_error_w_none>`
-* :ref:`how can I test if something is the same object as None?<test_assertion_error_w_none>`
-* :ref:`how can I test if something is NOT the same object as False?<test_assertion_error_w_false>`
-* :ref:`how can I test if something is the same object as False?<test_assertion_error_w_false>`
-* :ref:`how can I test if something is NOT the same object as True?<test_assertion_error_w_true>`
-* :ref:`how can I test if something is the same object as True?<test_assertion_error_w_true>`
-* :ref:`how can I test if two things are NOT equal?<test_assertion_error_w_equality>`
-* :ref:`how can I test if two things are equal?<test_assertion_error_w_equality>`
-* :ref:`what is the difference between is and equal?<test_assertion_error_w_is_vs_equal>`
+* :ref:`how can I run automated tests after I exit them in the terminal?<how to run tests automatically with uv and pytest-watcher>`
 
 ----
 
@@ -129,14 +115,6 @@ functions review
 * :ref:`what do functions return by default?<test_making_a_function_w_return_none>`
 * :ref:`what happens after a function returns?<test_what_happens_after_functions_return>`
 * :ref:`what is a constant function?<test_constant_function>`
-
-----
-
-*********************************************************************************
-how to make a person with strings review
-*********************************************************************************
-
-* :ref:`how can I make a function that returns a string for a person?<test_joe>`
 
 ----
 
@@ -157,28 +135,6 @@ functions that take input review
 * :ref:`what can I do with double starred expressions?<double starred expressions>`
 * :ref:`how does Python read starred expressions?<how Python treats starred expressions>`
 * :ref:`how does Python read double starred expressions?<how Python treats double starred expressions>`
-
-----
-
-*********************************************************************************
-how to make a person with f-strings review
-*********************************************************************************
-
-* :ref:`how can I make one function that returns an f-string for any person?<extract person function>`
-* :ref:`how can I move repetition in tests into a helper function?<extract assert_person_factory_works function>`
-* :ref:`how can I separate tests and solutions into different files?<separate and equal person>`
-
-----
-
-*********************************************************************************
-how to make a person with class review
-*********************************************************************************
-
-* :ref:`what is the constructor method?<the constructor method>`
-* :ref:`how can I add a method to a class?<add say_hello method>`
-* :ref:`what is the staticmethod decorator?`
-* :ref:`how can I see the attributes and methods of a class?<test_dir_person_object>`
-* :ref:`how can I see the attributes and methods of an instance?<test_dir_person_instance>`
 
 ----
 
@@ -232,31 +188,6 @@ family ties review
 ----
 
 *********************************************************************************
-unittest review
-*********************************************************************************
-
-* :ref:`What are two ways to test if something is not something else?<test_assertIsNot>`
-* :ref:`What are two ways to test if something is something?<test_assertIs>`
-* :ref:`What are two ways to test if two things are not equal?<test_assertNotEqual>`
-* :ref:`What are two ways to test if two things are equal?<test_assertEqual>`
-* :ref:`What are two ways to test if something is not an instance?<test_assertNotIsInstance>`
-* :ref:`What are two ways to test if something is an instance?<test_assertIs_instance>`
-* :ref:`What are two ways to test if something is not a subclass?<test_assertNotIsSubclass>`
-* :ref:`What are two ways to test if something is a subclass?<test_assertIs_subclass>`
-
-----
-
-*********************************************************************************
-test person with datetime review
-*********************************************************************************
-
-* :ref:`how can I see what is in the datetime module?<test_dir_datetime>`
-* :ref:`how can I get the current year with datetime?<test_datetime_date_today_year>`
-* :ref:`how can I calculate age with the current year?<extract calculate_age method>`
-
-----
-
-*********************************************************************************
 None review
 *********************************************************************************
 
@@ -275,15 +206,6 @@ None review
 ----
 
 *********************************************************************************
-how to make a person with conditions review
-*********************************************************************************
-
-* :ref:`how can I use conditions in a method?<add condition to can_vote>`
-* :ref:`how can I skip a test in unittest?<how to skip a test>`
-
-----
-
-*********************************************************************************
 booleans review
 *********************************************************************************
 
@@ -297,92 +219,6 @@ booleans review
 * :ref:`Is a list grouped as False or True?<test_is_a_list_falsy_or_truthy>`
 * :ref:`Is a set grouped as False or True?<test_is_a_set_falsy_or_truthy>`
 * :ref:`Is a dictionary grouped as False or True?<test_is_a_dictionary_falsy_or_truthy>`
-
-----
-
-*********************************************************************************
-Nullary and Unary Operations review
-*********************************************************************************
-
-* :ref:`what are the Nullary Operations?<Nullary Operations>`
-* :ref:`How many inputs do Nullary Operations take?<Nullary Operations>`
-* :ref:`what are the Unary Operations?<Unary Operations>`
-* :ref:`How many inputs do Unary Operations take?<Unary Operations>`
-* :ref:`what is a function that returns its input as output?<test_logical_identity>`
-* :ref:`what is 'not' used for?<test_logical_negation>`
-* :ref:`what is a function that returns the negation of its input as output?<test_logical_negation>`
-* :ref:`how can I return the opposite of a boolean?<how to return the opposite of a boolean>`
-
-----
-
-*********************************************************************************
-Binary Operations 1 review
-*********************************************************************************
-
-* :ref:`how many inputs do binary operations take?<truth table: Binary Operations>`
-* :ref:`what is contradiction?<test_contradiction>`
-* :ref:`what is and?<test_logical_conjunction>`
-* :ref:`what is an if statement?<if statements>`
-* :ref:`what is a conditional expression?<conditional expressions>`
-* :ref:`what is a ternary operator?<conditional expressions>`
-
-----
-
-*********************************************************************************
-AttributeError review
-*********************************************************************************
-
-* :ref:`what causes AttributeError?`
-* :ref:`what is an attribute?`
-
-----
-
-*********************************************************************************
-Exception handling in Tests review
-*********************************************************************************
-
-* :ref:`how can I handle an Exception when it happens?<how to handle Exceptions>`
-* :ref:`how can I make sure an Exception is raised?<how to test that an Exception is raised>`
-* :ref:`what causes ModuleNotFoundError?<test_catching_module_not_found_error>`
-* :ref:`what causes NameError?<test_catching_name_error>`
-* :ref:`what causes AttributeError?<test_catching_attribute_error>`
-* :ref:`what causes TypeError?<test_catching_type_error>`
-* :ref:`what causes IndexError?<test_catching_index_error>`
-* :ref:`what causes KeyError?<test_catching_key_error>`
-* :ref:`what causes ZeroDivisionError?<test_catching_zero_division_error>`
-* :ref:`what Exception do all the other Exceptions come (inherit) from?<test_catching_exceptions>`
-* :ref:`what is the exec function?<the exec function>`
-* :ref:`why use one exception handler for one exception?<one exception one exception handler>`
-* :ref:`how can I use the else clause when handling Exceptions?<how to use try...except...else>`
-
-----
-
-*********************************************************************************
-Exception handling in Programs review
-*********************************************************************************
-
-* :ref:`how can I test an Exception with a specific message<test_catching_exceptions_w_messages>`
-* :ref:`How can a program handle an Exception so it does not stop when one is raised?<how to use try...except...else>`
-
-----
-
-*********************************************************************************
-TypeError review
-*********************************************************************************
-
-* :ref:`what causes TypeError?`
-* :ref:`what happens when I call a function and do not send the right number of inputs?<test_type_error_w_positional_arguments>`
-* :ref:`what happens when I call a function and do not use the right names?<test_type_error_w_keyword_arguments>`
-* :ref:`what happens when I call a function with multiple values for the same argument?<test_type_error_w_args_and_kwargs>`
-
-----
-
-*********************************************************************************
-TypeError with objects review
-*********************************************************************************
-
-* :ref:`How do methods behave when I call them with an object or an instance<test_type_error_w_object_methods>`?
-* :ref:`Is every object callable<test_type_error_w_the_uncallables>`?
 
 ----
 
@@ -448,10 +284,174 @@ dictionaries review
 ----
 
 *********************************************************************************
-testing
+Nullary and Unary Operations review
 *********************************************************************************
 
-* :ref:`how can I run automated tests after I exit them in the terminal?<how to run tests automatically with uv and pytest-watcher>`
+* :ref:`what are the Nullary Operations?<Nullary Operations>`
+* :ref:`How many inputs do Nullary Operations take?<Nullary Operations>`
+* :ref:`what are the Unary Operations?<Unary Operations>`
+* :ref:`How many inputs do Unary Operations take?<Unary Operations>`
+* :ref:`what is a function that returns its input as output?<test_logical_identity>`
+* :ref:`what is 'not' used for?<test_logical_negation>`
+* :ref:`what is a function that returns the negation of its input as output?<test_logical_negation>`
+* :ref:`how can I return the opposite of a boolean?<how to return the opposite of a boolean>`
+
+----
+
+*********************************************************************************
+Binary Operations review
+*********************************************************************************
+
+* :ref:`how many inputs do binary operations take?<truth table: Binary Operations>`
+* :ref:`what is contradiction?<test_contradiction>`
+* :ref:`what is and?<test_logical_conjunction>`
+* :ref:`what is an if statement?<if statements>`
+* :ref:`what is a conditional expression?<conditional expressions>`
+* :ref:`what is a ternary operator?<conditional expressions>`
+
+----
+
+*********************************************************************************
+AssertionError review
+*********************************************************************************
+
+* :ref:`what is an assertion?<what is an assertion?>`
+* :ref:`what causes AssertionError?<what causes AssertionError?>`
+* :ref:`how can I test if something is NOT the same object as None?<test_assertion_error_w_none>`
+* :ref:`how can I test if something is the same object as None?<test_assertion_error_w_none>`
+* :ref:`how can I test if something is NOT the same object as False?<test_assertion_error_w_false>`
+* :ref:`how can I test if something is the same object as False?<test_assertion_error_w_false>`
+* :ref:`how can I test if something is NOT the same object as True?<test_assertion_error_w_true>`
+* :ref:`how can I test if something is the same object as True?<test_assertion_error_w_true>`
+* :ref:`how can I test if two things are NOT equal?<test_assertion_error_w_equality>`
+* :ref:`how can I test if two things are equal?<test_assertion_error_w_equality>`
+* :ref:`what is the difference between is and equal?<test_assertion_error_w_is_vs_equal>`
+
+----
+
+*********************************************************************************
+AttributeError review
+*********************************************************************************
+
+* :ref:`what causes AttributeError?`
+* :ref:`what is an attribute?`
+
+----
+
+*********************************************************************************
+TypeError review
+*********************************************************************************
+
+* :ref:`what causes TypeError?`
+* :ref:`what happens when I call a function and do not send the right number of inputs?<test_type_error_w_positional_arguments>`
+* :ref:`what happens when I call a function and do not use the right names?<test_type_error_w_keyword_arguments>`
+* :ref:`what happens when I call a function with multiple values for the same argument?<test_type_error_w_args_and_kwargs>`
+
+----
+
+*********************************************************************************
+TypeError with objects review
+*********************************************************************************
+
+* :ref:`How do methods behave when I call them with an object or an instance<test_type_error_w_object_methods>`?
+* :ref:`Is every object callable<test_type_error_w_the_uncallables>`?
+
+----
+
+*********************************************************************************
+Exception handling in Tests review
+*********************************************************************************
+
+* :ref:`how can I handle an Exception when it happens?<how to handle Exceptions>`
+* :ref:`how can I make sure an Exception is raised?<how to test that an Exception is raised>`
+* :ref:`what causes ModuleNotFoundError?<test_catching_module_not_found_error>`
+* :ref:`what causes NameError?<test_catching_name_error>`
+* :ref:`what causes AttributeError?<test_catching_attribute_error>`
+* :ref:`what causes TypeError?<test_catching_type_error>`
+* :ref:`what causes IndexError?<test_catching_index_error>`
+* :ref:`what causes KeyError?<test_catching_key_error>`
+* :ref:`what causes ZeroDivisionError?<test_catching_zero_division_error>`
+* :ref:`what Exception do all the other Exceptions come (inherit) from?<test_catching_exceptions>`
+* :ref:`what is the exec function?<the exec function>`
+* :ref:`why use one exception handler for one exception?<one exception one exception handler>`
+* :ref:`how can I use the else clause when handling Exceptions?<how to use try...except...else>`
+
+----
+
+*********************************************************************************
+Exception handling in Programs review
+*********************************************************************************
+
+* :ref:`how can I test an Exception with a specific message<test_catching_exceptions_w_messages>`
+* :ref:`How can a program handle an Exception so it does not stop when one is raised?<how to use try...except...else>`
+
+----
+
+*********************************************************************************
+how to make a person with strings review
+*********************************************************************************
+
+* :ref:`how can I make a function that returns a string for a person?<test_joe>`
+
+----
+
+*********************************************************************************
+how to make a person with f-strings review
+*********************************************************************************
+
+* :ref:`how can I make one function that returns an f-string for any person?<extract person function>`
+* :ref:`how can I move repetition in tests into a helper function?<extract assert_person_factory_works function>`
+* :ref:`how can I separate tests and solutions into different files?<separate and equal person>`
+
+----
+
+*********************************************************************************
+how to make a person with class review
+*********************************************************************************
+
+* :ref:`what is the constructor method?<the constructor method>`
+* :ref:`how can I add a method to a class?<add say_hello method>`
+* :ref:`what is the staticmethod decorator?`
+* :ref:`how can I see the attributes and methods of a class?<test_dir_person_object>`
+* :ref:`how can I see the attributes and methods of an instance?<test_dir_person_instance>`
+
+----
+
+*********************************************************************************
+test person with datetime review
+*********************************************************************************
+
+* :ref:`how can I see what is in the datetime module?<test_dir_datetime>`
+* :ref:`how can I get the current year with datetime?<test_datetime_date_today_year>`
+* :ref:`how can I calculate age with the current year?<extract calculate_age method>`
+
+----
+
+*********************************************************************************
+how to make a person with conditions review
+*********************************************************************************
+
+* :ref:`how can I use conditions in a method?<add condition to can_vote>`
+* :ref:`how can I skip a test in unittest?<how to skip a test>`
+
+----
+
+*********************************************************************************
+how to make a person with Exceptions review
+*********************************************************************************
+
+* :ref:`how can I raise TypeError when an input is not an integer?<raise TypeError when year_of_birth is not an integer>`
+* :ref:`how can I raise ValueError when a value is out of range?<raise ValueError when age is greater than 120 or less than 0>`
+
+----
+
+*********************************************************************************
+how to make a person with loops review
+*********************************************************************************
+
+* :ref:`what is the subTest method?<the subTest method>`
+* :ref:`how can I test repeating cases with a loop?<extract test_person_factory>`
+* :ref:`how can I test raised Exceptions with assertRaises?<use assertRaises with test_when_person_is_older_than_120>`
 
 ----
 
