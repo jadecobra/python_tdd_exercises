@@ -6,19 +6,17 @@
 <title>Pumping Python Hatch Flyer</title>
 <style>
   @page {
-    size: 8.5in 11in;
+    size: 390px 844px;
     margin: 0;
   }
 
   :root {
-    --background: hsl(224, 71%, 0%);       /* #000000 */
-    --foreground: hsl(213, 31%, 91%);      /* #e1e7ef */
-    --muted: hsl(223, 47%, 11%);           /* #0f172a */
+    --background: hsl(224, 71%, 0%);            /* #000000 */
+    --foreground: hsl(213, 31%, 91%);           /* #e1e7ef */
+    --muted: hsl(223, 47%, 11%);                /* #0f172a */
     --muted-foreground: hsl(215.4, 16.3%, 56.9%); /* #7f8ea3 */
-    --accent: hsl(216, 34%, 17%);          /* #1d283a */
-    --accent-foreground: hsl(210, 40%, 98%); /* #f8fafc */
-    --card: hsl(224, 71%, 4%);             /* #030711 */
-    --border: hsl(216, 34%, 17%);          /* #1d283a */
+    --border: hsl(216, 34%, 17%);               /* #1d283a */
+    --accent-foreground: hsl(210, 40%, 98%);    /* #f8fafc */
     --price-card-bg: #1a1a1a;
     --price-card-border: rgba(255, 255, 255, 0.1);
     --highlight-border: #597790;
@@ -35,8 +33,8 @@
   }
 
   html, body {
-    width: 816px;
-    height: 1056px;
+    width: 390px;
+    height: 844px;
     background: var(--background);
     font-family: var(--font-sans);
     color: var(--foreground);
@@ -45,154 +43,103 @@
   }
 
   .flyer {
-    width: 816px;
-    height: 1056px;
+    width: 390px;
+    height: 844px;
     background: var(--background);
     display: flex;
     flex-direction: column;
     overflow: hidden;
   }
 
-  /* Mirrors sphinxawesome_theme top header bar */
+  /* Compact site header */
   .site-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 40px;
+    padding: 14px 20px 12px;
     border-bottom: 1px solid var(--border);
-    background: var(--background);
   }
 
   .site-brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
 
   .site-logo {
-    width: 38px;
-    height: 22px;
+    width: 34px;
+    height: 20px;
     object-fit: cover;
     border-radius: 3px;
     border: 1px solid var(--border);
   }
 
   .site-title {
-    font-size: 14.5px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--accent-foreground);
     letter-spacing: -0.01em;
   }
 
-  .site-search-pill {
-    font-family: var(--font-sans);
-    font-size: 11.5px;
-    color: var(--muted-foreground);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 4px 10px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .site-search-pill kbd {
+  .badge-tdd {
     font-family: var(--font-mono);
     font-size: 10px;
-    background: var(--muted);
+    font-weight: 600;
     color: var(--muted-foreground);
+    background: var(--muted);
     border: 1px solid var(--border);
     border-radius: 4px;
-    padding: 1px 5px;
+    padding: 2px 7px;
   }
 
-  /* Main body mirroring Sphinx doc column */
+  /* Single-screen vertical flow */
   .doc-body {
     flex: 1;
-    padding: 24px 40px 28px;
+    padding: 15px 20px 18px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 14px;
+    gap: 8px;
   }
 
-  .breadcrumb {
-    font-size: 12px;
-    color: var(--muted-foreground);
-  }
-
-  .breadcrumb .crumb-current {
-    color: var(--accent-foreground);
-    font-weight: 500;
-  }
-
-  /* Hero section */
+  /* Problem */
   .hero {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
   }
 
   .hook-heading {
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 1.28;
-    letter-spacing: -0.02em;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -0.025em;
     color: var(--accent-foreground);
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
   }
 
-  .lead-copy {
+  .hook-sub {
     font-size: 14px;
-    line-height: 1.56;
-    color: var(--foreground);
+    line-height: 1.42;
+    color: var(--python-yellow);
+    font-weight: 600;
   }
 
-  .lead-copy strong {
-    color: var(--accent-foreground);
-    font-weight: 700;
-  }
-
-  .note-box {
-    background: transparent;
-    border: none;
-    padding: 4px 0;
-    font-size: 14px;
-    line-height: 1.56;
-    color: var(--foreground);
-  }
-
-  /* Benefits list without box border */
-  .benefits-section {
-    background: transparent;
-    border: none;
-    padding: 4px 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px 24px;
-  }
-
-  .benefit-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    font-size: 13.4px;
+  .solution-copy {
+    font-size: 13.5px;
     line-height: 1.48;
     color: var(--foreground);
   }
 
-  .benefit-emoji {
-    font-size: 16px;
-    line-height: 1.35;
-    flex-shrink: 0;
+  .solution-copy strong {
+    color: var(--accent-foreground);
+    font-weight: 700;
   }
 
-  /* Subtle TDD-themed section divider */
+  /* Dividers */
   .section-divider {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
   }
 
   .section-divider::before,
@@ -213,7 +160,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    opacity: 0.78;
+    opacity: 0.85;
   }
 
   .divider-dot.red { background: #ff6568; }
@@ -224,182 +171,216 @@
     font-family: var(--font-mono);
     font-size: 10px;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     color: var(--muted-foreground);
   }
 
-  /* Schedule section mirroring custom.css .pricing-container & .price-card */
+  /* Borderless bullets */
+  .benefits-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .benefits-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 13.2px;
+    line-height: 1.38;
+    color: var(--foreground);
+  }
+
+  .benefit-icon {
+    width: 16px;
+    height: 16px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .card-icon {
+    width: 14px;
+    height: 14px;
+    vertical-align: -2px;
+    margin-right: 4px;
+  }
+
+  .btn-icon {
+    width: 14px;
+    height: 14px;
+    vertical-align: -2px;
+    margin-right: 5px;
+    color: var(--python-yellow);
+  }
+
+  /* Schedule section */
   .schedule-section {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
 
-  .section-heading {
-    font-size: 18.5px;
+  .schedule-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: center;
+  }
+
+  .schedule-heading h2 {
+    font-size: 16px;
     font-weight: 700;
     color: var(--accent-foreground);
     letter-spacing: -0.015em;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
   }
 
-  .pricing-grid {
-    display: grid;
-    grid-template-columns: 1.12fr 1fr;
-    gap: 16px;
-    align-items: stretch;
+  .schedule-meta {
+    font-size: 12px;
+    color: var(--muted-foreground);
   }
 
   .price-card {
-    background-color: var(--price-card-bg);
+    background: var(--price-card-bg);
     border: 1px solid var(--price-card-border);
-    border-radius: 16px;
-    padding: 18px 20px;
+    border-radius: 12px;
+    padding: 10px 13px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 7px;
   }
 
   .price-card.highlight {
-    border: 2px solid var(--highlight-border);
+    border: 1.5px solid var(--highlight-border);
   }
 
-  .card-head {
-    text-align: center;
-    padding-bottom: 10px;
+  .card-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 6px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .card-title {
-    font-size: 16px;
+    font-size: 13.2px;
     font-weight: 700;
     color: var(--accent-foreground);
-    line-height: 1.3;
   }
 
-  .price-line {
-    margin-top: 6px;
-    font-size: 13px;
+  .card-sub {
+    font-size: 11px;
+    font-weight: 500;
     color: var(--muted-foreground);
   }
 
+  .price-group {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
   .price-old {
+    font-size: 11px;
     text-decoration: line-through;
     color: var(--muted-foreground);
   }
 
   .price-now {
-    font-size: 20px;
+    font-size: 15px;
     font-weight: 700;
     color: var(--python-yellow);
-    letter-spacing: -0.01em;
   }
 
-  .slot-list {
-    list-style: none;
+  .slot-rows {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    text-align: center;
+    gap: 6px;
   }
 
-  .slot-list li {
-    background: var(--background);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 13px;
-    color: var(--foreground);
+  .slot-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.2px;
   }
 
   .slot-name {
+    color: var(--foreground);
     font-weight: 600;
-    color: var(--accent-foreground);
-    margin-bottom: 5px;
+  }
+
+  .slot-extra {
+    color: var(--muted-foreground);
+    font-size: 10.8px;
+    font-weight: 400;
   }
 
   .time-slot {
-    font-weight: 600;
-    font-size: 12px;
+    font-weight: 700;
+    font-size: 10.8px;
     color: #000000;
-    background-color: var(--python-yellow);
-    padding: 3px 9px;
+    background: var(--python-yellow);
+    padding: 2px 7px;
     border-radius: 4px;
-    display: inline-block;
+    white-space: nowrap;
+    flex-shrink: 0;
+    width: 82px;
+    text-align: center;
   }
 
-  .slot-note {
-    margin-top: 4px;
-    font-size: 11.8px;
-    color: var(--muted-foreground);
-  }
-
-  /* Footer CTA without outer border, keeping the .enroll-btn */
+  /* Borderless footer + CTA button */
   .cta-section {
-    background: transparent;
-    border: none;
-    padding: 6px 16px 4px;
     text-align: center;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 8px;
   }
 
   .cta-copy {
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 1.38;
     color: var(--foreground);
-    font-weight: 500;
+    font-weight: 600;
   }
 
   .enroll-btn {
-    display: inline-block;
-    align-self: center;
-    background-color: var(--python-blue);
+    display: block;
+    width: 100%;
+    background: var(--python-blue);
     color: #ffffff;
-    padding: 11px 24px;
+    padding: 11px 12px;
     border-radius: 8px;
     font-family: var(--font-mono);
-    font-size: 15.5px;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: -0.01em;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.14);
   }
 </style>
 </head>
 <body>
   <div class="flyer">
-    <!-- Site header matching sphinxawesome_theme -->
     <header class="site-header">
       <div class="site-brand">
         <img class="site-logo" src="../source/_static/DRY_html_logo.png" alt="DRY logo" />
-        <span class="site-title">pumping python: how I solve problems with Test Driven Development</span>
+        <span class="site-title">pumping python</span>
       </div>
-      <div class="site-search-pill">
-        <span>pumpingpython.com</span>
-        <kbd>TDD</kbd>
-      </div>
+      <span class="badge-tdd">TDD</span>
     </header>
 
     <main class="doc-body">
-      <div class="breadcrumb">
-        pumping python / <span class="crumb-current">join a HATCH</span>
-      </div>
-
-      <!-- Hero & copy -->
+      <!-- Problem & Solution -->
       <section class="hero">
-        <h1 class="hook-heading">
-          AI can write code now, but how do I know if that code is right. If I can't read it, test it, or fix it, I’m just copying and hoping.
-        </h1>
-
-        <p class="lead-copy">
-          In a Pumping Python Hatch, you learn <strong>Test-Driven Development (TDD) from day one.</strong> You write the test first, so you always know what "working" means, whether you wrote the code or an AI did. You also get a daily 1-on-1 with me, so you never stay stuck for long.
+        <h1 class="hook-heading">AI can write code now, but how do you know it's right?</h1>
+        <p class="hook-sub">If you can't read it, test it, or fix it, you're just copying and hoping.</p>
+        <p class="solution-copy">
+          In a <strong>Pumping Python Hatch</strong>, you learn <strong>TDD from day one.</strong> Write the test first, so you always know what "working" means, whether you or an AI wrote it.
         </p>
-
-        <div class="note-box">
-          After 10 weeks of hard labor, you won't just know Python. You'll think like a professional: look at a problem, write the test, and build a solution you can prove works. No more tutorial hell. No more guessing.
-        </div>
       </section>
 
       <div class="section-divider" aria-hidden="true">
@@ -410,77 +391,92 @@
         </span>
       </div>
 
-      <!-- Benefits -->
-      <section class="benefits-section">
-        <div class="benefit-item">
-          <span class="benefit-emoji">🧪</span>
-          <span>TDD and professional habits from day one so you can tell good code from bad.</span>
-        </div>
-        <div class="benefit-item">
-          <span class="benefit-emoji">🤝</span>
-          <span>daily 1-on-1 video calls with me so you don’t get stuck and quit.</span>
-        </div>
-        <div class="benefit-item">
-          <span class="benefit-emoji">🧠</span>
-          <span>If you can think, you can code, you don’t need to be a math person</span>
-        </div>
-        <div class="benefit-item">
-          <span class="benefit-emoji">✨</span>
-          <span>You can start building something today and prove it works while still learning.</span>
-        </div>
-      </section>
+      <!-- Borderless bullets -->
+      <ul class="benefits-list">
+        <li>
+          <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="#ffd43b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 2v7.31L4.7 19.3a1 1 0 0 0 .88 1.47h12.84a1 1 0 0 0 .88-1.47L14 9.31V2"/>
+            <path d="M8.5 2h7"/>
+            <path d="M7 16h10"/>
+          </svg>
+          <span>TDD from day one to tell good code from bad.</span>
+        </li>
+        <li>
+          <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="#6aa6d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Daily 1-on-1 video calls so you never get stuck and quit.</span>
+        </li>
+        <li>
+          <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="#ffd43b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+            <path d="M9 18h6"/>
+            <path d="M10 22h4"/>
+          </svg>
+          <span>If you can think, you can code. No math person required.</span>
+        </li>
+        <li>
+          <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="#6aa6d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+          </svg>
+          <span>Build something today and prove it works while learning.</span>
+        </li>
+      </ul>
 
       <div class="section-divider" aria-hidden="true">
         <span class="divider-label">what's next?</span>
       </div>
 
-      <!-- Schedule & Pricing mirroring custom.css -->
+      <!-- Schedule & Pricing -->
       <section class="schedule-section">
-        <h2 class="section-heading">Pick your Hatch (max 5 students), starting January 4th, 2027</h2>
+        <div class="schedule-heading">
+          <h2>Pick your Hatch (max 5 students)</h2>
+          <div class="schedule-meta">10 weeks · Starts January 4th, 2027 · All times CST</div>
+        </div>
 
-        <div class="pricing-grid">
-          <div class="price-card highlight">
-            <div class="card-head">
-              <div class="card-title">🎁 Daylight Slots, Monday to Friday</div>
-              <div class="price-line">
-                (usually <span class="price-old">$1599.84</span>, now <span class="price-now">$799.92</span>):
-              </div>
+        <div class="price-card highlight">
+          <div class="card-top">
+            <div class="card-title"><svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="#ffd43b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>Daylight <span class="card-sub">Mon–Fri</span></div>
+            <div class="price-group">
+              <span class="price-old">$1599.84</span>
+              <span class="price-now">$799.92</span>
             </div>
-            <ul class="slot-list">
-              <li>
-                <div class="slot-name">Morning Marauders:</div>
-                <span class="time-slot">10am - 12pm CST</span>
-              </li>
-              <li>
-                <div class="slot-name">Sunlight Soldiers:</div>
-                <span class="time-slot">1pm - 3pm CST</span>
-              </li>
-              <li>
-                <div class="slot-name">Happy Hour Heroes:</div>
-                <span class="time-slot">5pm - 7pm CST</span>
-              </li>
-            </ul>
           </div>
-
-          <div class="price-card">
-            <div class="card-head">
-              <div class="card-title">🌙 Pro Slots</div>
-              <div class="price-line">
-                (<span class="price-now">$1599.84</span>):
-              </div>
+          <div class="slot-rows">
+            <div class="slot-row">
+              <span class="slot-name">Morning Marauders</span>
+              <span class="time-slot">10am–12pm</span>
             </div>
-            <ul class="slot-list">
-              <li>
-                <div class="slot-name">Nighttime Ninjas:</div>
-                <span class="time-slot">8pm - 10pm CST</span>
-                <div class="slot-note">(Monday to Friday)</div>
-              </li>
-              <li>
-                <div class="slot-name">Weekend Warriors:</div>
-                <span class="time-slot">8am - 4pm CST</span>
-                <div class="slot-note">(Saturdays), starts Jan 9th</div>
-              </li>
-            </ul>
+            <div class="slot-row">
+              <span class="slot-name">Sunlight Soldiers</span>
+              <span class="time-slot">1pm–3pm</span>
+            </div>
+            <div class="slot-row">
+              <span class="slot-name">Happy Hour Heroes</span>
+              <span class="time-slot">5pm–7pm</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="price-card">
+          <div class="card-top">
+            <div class="card-title"><svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="#6aa6d8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Pro</div>
+            <div class="price-group">
+              <span class="price-now">$1599.84</span>
+            </div>
+          </div>
+          <div class="slot-rows">
+            <div class="slot-row">
+              <span class="slot-name">Nighttime Ninjas <span class="slot-extra">Mon–Fri</span></span>
+              <span class="time-slot">8pm–10pm</span>
+            </div>
+            <div class="slot-row">
+              <span class="slot-name">Weekend Warriors <span class="slot-extra">Sat · Jan 9</span></span>
+              <span class="time-slot">8am–4pm</span>
+            </div>
           </div>
         </div>
       </section>
@@ -489,12 +485,10 @@
         <span class="divider-label">ready?</span>
       </div>
 
-      <!-- CTA Footer mirroring .enroll-btn -->
+      <!-- Borderless footer + CTA -->
       <footer class="cta-section">
-        <p class="cta-copy">
-          This is hard work. We write code every single day. If you're ready to stop wishing and start pumping Python, claim your spot here:
-        </p>
-        <div class="enroll-btn">👉 www.pumpingpython.com/hatches/index.html</div>
+        <p class="cta-copy">Hard work. Code every day. No more tutorial hell.</p>
+        <a class="enroll-btn" href="https://www.pumpingpython.com/hatches/index.html"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>www.pumpingpython.com/hatches/index.html</a>
       </footer>
     </main>
   </div>
