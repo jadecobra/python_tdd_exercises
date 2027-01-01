@@ -20,7 +20,7 @@ what is covered?
   :titlesonly:
 
   learn_directory_relationships
-  sleep_duration/index
+  learn_git
 
 ----
 
