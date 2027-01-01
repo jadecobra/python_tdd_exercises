@@ -1,0 +1,22 @@
+{#- Template for the standalone Pagefind search results page. -#}
+{% extends "page.html" %}
+{% set title = _('Search') %}
+{% block body %}
+  <div class="w-full min-w-0 mx-auto">
+    {%- if pagename != master_doc and theme_show_breadcrumbs|tobool %}
+      {%- include "breadcrumbs.html" %}
+    {%- endif %}
+    <div id="content" role="main" data-pagefind-ignore="all">
+      <h1>{{ _('Search') }}</h1>
+      <noscript>
+        <p class="pagefind-noscript">
+          {%- trans %}Please activate JavaScript to enable searching the documentation.{% endtrans -%}
+        </p>
+      </noscript>
+      <div id="pagefind-inline-search"
+           class="pagefind-search-container"
+           data-pagefind-search="inline"
+           data-pagefind-bundle-path="{{ pathto('pagefind', 1) }}/"></div>
+    </div>
+  </div>
+{% endblock body %}
