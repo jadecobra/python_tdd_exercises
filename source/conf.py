@@ -114,3 +114,15 @@ suppress_warnings = [
     'toc.not_readable',
     'toc.not_included',
 ]
+
+
+def setup(app):
+    """Exclude meta keywords from Sphinx searchindex.js without altering HTML meta tags."""
+    import sphinx.search
+
+    assert hasattr(sphinx.search, '_is_meta_keywords'), (
+        'sphinx.search._is_meta_keywords missing; update search keyword exclusion hook'
+    )
+    # Keep <meta name="keywords"> in <head> while preventing keyword phrases from entering searchindex.js
+    sphinx.search._is_meta_keywords = lambda node, lang: False
+
