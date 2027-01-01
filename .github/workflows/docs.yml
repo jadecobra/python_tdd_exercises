@@ -18,6 +18,10 @@ jobs:
           python-version: "3.13"
           enable-cache: true
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - name: install dependencies
         run: uv sync --frozen --no-dev --no-install-project --extra docs
 
@@ -26,3 +30,9 @@ jobs:
 
       - name: rescope dark pygments to the theme toggle
         run: uv run python tools/rescope_pygments_dark.py build/html
+
+      - name: mark boilerplate and utility pages ignored by Pagefind
+        run: uv run python tools/mark_pagefind_ignore.py build/html
+
+      - name: index site with Pagefind
+        run: npx -y pagefind --site build/html
