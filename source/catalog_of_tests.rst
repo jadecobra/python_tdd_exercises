@@ -218,8 +218,6 @@ test_unittest
 #. :ref:`test_assertIs_instance`
 #. :ref:`test_assertNotIsSubclass`
 #. :ref:`test_assertIs_subclass`
-#. :ref:`test_dir_unittest_testcase with extend and sort`
-#. :ref:`test_dir_unittest_instance with extend and sort`
 
 *********************************************************************************
 test_none

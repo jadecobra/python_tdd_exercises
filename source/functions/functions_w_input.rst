@@ -1448,7 +1448,7 @@ the test passes.
 
 * :ref:`I can use a function to organize tests<a better way to organize tests>`
 * :ref:`I can use a function to remove repetition<test_why_use_a_function>`.
-* Is there :ref:`a better way to handle the changing results?<a better way to handle the results changing>`
+* Is there :ref:`a better way to handle the changing results?<test functions with loops>`
 
 :ref:`test_identity_function` used one input, these next tests use :ref:`functions<what is a function?>` that take more than one input.
 

@@ -2514,7 +2514,7 @@ what is next?
 * :ref:`I know how to write programs that make decisions<truth table>`
 * :ref:`how to make a calculator<how to make a calculator>`
 
-:ref:`Would you like to see a better way to write test_why_use_a_function?<functions 4: use variables>`
+:ref:`Would you like to see a better way to write test_why_use_a_function?<test functions with loops>`
 
 -----
 
