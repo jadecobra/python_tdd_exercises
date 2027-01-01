@@ -40,15 +40,21 @@ class MarkPagefindIgnoreTest(unittest.TestCase):
                     '<html><body><div id="content" role="main"><p>hi</p></div></body></html>',
                     encoding="utf-8",
                 )
+            confirmation = root / "hatches" / "confirmation.html"
+            confirmation.parent.mkdir(parents=True)
+            confirmation.write_text(
+                '<html><body><div id="content" role="main"><p>confirmed</p></div></body></html>',
+                encoding="utf-8",
+            )
             chapter = root / "basic_objects" / "none.html"
             chapter.parent.mkdir(parents=True)
             chapter.write_text(_CHAPTER_HTML, encoding="utf-8")
 
             updated = mark_html_dir(root)
-            self.assertEqual(updated, 4)
+            self.assertEqual(updated, 5)
 
-            for name in ("404.html", "search.html", "genindex.html"):
-                content = (root / name).read_text(encoding="utf-8")
+            for rel in ("404.html", "search.html", "genindex.html", "hatches/confirmation.html"):
+                content = (root / rel).read_text(encoding="utf-8")
                 self.assertIn('<div id="content" role="main" data-pagefind-ignore="all">', content)
 
             chapter_text = chapter.read_text(encoding="utf-8")

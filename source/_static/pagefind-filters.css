@@ -1,0 +1,81 @@
+/* Pagefind section filter pills for the instant search modal */
+
+.pagefind-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.pagefind-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.6875rem;
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  background-color: var(--color-muted);
+  color: var(--color-muted-foreground);
+  font-family: var(--font-sans, inherit);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.pagefind-filter-pill:hover {
+  background-color: var(--color-accent);
+  color: var(--color-accent-foreground);
+  border-color: var(--color-muted-foreground);
+}
+
+.pagefind-filter-pill:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.pagefind-filter-pill.is-active,
+.pagefind-filter-pill[aria-pressed="true"] {
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+  border-color: var(--color-foreground);
+}
+
+.pagefind-filter-pill.is-active:hover,
+.pagefind-filter-pill[aria-pressed="true"]:hover {
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+  border-color: var(--color-foreground);
+  opacity: 0.92;
+}
+
+.dark .pagefind-filter-pill {
+  background-color: var(--color-muted);
+  color: var(--color-muted-foreground);
+  border-color: var(--color-border);
+}
+
+.dark .pagefind-filter-pill:hover {
+  background-color: var(--color-accent);
+  color: var(--color-accent-foreground);
+  border-color: var(--color-muted-foreground);
+}
+
+.dark .pagefind-filter-pill.is-active,
+.dark .pagefind-filter-pill[aria-pressed="true"],
+.dark .pagefind-filter-pill.is-active:hover,
+.dark .pagefind-filter-pill[aria-pressed="true"]:hover {
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+  border-color: var(--color-foreground);
+}
+
+/* Hide Pagefind's built-in filter sidebar inside the modal so the pills stay the single filter UI */
+#pagefind-modal-search .pagefind-ui__filter-panel {
+  display: none;
+}
