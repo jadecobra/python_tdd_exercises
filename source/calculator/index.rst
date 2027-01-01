@@ -41,7 +41,7 @@ These chapters cover making a calculator from the different things learned in ot
 what is next?
 *************************************************************************************
 
-:ref:`start with how to make a calculator<how to make a calculator>`
+:ref:`start with how to make a calculator<make a calculator 1>`
 
 -----
 
