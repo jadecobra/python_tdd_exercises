@@ -1,5 +1,9 @@
 :orphan:
 
+.. meta::
+  :description: Bonus chapters in Pumping Python by Jacob Itegboje. Covers directory relationships on your computer and beginner git commands (install, init, add, commit, diff, log, push, .gitignore, branches, and merges) to support Test-Driven Development (TDD) in Python.
+  :keywords: Jacob Itegboje, Pumping Python, bonus chapters, directory relationships, file system paths, beginner git tutorial, Test Driven Development, Python TDD
+
 .. include:: ../links.rst
 
 #################################################################################
@@ -19,8 +23,8 @@ what is covered?
 .. toctree::
   :titlesonly:
 
-  learn_directory_relationships
-  learn_git
+  directories<learn_directory_relationships>
+  git<learn_git>
 
 ----
 
