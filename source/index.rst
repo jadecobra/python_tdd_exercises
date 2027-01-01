@@ -59,6 +59,7 @@ table of contents
   how to<how_to/index>
   catalog of tests<catalog_of_tests>
   all the code in this book<catalog_of_code>
+  starter glossary<glossary>
   what do people think of this?<reviews>
 
 ----
