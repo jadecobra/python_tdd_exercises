@@ -1,3 +1,7 @@
+.. meta::
+  :description: Catalog of code in Pumping Python by Jacob Itegboje: clickable index of Python TDD tests and solutions across AssertionError, AttributeError, Automated Teller Machine (ATM), booleans, calculator, Car, dictionaries, directory structure, Elevator, Exceptions, functions, git, list comprehensions, lists, makePythonTdd, Microwave, ModuleNotFoundError, None, objects, person, sleep duration, telephone, Traffic Light, Truth Table, TypeError, and unittest.
+  :keywords: Pumping Python, Jacob Itegboje, catalog of code, Python TDD code index, Python unittest tests and solutions, AssertionError code, AttributeError code, ModuleNotFoundError code, TypeError code, ATM car elevator microwave traffic light code, Python booleans None lists list comprehensions dictionaries code, Python functions objects calculator person telephone code, makePythonTdd, learnDirectoryRelationships, learnGit, sleep duration TDD
+
 .. _catalog_of_code:
 
 #################################################################################
@@ -11,16 +15,15 @@ Here are the tests and solutions in the book
   :maxdepth: 1
 
   AssertionError<code/code_assertion_error>
-  Automated Teller Machine<code/code_atm>
   AttributeError<code/code_attribute_error>
+  Automated Teller Machine<code/code_atm>
   booleans<code/code_booleans>
-  calculator<code/code_calculator>
-  objects<code/code_objects>
+  Car<code/code_car>
   dictionaries<code/code_dictionaries>
+  directory structure<code/code_learn_directory_structure>
   Elevator<code/code_elevator>
   Exceptions<code/code_exception_handling>
   functions<code/code_functions>
-  directory structure<code/code_learn_directory_structure>
   git<code/code_learn_git>
   list comprehensions<code/code_list_comprehensions>
   lists<code/code_lists>
@@ -28,28 +31,10 @@ Here are the tests and solutions in the book
   Microwave<code/code_microwave>
   ModuleNotFoundError<code/code_module_not_found_error>
   None<code/code_none>
+  objects<code/code_objects>
   person<code/code_person>
-  sleep duration<code/code_sleep_duration>
   telephone<code/code_telephone>
   Traffic Light<code/code_traffic_light>
   Truth Table<code/code_truth_table>
-  what causes TypeError?<code/code_type_error>
+  TypeError<code/code_type_error>
   unittest<code/code_unittest>
-
-----
-
-*********************************************************************************
-rate pumping python
-*********************************************************************************
-
-If this has been a 7 star experience for you, please `CLICK HERE to leave a 5 star review of pumping python`_. It helps other people get into the book too.
-
-----
-
-.. raw:: html
-
-  <!-- TrustBox widget - Review Collector -->
-  <div class="trustpilot-widget" data-locale="en-US" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="69141d0f0902d6a2a1b2436b" data-style-height="52px" data-style-width="100%" data-token="5db17dde-bcdc-460f-81f3-d8ab689b6e4d">
-    <a href="https://www.trustpilot.com/review/pumpingpython.com" target="_blank" rel="noopener">CLICK HERE to leave a 5 star review of pumping python, if this has been a 7 star experience for you</a>
-  </div>
-  <!-- End TrustBox widget -->
