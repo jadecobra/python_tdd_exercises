@@ -2,6 +2,53 @@
 
 {%- block extrahead %}
     {{ super() }}
+    {%- set _pf_excluded = (
+      '404',
+      'genindex',
+      'search',
+      'links',
+      'calculator/calculator_10/calculator_links',
+      'hatches/confirmation',
+      'hatches/index',
+      'reviews',
+      'projects',
+      'index',
+    ) -%}
+    {%- set _pf_lessons_prefixes = (
+      'bonus/',
+      'calculator/',
+      'functions/',
+      'how_to/',
+      'make_tdd/',
+      'objects/',
+      'truth_table/',
+      'unittest/',
+    ) -%}
+    {%- set _pf_lessons_pages = (
+      'conventions',
+      'dot_notation',
+      'learning_models',
+      'review',
+      'videos',
+      'catalog_of_tests',
+    ) -%}
+    {%- set pagefind_section = '' -%}
+    {%- if pagename in _pf_excluded -%}
+      {%- set pagefind_section = '' -%}
+    {%- elif pagename.startswith('code/') or pagename == 'catalog_of_code' -%}
+      {%- set pagefind_section = 'Code & Solutions' -%}
+    {%- elif pagename.startswith('exceptions/') -%}
+      {%- set pagefind_section = 'Exceptions' -%}
+    {%- elif pagename.startswith('setup/') -%}
+      {%- set pagefind_section = 'Setup' -%}
+    {%- elif pagename.startswith('basic_objects/') -%}
+      {%- set pagefind_section = 'Basic Objects' -%}
+    {%- elif pagename.startswith(_pf_lessons_prefixes) or pagename in _pf_lessons_pages -%}
+      {%- set pagefind_section = 'Lessons' -%}
+    {%- endif -%}
+    {%- if pagefind_section %}
+    <meta data-pagefind-filter="section[content]" content="{{ pagefind_section }}" />
+    {%- endif %}
     <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="4496cd87-b06e-4d8a-bd19-dc3bc87191e3" type="text/javascript" async></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VPJ6HXTE8"></script>
     <script>

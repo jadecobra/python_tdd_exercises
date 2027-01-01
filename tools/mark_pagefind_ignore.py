@@ -25,6 +25,7 @@ _UTILITY_PAGES = frozenset({
     "404.html",
     "search.html",
     "genindex.html",
+    "hatches/confirmation.html",
 })
 
 _SECTION_TAG_RE = re.compile(
