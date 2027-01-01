@@ -16,4 +16,3 @@ These chapters cover :ref:`what is an attribute and its Exception<what causes At
 
   AttributeError
   AttributeError_w_objects
-  AttributeError_w_assertRaises

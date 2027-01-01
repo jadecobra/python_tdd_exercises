@@ -90,7 +90,7 @@
 .. _Python's online documentation: https://docs.python.org/3/search.
 .. _The Python Standard Library: https://docs.python.org/3/tutorial/stdlib.html?highlight=standard%20library
 .. _pyproject.toml: https://python-poetry.org/docs/pyproject/
-.. _pwd: touch aka_current_working_directory
+.. _pwd: https://man7.org/Linux/man-pages/man1/pwd.1.html
 .. _random: https://docs.python.org/3/library/random.html?highlight=random#module-random
 .. _random module: random_
 .. _random.triangular: https://docs.python.org/3/library/random.html#random.triangular

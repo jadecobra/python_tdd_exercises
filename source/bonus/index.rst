@@ -8,7 +8,7 @@ BONUS: My gifts to you
 
 In the chapters that follow are things that I think will help you understand your computer more or give you more practice with programming concepts
 
-Thank you for choosing to spend time practicing `Test Driven Development` in Python_ with me
+Thank you for choosing to spend time practicing `Test Driven Development`_ in Python_ with me
 
 ----
 

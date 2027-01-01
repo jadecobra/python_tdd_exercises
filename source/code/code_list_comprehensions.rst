@@ -8,7 +8,7 @@ data structures: list comprehensions: tests and solutions
 list comprehensions: tests
 *********************************************************************************
 
-The code in ``list_comprehensions/tests/test_list_comprehensions.py`` from :ref:`list comprehensions`
+The code in ``list_comprehensions/tests/test_list_comprehensions.py`` from :ref:`what is a list comprehension?`
 
 .. literalinclude:: tests/test_list_comprehensions.py
   :caption: list_comprehensions/tests/test_list_comprehensions.py
@@ -54,7 +54,7 @@ list comprehensions: solutions
 
 ----
 
-The code in ``list_comprehensions/src/list_comprehensions/__init__.py`` from :ref:`list comprehensions`
+The code in ``list_comprehensions/src/list_comprehensions/__init__.py`` from :ref:`what is a list comprehension?`
 
 .. literalinclude:: src/list_comprehensions.py
   :caption: list_comprehensions/src/list_comprehensions/__init__.py

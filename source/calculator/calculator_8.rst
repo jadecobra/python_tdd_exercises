@@ -829,14 +829,14 @@ the test passes because the :ref:`add function<test_addition>` is an :ref:`attri
 
 ----
 
-* I use ``self.calculator_tests`` in the :ref:`for loop<what is a for loop?>` of  :ref:`test_calculator_:ref:`raises<how to raise an Exception>`type_error_when_given_more_than_two_inputs`
+* I use ``self.calculator_tests`` in the :ref:`for loop<what is a for loop?>` of  :ref:`test_calculator_raises_type_error_when_given_more_than_two_inputs`
 
   .. code-block:: python
     :caption:
     :lineno-start: 143
     :emphasize-lines: 2-3
 
-        def test_calculator_:ref:`raises<how to raise an Exception>`type_error_when_given_more_than_two_inputs(self):
+        def test_calculator_raises_type_error_when_given_more_than_two_inputs(self):
             # for operation in self.arithmetic_tests:
             for operation in self.calculator_tests:
                 with (
@@ -871,7 +871,7 @@ the test passes because the :ref:`add function<test_addition>` is an :ref:`attri
     :caption:
     :lineno-start: 143
 
-        def test_calculator_:ref:`raises<how to raise an Exception>`type_error_when_given_more_than_two_inputs(self):
+        def test_calculator_raises_type_error_when_given_more_than_two_inputs(self):
             for operation in self.calculator_tests:
                 with (
                     self.subTest(operation=operation),
@@ -991,7 +991,7 @@ the test passes because the :ref:`add function<test_addition>` is an :ref:`attri
                 self.random_first_number-self.random_first_number
             )
 
-        def test_calculator_:ref:`raises<how to raise an Exception>`type_error_when_given_more_than_two_inputs(self):
+        def test_calculator_raises_type_error_when_given_more_than_two_inputs(self):
 
 ----
 
@@ -2384,8 +2384,8 @@ what is next?
 * :ref:`how to raise TypeError<what causes TypeError?>`
 * :ref:`what you can do with Lists<what is a list?>`
 * :ref:`how to use list comprehensions<what is a list comprehension?>`
-* :ref:`how to make dictionaries with functions<how to make a person>`
-* :ref:`what you can do with dictionaries<dictionaries>`
+* :ref:`how to make dictionaries with functions<how to make a person with strings>`
+* :ref:`what you can do with dictionaries<what is a dictionary?>`
 * :ref:`what you can do with objects<what is an object?>`
 
 :ref:`Would you like to know what causes ModuleNotFoundError?<what is a module?>`

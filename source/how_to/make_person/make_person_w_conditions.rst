@@ -1618,7 +1618,7 @@ the test passes because Python_ checks if ``age`` (the result of ``calculate_age
 extract age instance attribute
 *********************************************************************************
 
-The :ref:`can_get_license<add can_get_license method>`, :ref:`can_vote<add can_vote method>` and :ref:`say_hello methods<test_classy_person_says_hello>` of the :ref:`Person object<add Person object>` all :ref:`call the calculate_age function<add calculate_age function>`.
+The :ref:`can_get_license<add can_get_license method>`, :ref:`can_vote<add can_vote method>` and :ref:`say_hello methods<add say_hello method>` of the :ref:`Person object<add Person object>` all :ref:`call the calculate_age function<add calculate_age function>`.
 
 I can make an :ref:`attribute<what is an object attribute?>` to remove the repetition of the :ref:`calls to the calculate_age function<add calculate_age function>`.
 

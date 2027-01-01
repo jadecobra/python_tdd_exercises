@@ -1925,7 +1925,7 @@ I forgot that I used ``r'\+'`` as the :ref:`key<test_keys_of_a_dictionary>` for 
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: NameError
+    :emphasize-lines: 1, 3
 
     SUBFAILED(operation='\\+') ... - NameError: name 'src' is not defined
     SUBFAILED(operation='\\-') ... - AssertionError: '3.01' != '1'

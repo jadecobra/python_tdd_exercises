@@ -151,7 +151,7 @@ I add a new test
               self.random_first_number+self.random_first_number
           )
 
-      def test_calculator_:ref:`raises<how to raise an Exception>`type_error_when_given_more_than_two_inputs(self):
+      def test_calculator_raises_type_error_when_given_more_than_two_inputs(self):
 
 the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>`
 
@@ -364,7 +364,7 @@ this means
                 self.random_first_number-self.random_first_number
             )
 
-        def test_calculator_:ref:`raises<how to raise an Exception>`type_error_when_given_more_than_two_inputs(self):
+        def test_calculator_raises_type_error_when_given_more_than_two_inputs(self):
 
   the test passes.
 
@@ -526,7 +526,7 @@ the names of the :ref:`keys<test_keys_of_a_dictionary>` in the ``two_numbers`` :
             #     self.random_first_number-self.random_second_number
             # )
 
-        def test_calculator_:ref:`raises<how to raise an Exception>`type_error_when_given_more_than_two_inputs(self):
+        def test_calculator_raises_type_error_when_given_more_than_two_inputs(self):
 
   the test is green again
 
@@ -869,7 +869,7 @@ the names of the :ref:`keys<test_keys_of_a_dictionary>` in the ``two_numbers`` :
                 self.random_first_number-self.random_second_number
             )
 
-        def test_calculator_:ref:`raises<how to raise an Exception>`type_error_when_given_more_than_two_inputs(self):
+        def test_calculator_raises_type_error_when_given_more_than_two_inputs(self):
 
   the test passes.
 
@@ -1211,7 +1211,7 @@ the test passes.
     :caption:
     :lineno-start: 165
 
-        def test_calculator_:ref:`raises<how to raise an Exception>`type_error_when_given_more_than_two_inputs(self):
+        def test_calculator_raises_type_error_when_given_more_than_two_inputs(self):
             not_two_numbers = [0, 1, 2]
 
             with self.assertRaises(TypeError):
@@ -2106,14 +2106,14 @@ I can put the ``arithmetic_tests`` :ref:`dictionary<what is a dictionary?>` from
 
 ----
 
-* I add a :ref:`for loop<what is a for loop?>` to use the ``self.arithmetic_tests`` :ref:`dictionary<what is a dictionary?>` in :ref:`test_calculator_:ref:`raises<how to raise an Exception>`type_error_when_given_more_than_two_inputs`
+* I add a :ref:`for loop<what is a for loop?>` to use the ``self.arithmetic_tests`` :ref:`dictionary<what is a dictionary?>` in :ref:`test_calculator_raises_type_error_when_given_more_than_two_inputs`
 
   .. code-block:: python
     :caption:
     :lineno-start: 150
     :emphasize-lines: 4-8
 
-        def test_calculator_:ref:`raises<how to raise an Exception>`type_error_when_given_more_than_two_inputs(self):
+        def test_calculator_raises_type_error_when_given_more_than_two_inputs(self):
             not_two_numbers = [0, 1, 2]
 
             for operation in self.arithmetic_tests:
@@ -2165,7 +2165,7 @@ I can put the ``arithmetic_tests`` :ref:`dictionary<what is a dictionary?>` from
     :caption:
     :lineno-start: 171
 
-        def test_calculator_:ref:`raises<how to raise an Exception>`type_error_when_given_more_than_two_inputs(self):
+        def test_calculator_raises_type_error_when_given_more_than_two_inputs(self):
             not_two_numbers = [0, 1, 2]
 
             for operation in self.arithmetic_tests:
@@ -2220,7 +2220,7 @@ I can put the ``arithmetic_tests`` :ref:`dictionary<what is a dictionary?>` from
     :caption:
     :lineno-start: 150
 
-        def test_calculator_:ref:`raises<how to raise an Exception>`type_error_when_given_more_than_two_inputs(self):
+        def test_calculator_raises_type_error_when_given_more_than_two_inputs(self):
             for operation in self.arithmetic_tests:
                 with (
                     self.subTest(operation=operation),
@@ -2303,7 +2303,7 @@ I can put the ``arithmetic_tests`` :ref:`dictionary<what is a dictionary?>` from
                 self.random_first_number-self.random_second_number
             )
 
-        def test_calculator_:ref:`raises<how to raise an Exception>`type_error_when_given_more_than_two_inputs(self):
+        def test_calculator_raises_type_error_when_given_more_than_two_inputs(self):
 
   the terminal_ is my friend, and shows :ref:`AssertionError<what causes AssertionError?>` for the 4 operations
 
@@ -2381,7 +2381,7 @@ I can put the ``arithmetic_tests`` :ref:`dictionary<what is a dictionary?>` from
                 self.random_first_number-self.random_first_number
             )
 
-        def test_calculator_:ref:`raises<how to raise an Exception>`type_error_when_given_more_than_two_inputs(self):
+        def test_calculator_raises_type_error_when_given_more_than_two_inputs(self):
 
   the test is still green.
 
@@ -2615,7 +2615,7 @@ I added these tests for the :ref:`calculator program<how to make a calculator 5>
 code from the chapter
 *************************************************************************************
 
-:ref:`Do you want to see all the CODE I typed in this chapter?<data structures: dictionaries: tests>`
+:ref:`Do you want to see all the CODE I typed in this chapter?<dictionaries: tests>`
 
 ----
 
@@ -2637,11 +2637,11 @@ what is next?
 * :ref:`how to raise TypeError<what causes TypeError?>`
 * :ref:`what you can do with Lists<what is a list?>`
 * :ref:`how to use list comprehensions<what is a list comprehension?>`
-* :ref:`what you can do with dictionaries<dictionaries>`
+* :ref:`what you can do with dictionaries<what is a dictionary?>`
 
 I edited ``makePythonTdd.sh`` or ``makePythonTdd.ps1`` for the last few projects. I want to automate the process so that I can call the program and it does all the steps for me when I give it the name of the project.
 
-:ref:`Would you like to know how to make a Python Test Driven Development environment automatically with variables?<how to make a Python Test Driven Development environment 3>`
+:ref:`Would you like to know how to make a Python Test Driven Development environment automatically with variables?<how to make a Python Test Driven Development environment automatically with variables>`
 
 ----
 

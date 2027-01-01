@@ -52,7 +52,7 @@ requirements
 * then I change :ref:`True<test_what_is_true>` to :ref:`False<test_what_is_false>`
 
   .. code-block:: python
-    :caption:
+    :caption: sleep_duration/tests/test_sleep_duration.py
     :lineno-start: 7
     :emphasize-lines: 1
 
@@ -63,7 +63,7 @@ requirements
 * I change the name of the :ref:`object<what is an object?>` to match the :ref:`CapWords format<CapWords>` to follow :ref:`Python convention<conventions>`
 
   .. code-block:: python
-    :caption:
+    :caption: sleep_duration/tests/test_sleep_duration.py
     :lineno-start: 4
     :emphasize-lines: 1
 
@@ -76,7 +76,7 @@ requirements
 * I change the test to a new failing test
 
   .. code-block:: python
-    :caption:
+    :caption: sleep_duration/tests/test_sleep_duration.py
     :linenos:
 
     import unittest

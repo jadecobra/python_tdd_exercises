@@ -1377,7 +1377,7 @@ The tests use the right calculation for the age, and the solution still uses a f
 
     class Person:
 
-* I remove the commented line from the :ref:`say_hello method<test_classy_person_says_hello>`
+* I remove the commented line from the :ref:`say_hello method<add say_hello method>`
 
   .. code-block:: python
     :caption: person/src/person/__init__.py
@@ -1643,7 +1643,7 @@ the test passes.
 
       FAILED ...test_when_person_is_older_than_120 - AssertionError
 
-* I remove the :ref:`call to the say_hello method<test_classy_person_says_hello>` then add a comment about the failure
+* I remove the :ref:`call to the say_hello method<add say_hello method>` then add a comment about the failure
 
   .. code-block:: python
     :caption: person/tests/test_person.py
@@ -2247,7 +2247,7 @@ I want the :ref:`calculate_age function<add calculate_age function>` to make sur
 
         def test_dir_person_object(self):
 
-* I comment out the :ref:`call to the say_hello method<test_classy_person_says_hello>` then add a comment about the test
+* I comment out the :ref:`call to the say_hello method<add say_hello method>` then add a comment about the test
 
   .. code-block:: python
     :caption: person/tests/test_person.py

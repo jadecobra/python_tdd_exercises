@@ -12,7 +12,7 @@ test traffic_light with loops
 
 ----
 
-I want to use :ref:`for loops<what is a for loop?>` in the :ref:`Traffic Light` project. It has tests for a **Traffic Light** that changes color based on what :red:`RED` phase the traffic is in (``'cross'`` or ``'parallel'``) AND if a timer is :green:`done` or :red:`NOT done`
+I want to use :ref:`for loops<what is a for loop?>` in the :ref:`Traffic Light<traffic_light>` project. It has tests for a **Traffic Light** that changes color based on what :red:`RED` phase the traffic is in (``'cross'`` or ``'parallel'``) AND if a timer is :green:`done` or :red:`NOT done`
 
 The outputs are the next lights for Parallel and Cross Traffic which gave me this :ref:`truth table`
 
@@ -666,7 +666,7 @@ the test passes.
 test traffic light with walk signal
 *********************************************************************************
 
-What if the :ref:`Traffic Light` has a walk signal to let people know that it is safe to cross the street, the :ref:`truth table` would then be
+What if the :ref:`Traffic Light<traffic_light>` has a walk signal to let people know that it is safe to cross the street, the :ref:`truth table` would then be
 
 ==========  ==================  ==================  ===============  ==================  ==================  ==================
 red         current             current                              next                next                walk
@@ -693,7 +693,7 @@ phase       parallel            cross               timer            parallel   
 'parallel'  :red:`RED`          :red:`RED`          :green:`done`    :green:`GREEN`      :red:`RED`          :green:`WALK`
 ==========  ==================  ==================  ===============  ==================  ==================  ==================
 
-The :ref:`Traffic Light` only shows :green:`WALK`
+The :ref:`Traffic Light<traffic_light>` only shows :green:`WALK`
 
 - if the :red:`RED` phase is ``'parallel'`` AND the current cross is :red:`RED` AND the timer is :green:`done` AND the next cross will stay :red:`RED` OR
 - if the :red:`RED` phase is ``'cross'`` AND the current parallel is :green:`GREEN` AND the timer is :red:`NOT done` AND the next cross will stay :red:`RED`, which means there will be no car moving across the road the person is crossing.
@@ -1145,7 +1145,7 @@ review
 *************************************************************************************
 
 * I used :ref:`for loops<what is a for loop?>` to make fewer tests, which is simpler and at the same time more complex.
-* I used a tuple_ to represent all the states of the :ref:`Traffic Light` and its outputs in :ref:`test_traffic_light_control`, which is not as easy to read, :ref:`there has to be a better way<test traffic_light with generators>`.
+* I used a tuple_ to represent all the states of the :ref:`Traffic Light<traffic_light>` and its outputs in :ref:`test_traffic_light_control`, which is not as easy to read, :ref:`there has to be a better way<test traffic_light with generators>`.
 * I used nested :ref:`for loops<what is a for loop?>` in :ref:`test_traffic_light_failsafe`, :ref:`there has to be a better way<test traffic_light with generators>`.
 
 ----

@@ -25,7 +25,7 @@ makePythonTdd with no variables
       * use chmod_ in the terminal_ to make the program_ executable
 
         .. code-block:: python
-          :caption:
+          :caption: terminal
           :emphasize-lines: 1
 
           chmod +x makePythonTdd.sh
@@ -85,7 +85,7 @@ makePythonTdd with variables
       * use chmod_ to make the program_ executable
 
         .. code-block:: python
-          :caption:
+          :caption: terminal
           :emphasize-lines: 1
 
           chmod +x makePythonTdd.sh
@@ -98,7 +98,7 @@ makePythonTdd with variables
         :caption: makePythonTdd.ps1
         :linenos:
 
-* give a name for the ``NAME_OF_THE_PROJECT`` :ref:`variable<what is a variable?>` when the program_ is called to make a `Test Driven Development`_ any time you want. For example typing this command in the terminal_ in the folder_ where the program_ is saved makes a :ref:`Test Driven Development environment<what is a Test Driven Development Environment?>` for a project with the name :ref:`person<how to make a person>`
+* give a name for the ``NAME_OF_THE_PROJECT`` :ref:`variable<what is a variable?>` when the program_ is called to make a `Test Driven Development`_ any time you want. For example typing this command in the terminal_ in the folder_ where the program_ is saved makes a :ref:`Test Driven Development environment<what is a Test Driven Development Environment?>` for a project with the name :ref:`person<how to make a person with strings>`
 
   .. tab-set::
     :sync-group: os

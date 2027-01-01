@@ -686,13 +686,13 @@ The code in ``person/src/person/__init__.py`` after :ref:`how to make a person w
 .. literalinclude:: person/src/person_w_loops.py
   :caption: person/src/person/__init__.py
   :language: python
-  :lineno-start: 56
+  :lineno-start: 55
   :lines: 55-63
 
 .. literalinclude:: person/src/person_w_loops.py
   :caption: person/src/person/__init__.py
   :language: python
-  :lineno-start: 66
+  :lineno-start: 65
   :lines: 65-73
 
 ----

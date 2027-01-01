@@ -859,7 +859,7 @@ test_say_hello_function_when_year_of_birth_is_not_an_integer
 
 ----
 
-I use :ref:`assertRaisesRegex<how to test the message of an Exception>` to :ref:`handle the Exception<how to handle Exceptions in tests>` and its message
+I use :ref:`assertRaisesRegex<how to test the message of an Exception>` to :ref:`handle the Exception<how to test that an Exception is raised>` and its message
 
 .. code-block:: python
   :caption: person/tests/test_person.py

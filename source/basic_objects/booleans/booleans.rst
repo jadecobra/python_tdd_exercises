@@ -4794,7 +4794,7 @@ the test passes.
 
   the test passes.
 
-* I add an :ref:`assertion<what is an assertion?>` to test if a tuple_ with things is the same :ref:`object<everything in Python is an object>` as :ref:`False<test_what_is_false>`
+* I add an :ref:`assertion<what is an assertion?>` to test if a tuple_ with things is the same :ref:`object<what is an object?>` as :ref:`False<test_what_is_false>`
 
   .. code-block:: python
     :caption: booleans/tests/test_booleans.py
@@ -4872,7 +4872,7 @@ the test passes.
 
   the test passes.
 
-* I add an :ref:`assertion<what is an assertion?>` to test if a tuple_ with things is the same :ref:`object<everything in Python is an object>` as :ref:`True<test_what_is_true>`
+* I add an :ref:`assertion<what is an assertion?>` to test if a tuple_ with things is the same :ref:`object<what is an object?>` as :ref:`True<test_what_is_true>`
 
   .. code-block:: python
     :caption: booleans/tests/test_booleans.py

@@ -2320,8 +2320,8 @@ what is next?
 * :ref:`how to raise TypeError<what causes TypeError?>`
 * :ref:`what you can do with Lists<what is a list?>`
 * :ref:`how to use list comprehensions<what is a list comprehension?>`
-* :ref:`how to make dictionaries with functions<how to make a person>`
-* :ref:`what you can do with dictionaries<dictionaries>`
+* :ref:`how to make dictionaries with functions<how to make a person with strings>`
+* :ref:`what you can do with dictionaries<what is a dictionary?>`
 * :ref:`what you can do with objects<what is an object?>`
 * :ref:`how to make a website with flask<how to make a calculator 9>`
 

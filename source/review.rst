@@ -6,7 +6,7 @@
 pumping python review
 #################################################################################
 
-You have made it to the end of the book, Here are questions you can answer from each chapter
+You have made it to the end of the book. Here are questions you can answer from each chapter
 
 ----
 

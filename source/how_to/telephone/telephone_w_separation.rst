@@ -175,7 +175,7 @@ the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 
   because the ``telephone`` :ref:`module<what is a module?>` in the ``src`` folder_ does not have anything named ``text`` inside it.
 
-* I add :ref:`AttributeError<what causes AttributeError?>` to the list of :ref:`Exceptions<errors>` seen
+* I add :ref:`AttributeError<what causes AttributeError?>` to the list of :ref:`Exceptions<how to test that an Exception is raised>` seen
 
   .. code-block:: python
     :caption: telephone/tests/test_telephone.py

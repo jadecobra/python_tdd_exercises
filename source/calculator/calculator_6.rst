@@ -73,7 +73,7 @@ open the project
 how to make sure the calculator tests use new numbers for every test
 *********************************************************************************
 
-I used the `setUp method`_ in :ref:`list comprehensions` to make sure that I have a new :ref:`list<what is a list?>` and :ref:`iterable<what is an iterable?>` for every test. I want to do the same thing with the :ref:`calculator<how to make a calculator>`, to make sure that each test uses 2 new different random numbers, not the same random numbers for every test
+I used the `setUp method`_ in :ref:`what is a list comprehension?` to make sure that I have a new :ref:`list<what is a list?>` and :ref:`iterable<what is an iterable?>` for every test. I want to do the same thing with the :ref:`calculator<how to make a calculator>`, to make sure that each test uses 2 new different random numbers, not the same random numbers for every test
 
 ----
 
@@ -160,7 +160,7 @@ test_calculator_w_a_for_loop
 
 I tested the :ref:`calculator functions<how to make a calculator>` with :ref:`None<what is None?>`, strings_ and :ref:`lists`, I want to test them with the other :ref:`basic Python data types<basic objects>`: :ref:`booleans<what are booleans?>`, tuples_, sets_ and :ref:`dictionaries<what is a dictionary?>`.
 
-Since I know how to use a :ref:`for loop<what is a for loop?>` and :ref:`list comprehensions`, I can do this with one test for all of them instead of a different test with 4 or more :ref:`assertions<what is an assertion?>` for each :ref:`data type<basic objects>`
+Since I know how to use a :ref:`for loop<what is a for loop?>` and :ref:`what is a list comprehension?`, I can do this with one test for all of them instead of a different test with 4 or more :ref:`assertions<what is an assertion?>` for each :ref:`data type<basic objects>`
 
 ----
 
@@ -177,7 +177,7 @@ I add a new test with a :ref:`for loop<what is a for loop?>` and an :ref:`assert
   :lineno-start: 164
   :emphasize-lines: 13-14, 16-30
 
-      def test_calculator_:ref:`raises<how to raise an Exception>`type_error_when_given_more_than_two_inputs(self):
+      def test_calculator_raises_type_error_when_given_more_than_two_inputs(self):
           not_two_numbers = [0, 1, 2]
 
           with self.assertRaises(TypeError):
@@ -291,7 +291,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
     SUBFAILED(data_type=False) ...  - AssertionError: MNO.PQRSTUVWXYZABCD != 'brmph?! Numbers only. Try again...'
     =========== 2 failed, 7 passed in X.YZs ============
 
-  the `unittest.TestCase.subTest method`_ runs the code under it as a subtest, showing the values I give in ``data_type=data_type`` so that I can see which one caused the error. In this case the failures were caused by :ref:`True<test_what_is_true>` and :ref:`False<test_what_is_false>`. :ref:`Is a boolean a number?<booleans 3: values of True and False>`
+  the `unittest.TestCase.subTest method`_ runs the code under it as a subtest, showing the values I give in ``data_type=data_type`` so that I can see which one caused the error. In this case the failures were caused by :ref:`True<test_what_is_true>` and :ref:`False<test_what_is_false>`. :ref:`Is a boolean a number?<what are booleans?>`
 
 * I open ``calculator/__init__.py`` from the ``src`` folder_
 
@@ -300,7 +300,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
   .. code-block:: python
     :caption:
     :lineno-start: 38
-    :emphasize-lines: 9-16
+    :emphasize-lines: 9-14
 
     @numbers_only
     def add(first_input, second_input):
@@ -722,7 +722,7 @@ The `isinstance function`_ can take a tuple_ as the second input, which means I 
     @numbers_only
     def multiply(first_input, second_input):
 
-  the test passes. :ref:`it looks like booleans are numbers<booleans 3: values of True and False>`
+  the test passes. :ref:`it looks like booleans are numbers<what are booleans?>`
 
 ----
 
@@ -1204,7 +1204,7 @@ I ran tests to show I can make a :ref:`list<what is a list?>` from an :ref:`iter
   - :ref:`transform the list with a process<test_making_a_list_w_processes>`
   - :ref:`transform and filter the list<test_making_a_list_w_processes_and_conditions>`
 
-I can use :ref:`functions<what is a function?>` and :ref:`conditions<test_making_a_list_w_conditions>` with :ref:`list comprehensions` to make a :ref:`list<what is a list?>` with one line. I think of it as
+I can use :ref:`functions<what is a function?>` and :ref:`conditions<test_making_a_list_w_conditions>` with :ref:`what is a list comprehension?` to make a :ref:`list<what is a list?>` with one line. I think of it as
 
 .. code-block:: python
 
