@@ -22,6 +22,9 @@ exclude_patterns = [
     'notes',
     '.venv',
     'code/code_tree.rst',
+    'links.rst',
+    'calculator/calculator_10/calculator_links.rst',
+    '404.rst',
 ]
 
 extensions = [
@@ -66,6 +69,19 @@ html_js_files = [
 
 sitemap_url_scheme = '{link}'
 notfound_urls_prefix = '/'
+notfound_context = {
+    'title': 'OOPS! Page not Found',
+    'body': (
+        '<h1>OOPS! Page not Found</h1>\n\n'
+        '<p>BRMPH?!...the page you are looking for is not here</p>\n'
+        '<p>You can try:</p>\n'
+        '<ul>\n'
+        '  <li>Checking the URL for typos.</li>\n'
+        '  <li>Going back to the <a href="/index.html">homepage</a>.</li>\n'
+        '  <li>Using the <a href="/search.html">search</a> bar to find what you\'re looking for.</li>\n'
+        '</ul>'
+    ),
+}
 intersphinx_mapping = {'python': ('https://docs.python.org/3', None)}
 
 # -- Options for ePub output -------------------------------------------------
