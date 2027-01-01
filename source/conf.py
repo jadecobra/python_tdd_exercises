@@ -65,6 +65,7 @@ html_js_files = [
 ]
 
 sitemap_url_scheme = '{link}'
+notfound_urls_prefix = '/'
 intersphinx_mapping = {'python': ('https://docs.python.org/3', None)}
 
 # -- Options for ePub output -------------------------------------------------
