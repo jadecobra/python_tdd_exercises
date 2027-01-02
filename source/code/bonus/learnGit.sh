@@ -137,9 +137,6 @@ git log --graph
 ls
 tree
 ls -a
-git add .gitignore
-git commit --all --message "add .gitignore"
-git push
 
 ###############################################################
 #          How to add files and folders for git to track      #
@@ -343,7 +340,6 @@ child_of_doe
 git status
 git commit --all --message "update jane and john"
 git diff origin/a_branch
-git diff origin a_branch
 git push origin a_branch
 git diff
 git diff main

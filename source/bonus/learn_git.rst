@@ -219,7 +219,7 @@ You only need to do this the first time you want to setup a connection from the 
         :caption: terminal
         :emphasize-lines: 1
 
-        USERNAME="your_username"
+        GIT_USERNAME="your_username"
 
     .. tab-item:: no WSL
       :sync: no_wsl
@@ -437,7 +437,7 @@ how to create a new repository
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 3, 6
+    :emphasize-lines: 3, 7
 
     On branch main
 
@@ -919,46 +919,6 @@ how to keep files and folders away from git
     .git        README.md
     .gitignore
 
-* add ``.gitignore`` for git_ to track, then commit
-
-  .. code-block:: python
-    :caption: terminal
-    :emphasize-lines: 1-2
-
-    git add .gitignore
-    git commit --all --message "add .gitignore"
-
-  the terminal_ shows
-
-  .. code-block:: python
-    :caption: terminal
-
-    [main ...] add .gitignore
-     1 file changed, 2 insertions(+)
-     create mode 100644 .gitignore
-
-* push the changes to the remote repository
-
-  .. code-block:: python
-    :caption: terminal
-    :emphasize-lines: 1
-
-    git push
-
-  the terminal_ shows
-
-  .. code-block:: shell
-    :caption: terminal
-
-    Enumerating objects: 4, done.
-    Counting objects: 100% (4/4), done.
-    Delta compression using up to 7 threads
-    Compressing objects: 100% (2/2), done.
-    Writing objects: 100% (3/3), ABC bytes | DEF.00 KiB/s, done.
-    Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
-    To github.com:$GIT_USERNAME/$PROJECT_NAME.git
-       a1bcd23..45e6781  main -> main
-
 ----
 
 ********************************************************************************************
@@ -970,7 +930,6 @@ how to add files and folders for git to track
   .. code-block:: python
     :caption: terminal
     :emphasize-lines: 1-2
-    :emphasize-text: { }
 
     clear
     mkdir -p doe/{jane/mary,john/lil,}
@@ -1000,6 +959,7 @@ how to add files and folders for git to track
 
   .. code-block:: python
     :caption: terminal
+    :emphasize-lines: 1-3
 
     cd doe
     mkdir .a_hidden_folder_in_doe
@@ -1131,7 +1091,7 @@ how to add files and folders for git to track
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1-2
+    :emphasize-lines: 1-3
 
     cd ..
     git status
@@ -1567,7 +1527,7 @@ A branch can be thought of as a copy of the repo where I can test ideas safely w
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1
+    :emphasize-lines: 1-2
 
     git branch --verbose
     git branch -vv
@@ -1810,6 +1770,7 @@ A branch can be thought of as a copy of the repo where I can test ideas safely w
 
   .. code-block:: python
     :caption: terminal
+    :emphasize-lines: 1-12
 
     git push origin a_branch
     git branch --all
@@ -1927,10 +1888,9 @@ how to merge changes
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1-2
+    :emphasize-lines: 1
 
     git diff origin/a_branch
-    git diff origin a_branch
 
   the terminal_ shows
 
@@ -1942,7 +1902,7 @@ how to merge changes
     index ... 100644
     --- a/doe/jane/a_file_in_jane
     +++ b/doe/jane/a_file_in_jane
-    @@ -2,5 +2,5 @@
+    @@ -1,4 +1,4 @@
     -aka_uncle_of_lil
     +aka_aunt_of_lil
      aka_jane_doe
@@ -1958,7 +1918,7 @@ how to merge changes
     index ... 100644
     --- a/doe/john/a_file_in_john
     +++ b/doe/john/a_file_in_john
-    @@ -2,5 +2,5 @@
+    @@ -1,6 +1,6 @@
      aka_john_doe
      aka_parent_of_lil
      aka_sibling_of_jane
@@ -2021,7 +1981,7 @@ how to merge changes
 
   .. code-block:: python
     :caption: terminal
-    :emphasize-lines: 1-3
+    :emphasize-lines: 1-5
 
     git status
     git push origin main

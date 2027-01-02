@@ -1,5 +1,9 @@
 :orphan:
 
+.. meta::
+  :description: Bonus beginner terminal and directory-relationships tutorial for Pumping Python — learn folders (directories), files, extensions, pwd, cd, mkdir, ls, ls -a / ls --all, tree, tree -a, tree -d, tree -af, touch, mv, rm, rm --recursive (and PowerShell no-WSL equivalents New-Item, tree /F, Remove-Item -Recurse -Force); hidden dotfiles and dotfolders; relative paths with . and ..; build and remove the doe/jane/mary/john/lil family tree step by step. Companion script learnDirectoryRelationships.sh. Part of Jacob Itegboje's Pumping Python series.
+  :keywords: Jacob Itegboje, Pumping Python, learn directory relationships, terminal basics, pwd, cd, mkdir, ls, ls -a, ls --all, tree, tree -a, tree -d, tree -af, touch, mv, rm, rm --recursive, New-Item, Remove-Item, Get-ChildItem, relative paths, parent directory, hidden files, dotfiles, WSL, Windows PowerShell, MacOS brew install tree, sudo apt install tree, pumping_python, learnDirectoryRelationships.sh
+
 .. include:: ../links.rst
 
 .. _Excel Spreadsheet: https://grokipedia.com/page/Microsoft_Excel
@@ -611,7 +615,7 @@ how to make a directory
 
         Mode            LastWriteTime   Length  Name
         ----            -------------   ------  ----
-        d-----    MM/DD/YYYY HH:MM A/PM
+        d-----    MM/DD/YYYY HH:MM A/PM         doe
 
 * I `change directory`_ to ``doe``
 
@@ -1300,7 +1304,7 @@ how to look at directory relationships
       .. code-block:: Powershell
 
         Set-Location: Cannot find path
-                      `C:\...\pumping_python\doe\john\lil\doe`
+                      'C:\...\pumping_python\doe\.a_hidden_folder_in_doe\doe'
                       because it does not exist
 
   - ``doe`` is not a child of ``.a_hidden_folder_in_doe``
@@ -2469,7 +2473,7 @@ I can use the touch_ or `New-Item`_ program to make empty files_ in a folder_
 
       .. code-block:: python
         :caption: terminal
-        :emphasize-lines: 2, 7, 13
+        :emphasize-lines: 2-3, 7-8, 13-14
 
         C:.
         │   .a_hidden_file_in_doe
@@ -2964,7 +2968,7 @@ how to use touch with directory relationships
 
   .. code-block:: python
 
-    ...pumping_python/doe
+    .../pumping_python/doe
 
   I am back in ``doe``
 
@@ -3091,7 +3095,7 @@ how to use touch with directory relationships
 
   .. code-block:: python
 
-    ...pumping_python/doe
+    .../pumping_python/doe
 
   I am back in ``doe``
 
@@ -4227,7 +4231,7 @@ mv_ means move, it takes two arguments
 
       .. literalinclude:: ../code/bonus/learnDirectoryRelationshipsTree
         :language: shell
-        :emphasize-lines: 1, 3, 8, 17, 21
+        :emphasize-lines: 1, 5, 12, 23, 29
 
     .. tab-item:: no WSL
       :sync: no_wsl
@@ -4904,8 +4908,8 @@ how to use tree with directory relationships
           │   └── doe/jane/mary
           │       ├── doe/jane/mary/.a_hidden_file_in_mary
           │       ├── doe/jane/mary/.a_hidden_folder_in_mary
-          │       ├── doe/jane/mary/aka_mary_jane_Doe
-          │       ├── doe/jane/mary/child_Of_jane
+          │       ├── doe/jane/mary/aka_mary_jane_doe
+          │       ├── doe/jane/mary/child_of_jane
           │       ├── doe/jane/mary/child_of_sibling_of_john
           │       ├── doe/jane/mary/cousin_of_lil
           │       └── doe/jane/mary/grandchild_of_doe
@@ -5063,6 +5067,7 @@ review
 
 I ran these commands to play with `folders (directories)`_
 
+* pwd_ to see what directory_ I am in
 * mkdir_ to `make directories`_
 * cd_ to `change directories`_
 * ls_ to show what is in directories_
@@ -5098,6 +5103,7 @@ I know
 * :ref:`how to use ls with directory relationships`
 * :ref:`how to use tree with directory relationships`
 * :ref:`how to rename a file or directory`
+* :ref:`how to remove a directory and all the things in it`
 
 .. admonition:: Homework
 

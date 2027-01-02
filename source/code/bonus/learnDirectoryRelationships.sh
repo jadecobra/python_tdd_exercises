@@ -12,19 +12,19 @@ cd ..
 cd doe
 tree
 
-cd jane_doe
-mkdir jane_doe
+cd jane
+mkdir jane
 ls
 tree
-cd jane_doe
+cd jane
 cd doe
 cd ..
 
-cd john_doe
-mkdir john_doe
+cd john
+mkdir john
 ls
 tree
-cd john_doe
+cd john
 cd doe
 cd ..
 
@@ -38,33 +38,33 @@ cd .a_hidden_folder_in_doe
 cd doe
 cd ..
 
-cd jane_doe
+cd jane
 ls
 ls -a
 tree
-cd mary_jane_doe
-mkdir mary_jane_doe
-cd mary_jane_doe
+cd mary
+mkdir mary
+cd mary
 cd ..
-cd .a_hidden_folder_in_jane_doe
-mkdir .a_hidden_folder_in_jane_doe
-cd .a_hidden_folder_in_jane_doe
+cd .a_hidden_folder_in_jane
+mkdir .a_hidden_folder_in_jane
+cd .a_hidden_folder_in_jane
 cd ..
 tree
 tree -a
 
 cd ..
-cd john_doe
+cd john
 ls
 ls -a
 tree
-cd lil_john_doe
-mkdir lil_john_doe
-cd lil_john_doe
+cd lil
+mkdir lil
+cd lil
 cd ..
-cd .a_hidden_folder_in_john_doe
-mkdir .a_hidden_folder_in_john_doe
-cd .a_hidden_folder_in_john_doe
+cd .a_hidden_folder_in_john
+mkdir .a_hidden_folder_in_john
+cd .a_hidden_folder_in_john
 cd ..
 tree
 tree -a
@@ -77,111 +77,112 @@ touch .a_hidden_file_in_doe
 ls
 ls -a
 
-cd jane_doe
-touch a_file_in_jane_doe
-touch .a_hidden_file_in_jane_doe
+cd jane
+touch aka_jane_doe
+touch .a_hidden_file_in_jane
 ls -a
 cd ..
 
-cd john_doe
-touch a_file_in_john_doe
-touch .a_hidden_file_in_john_doe
+cd john
+touch aka_john_doe
+touch .a_hidden_file_in_john
 ls -a
 cd ..
 tree
 tree -a
 
-cd mary_jane_doe
+cd mary
 tree -d
-cd jane_doe/mary_jane_doe
+cd jane/mary
 cd ../..
 
-cd lil_john_doe
+cd lil
 tree -d
-cd john_doe/lil_john_doe
+cd john/lil
 cd ../..
 tree
 
-cd jane_doe/mary_jane_doe
-touch a_file_in_mary_jane_doe
-touch .a_hidden_file_in_mary_jane_doe
-mkdir .a_hidden_folder_in_mary_jane_doe
+cd jane/mary
+touch aka_mary_jane_doe
+touch .a_hidden_file_in_mary
+mkdir .a_hidden_folder_in_mary
 ls -a
 cd ../..
 
-cd john_doe/lil_john_doe
-touch a_file_in_lil_john_doe
-touch .a_hidden_file_in_lil_john_doe
-mkdir .a_hidden_folder_in_lil_john_doe
+cd john/lil
+touch aka_lil_john_doe
+touch .a_hidden_file_in_lil
+mkdir .a_hidden_folder_in_lil
 ls -a
 cd ../..
 tree
 tree -a
 
-touch jane_doe/a_child_of_doe
-touch jane_doe/mary_jane_doe/a_grandchild_of_doe
-touch john_doe/a_child_of_doe
-touch john_doe/lil_john_doe/a_grandchild_of_doe
+touch jane/child_of_doe
+touch jane/mary/grandchild_of_doe
+touch john/child_of_doe
+touch john/lil/grandchild_of_doe
 tree
 
-cd jane_doe
-touch mary_jane_doe/a_child_of_jane_doe
-touch ../aka_parent_of_jane_doe
-touch ../john_doe/aka_sibling_of_jane_doe
-touch ../john_doe/lil_john_doe/child_of_sibling_of_john_doe
-cd ../john_doe/lil_john_doe
-mv child_of_sibling_of_john_doe child_of_sibling_of_jane_doe
+cd jane
+touch mary/child_of_jane
+touch ../aka_parent_of_jane
+touch ../john/aka_sibling_of_jane
+touch ../john/lil/child_of_sibling_of_john
+cd ../john/lil
+mv child_of_sibling_of_john child_of_sibling_of_jane
 cd ../..
 tree
 
-cd john_doe
-touch lil_john_doe/a_child_of_john_doe
-touch ../aka_parent_of_john_doe
-touch ../jane_doe/aka_sibling_of_john_doe
-touch ../jane_doe/mary_jane_doe/child_of_sibling_of_jane_doe
-cd ../jane_doe/mary_jane_doe
-mv child_of_sibling_of_jane_doe child_of_sibling_of_john_doe
+cd john
+touch lil/child_of_john
+touch ../aka_parent_of_john
+touch ../jane/aka_sibling_of_john
+touch ../jane/mary/child_of_sibling_of_jane
+cd ../jane/mary
+mv child_of_sibling_of_jane child_of_sibling_of_john
 cd ../..
 tree
 
-cd jane_doe/mary_jane_doe
-touch ../aka_parent_of_mary_jane_doe
-touch ../../aka_grandparent_of_mary_jane_doe
-touch ../../john_doe/aka_aunt_of_mary_jane_doe
-cd ../../john_doe
-mv aka_aunt_of_mary_jane_doe aka_uncle_of_mary_jane_doe
-cd ../jane_doe/mary_jane_doe
-touch ../../john_doe/lil_john_doe/cousin_of_mary_jane_doe
+cd jane/mary
+touch ../aka_parent_of_mary
+touch ../../aka_grandparent_of_mary
+touch ../../john/aka_aunt_of_mary
+cd ../../john
+mv aka_aunt_of_mary aka_uncle_of_mary
+cd ../jane/mary
+touch ../../john/lil/cousin_of_mary
 tree ../..
 
-cd ../../john_doe/lil_john_doe
-touch ../aka_parent_of_lil_john_doe
-touch ../../aka_grandparent_of_lil_john_doe
-touch ../../jane_doe/aka_uncle_of_lil_john_doe
-cd ../../jane_doe
-mv aka_uncle_of_lil_john_doe aka_aunt_of_lil_john_doe
-cd ../john_doe/lil_john_doe
-touch ../../jane_doe/mary_jane_doe/cousin_of_lil_john_doe
-tree ../../../doe
+cd ../../john/lil
+touch ../aka_parent_of_lil
+touch ../../aka_grandparent_of_lil
+touch ../../jane/aka_uncle_of_lil
+cd ../../jane
+mv aka_uncle_of_lil aka_aunt_of_lil
+cd ../john/lil
+touch ../../jane/mary/cousin_of_lil
+tree -a ../../../doe
 
 cd ../../..
 ls -a doe
-ls -a doe/jane_doe
-ls -a doe/jane_doe/mary_jane_doe
+ls -a doe/jane
+ls -a doe/jane/mary
 
-cd doe/jane_doe/mary_jane_doe
-ls -a ../../john_doe
-ls -a ../../john_doe/lil_john_doe
-tree ../../john_doe/lil_john_doe
-tree ../../john_doe
+cd doe/jane/mary
+ls -a ../../john
+ls -a ../../john/lil
+tree ../../john/lil
+tree ../../john
 
-cd ../../john_doe/lil_john_doe
-ls -a ../../jane_doe/mary_jane_doe
-tree ../../jane_doe/mary_jane_doe
-tree ../../jane_doe
+cd ../../john/lil
+ls -a ../../jane/mary
+tree ../../jane/mary
+tree ../../jane
 cd ../../..
 tree doe -ad
 tree -a doe
+tree -af doe
 
 rm doe
 rm --recursive doe
