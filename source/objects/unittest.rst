@@ -4415,7 +4415,7 @@ the test passes because
   .. code-block:: python
     :caption: unittest/tests/test_unittest.py
     :lineno-start: 125
-    :emphasize-lines: 13-14
+    :emphasize-lines: 12-13
 
         # @staticmethod
         # def test_assertIs_instance():
@@ -4425,7 +4425,6 @@ the test passes because
 
             assert isinstance(an_instance, an_object)
             # TOOLBOX.assertIsInstance(
-            # self.TOOLBOX.assertIsInstance(
             self.TOOLBOX.assertIsInstance(
                 an_instance, an_object
             )
@@ -4464,7 +4463,7 @@ the test passes because
   .. code-block:: python
     :caption: unittest/tests/test_unittest.py
     :lineno-start: 125
-    :emphasize-lines: 10-11
+    :emphasize-lines: 9-10
 
         # @staticmethod
         # def test_assertIs_instance():
@@ -4474,7 +4473,6 @@ the test passes because
 
             assert isinstance(an_instance, an_object)
             # TOOLBOX.assertIsInstance(
-            # self.TOOLBOX.assertIsInstance(
             # self.TOOLBOX.assertIsInstance(
             self.assertIsInstance(
                 an_instance, an_object

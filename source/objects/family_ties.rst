@@ -713,7 +713,7 @@ what happens when a child calls the parent?
     :caption: terminal
 
     TypeError: Person.__init__() missing 3
-               required positional argument:
+               required positional arguments:
                'first_name', 'last_name', and 'sex'
 
   I tried to make an :ref:`instance<how to test if something is an instance>` of ``Doe``. How did ``Person.__init__`` get :ref:`called<how to call a function with input>`?
@@ -850,7 +850,7 @@ I add the `super built-in function`_ to ``Doe`` to call the parent :ref:`__init_
     :caption: terminal
 
     TypeError: Person.__init__() missing 3
-               required positional argument:
+               required positional arguments:
                'first_name', 'last_name', and 'sex'
 
   because this happens when ``src.family_ties.Doe('the_first', 'doe', 'M')`` runs
@@ -3519,15 +3519,9 @@ the terminal_ is my friend, and shows :ref:`AttributeError<what causes Attribute
 
   the test passes.
 
-  When ``Mary`` has ``Jane`` and ``Joe`` as parents, an :ref:`instance<how to test if something is an instance>` of ``Mary`` has the values that
+  When ``Mary`` has ``Jane`` and ``Joe`` as parents, an :ref:`instance<how to test if something is an instance>` of ``Mary`` has the values that ``Blow`` sets for ``last_name``.
 
-  - ``Jane`` sets for ``sex`` and ``year_of_birth``.
-  - ``Blow`` sets for ``last_name``.
-
-  When ``Martha`` has ``Joe`` and ``Jane`` as parents, an :ref:`instance<how to test if something is an instance>` of ``Martha`` has the values that
-
-  - ``Jane`` sets for ``sex`` and ``year_of_birth``.
-  - ``Blow`` sets for ``last_name``.
+  When ``Martha`` has ``Joe`` and ``Jane`` as parents, an :ref:`instance<how to test if something is an instance>` of ``Martha`` has the values that ``Blow`` sets for ``last_name``.
 
   it looks like the order of the parents does not matter, why?
 
@@ -5082,7 +5076,7 @@ When an :ref:`object<what is an object?>` has ``Mary, John`` as parents, its :re
     :caption: terminal
 
     TypeError: Person.__init__() missing
-               1 required positional argument: 'sex''
+               1 required positional argument: 'sex'
 
 * I add ``sex`` with a value to the :ref:`call<how to call a function with input>` to the `super built-in function`_
 

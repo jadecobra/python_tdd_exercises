@@ -1208,7 +1208,7 @@ test_type_error_w_keyword_arguments
 
         def function_07(
             argument_0, argument_1,
-            # argument_2
+            # argument_2,
             argument_2, argument_n,
         ):
             return None
@@ -1860,7 +1860,7 @@ test_type_error_w_args_and_kwargs
 
     def function_07(
         argument_0, argument_1,
-        argument_2, argument_n
+        argument_2, argument_n,
     ):
         return None
 
@@ -2085,7 +2085,7 @@ test_type_error_w_args_and_kwargs
 
     def function_07(
         argument_0, argument_1,
-        argument_2, argument_n
+        argument_2, argument_n,
     ):
         return None
 
@@ -2145,7 +2145,7 @@ test_type_error_w_args_and_kwargs
         # function_04('value_1', argument='value_2')
         function_04(argument='value_2')
         function_05(
-            (0, 1, 2, 'n'), argument_0=[0, 1, 2, 'n']
+            (0, 1, 2, 'n'), argument_0=[0, 1, 2, 'n'],
         )
 
         function_07(
@@ -2181,7 +2181,7 @@ test_type_error_w_args_and_kwargs
 
     def function_07(
         argument_0, argument_1,
-        argument_2, argument_n
+        argument_2, argument_n,
     ):
         return None
 
@@ -2289,7 +2289,7 @@ test_type_error_w_args_and_kwargs
 
     def function_07(
         argument_0, argument_1,
-        argument_2, argument_n
+        argument_2, argument_n,
     ):
         return None
 
@@ -2777,7 +2777,7 @@ the test passes because :ref:`the call to the function<how to call a function wi
 
     def function_07(
         argument_0, argument_1,
-        argument_2, argument_n
+        argument_2, argument_n,
     ):
         return None
 
@@ -3086,7 +3086,7 @@ the test passes because :ref:`the call to the function<how to call a function wi
     git commit --all --message \
     'test with required and unexpected arguments'
 
-:ref:`I have to call a function with the same number or names of arguments that are in its definition<test_type_error_w_args_and_kwargs>`.
+:ref:`I have to call a function with the same number or names of arguments that are in its definition<test_type_error_w_positional_arguments>`.
 
 ----
 
