@@ -124,7 +124,7 @@ Pick a time that works best for you
             <p class="time-slot">8AM - 4PM CST</p>
             <ul>
                 <!-- <li>May 18 - July 24</li> -->
-                <li>monday to friday</li>
+                <li>Saturdays</li>
                 <li>5 students MAX</li>
             </ul>
             <a href="#weekend-warriors-booking" class="enroll-btn" data-cal-link="jacobitegboje/pumping-python-weekend-warriors" data-cal-namespace="pumping-python-weekend-warriors" data-cal-config='{"layout":"month_view"}'>join weekend warriors</a>

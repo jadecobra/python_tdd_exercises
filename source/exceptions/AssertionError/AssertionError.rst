@@ -1324,7 +1324,6 @@ the test passes.
     # False is not the same object as None
     # None is None
 
-
     # Exceptions seen
     # AssertionError
 
@@ -1695,7 +1694,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
     # a string is not the same object as None
     # a float is not the same object as None
     # an integer is not the same object as False
-    # an integer is not the same object as None the same object as None
+    # an integer is not the same object as None
 
 ----
 
@@ -2195,7 +2194,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
     # a float is not the same object as False
     # a float is not the same object as None
     # an integer is not the same object as False
-    # an integer is not the same object as None the same object as None
+    # an integer is not the same object as None
     # True is not the same object as False
     # True is not the same object as None
     # False is False
@@ -2273,7 +2272,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
     # a float is not the same object as False
     # a float is not the same object as None
     # an integer is not the same object as False
-    # an integer is not the same object as None the same object as None
+    # an integer is not the same object as None
     # True is not the same object as False
     # True is not the same object as None
     # False is not the same object as True
@@ -2343,7 +2342,7 @@ the test passes because :ref:`None<what is None?>` is not the same :ref:`object<
     # a float is not the same object as False
     # a float is not the same object as None
     # an integer is not the same object as False
-    # an integer is not the same object as None the same object as None
+    # an integer is not the same object as None
     # True is True
     # True is not the same object as False
     # True is not the same object as None
@@ -2947,7 +2946,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
     # a float is not the same object as None
     # an integer is not the same object as True
     # an integer is not the same object as False
-    # an integer is not the same object as None the same object as None
+    # an integer is not the same object as None
     # True is True
     # True is not the same object as False
     # True is not the same object as None
@@ -3032,7 +3031,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
     # a float is not the same object as None
     # an integer is not the same object as True
     # an integer is not the same object as False
-    # an integer is not the same object as None the same object as None
+    # an integer is not the same object as None
     # True is True
     # True is not the same object as False
     # True is not the same object as None
@@ -3115,7 +3114,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
     # a float is not the same object as None
     # an integer is not the same object as True
     # an integer is not the same object as False
-    # an integer is not the same object as None the same object as None
+    # an integer is not the same object as None
     # True is True
     # True is not equal to False
     # True is not the same object as False
@@ -3196,7 +3195,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
     # a float is not the same object as None
     # an integer is not the same object as True
     # an integer is not the same object as False
-    # an integer is not the same object as None the same object as None
+    # an integer is not the same object as None
     # True is True
     # True is not equal to False
     # True is not the same object as False
@@ -3279,7 +3278,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
     # a float is not the same object as None
     # an integer is not the same object as True
     # an integer is not the same object as False
-    # an integer is not the same object as None the same object as None
+    # an integer is not the same object as None
     # True is True
     # True is not equal to False
     # True is not the same object as False
@@ -3366,7 +3365,7 @@ I change the statement to make it :ref:`True<test_what_is_true>`
     # a float is not the same object as None
     # an integer is not the same object as True
     # an integer is not the same object as False
-    # an integer is not the same object as None the same object as None
+    # an integer is not the same object as None
     # True is True and equal to True
     # True is not equal to False
     # True is not the same object as False
@@ -3382,7 +3381,6 @@ I change the statement to make it :ref:`True<test_what_is_true>`
     # None is not equal to False
     # None is not the same object as False
     # None is None and equal to None
-
 
     # Exceptions seen
     # AssertionError
