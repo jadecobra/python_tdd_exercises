@@ -1,6 +1,6 @@
 .. meta::
-  :description:
-  :keywords:
+  :description: AssertionError chapter index in Pumping Python by Jacob Itegboje. Links to TDD exercises covering assert statements and AssertionError across functions, unittest, None, loops, and generators.
+  :keywords: Jacob Itegboje, Pumping Python, Python AssertionError, assert statement, AssertionError with functions, AssertionError with unittest, AssertionError with None, AssertionError with loops, AssertionError with generators, Python TDD exceptions
 
 .. include:: ../../links.rst
 

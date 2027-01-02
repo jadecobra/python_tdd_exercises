@@ -1,6 +1,6 @@
 .. meta::
-  :description: Learn to measure sleep duration in Python! This guide provides tests and solutions for calculating time differences between sleep and wake, even across dates.
-  :keywords: Jacob Itegboje, Python sleep duration, calculate sleep time Python, Python time difference, sleep and wake time, Python TDD time, Python datetime calculation, sleep tracking Python
+  :description: How-to guides index in Pumping Python by Jacob Itegboje. Links to quick hands-on exercises for computer setup, creating a TDD environment manually, passing values with telephone, handling exceptions, and making a person.
+  :keywords: Jacob Itegboje, Pumping Python, Python how to, setup computer for Python, make TDD manually, telephone project, handle exceptions, make a person, Python TDD exercises
 
 .. include:: ../links.rst
 
@@ -8,7 +8,7 @@
 how tos
 #################################################################################
 
-Here are a few exercises that get you up and running in Python right now, they briefly touch concepts that are later covered in depth in the book
+Here are a few exercises that get you up and running in Python_ right now, they briefly touch concepts that are later covered in depth in the book
 
 .. toctree::
   :titlesonly:
@@ -17,21 +17,5 @@ Here are a few exercises that get you up and running in Python right now, they b
   setup my computer<../setup/index>
   make TDD manually<../make_tdd/index>
   telephone<telephone/index>
-  make a calculator<../calculator/index>
   handle Exceptions<../exceptions/exception_handling/index>
   make a person<make_person/index>
-
-----
-
-*********************************************************************************
-code from the chapters
-*********************************************************************************
-
-Here is the code you will have at the end of the above chapters
-
-* :ref:`makePythonTdd`
-* :ref:`how to make a calculator: tests and solutions`
-* :ref:`how to make a person: tests and solution`
-* :ref:`how to pass values (telephone): tests and solution<telephone: tests and solution>`
-* :ref:`how to handle Exceptions (Errors): tests and solutions`
-* :ref:`how to measure sleep duration: tests and solution`

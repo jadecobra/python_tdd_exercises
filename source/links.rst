@@ -50,6 +50,7 @@
 .. _itertools module: itertools_
 .. _itertools library: itertools_
 .. _itertools.product: https://docs.python.org/3/library/itertools.html#itertools.product
+.. _itertools.product method: `itertools.product`_
 .. _other Integrated Development Environment (IDE) options: https://wiki.python.org/moin/IntegratedDevelopmentEnvironments
 .. _integer: int_
 .. _integers: int_
@@ -74,6 +75,8 @@
 .. _plain text: https://grokipedia.com/page/Plain_text
 .. _plain text file: `plain text`_
 .. _pip: https://packaging.python.org/en/latest/key_projects/#pip
+.. _product: `itertools.product`_
+.. _product method: `itertools.product`_
 .. _program: `computer program`_
 .. _programs: `computer program`_
 .. _pytest: https://docs.pytest.org/
@@ -120,12 +123,13 @@
 .. _tuples: tuple_
 .. _type: https://docs.python.org/3/glossary.html#term-type
 .. _types: type_
-.. _unittest.TestCase.setUp: setUp_
-.. _unittest.TestCase.setUp method: setUp_
+.. _unittest.TestCase.setUp: https://docs.python.org/3/library/unittest.html#unittest.TestCase.setUp
+.. _unittest.TestCase.setUp method: `unittest.TestCase.setUp`_
 .. _unittest.TestCase.maxDiff: https://docs.python.org/3/library/unittest.html?highlight=unittest#unittest.TestCase.maxDiff
 .. _uv: https://docs.astral.sh/uv/
 .. _uv Python package manager: uv_
 .. _subTest method: https://docs.python.org/3/library/unittest.html#unittest.TestCase.subTest
+.. _setUp: `unittest.TestCase.setUp`_
 .. _unittest.TestCase.subTest method: `subTest method`_
 .. _watchdog: https://github.com/gorakhargosh/watchdog
 .. _with statement: https://docs.python.org/3/reference/compound_stmts.html#the-with-statement

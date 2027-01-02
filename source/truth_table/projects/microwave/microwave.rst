@@ -4,7 +4,7 @@
 
 .. include:: ../../../links.rst
 
-.. _microwave:
+.. _microwave controller:
 
 #################################################################################
 Microwave Controller

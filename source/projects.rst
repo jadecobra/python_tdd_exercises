@@ -1,6 +1,6 @@
 .. meta::
-  :description:
-  :keywords:
+  :description: Projects index in Pumping Python by Jacob Itegboje. Links to all hands-on Python TDD projects covering exceptions, basic objects, functions, objects, truth table simulations, person, and telephone.
+  :keywords: Jacob Itegboje, Pumping Python, Python TDD projects, AssertionError, AttributeError, ModuleNotFoundError, TypeError, booleans, dictionaries, lists, list comprehensions, None, ATM, car, elevator, microwave, traffic light, truth table, make a person, telephone
 
 .. include:: /links.rst
 

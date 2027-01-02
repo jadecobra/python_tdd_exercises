@@ -581,7 +581,7 @@ With this statement, I tell Python_ - "DO NOT CONTINUE, if :ref:`False<test_what
 
 * These two statements are similar and are NOT the same
 
-  - ``assert 1 + 1 == 2`` checks if the result of :ref:`adding<test_addition>` two numbers (``1 + 1``) is equal to the number on the right side (``2``) of the equality symbol (``==``).
+  - ``assert 1 + 1 == 2`` checks if the result of adding two numbers (``1 + 1``) is equal to the number on the right side (``2``) of the equality symbol (``==``).
   - ``assert '1' + '1' == '11'`` checks if the result of "adding" 2 strings_ (``'1' + '1'``) is equal to the string_ on the right side (``'11'``) of the equality symbol (``==``). A string_ is anything inside :ref:`quotes`.
 
   I add another statement to show the "addition" of two strings_

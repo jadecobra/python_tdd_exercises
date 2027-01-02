@@ -1334,7 +1334,7 @@ the terminal_ is my friend, and shows :ref:`AssertionError<what causes Assertion
 the numbers on the left are even numbers from the :ref:`iterable<what is an iterable?>`, and the numbers on the right are every number in the :ref:`iterable<what is an iterable?>`
 
 * ``if item % 2 == 0:`` checks if the number in ``self.an_iterable`` leaves a remainder of ``0`` when it is divided by ``2`` (the rule for even numbers).
-* ``%`` is the modulo_ operator, which divides the number on the left by the number on the right and returns a remainder, there is a test for it in :ref:`test_the_modulo_operation`.
+* ``%`` is the modulo_ operator, which divides the number on the left by the number on the right and returns a remainder.
 
 ----
 

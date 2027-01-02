@@ -4,7 +4,7 @@
 
 .. include:: ../../../links.rst
 
-.. _traffic_light:
+.. _traffic light control:
 
 #################################################################################
 Traffic Light Control

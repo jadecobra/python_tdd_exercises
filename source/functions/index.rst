@@ -1,6 +1,6 @@
 .. meta::
-  :description:
-  :keywords:
+  :description: Functions chapter index in Pumping Python by Jacob Itegboje. Links to TDD exercises covering Python functions, None returns, inputs and arguments, separating tests from code, unittest, loops, and generators.
+  :keywords: Jacob Itegboje, Pumping Python, Python functions, functions with None, functions with input, functions with separation, functions with unittest, functions with loops, functions with generators, Python TDD
 
 .. include:: ../links.rst
 

@@ -1,6 +1,6 @@
 .. meta::
-  :description:
-  :keywords:
+  :description: Make a person project index in Pumping Python by Jacob Itegboje. Links to TDD exercises that evolve a person representation using strings, f-strings, classes, unittest, datetime, conditionals, exceptions, loops, lists, generators, and dictionaries.
+  :keywords: Jacob Itegboje, Pumping Python, make a person Python, Python strings, f-strings, Python classes, unittest, datetime, conditions, exceptions, loops, lists, generators, dictionaries, Python TDD project
 
 .. include:: ../../links.rst
 

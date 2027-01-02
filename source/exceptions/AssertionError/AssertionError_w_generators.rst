@@ -5,9 +5,6 @@
 .. include:: ../../links.rst
 
 .. _product: https://docs.python.org/3/library/itertools.html#itertools.product
-.. _itertools.product method: product_
-.. _itertools.product: product_
-.. _product method: product_
 
 #################################################################################
 test AssertionError with generators
@@ -36,7 +33,6 @@ Here is the code in :ref:`test_assertion_error` by the end of the chapter
   :language: python
   :lineno-start: 20
   :lines: 20-40
-
 
 ----
 
