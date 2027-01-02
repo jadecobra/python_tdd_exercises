@@ -40,7 +40,12 @@
     link.rel = "stylesheet";
     link.href = href;
     link.setAttribute("data-pagefind-asset", "css");
-    document.head.appendChild(link);
+    const overrideLink = document.querySelector('link[href*="pagefind-search.css"]');
+    if (overrideLink && overrideLink.parentNode) {
+      overrideLink.parentNode.insertBefore(link, overrideLink);
+    } else {
+      document.head.appendChild(link);
+    }
   }
 
   function loadPagefindAssets(bundlePath) {
