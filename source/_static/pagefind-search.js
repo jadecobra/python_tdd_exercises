@@ -14,10 +14,12 @@
   let previousActiveElement = null;
 
   function normalizeBundlePath(raw) {
-    if (!raw) {
-      return "/pagefind/";
+    const value = raw || "/pagefind/";
+    const withSlash = value.endsWith("/") ? value : `${value}/`;
+    if (typeof window !== "undefined" && window.location?.href) {
+      return new URL(withSlash, window.location.href).href;
     }
-    return raw.endsWith("/") ? raw : `${raw}/`;
+    return withSlash;
   }
 
   function resolveBundlePath(element) {
