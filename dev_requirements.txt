@@ -1,3 +1,4 @@
+docutils
 sniffer
 sphinx
 sphinx-sitemap
