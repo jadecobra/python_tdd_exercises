@@ -19,7 +19,7 @@ Here are a few exercises that get you up and running in Python right now, they b
   telephone<telephone/index>
   make a calculator<../calculator/index>
   handle Exceptions<../exceptions/exception_handling/index>
-  make a person<make_person>
+  make a person<make_person/index>
 
 ----
 
