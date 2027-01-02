@@ -2,7 +2,7 @@
   :description:
   :keywords:
 
-.. include:: ../links.rst
+.. include:: ../../links.rst
 
 #################################################################################
 how to pass values

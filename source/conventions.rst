@@ -1,6 +1,6 @@
 .. meta::
-  :description: Python coding conventions used in Pumping Python by Jacob Itegboje: CapWords class names, snake_case variable and function names, accessing object attributes and methods with self, # comments, paired enclosures (quotes, parentheses, brackets, braces, HTML tags), single/double/triple quotes for str and bytes, tuples (), lists [], sets {}, dictionaries/mappings {key: value}, and PEP 8.
-  :keywords: Jacob Itegboje, Pumping Python, Python conventions, Python naming conventions, CapWords, snake_case, self, object attributes and methods, Python comments, enclosures, single quotes, double quotes, triple single quotes, triple double quotes, str, bytes, tuples, lists, sets, dictionaries, mappings, key-value pairs, mutable, immutable, PEP 8 Python, Python style guide
+  :description: Python coding conventions used in Pumping Python by Jacob Itegboje: CapWords class names, snake_case variable and function names, accessing object attributes and methods with self, # comments, paired enclosures (quotes, parentheses, brackets, braces, HTML tags), single/double/triple quotes for str and bytes, tuples () / tuple(), lists [] / list(), sets {element,} / set() for empty set, dictionaries/mappings {key: value} / dict(), and PEP 8.
+  :keywords: Jacob Itegboje, Pumping Python, Python conventions, Python naming conventions, CapWords, snake_case, self, object attributes and methods, Python comments, enclosures, single quotes, double quotes, triple single quotes, triple double quotes, str, bytes, tuples, lists, sets, dictionaries, mappings, key-value pairs, mutable, immutable, empty set set(), empty dict dict(), PEP 8 Python, Python style guide
 
 .. include:: /links.rst
 
@@ -38,9 +38,7 @@ how to use object methods and attributes
 
 ----
 
-:ref:`object attributes<what is an object attribute?>` and :ref:`methods<what is a method?>` can be used inside an :ref:`object<what is an object?>` with ``self``
-
-for example
+:ref:`object attributes<what is an object attribute?>` and :ref:`methods<what is a method?>` can be used inside an :ref:`object<what is an object?>` with ``self``. For example
 
 .. code-block:: python
   :emphasize-text: self
@@ -91,7 +89,7 @@ comments
 *********************************************************************************
 
 
-Comments are made with a hashtag/pound before the thing that is commented for example
+Comments are made with a hashtag/pound before the thing that is commented, for example
 
 .. code-block:: python
 
@@ -106,7 +104,7 @@ enclosures
 *********************************************************************************
 
 
-Enclosures must be closed once opened, which means they happen in pairs for example
+Enclosures must be closed once opened, which means they happen in pairs, for example
 
 * quotes
 

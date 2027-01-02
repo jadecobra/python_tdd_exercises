@@ -1504,6 +1504,7 @@ what is the staticmethod decorator?
                 f' {self.last_name} and I am'
                 f' {2027-self.year_of_birth}.'
             )
+
   the terminal_ is my friend, and shows :ref:`NameError<test_catching_name_error>`
 
   .. code-block:: python

@@ -2,7 +2,7 @@
   :description:
   :keywords:
 
-.. include:: ../links.rst
+.. include:: /links.rst
 
 #################################################################################
 projects
@@ -34,4 +34,4 @@ These are all the projects in the book
   truth_table/projects/traffic_light/index
   truth_table<truth_table/index>
   exceptions/TypeError/index
-  unittest/index
+  objects/unittest

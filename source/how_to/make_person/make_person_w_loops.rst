@@ -4967,6 +4967,7 @@ The ``people`` :ref:`object attribute<what is an object attribute?>` can be desc
                 # is_citizen, passed_test
                 True, True, True, True,
             ),
+
   the terminal_ is my friend, and shows ValueError_
 
   .. code-block:: python

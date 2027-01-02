@@ -4873,14 +4873,14 @@ review
 I can write tests with the `unittest.TestCase class`_ which comes with `assert methods`_ I can use in place of basic :ref:`assert statements<what is an assertion?>`:
 
 ======================================================= ===============================
-:ref:`assertIsNot<test_assertIsNot>`                  ``assert X is not Y``
-:ref:`assertIs<test_assertIs>`                         ``assert X is Y``
-:ref:`assertNotEqual<test_assertNotEqual>`            ``assert X != Y``
-:ref:`assertEqual<test_assertEqual>`                   ``assert X == Y``
-:ref:`assertNotIsInstance<test_assertNotIsInstance>` ``assert not isinstance(X, Y)``
-:ref:`assertIsInstance<test_assertIs_instance>`        ``assert isinstance(X, Y)``
-:ref:`assertNotIsSubclass<test_assertNotIsSubclass>` ``assert not issubclass(X, Y)``
-:ref:`assertIsSubclass<test_assertIs_subclass>`        ``assert issubclass(X, Y)``
+:ref:`assertIsNot<test_assertIsNot>`                    ``assert X is not Y``
+:ref:`assertIs<test_assertIs>`                          ``assert X is Y``
+:ref:`assertNotEqual<test_assertNotEqual>`              ``assert X != Y``
+:ref:`assertEqual<test_assertEqual>`                    ``assert X == Y``
+:ref:`assertNotIsInstance<test_assertNotIsInstance>`    ``assert not isinstance(X, Y)``
+:ref:`assertIsInstance<test_assertIs_instance>`         ``assert isinstance(X, Y)``
+:ref:`assertNotIsSubclass<test_assertNotIsSubclass>`    ``assert not issubclass(X, Y)``
+:ref:`assertIsSubclass<test_assertIs_subclass>`         ``assert issubclass(X, Y)``
 ======================================================= ===============================
 
 :ref:`How many questions can you answer about unittest?<questions about unittest>`

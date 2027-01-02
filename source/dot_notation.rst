@@ -9,10 +9,10 @@ You have made it to the end of this book. Do you understand these?
 * :ref:`module`
 * :ref:`module.variable`
 * :ref:`module.function()`
-* :ref:`module.function(*args, **kwargs)`
+* :ref:`module.function(\*args, \*\*kwargs)`
 * :ref:`module.AnObject.attribute`
 * :ref:`module.AnObject.method()`
-* :ref:`module.AnObject.method(*args, **kwargs)`
+* :ref:`module.AnObject.method(\*args, \*\*kwargs)`
 
 ----
 
@@ -72,7 +72,7 @@ module.function()
 ----
 
 *********************************************************************************
-module.function(*args, **kwargs)
+module.function(\*args, \*\*kwargs)
 *********************************************************************************
 
 - defined in ``module.py``
@@ -157,7 +157,7 @@ module.AnObject.method()
 ----
 
 *********************************************************************************
-module.AnObject.method(*args, **kwargs)
+module.AnObject.method(\*args, \*\*kwargs)
 *********************************************************************************
 
 - defined in ``module.py``
